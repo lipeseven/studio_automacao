@@ -1,0 +1,32 @@
+{
+  "name": "studio-automacao",
+  "private": true,
+  "workspaces": [
+    "app",
+    "nucleo/*",
+    "motores/*"
+  ],
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.41",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "studio": "node app/servidor/index.mjs",
+    "painel": "vite build app/web",
+    "painel:dev": "vite app/web"
+  }
+}

@@ -59,3 +59,9 @@ desktop.ini
 .vscode/
 .idea/
 .obsidian/workspace*.json
+
+# Testes descartáveis
+_apagar_apos_teste/
+
+# Acervo dos canais (mídia; só na máquina)
+canais/*/acervo/

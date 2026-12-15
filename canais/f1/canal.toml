@@ -1,0 +1,6 @@
+nome = "Explicando F1"
+youtube = "https://www.youtube.com/@explicandof1"
+formatos = [ "horizontal", "vertical" ]
+fps = 60
+motor_preferido = ""
+

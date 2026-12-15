@@ -1,0 +1,11 @@
+{
+  "name": "@studio/app",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@studio/canais": "*",
+    "@studio/regras": "*" },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.3"
+  }
+}

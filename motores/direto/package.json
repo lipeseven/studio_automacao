@@ -1,0 +1,6 @@
+{
+  "name": "@studio/render-direto",
+  "private": true,
+  "type": "module",
+  "dependencies": { "puppeteer-core": "25.19.0" }
+}

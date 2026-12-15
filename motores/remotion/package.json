@@ -1,0 +1,10 @@
+{
+  "name": "@studio/remotion",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@remotion/web-renderer": "4.0.549",
+    "esbuild": "0.28.1",
+    "puppeteer-core": "25.19.0"
+  }
+}

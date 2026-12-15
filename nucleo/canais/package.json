@@ -1,0 +1,7 @@
+{
+  "name": "@studio/canais",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": { "smol-toml": "1.9.1" }
+}

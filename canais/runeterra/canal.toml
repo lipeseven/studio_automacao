@@ -15,6 +15,15 @@ tema = ["guerra", "vingança", "traição", "morte", "tristeza", "alegria", "med
 composicao = ["close", "plano geral", "fundo escuro", "fundo claro", "página branca", "com texto", "sem texto", "cartoon", "realista", "preto e branco", "recorte sem fundo"]
 personagem = []
 
+# Capa em grade (nucleo/capa): estilo do canal. A fonte é um arquivo .ttf; sem ele, usa Comic Sans ou Arial do Windows.
+[capa]
+fonte = "C:/Windows/Fonts/comicbd.ttf"
+fundo = "#ffffff"
+cor_borda = "#000000"
+cor_texto = "#000000"
+borda = 0.04
+max_colunas = 5
+
 # Roteiro: o que é "fato certo" para este canal. Usado na conferência de fatos do passo Roteiro.
 [roteiro]
 estrutura_padrao = "catalogo" # a que vale quando o Felipe não escolhe outra

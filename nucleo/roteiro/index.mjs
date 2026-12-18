@@ -394,6 +394,14 @@ export async function aprovarRoteiro(id, formato, video, pasta = PASTA_CANAIS) {
   return verRoteiro(id, formato, video, pasta)
 }
 
+// A capa tem a própria ferramenta (nucleo/capa); aqui só fica a situação dela, porque o passo depende das duas aprovações.
+export async function definirCapa(id, formato, video, situacao, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  await mkdir(dir, { recursive: true })
+  await comTranca(dir, () => gravarEstado(dir, { capa: situacao }))
+  if (situacao === 'aprovada') await seguirSeProntos(id, formato, video, pasta)
+}
+
 // O passo só termina, e o card só segue para a Montagem, com o roteiro E a capa aprovados.
 async function seguirSeProntos(id, formato, video, pasta) {
   const estado = await lerJson(join(dirDe(id, video, pasta), 'estado.json'), {})

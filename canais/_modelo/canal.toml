@@ -7,6 +7,14 @@ motor_preferido = ""
 [etiquetas]
 
 # Roteiro: assunto do canal e fontes para a conferência de fatos.
+# Capa em grade (nucleo/capa): estilo do canal. Tudo opcional.
+[capa]
+fundo = "#ffffff"
+cor_borda = "#000000"
+cor_texto = "#000000"
+borda = 0.04
+max_colunas = 5
+
 [roteiro]
 assunto = ""
 fontes = []

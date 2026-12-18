@@ -119,5 +119,11 @@ export const listarVersoesDoRoteiro = (canal, formato, video) => pedir(roteiro(c
 export const lerVersaoDoRoteiro = (canal, formato, video, n) => pedir(roteiro(canal, formato, video, `/versoes/${n}`))
 export const restaurarVersaoDoRoteiro = (canal, formato, video, n) => pedir(roteiro(canal, formato, video, `/versoes/${n}/restaurar`), comJson('POST', {}))
 export const decidirAchado = (canal, formato, video, numero, decisao) => pedir(roteiro(canal, formato, video, `/achados/${numero}`), comJson('POST', { decisao }))
+const capa = (canal, formato, video, resto = '') => `/api/canais/${canal}/capa/${formato}/${video}${resto}`
+export const verCapa = (canal, formato, video) => pedir(capa(canal, formato, video))
+export const urlDaCapa = (canal, formato, video, versao) => `${capa(canal, formato, video, '/imagem')}?v=${versao}`
+export const ajustarCapa = (canal, formato, video, n, mudanca) => pedir(capa(canal, formato, video, `/itens/${n}`), comJson('POST', mudanca))
+export const mudarItensDaCapa = (canal, formato, video, mudanca) => pedir(capa(canal, formato, video, '/itens'), comJson('POST', mudanca))
+export const aprovarCapa = (canal, formato, video, aprovar = true) => pedir(capa(canal, formato, video, '/aprovar'), comJson('POST', { aprovar }))
 export const aprovarRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/aprovar'), comJson('POST', {}))
 export const conferirRoteiroDeNovo = (canal, formato, video, tudo = false) => pedir(roteiro(canal, formato, video, '/conferir'), comJson('POST', { tudo }))

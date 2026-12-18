@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { excluirVideo, travarVideo, verRoteiro, verVideo } from './api.js'
 import { Barras, feitos, Menu, pendencias, quando } from './Card.jsx'
 import { Icone } from './Icone.jsx'
+import { Capa } from './Capa.jsx'
 import { Roteiro } from './Roteiro.jsx'
 import { COLUNAS, seguir } from './telas.js'
 import { useAtualizado } from './useAtualizado.js'
@@ -60,7 +61,7 @@ function avisosDe(video, r) {
     } else if (r.etapa === 'conferido') {
       itens.push({ titulo: 'Aprove o roteiro', texto: 'A conferência terminou e as decisões estão tomadas. Se estiver bom, aprove; senão edite ou gere de novo.', etapa: 'roteiro', botao: 'Ir para o roteiro' })
     } else if (r.etapa === 'aprovado' && r.capa !== 'aprovada') {
-      itens.push({ titulo: 'Aprove a capa', texto: 'O roteiro está aprovado. O vídeo só segue para a Voz guia com a capa aprovada (a ferramenta de capa ainda não foi construída).', etapa: 'capa' })
+      itens.push({ titulo: 'Aprove a capa', texto: 'O roteiro está aprovado. O vídeo só segue para a Voz guia com a capa aprovada: confira a prévia, ajuste o que quiser e aprove.', etapa: 'capa', botao: 'Ir para a capa', alvo: 'painel-capa' })
     }
     if (r.etapa === 'conferindo') andamento = 'O Sonnet está conferindo os fatos do roteiro.'
     if (r.etapa === 'gerando') andamento = 'O Sonnet está escrevendo o roteiro.'
@@ -74,7 +75,7 @@ function avisosDe(video, r) {
 // Quadro de avisos, acima do roteiro: só o que precisa de você.
 function Avisos({ video, r }) {
   const { itens, andamento } = avisosDe(video, r)
-  const ir = () => document.getElementById('painel-roteiro')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const ir = (alvo = 'painel-roteiro') => document.getElementById(alvo)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   if (!itens.length) {
     return (
       <div className="avisos livre" role="status">
@@ -97,7 +98,7 @@ function Avisos({ video, r }) {
               <p>{a.texto}</p>
               <small>etapa: {a.etapa}</small>
             </div>
-            {a.botao && <button onClick={ir}>{a.botao}</button>}
+            {a.botao && <button onClick={() => ir(a.alvo)}>{a.botao}</button>}
           </li>
         ))}
       </ul>
@@ -181,6 +182,7 @@ export function Video({ canal, formato, id, voltar }) {
               {video.atual !== null && (
                 <Roteiro canal={canal} formato={formato} video={id} r={roteiro} erro={erroRoteiro} mudou={() => { recarregar(); recarregarRoteiro() }} recarregar={recarregarRoteiro} />
               )}
+              {video.atual === 0 && roteiro?.texto && <Capa canal={canal} formato={formato} video={id} mudou={() => { recarregar(); recarregarRoteiro() }} />}
             </div>
             <Atividade itens={video.atividade ?? []} />
           </div>

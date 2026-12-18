@@ -1,0 +1,7 @@
+{
+  "name": "@studio/capa",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": { "@studio/acervo": "*", "@studio/canais": "*", "@studio/roteiro": "*", "@studio/videos": "*", "sharp": "*" }
+}

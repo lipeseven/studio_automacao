@@ -75,6 +75,9 @@ São 8 passos; a quantidade pode mudar, e barras e contador saem da lista.
 ## Capa em grade
 - Ferramenta do núcleo, sem nada de assunto: monta a capa de itens em círculos (arte do acervo, recorte e nome) e guarda esses dados.
 - O vídeo lê os mesmos dados: cada item vira um capítulo, redesenhado em alta, sem detectar nada na imagem. Estilo, margens e acervo são do canal.
+- Feita (`nucleo/capa`, sharp, sem navegador): um círculo por capítulo do roteiro (título = parágrafo de uma linha, curto, sem pontuação de frase), no máximo 5 por linha, última linha centralizada, círculo o maior que cabe, nome embaixo (quebra em 2 linhas se precisar). Estilo no `[capa]` do `canal.toml` (fonte .ttf, fundo, cores, borda, max_colunas); 1920×1080.
+- A arte é escolhida sozinha no acervo (etiqueta com o nome, close/retrato, sem texto, boa resolução; recorte sem fundo, meme e página branca perdem pontos) e o recorte automático usa o ponto de maior destaque. Sem imagem no acervo, o círculo sai "[sem imagem]". O Felipe pode, por item: trocar a imagem (busca no acervo), clicar no ponto que fica no centro, dar zoom, voltar à escolha automática, e acrescentar ou tirar itens à mão.
+- Guardado em `dados/videos/<video>/capa/` (capa.json, capa.png). A capa acompanha os capítulos do roteiro mantendo o que ele escolheu; se os capítulos mudam depois da aprovação, a capa volta a pendente. Aprovar a capa (com o roteiro aprovado) leva o card para a Montagem. Painel "Capa" abaixo do roteiro, com aviso flutuante, brilho e barra de progresso.
 
 ## Roteiro (passo 1)
 - O roteiro chega de três formas, escolhidas na tela do vídeo. Só o assunto do canal (`[roteiro]` no `canal.toml`: `assunto` e `fontes`) fica no canal; o fluxo é do núcleo (`nucleo/roteiro`).

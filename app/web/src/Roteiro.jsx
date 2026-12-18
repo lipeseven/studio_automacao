@@ -1,13 +1,150 @@
-import { useState } from 'react'
-import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, verRoteiro } from './api.js'
+import { useEffect, useState } from 'react'
+import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro, verRoteiro } from './api.js'
 import { useAtualizado } from './useAtualizado.js'
+
+// Ícones de traço dos botões do cabeçalho (mesmo estilo do menu lateral).
+const ICONES = {
+  versoes: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2',
+  editar: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
+  gerar: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z',
+  substituir: 'M7 7h11l-3-3M17 17H6l3 3',
+  aprovar: 'M5 12.5l4.5 4.5L19 7.5',
+}
+function Ico({ nome }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICONES[nome]} />
+    </svg>
+  )
+}
 
 // As três portas do roteiro. Só a primeira existe por enquanto.
 const MODOS = [
   { id: 'pronto', nome: 'Já tenho o roteiro', ajuda: 'Você envia; o estúdio confere os fatos.' },
-  { id: 'tema', nome: 'A partir de um tema', ajuda: 'Em breve: o estúdio pesquisa e escreve.', bloqueado: true },
+  { id: 'tema', nome: 'A partir de um tema', ajuda: 'O Sonnet pesquisa as fontes e escreve no estilo do canal.' },
   { id: 'modelar', nome: 'Modelar um vídeo', ajuda: 'Em breve: adaptar um vídeo pronto, sem tradução 1:1.', bloqueado: true },
 ]
+
+// Conferência em andamento: barra que corre e o tempo desde que começou (o tamanho real não dá para saber).
+function Conferindo({ desde, alvo, titulo = 'Conferindo os fatos', descricao }) {
+  const [agora, setAgora] = useState(Date.now())
+  useEffect(() => {
+    const t = setInterval(() => setAgora(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [])
+  const s = Math.max(0, Math.round((agora - new Date(desde ?? agora).getTime()) / 1000))
+  return (
+    <div className="conferindo" role="status" aria-live="polite">
+      <div className="conferindo-topo">
+        <b>{titulo}</b>
+        <span>{s < 60 ? `${s}s` : `${Math.floor(s / 60)}min ${String(s % 60).padStart(2, '0')}s`}</span>
+      </div>
+      <i className="barra-conferindo"><i /></i>
+      <small>
+        {descricao ?? (
+          <>
+            {alvo ? (alvo.novos ? `Conferindo ${alvo.novos} de ${alvo.total} parágrafos${alvo.novos < alvo.total ? ' (o resto já estava conferido)' : ''}. ` : 'Nada mudou desde a última conferência. ') : ''}
+            O Sonnet confere cada afirmação nas fontes. Leva alguns minutos, mais em roteiro longo; pode sair desta tela, a conferência continua.
+          </>
+        )}
+      </small>
+    </div>
+  )
+}
+
+const SITUACAO = { diverge: 'A fonte diz diferente', em_parte: 'Confere em parte', sem_fonte: 'Sem fonte encontrada' }
+
+function Fontes({ fontes }) {
+  if (!fontes?.length) return null
+  return (
+    <p className="fontes">
+      {fontes.map((x) => (
+        <a key={x.url} href={x.url} target="_blank" rel="noreferrer noopener">
+          {x.titulo}
+        </a>
+      ))}
+    </p>
+  )
+}
+
+// Grupo recolhível da conferência (ícone, quantidade e rótulo), como na lista de afirmações conferidas.
+function Grupo({ icone, classe, n, rotulo, aberto, children }) {
+  if (!n) return null
+  return (
+    <details className={`grupo g-${classe}`} open={aberto}>
+      <summary>
+        <span className="icone-grupo" aria-hidden="true">{icone}</span>
+        <b>{n}</b> {rotulo}
+      </summary>
+      {children}
+    </details>
+  )
+}
+
+const listaDe = (itens) => (
+  <ul className="lista-conferidos">
+    {itens.map((a, n) => (
+      <li key={n}>
+        <span className="par">¶{a.paragrafo ?? '?'}</span>
+        <div>
+          <b>{a.afirmacao}</b>
+          {a.nota && <p>{a.nota}</p>}
+          <Fontes fontes={a.fontes} />
+        </div>
+      </li>
+    ))}
+  </ul>
+)
+
+const palavras = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0)
+const narrado = (p) => {
+  const s = Math.round(p / 2.7) // ~2,7 palavras por segundo de fala
+  return `~${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+// Todas as versões do roteiro: ver o texto de cada uma e voltar a ela (entra como versão nova, nada se perde).
+function Versoes({ canal, formato, video, fechar, restaurou, travado }) {
+  const [lista, erro] = useAtualizado(() => listarVersoesDoRoteiro(canal, formato, video), [canal, formato, video])
+  const [aberta, setAberta] = useState(null)
+  const [versao, setVersao] = useState(null)
+  const [falha, setFalha] = useState('')
+  const escolhida = aberta ?? lista?.[0]?.n
+  useEffect(() => {
+    if (escolhida) lerVersaoDoRoteiro(canal, formato, video, escolhida).then(setVersao).catch((e) => setFalha(e.message))
+  }, [escolhida, canal, formato, video])
+  const dataDe = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+  return (
+    <div className="fundo-modal" onClick={(e) => e.target === e.currentTarget && fechar()}>
+      <div className="modal modal-versoes" role="dialog" aria-label="Versões do roteiro">
+        <div className="versoes-lista">
+          <h2>Versões</h2>
+          {(erro || falha) && <p className="ruim">{erro || falha}</p>}
+          <ul>
+            {lista?.map((v) => (
+              <li key={v.n}>
+                <button className={v.n === escolhida ? 'principal' : ''} onClick={() => setAberta(v.n)}>
+                  <b>v{v.n}{v.atual ? ' · atual' : ''}</b>
+                  <small>{dataDe(v.quando)} · {v.origem} · {v.palavras.toLocaleString('pt-BR')} palavras</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="versoes-texto">
+          <div className="roteiro-leitor">{versao?.texto.split(/\n\s*\n/).filter((x) => x.trim()).map((p, i) => <p key={i}>{p}</p>)}</div>
+          <div className="acoes-modal">
+            {versao && !lista?.find((v) => v.n === versao.n)?.atual && (
+              <button className="principal" disabled={travado} title={travado ? 'Não dá para trocar agora' : ''} onClick={() => restaurou(versao.n)}>
+                Restaurar a v{versao.n}
+              </button>
+            )}
+            <button onClick={fechar}>Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export function Roteiro({ canal, formato, video, mudou }) {
   const [r, erro, recarregar] = useAtualizado(() => verRoteiro(canal, formato, video), [canal, formato, video])
@@ -15,6 +152,11 @@ export function Roteiro({ canal, formato, video, mudou }) {
   const [falha, setFalha] = useState('')
   const [ocupado, setOcupado] = useState(false)
   const [reenviar, setReenviar] = useState(false)
+  const [editando, setEditando] = useState(null) // texto em edição, ou null
+  const [versoes, setVersoes] = useState(false)
+  const [modo, setModo] = useState('pronto') // porta escolhida quando ainda não há roteiro
+  const [painelGerar, setPainelGerar] = useState(false) // "Gerar novamente" aberto
+  const [instrucao, setInstrucao] = useState('')
 
   const fazer = async (acao) => {
     setFalha('')
@@ -36,26 +178,81 @@ export function Roteiro({ canal, formato, video, mudou }) {
     arquivo.text().then(setTexto)
     e.target.value = ''
   }
+  // Mexer num roteiro aprovado desfaz a aprovação: pede confirmação.
+  const podeMexer = () => r.etapa !== 'aprovado' || window.confirm('Alterar o roteiro desfaz a aprovação dele, e o que mudou será conferido de novo. Continuar?')
 
   if (erro) return <p className="ruim">{erro}</p>
   if (!r) return null
   const pendentes = r.achados.filter((a) => !a.decisao).length
+  const c = r.conferencia
+  const semTexto = !r.texto && r.etapa !== 'gerando' && r.etapa !== 'conferindo'
+  const escolhendo = r.etapa === 'vazio' || reenviar || semTexto
+  const ocupadoPeloSonnet = r.etapa === 'gerando' || r.etapa === 'conferindo'
+  const travado = ocupadoPeloSonnet // só trava o que está rodando; mexer num roteiro aprovado desfaz a aprovação
+  const temTexto = !escolhendo && r.texto
+  const p = palavras(r.texto)
+  const paragrafos = r.texto.split(/\n\s*\n/).filter((x) => x.trim()).length
 
   return (
-    <section className="roteiro">
-      <h2>Roteiro</h2>
+    <section className="roteiro cartao-roteiro">
+      <header className="roteiro-cab">
+        <h2>Roteiro</h2>
+        {temTexto && (
+          <span className="roteiro-meta">
+            v{r.versao} · {paragrafos} parágrafos · {p.toLocaleString('pt-BR')} palavras · {narrado(p)} narrado
+          </span>
+        )}
+        <div className="roteiro-botoes">
+          {temTexto && (
+            <button disabled={ocupado} onClick={() => setVersoes(true)}><Ico nome="versoes" /> Versões</button>
+          )}
+          {temTexto && (
+            <>
+              <button disabled={ocupado || travado || editando !== null} onClick={() => podeMexer() && setEditando(r.texto.trim())}><Ico nome="editar" /> Editar</button>
+              <button disabled={ocupado || travado} title="O Sonnet pesquisa e escreve uma versão nova (a atual continua em Versões)" onClick={() => podeMexer() && setPainelGerar(true)}>
+                <Ico nome="gerar" /> Gerar novamente
+              </button>
+              <button disabled={ocupado || travado} onClick={() => podeMexer() && setReenviar(true)}><Ico nome="substituir" /> Substituir</button>
+            </>
+          )}
+          {r.etapa === 'conferido' && !reenviar && (
+            <button className="aprovar" disabled={ocupado} onClick={() => fazer(() => aprovarRoteiro(canal, formato, video))}>
+              <Ico nome="aprovar" /> Aprovar roteiro
+            </button>
+          )}
+          {r.etapa === 'aprovado' && <span className="roteiro-aprovado">✓ Roteiro aprovado</span>}
+        </div>
+      </header>
       {falha && <p className="ruim">{falha}</p>}
 
-      {(r.etapa === 'vazio' || reenviar) && (
+      {escolhendo && (
         <>
           <div className="modos">
             {MODOS.map((m) => (
-              <button key={m.id} className="modo" aria-pressed={m.id === 'pronto'} disabled={m.bloqueado} title={m.ajuda}>
+              <button key={m.id} className="modo" aria-pressed={m.id === modo} disabled={m.bloqueado} title={m.ajuda} onClick={() => setModo(m.id)}>
                 <b>{m.nome}</b>
                 <small>{m.ajuda}</small>
               </button>
             ))}
           </div>
+          {modo === 'tema' ? (
+            <>
+              <textarea
+                className="roteiro-texto"
+                placeholder="Diga o tema ou o que você quer (opcional: o título do vídeo já é a ideia). Ex.: foque na relação dos dois irmãos e termine com uma virada."
+                value={instrucao}
+                onChange={(e) => setInstrucao(e.target.value)}
+                rows={5}
+              />
+              <div className="roteiro-acoes">
+                <button className="principal" disabled={ocupado} onClick={() => fazer(() => gerarRoteiro(canal, formato, video, instrucao).then(() => setInstrucao('')))}>
+                  Gerar roteiro com o Sonnet
+                </button>
+                {reenviar && <button onClick={() => setReenviar(false)}>Cancelar</button>}
+              </div>
+            </>
+          ) : (
+          <>
           <textarea
             className="roteiro-texto"
             placeholder="Cole o roteiro aqui ou escolha um arquivo .txt"
@@ -73,99 +270,159 @@ export function Roteiro({ canal, formato, video, mudou }) {
             </button>
             {reenviar && <button onClick={() => setReenviar(false)}>Cancelar</button>}
           </div>
+          </>
+          )}
         </>
       )}
 
-      {r.etapa === 'conferindo' && !reenviar && (
-        <p className="roteiro-espera" role="status">
-          Conferindo os fatos com a lore oficial e os materiais complementares… isso leva alguns minutos.
-        </p>
+      {r.etapa === 'gerando' && (
+        <Conferindo titulo="O Sonnet está escrevendo o roteiro" desde={r.atualizado} descricao="Ele lê as referências do canal, pesquisa as fontes e escreve; depois os fatos são conferidos sozinhos. Leva de 5 a 15 minutos; pode sair desta tela, o trabalho continua." />
       )}
 
-      {r.etapa === 'erro' && !reenviar && (
-        <>
-          <p className="ruim">{r.erro}</p>
+      {r.etapa === 'erro' && r.erroEm === 'gerar' && !escolhendo && <p className="ruim">{r.erro}</p>}
+
+      {painelGerar && !escolhendo && (
+        <div className="gerar-painel">
+          <label htmlFor="instrucao-gerar">O que você quer nesta nova versão? (opcional)</label>
+          <textarea id="instrucao-gerar" className="roteiro-texto" rows={4} value={instrucao} onChange={(e) => setInstrucao(e.target.value)} placeholder="Ex.: abertura mais forte, corte a parte do Swain pela metade, termine com uma piada." />
           <div className="roteiro-acoes">
-            <button className="principal" disabled={ocupado} onClick={() => fazer(() => conferirRoteiroDeNovo(canal, formato, video))}>
-              Conferir de novo
+            <button className="principal" disabled={ocupado} onClick={() => fazer(() => gerarRoteiro(canal, formato, video, instrucao).then(() => { setInstrucao(''); setPainelGerar(false) }))}>
+              Gerar nova versão com o Sonnet
             </button>
-            <button onClick={() => setReenviar(true)}>Enviar outro roteiro</button>
+            <button disabled={ocupado} onClick={() => setPainelGerar(false)}>Cancelar</button>
+          </div>
+        </div>
+      )}
+
+      {temTexto && editando !== null && (
+        <>
+          <textarea className="roteiro-texto" value={editando} onChange={(e) => setEditando(e.target.value)} rows={16} aria-label="Editar o roteiro" />
+          <div className="roteiro-acoes">
+            <button className="principal" disabled={ocupado || editando.trim().length < 200 || editando.trim() === r.texto.trim()} onClick={() => fazer(() => enviarRoteiro(canal, formato, video, editando, 'editado').then(() => setEditando(null)))}>
+              Salvar e conferir o que mudou
+            </button>
+            <button disabled={ocupado} onClick={() => setEditando(null)}>Cancelar</button>
           </div>
         </>
       )}
 
-      {r.etapa === 'revisao' && !reenviar && (
-        <>
-          <p className="roteiro-resumo">
-            {r.achados.length} {r.achados.length === 1 ? 'ponto' : 'pontos'} para você decidir
-            {pendentes ? ` · faltam ${pendentes}` : ''}. Quando decidir todos, o roteiro é atualizado.
-          </p>
-          <ul className="achados">
-            {r.achados.map((a, n) => (
-              <li key={n} className={`achado ${a.decisao ?? ''}`}>
-                <blockquote>{a.trecho}</blockquote>
-                <p className="observacao">{a.observacao}</p>
-                <p className="sugestao">
-                  <b>Sugestão:</b> {a.sugestao}
-                </p>
-                {a.fontes.length > 0 && (
-                  <p className="fontes">
-                    {a.fontes.map((u) => (
-                      <a key={u} href={u} target="_blank" rel="noreferrer noopener">
-                        {new URL(u).hostname.replace(/^www\./, '')}
-                      </a>
-                    ))}
-                  </p>
-                )}
-                <div className="roteiro-acoes">
-                  <button className={a.decisao === 'corrigir' ? 'principal' : ''} disabled={ocupado || Boolean(a.decisao)} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'corrigir'))}>
-                    {a.decisao === 'corrigir' ? '✓ Corrigir' : 'Corrigir'}
-                  </button>
-                  <button className={a.decisao === 'manter' ? 'principal' : ''} disabled={ocupado || Boolean(a.decisao)} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'manter'))}>
-                    {a.decisao === 'manter' ? '✓ Manter minha versão' : 'Manter minha versão'}
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </>
+      {temTexto && editando === null && (
+        <div className="roteiro-leitor" tabIndex={0} aria-label="Texto do roteiro">
+          {r.texto.split(/\n\s*\n/).filter((x) => x.trim()).map((par, n) => (
+            <p key={n}>{par}</p>
+          ))}
+        </div>
       )}
 
-      {(r.etapa === 'conferido' || r.etapa === 'aprovado') && !reenviar && (
-        <>
-          {r.alteracoes.length ? (
-            <>
-              <p className="roteiro-resumo">O que mudou no seu roteiro:</p>
-              <ul className="alteracoes">
-                {r.alteracoes.map((a, n) => (
-                  <li key={n}>
-                    <del>{a.antes}</del>
-                    <ins>{a.depois}</ins>
-                    {!a.aplicada && <em className="ruim">não deu para aplicar: o trecho já tinha mudado</em>}
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p className="roteiro-resumo">{r.achados.length ? 'Você manteve o roteiro como estava.' : 'Nenhum problema de fatos encontrado. O roteiro ficou como você enviou.'}</p>
-          )}
-          <details className="roteiro-completo">
-            <summary>Ver o roteiro inteiro</summary>
-            <pre>{r.texto}</pre>
-          </details>
-          <div className="roteiro-acoes">
-            {r.etapa === 'conferido' ? (
-              <>
-                <button className="principal" disabled={ocupado} onClick={() => fazer(() => aprovarRoteiro(canal, formato, video))}>
-                  Aprovar roteiro
-                </button>
-                <button onClick={() => setReenviar(true)}>Enviar outro roteiro</button>
-              </>
-            ) : (
-              <span className="roteiro-aprovado">✓ Roteiro aprovado</span>
+      {!escolhendo && r.etapa !== 'vazio' && r.etapa !== 'gerando' && (
+        <div className="conferencia-cartao">
+          <div className="conferencia-cab">
+            <h3>Conferência do roteiro</h3>
+            {(r.etapa === 'conferido' || r.etapa === 'revisao' || r.etapa === 'erro') && (
+              <button className="link" disabled={ocupado} onClick={() => fazer(() => conferirRoteiroDeNovo(canal, formato, video, true))} title="Esquece o que já foi conferido e confere o roteiro inteiro de novo">
+                ↻ conferir tudo
+              </button>
             )}
           </div>
-        </>
+
+          {r.etapa === 'conferindo' && <Conferindo desde={r.atualizado} alvo={r.alvo} />}
+          {r.etapa === 'erro' && <p className="ruim">{r.erro}</p>}
+
+          {c?.total > 0 && (
+            <p className="roteiro-resumo">
+              Esta rodada conferiu <b>{c.total}</b> afirmações em <b>{c.fontes}</b> fontes
+              {r.etapa === 'revisao' ? ` · faltam ${pendentes} de ${r.achados.length} decisões` : ''}.
+            </p>
+          )}
+
+          {(r.etapa === 'revisao' || r.etapa === 'conferido') && r.achados.length > 0 && (
+            <ul className="achados">
+              {r.achados.map((a, n) => (
+                <li key={n} className={`achado ${a.decisao ?? ''}`}>
+                  <span className={`situacao-achado ${a.situacao}`}>{SITUACAO[a.situacao] ?? 'Para conferir'}</span>
+                  <blockquote>{a.trecho}</blockquote>
+                  <p className="observacao">{a.observacao}</p>
+                  {a.sugestao && (
+                    <p className="sugestao">
+                      <b>Sugestão:</b> {a.sugestao}
+                    </p>
+                  )}
+                  <Fontes fontes={a.fontes} />
+                  <div className="roteiro-acoes">
+                    {a.sugestao && (
+                      <button className={a.decisao === 'corrigir' ? 'principal' : ''} disabled={ocupado || a.decisao === 'corrigir'} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'corrigir'))}>
+                        {a.decisao === 'corrigir' ? '✓ Corrigir' : 'Corrigir'}
+                      </button>
+                    )}
+                    <button className={a.decisao === 'manter' ? 'principal' : ''} disabled={ocupado || a.decisao === 'manter'} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'manter'))}>
+                      {a.decisao === 'manter' ? '✓ Manter minha versão' : 'Manter minha versão'}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {(r.etapa === 'conferido' || r.etapa === 'aprovado') && (
+            r.alteracoes.length ? (
+              <>
+                <p className="roteiro-resumo">O que mudou no seu roteiro:</p>
+                <ul className="alteracoes">
+                  {r.alteracoes.map((x, n) => (
+                    <li key={n}>
+                      <del>{x.antes}</del>
+                      <ins>{x.depois}</ins>
+                      {!x.aplicada && <em className="ruim">não deu para aplicar: o trecho já tinha mudado</em>}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="roteiro-resumo">
+                {r.achados.length ? 'Você manteve o roteiro como estava.' : 'A conferência não achou nenhum erro de fatos.'}
+              </p>
+            )
+          )}
+
+          {c?.total > 0 && (
+            <div className="grupos">
+              <Grupo icone="⚠" classe="aviso" n={r.etapa === 'aprovado' ? r.achados.length : 0} rotulo="decididos por você">
+                {(
+                  <ul className="lista-conferidos">
+                    {r.achados.map((a, n) => (
+                      <li key={n}>
+                        <div>
+                          <b>{a.afirmacao ?? a.trecho}</b>
+                          <p>{a.observacao}</p>
+                          <p>{{ corrigir: 'Você aceitou a correção.', manter: 'Você manteve a sua versão.' }[a.decisao] ?? ''}</p>
+                          <Fontes fontes={a.fontes} />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Grupo>
+              <Grupo icone="✓" classe="ok" n={c.conferem.length} rotulo="conferem com as fontes">{listaDe(c.conferem)}</Grupo>
+              <Grupo icone="·" classe="menor" n={c.menores.length} rotulo="detalhes menores (sem importância para decidir)">{listaDe(c.menores)}</Grupo>
+            </div>
+          )}
+
+          {r.etapa === 'aprovado' && (
+            <p className="roteiro-resumo">
+              {r.capa === 'aprovada' ? 'Capa aprovada.' : 'Falta aprovar a capa: o vídeo só segue para a Voz guia com roteiro e capa aprovados.'}
+            </p>
+          )}
+        </div>
+      )}
+      {versoes && (
+        <Versoes
+          canal={canal}
+          formato={formato}
+          video={video}
+          travado={travado}
+          fechar={() => setVersoes(false)}
+          restaurou={(n) => fazer(() => restaurarVersaoDoRoteiro(canal, formato, video, n)).then(() => setVersoes(false))}
+        />
       )}
     </section>
   )

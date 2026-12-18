@@ -8,7 +8,7 @@ import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcerv
 import { acharLogo, criar, ErroDeCanal, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
-import { aprovarRoteiro, conferirDeNovo, decidirAchado, enviarRoteiro, retomarRoteiros, verRoteiro } from '@studio/roteiro'
+import { aprovarRoteiro, conferirDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
 import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo, verVideo } from '@studio/videos'
@@ -36,13 +36,13 @@ function json(res, status, corpo) {
   res.end(JSON.stringify(corpo))
 }
 
-async function corpoJson(req) {
+async function corpoJson(req, limite = 10_000) {
   if (!req.headers['content-type']?.startsWith('application/json')) throw new ErroDeCanal('Envie JSON.')
   const partes = []
   let total = 0
   for await (const parte of req) {
     total += parte.length
-    if (total > 10_000) throw new ErroDeCanal('Pedido grande demais.')
+    if (total > limite) throw new ErroDeCanal('Pedido grande demais.')
     partes.push(parte)
   }
   try {
@@ -165,16 +165,19 @@ async function atender(req, res) {
       return json(res, 200, {})
     }
   }
-  const roteiro = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/roteiro\/([a-z]+)\/([a-z0-9-]+)(?:\/(achados|aprovar|conferir)(?:\/(\d{1,3}))?)?$/)
+  const roteiro = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/roteiro\/([a-z]+)\/([a-z0-9-]+)(?:\/(achados|aprovar|conferir|versoes|gerar)(?:\/(\d{1,3}))?(?:\/(restaurar))?)?$/)
   if (roteiro) {
-    const [, id, formato, video, acao, numero] = roteiro
+    const [, id, formato, video, acao, numero, depois] = roteiro
     if (req.method === 'GET' && !acao) return json(res, 200, await verRoteiro(id, formato, video))
+    if (req.method === 'GET' && acao === 'versoes') return json(res, 200, numero === undefined ? await listarVersoes(id, formato, video) : await lerVersao(id, formato, video, Number(numero)))
     if (req.method === 'POST') {
-      const corpo = await corpoJson(req)
-      if (!acao) return json(res, 200, await enviarRoteiro(id, formato, video, corpo.texto))
+      const corpo = await corpoJson(req, 600_000) // um roteiro longo, com acentos, passa de 150 mil bytes
+      if (!acao) return json(res, 200, await enviarRoteiro(id, formato, video, corpo.texto, ['colado', 'arquivo', 'editado'].includes(corpo.origem) ? corpo.origem : 'colado'))
+      if (acao === 'versoes' && depois === 'restaurar' && numero !== undefined) return json(res, 200, await restaurarVersao(id, formato, video, Number(numero)))
       if (acao === 'achados' && numero !== undefined) return json(res, 200, await decidirAchado(id, formato, video, Number(numero), corpo.decisao))
+      if (acao === 'gerar') return json(res, 200, await gerarRoteiro(id, formato, video, corpo.instrucao))
       if (acao === 'aprovar') return json(res, 200, await aprovarRoteiro(id, formato, video))
-      if (acao === 'conferir') return json(res, 200, await conferirDeNovo(id, formato, video))
+      if (acao === 'conferir') return json(res, 200, await conferirDeNovo(id, formato, video, corpo.tudo === true))
     }
   }
   const videos = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/videos\/([a-z]+)(?:\/([a-z0-9-]+))?$/)

@@ -19,6 +19,7 @@ Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alt
 ## Regras decididas
 - Objetivo: o Studio produz vídeos sozinho e o Felipe só analisa. No uso normal ele não abre o Claude Code, só para recursos novos e correções.
 - Otimização é a palavra guia: cada passo vai para onde roda mais rápido (processador, placa ou memória) e o que puder roda em paralelo, sem nunca perder qualidade. Ganho de velocidade medido, faz.
+- Resposta visual para toda ação: o Felipe nunca fica sem retorno do que faz na Oficina. Tudo que levar tempo (envio, leitura, análise, conferência, render, busca) mostra barra de progresso ou, quando não dá para saber o tamanho, uma barra animada com o tempo decorrido e o que está acontecendo; ao terminar, mostra o resultado (feito, repetido, erro com o motivo). Ação sem barra nem confirmação visual é defeito, e peça nova só está pronta com isso.
 - Toda ação resolve a própria falha (tenta outro caminho ou menos carga). Nada trava esperando o Felipe, e um atalho nunca pode ser pior que o caminho normal.
 - Sempre 60 fps, na melhor qualidade possível, em todos os canais.
 - Cena que pode ser desenhada inteira em canvas usa o render direto.
@@ -64,6 +65,7 @@ São 8 passos; a quantidade pode mudar, e barras e contador saem da lista.
 - Gerenciador (igual em todos os canais e nos dois formatos): Ideia, Roteiro, Montagem, Gravação, Revisão, Publicado. O card muda de coluna sozinho, pelo andamento das etapas dentro dele.
 - Menu lateral do canal: Quadro de vídeos, Acervo, Regras aprendidas (com contador de pendentes), Fila (com % e mostrando todos os canais), Vídeos para referência (colar link, acompanhar e ler a análise), Configurações (voz, logo, link e ferramentas, sem editar arquivo). Chat do estúdio é botão flutuante em qualquer tela (Sonnet 5.5, esforço médio).
 - Regra proposta esperando aprovação é avisada com a contagem de pendentes no ícone do menu e no cartão do canal na tela inicial. Sem notificação do Windows.
+- Tela do vídeo: coluna "Atividade" à direita (embaixo em tela estreita), o diário do vídeo em `atividade.jsonl` (criado, movido, roteiro recebido, conferência, decisões, aprovações, erros), do mais novo para o mais antigo. Toda ação nova do vídeo se registra com `registrarAtividade()` do núcleo de vídeos.
 - Publicados não têm tela própria: ficam na coluna Publicado do quadro, com capa e resumo.
 
 ## Capa em grade
@@ -73,9 +75,11 @@ São 8 passos; a quantidade pode mudar, e barras e contador saem da lista.
 ## Roteiro (passo 1)
 - O roteiro chega de três formas, escolhidas na tela do vídeo. Só o assunto do canal (`[roteiro]` no `canal.toml`: `assunto` e `fontes`) fica no canal; o fluxo é do núcleo (`nucleo/roteiro`).
   1. **Já tenho o roteiro** (feito): o Felipe envia o .txt; o Sonnet 5.5 confere os fatos com busca na internet (lore oficial primeiro, material complementar como apoio) e aponta só o que contradiz o material ou não faz sentido, nunca estilo. Cada ponto mostra o trecho, a observação, a sugestão e as fontes, com "Corrigir" e "Manter minha versão"; decididos todos, o roteiro é atualizado e a tela mostra o que saiu e o que entrou. Aprovar leva o card para a Montagem.
-  2. **A partir de um tema** (a fazer): o Felipe dá uma ideia abstrata; o Sonnet pesquisa tudo (lore oficial e paralela: Wild Rift, Legends of Runeterra, quadrinhos, Reddit etc.) e monta o roteiro nos moldes dos vídeos estudados: piadas, trocadilhos, boas referências, etimologias quando couber, paralelos com a realidade e técnicas de retenção (hooks, rehooks, payoff).
+  2. **A partir de um tema** (feito; também é o botão "Gerar novamente"): o Felipe dá uma ideia abstrata (o título do vídeo já é a ideia; a orientação é opcional); o Sonnet pesquisa tudo (lore oficial e paralela: Wild Rift, Legends of Runeterra, quadrinhos, Reddit etc.) e monta o roteiro nos moldes dos vídeos estudados: piadas, trocadilhos, boas referências, etimologias quando couber, paralelos com a realidade e técnicas de retenção (hooks, rehooks, payoff). O texto gerado entra como versão nova e passa pela conferência de fatos como qualquer outro.
   3. **Modelar um vídeo** (a fazer): a partir de um vídeo pronto em outro idioma, nunca tradução 1:1; pegar o que funcionou e melhorar, pegar o que não funcionou e melhorar mais; trocar a ordem dos capítulos quando a história não for linear.
-- Guardado em `dados/videos/<video>/roteiro/` (roteiro.md, original.md, achados.json, estado.json). A capa também precisa de aprovação neste passo (ainda não feita).
+- Versões: todo texto que entra (colado, arquivo, editado, restaurado, gerado) vira uma versão (`versoes/vN.md`); nada se perde. O cabeçalho do cartão tem Versões, Editar, Gerar novamente (Sonnet), Substituir (colar ou escolher .txt) e Aprovar roteiro, cada um com ícone. Alterar um roteiro já aprovado desfaz a aprovação (e devolve o card ao passo Roteiro), com confirmação.
+- A conferência de fatos é incremental: o roteiro inteiro é conferido uma vez; depois só os parágrafos novos ou alterados (o resultado de cada parágrafo fica em `conferidos.json`, pelo texto dele). As decisões do Felipe no que não mudou continuam valendo. "Conferir tudo" é o único botão que refaz o roteiro inteiro. Qualquer verificação futura (ajuste fino, edição, regravação) segue a mesma regra: nunca reconferir o que já foi conferido e não mudou.
+- Guardado em `dados/videos/<video>/roteiro/` (roteiro.md, original.md, achados.json, conferidos.json, conferencia.json, estado.json). A capa também precisa de aprovação neste passo (ainda não feita).
 
 ## Publicação e aprendizado
 - O botão "VÍDEO PUBLICADO" dispara, nesta ordem: aprender com as alterações, guardar o resumo em texto (roteiro, linha do tempo, dados da capa, créditos e origem dos trechos) e só então apagar a pasta do vídeo. Do vídeo fica só a capa, que vai para a esteira do painel (a ver no front). Acervo do canal nunca entra na limpeza.

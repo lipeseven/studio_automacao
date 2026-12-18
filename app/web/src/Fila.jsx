@@ -33,7 +33,7 @@ export function Fila() {
   if (!fila) return null
   const nada = !fila.rodando.length && !fila.esperando.length
   return (
-    <div className="fila">
+    <div className="tela-fila">
       <h2>Rodando agora</h2>
       {fila.rodando.length ? (
         <ul>{fila.rodando.map((t) => <Tarefa key={t.id} t={t} />)}</ul>

@@ -6,6 +6,43 @@ import { Roteiro } from './Roteiro.jsx'
 import { COLUNAS, seguir } from './telas.js'
 import { useAtualizado } from './useAtualizado.js'
 
+// Hora de hoje ou dia e mês dos mais antigos.
+function horaDe(iso) {
+  const d = new Date(iso)
+  const hoje = new Date()
+  return d.toDateString() === hoje.toDateString()
+    ? d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+    : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
+}
+
+// Diário do vídeo: o que aconteceu e quando, do mais novo para o mais antigo.
+function Atividade({ itens }) {
+  return (
+    <aside className="atividade" aria-label="Atividade do vídeo">
+      <h2>Atividade</h2>
+      {itens.length ? (
+        <ul>
+          {itens.map((a, n) => (
+            <li key={n} className={a.tipo}>
+              <time dateTime={a.quando} title={new Date(a.quando).toLocaleString('pt-BR')}>{horaDe(a.quando)}</time>
+              <span>
+                {a.texto}
+                {a.detalhes?.length > 0 && (
+                  <ul className="detalhes-atividade">
+                    {a.detalhes.map((d, i) => <li key={i}>{d}</li>)}
+                  </ul>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="vazio">Nada aconteceu ainda.</p>
+      )}
+    </aside>
+  )
+}
+
 const RODAPE = { feito: 'Concluído', voce: 'Precisa de você', fila: 'Na fila', parado: 'Aguardando' }
 
 export function Video({ canal, formato, id, voltar }) {
@@ -73,7 +110,11 @@ export function Video({ canal, formato, id, voltar }) {
               </li>
             ))}
           </ol>
-          {video.atual !== null && <Roteiro canal={canal} formato={formato} video={id} mudou={recarregar} />}
+          {/* Abaixo da esteira: o trabalho do passo à esquerda e o diário à direita. */}
+          <div className="video-layout">
+            <div className="video-principal">{video.atual !== null && <Roteiro canal={canal} formato={formato} video={id} mudou={recarregar} />}</div>
+            <Atividade itens={video.atividade ?? []} />
+          </div>
         </>
       )}
     </>

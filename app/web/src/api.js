@@ -112,7 +112,11 @@ export const arquivoDoItem = (canal, item) => `${acervo(canal)}/arquivo/${item}`
 
 const roteiro = (canal, formato, video, resto = '') => `/api/canais/${canal}/roteiro/${formato}/${video}${resto}`
 export const verRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video))
-export const enviarRoteiro = (canal, formato, video, texto) => pedir(roteiro(canal, formato, video), comJson('POST', { texto }))
+export const enviarRoteiro = (canal, formato, video, texto, origem = 'colado') => pedir(roteiro(canal, formato, video), comJson('POST', { texto, origem }))
+export const gerarRoteiro = (canal, formato, video, instrucao = '') => pedir(roteiro(canal, formato, video, '/gerar'), comJson('POST', { instrucao }))
+export const listarVersoesDoRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/versoes'))
+export const lerVersaoDoRoteiro = (canal, formato, video, n) => pedir(roteiro(canal, formato, video, `/versoes/${n}`))
+export const restaurarVersaoDoRoteiro = (canal, formato, video, n) => pedir(roteiro(canal, formato, video, `/versoes/${n}/restaurar`), comJson('POST', {}))
 export const decidirAchado = (canal, formato, video, numero, decisao) => pedir(roteiro(canal, formato, video, `/achados/${numero}`), comJson('POST', { decisao }))
 export const aprovarRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/aprovar'), comJson('POST', {}))
-export const conferirRoteiroDeNovo = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/conferir'), comJson('POST', {}))
+export const conferirRoteiroDeNovo = (canal, formato, video, tudo = false) => pedir(roteiro(canal, formato, video, '/conferir'), comJson('POST', { tudo }))

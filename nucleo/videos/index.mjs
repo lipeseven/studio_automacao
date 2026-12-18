@@ -2,7 +2,7 @@
 // Guardado: `atual` (passo em andamento; null = ainda é ideia), `alcancado` (o mais longe já ido) e `travado`.
 // Coluna e situação de cada passo são calculadas na leitura.
 import { randomUUID } from 'node:crypto'
-import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { apelido, ErroDeCanal, exigirCanal, PASTA_CANAIS } from '@studio/canais'
 import { PASSOS } from './passos.mjs'
@@ -11,6 +11,23 @@ async function pastaDosVideos(id, formato, pasta) {
   await exigirCanal(id, formato, pasta)
   return join(pasta, id, 'dados', 'videos')
 }
+
+// Diário do vídeo: uma linha JSON por acontecimento, em atividade.jsonl. Nunca derruba a ação que está sendo registrada.
+// tipo: info, ok, aviso ou erro.
+export async function registrarAtividade(id, formato, video, texto, tipo = 'info', pasta = PASTA_CANAIS, detalhes = []) {
+  try {
+    await appendFile(join(pasta, id, 'dados', 'videos', video, 'atividade.jsonl'), JSON.stringify({ quando: new Date().toISOString(), tipo, texto: String(texto).slice(0, 400), ...(detalhes.length && { detalhes: detalhes.slice(0, 12).map((d) => String(d).slice(0, 200)) }) }) + '\n')
+  } catch (e) {
+    console.error(`atividade ${id}/${video}: ${e.message}`)
+  }
+}
+
+async function lerAtividade(id, video, pasta) {
+  const linhas = (await readFile(join(pasta, id, 'dados', 'videos', video, 'atividade.jsonl'), 'utf8').catch(() => '')).split('\n').filter(Boolean)
+  return linhas.slice(-150).flatMap((l) => { try { return [JSON.parse(l)] } catch { return [] } }).reverse()
+}
+
+const NOMES_DE_COLUNA = { ideia: 'Ideia', roteiro: 'Roteiro', montagem: 'Montagem', gravacao: 'Gravação', revisao: 'Revisão', publicado: 'Publicado' }
 
 const lerDados = async (raiz, video) => JSON.parse(await readFile(join(raiz, video, 'video.json'), 'utf8'))
 
@@ -46,7 +63,7 @@ async function achar(id, formato, video, pasta) {
   return achado
 }
 
-export const verVideo = (id, formato, video, pasta = PASTA_CANAIS) => achar(id, formato, video, pasta)
+export const verVideo = async (id, formato, video, pasta = PASTA_CANAIS) => ({ ...(await achar(id, formato, video, pasta)), atividade: await lerAtividade(id, video, pasta) })
 
 export async function criarVideo(id, formato, titulo, pasta = PASTA_CANAIS) {
   const raiz = await pastaDosVideos(id, formato, pasta)
@@ -58,6 +75,7 @@ export async function criarVideo(id, formato, titulo, pasta = PASTA_CANAIS) {
   await mkdir(obra, { recursive: true })
   await writeFile(join(obra, 'video.json'), JSON.stringify({ titulo, formato, criado: new Date().toISOString() }, null, 2) + '\n')
   await rename(obra, join(raiz, video))
+  await registrarAtividade(id, formato, video, 'Vídeo criado', 'info', pasta)
   return lerVideo(raiz, video)
 }
 
@@ -98,10 +116,12 @@ const alterar = (id, formato, video, pasta, mudar) =>
 export const moverVideo = (id, formato, video, coluna, pasta = PASTA_CANAIS) =>
   alterar(id, formato, video, pasta, ({ etapa, alcancado }) => {
     if (coluna === etapa) return null
-    if (coluna === 'ideia') return { atual: null }
+    const aviso = () => registrarAtividade(id, formato, video, `Movido para "${NOMES_DE_COLUNA[coluna]}"`, 'info', pasta)
+    if (coluna === 'ideia') return aviso(), { atual: null }
     const passo = coluna === 'publicado' ? PASSOS.length : PASSOS.findIndex((p) => p.coluna === coluna)
     if (passo < 0) throw new ErroDeCanal('Coluna desconhecida.')
     if (passo > Math.max(alcancado, 0)) throw new ErroDeCanal('O vídeo ainda não chegou nessa etapa.')
+    aviso()
     return { atual: passo, alcancado: Math.max(alcancado, passo) }
   })
 
@@ -110,11 +130,15 @@ export const avancarVideo = (id, formato, video, passo, pasta = PASTA_CANAIS) =>
   alterar(id, formato, video, pasta, ({ atual, alcancado }) => {
     const i = PASSOS.findIndex((p) => p.id === passo)
     if (i < 0 || atual !== i) return null
+    registrarAtividade(id, formato, video, `Passo "${PASSOS[i].nome}" concluído${PASSOS[i + 1] ? `; segue para "${PASSOS[i + 1].nome}"` : ''}`, 'ok', pasta)
     return { atual: i + 1, alcancado: Math.max(alcancado, i + 1) }
   })
 
 export const travarVideo = (id, formato, video, travado, pasta = PASTA_CANAIS) =>
-  alterar(id, formato, video, pasta, () => ({ travado: travado === true }))
+  alterar(id, formato, video, pasta, () => {
+    registrarAtividade(id, formato, video, travado === true ? 'Vídeo travado' : 'Vídeo destravado', 'aviso', pasta)
+    return { travado: travado === true }
+  })
 
 export const excluirVideo = (id, formato, video, pasta = PASTA_CANAIS) =>
   emFila(async () => {

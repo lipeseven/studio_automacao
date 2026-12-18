@@ -238,7 +238,7 @@ export async function conferirDeNovo(id, formato, video, tudo = false, pasta = P
 
 // Depois de decidir todos os achados, aplica o que o Felipe mandou corrigir.
 export async function decidirAchado(id, formato, video, numero, decisao, pasta = PASTA_CANAIS) {
-  if (!['corrigir', 'manter'].includes(decisao)) throw new ErroDeCanal('Escolha "corrigir" ou "manter".')
+  if (!['corrigir', 'manter', 'reabrir'].includes(decisao)) throw new ErroDeCanal('Escolha "corrigir", "manter" ou "reabrir".')
   await verVideo(id, formato, video, pasta)
   const dir = dirDe(id, video, pasta)
   await comTranca(dir, async () => {
@@ -247,6 +247,15 @@ export async function decidirAchado(id, formato, video, numero, decisao, pasta =
     const achados = await lerJson(join(dir, 'achados.json'), [])
     const achado = achados[numero]
     if (!achado) throw new ErroDeCanal('Esse ponto não existe.')
+    if (decisao === 'reabrir') {
+      achado.decisao = null
+      delete achado.aplicada
+      await gravarJson(join(dir, 'achados.json'), achados)
+      await aplicarDecisoes(dir) // o texto volta ao original neste ponto
+      await gravarEstado(dir, { etapa: 'revisao' })
+      await registrarAtividade(id, formato, video, `Ponto reaberto: ${achado.afirmacao ?? achado.trecho.slice(0, 80)}`, 'info', pasta)
+      return
+    }
     if (decisao === 'corrigir' && !achado.sugestao) throw new ErroDeCanal('Esse ponto não tem sugestão de correção. Confira você e mantenha sua versão.')
     if (achado.decisao === decisao) {
       await aplicarDecisoes(dir) // já era essa a escolha: não registra de novo, mas garante que o texto reflete as decisões

@@ -18,6 +18,9 @@ function Ico({ nome }) {
   )
 }
 
+// Ponto já resolvido: manter, ou correção que já entrou no texto. Sai do cartão grande e vira uma linha da lista de resolvidos.
+const resolvido = (a) => a.decisao === 'manter' || (a.decisao === 'corrigir' && a.aplicada === true)
+
 // Escolha da estrutura do vídeo (catálogo, história corrida...), quando o canal tem mais de uma.
 function Estruturas({ r, valor, mudar }) {
   if (!r.estruturas || r.estruturas.length < 2) return null
@@ -245,6 +248,11 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
     setFoco(decisao === 'corrigir' ? n : null)
     mostrarAviso(decisao === 'corrigir' ? 'Correção aplicada ao roteiro' : 'Mantida a sua versão: o trecho original está no roteiro', decisao === 'corrigir' ? n : null)
   }
+  const reabrir = async (n) => {
+    if (!(await fazer(() => decidirAchado(canal, formato, video, n, 'reabrir')))) return
+    setFoco(null)
+    mostrarAviso('Ponto reaberto: ele voltou para os pendentes e o texto original foi restaurado', null)
+  }
   const mostrarAviso = (texto, ver) => {
     clearTimeout(timerAviso.current)
     setAviso({ texto, ver })
@@ -425,8 +433,9 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
           )}
 
           {(r.etapa === 'revisao' || r.etapa === 'conferido') && r.achados.length > 0 && (
+            <>
             <ul className="achados">
-              {r.achados.map((a, n) => (
+              {r.achados.map((a, n) => (resolvido(a) ? null : (
                 <li key={n} className={`achado ${a.decisao ?? ''}${piscou?.n === n ? ' piscou' : ''}`} data-piscou={piscou?.n === n ? piscou.t : undefined}>
                   <span className={`situacao-achado ${a.situacao}`}>{SITUACAO[a.situacao] ?? 'Para conferir'}</span>
                   <blockquote>{a.trecho}</blockquote>
@@ -460,8 +469,43 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
                   )}
                   {a.decisao === 'manter' && <p className="confirmacao" role="status">✓ Você manteve o seu texto: nada muda no roteiro.</p>}
                 </li>
-              ))}
+              )))}
             </ul>
+            {r.achados.some(resolvido) && (
+              <details className="resolvidos" open>
+                <summary>
+                  <b>Resolvidos</b> <span>{r.achados.filter(resolvido).length} de {r.achados.length}</span>
+                </summary>
+                <ul>
+                  {r.achados.map((a, n) => !resolvido(a) ? null : (
+                    <li key={n} className={`resolvido${piscou?.n === n ? ' piscou' : ''}`} data-piscou={piscou?.n === n ? piscou.t : undefined}>
+                      <details>
+                        <summary>
+                          <span className={`selo-resolvido ${a.decisao}`}>{a.decisao === 'corrigir' ? '✓ Corrigido' : a.situacao === 'confere' ? '✓ Confirmado' : '✓ Mantido'}</span>
+                          <span className="resolvido-trecho">{a.trecho}</span>
+                        </summary>
+                        <div className="resolvido-corpo">
+                          <p className="observacao">{a.observacao}</p>
+                          {a.decisao === 'corrigir' && a.sugestao && (
+                            <p className="sugestao">
+                              <b>Ficou:</b> {a.sugestao} <button className="link" onClick={() => verNoTexto(n)}>Ver no texto</button>
+                            </p>
+                          )}
+                          {a.pareceres?.map((p, i) => (
+                            <p key={i} className={`parecer-link ${p.veredito}`}>
+                              <b>{PARECER[p.veredito]}</b> {p.texto}
+                            </p>
+                          ))}
+                          <Fontes fontes={a.fontes} />
+                          <button disabled={ocupado} onClick={() => reabrir(n)}>Reabrir este ponto</button>
+                        </div>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            </>
           )}
 
           {(r.etapa === 'revisao' || r.etapa === 'conferido' || r.etapa === 'aprovado') && (

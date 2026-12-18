@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro, verificarPontoComLink } from './api.js'
 import { useAtualizado } from './useAtualizado.js'
 
@@ -31,6 +31,21 @@ function Estruturas({ r, valor, mudar }) {
       ))}
     </div>
   )
+}
+
+// Destaca, no texto do roteiro, as frases que vieram de uma correção aceita; a que acabou de mudar pisca.
+function realcar(par, achados, foco) {
+  let partes = [par]
+  achados.forEach((a, n) => {
+    if (a.decisao !== 'corrigir' || !a.sugestao || a.aplicada === false) return
+    partes = partes.flatMap((p, k) => {
+      if (typeof p !== 'string') return [p]
+      const i = p.indexOf(a.sugestao)
+      if (i < 0) return [p]
+      return [p.slice(0, i), <mark key={`m${n}-${k}`} data-n={n} className={`trecho-corrigido${foco === n ? ' foco' : ''}`}>{a.sugestao}</mark>, p.slice(i + a.sugestao.length)]
+    })
+  })
+  return partes
 }
 
 // As três portas do roteiro. Só a primeira existe por enquanto.
@@ -201,20 +216,47 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
   const [modo, setModo] = useState('pronto') // porta escolhida quando ainda não há roteiro
   const [painelGerar, setPainelGerar] = useState(false) // "Gerar novamente" aberto
   const [instrucao, setInstrucao] = useState('')
+  const [aviso, setAviso] = useState(null) // aviso flutuante da última ação
+  const [piscou, setPiscou] = useState(null) // cartão que acabou de ser decidido
+  const [foco, setFoco] = useState(null) // frase corrigida em destaque no texto
+  const timerAviso = useRef(null)
   const [estrutura, setEstrutura] = useState('') // estrutura de vídeo escolhida para gerar; vazio = a padrão do canal
 
   const fazer = async (acao) => {
     setFalha('')
     setOcupado(true)
+    let deu = false
     try {
       await acao()
       setReenviar(false)
+      deu = true
     } catch (e) {
       setFalha(e.message)
     }
     setOcupado(false)
     await recarregar()
     mudou?.()
+    return deu
+  }
+  // Decidir um ponto: confirma na hora, onde o Felipe está olhando (aviso flutuante, brilho no cartão e destaque no texto).
+  const decidir = async (n, decisao) => {
+    if (!(await fazer(() => decidirAchado(canal, formato, video, n, decisao)))) return
+    setPiscou({ n, t: Date.now() })
+    setFoco(decisao === 'corrigir' ? n : null)
+    mostrarAviso(decisao === 'corrigir' ? 'Correção aplicada ao roteiro' : 'Mantida a sua versão: o trecho original está no roteiro', decisao === 'corrigir' ? n : null)
+  }
+  const mostrarAviso = (texto, ver) => {
+    clearTimeout(timerAviso.current)
+    setAviso({ texto, ver })
+    timerAviso.current = setTimeout(() => setAviso(null), 7000)
+  }
+  // Leva o Felipe até a frase corrigida no texto do roteiro e a faz piscar.
+  const verNoTexto = (n) => {
+    setFoco(null)
+    setTimeout(() => {
+      setFoco(n)
+      document.querySelector(`.trecho-corrigido[data-n="${n}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 30)
   }
   const abrirArquivo = (e) => {
     const arquivo = e.target.files?.[0]
@@ -356,7 +398,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
       {temTexto && editando === null && (
         <div className="roteiro-leitor" tabIndex={0} aria-label="Texto do roteiro">
           {r.texto.split(/\n\s*\n/).filter((x) => x.trim()).map((par, n) => (
-            <p key={n}>{par}</p>
+            <p key={n}>{realcar(par, r.achados, foco)}</p>
           ))}
         </div>
       )}
@@ -385,7 +427,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
           {(r.etapa === 'revisao' || r.etapa === 'conferido') && r.achados.length > 0 && (
             <ul className="achados">
               {r.achados.map((a, n) => (
-                <li key={n} className={`achado ${a.decisao ?? ''}`}>
+                <li key={n} className={`achado ${a.decisao ?? ''}${piscou?.n === n ? ' piscou' : ''}`} data-piscou={piscou?.n === n ? piscou.t : undefined}>
                   <span className={`situacao-achado ${a.situacao}`}>{SITUACAO[a.situacao] ?? 'Para conferir'}</span>
                   <blockquote>{a.trecho}</blockquote>
                   <p className="observacao">{a.observacao}</p>
@@ -403,14 +445,20 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
                   <LinkDoPonto a={a} n={n} ocupado={ocupado} enviar={(i, u) => fazer(() => verificarPontoComLink(canal, formato, video, i, u))} />
                   <div className="roteiro-acoes">
                     {a.sugestao && (
-                      <button className={a.decisao === 'corrigir' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'corrigir'} disabled={ocupado} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'corrigir'))}>
+                      <button className={a.decisao === 'corrigir' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'corrigir'} disabled={ocupado} onClick={() => decidir(n, 'corrigir')}>
                         {a.decisao === 'corrigir' ? '✓ Corrigir' : 'Corrigir'}
                       </button>
                     )}
-                    <button className={a.decisao === 'manter' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'manter'} disabled={ocupado} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'manter'))}>
+                    <button className={a.decisao === 'manter' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'manter'} disabled={ocupado} onClick={() => decidir(n, 'manter')}>
                       {a.decisao === 'manter' ? '✓ Manter minha versão' : 'Manter minha versão'}
                     </button>
                   </div>
+                  {a.decisao === 'corrigir' && (
+                    <p className={`confirmacao ${a.aplicada === false ? 'falhou' : ''}`} role="status">
+                      {a.aplicada === false ? '⚠ Essa correção não coube no texto: o trecho já tinha mudado.' : <>✓ Correção aplicada ao roteiro. <button className="link" onClick={() => verNoTexto(n)}>Ver no texto</button></>}
+                    </p>
+                  )}
+                  {a.decisao === 'manter' && <p className="confirmacao" role="status">✓ Você manteve o seu texto: nada muda no roteiro.</p>}
                 </li>
               ))}
             </ul>
@@ -478,6 +526,13 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
           fechar={() => setVersoes(false)}
           restaurou={(n) => fazer(() => restaurarVersaoDoRoteiro(canal, formato, video, n)).then(() => setVersoes(false))}
         />
+      )}
+      {aviso && (
+        <div className="aviso-flutuante" role="status">
+          <span>✓ {aviso.texto}</span>
+          {aviso.ver !== null && aviso.ver !== undefined && <button onClick={() => verNoTexto(aviso.ver)}>Ver no texto</button>}
+          <button className="fechar" aria-label="Fechar aviso" onClick={() => setAviso(null)}>×</button>
+        </div>
       )}
     </section>
   )

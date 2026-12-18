@@ -248,7 +248,10 @@ export async function decidirAchado(id, formato, video, numero, decisao, pasta =
     const achado = achados[numero]
     if (!achado) throw new ErroDeCanal('Esse ponto não existe.')
     if (decisao === 'corrigir' && !achado.sugestao) throw new ErroDeCanal('Esse ponto não tem sugestão de correção. Confira você e mantenha sua versão.')
-    if (achado.decisao === decisao) return // já era essa a escolha: nada a refazer nem a registrar
+    if (achado.decisao === decisao) {
+      await aplicarDecisoes(dir) // já era essa a escolha: não registra de novo, mas garante que o texto reflete as decisões
+      return
+    }
     achado.decisao = decisao
     await registrarAtividade(id, formato, video, `${decisao === 'corrigir' ? 'Correção aceita' : 'Mantida a sua versão'}: ${achado.afirmacao ?? achado.trecho.slice(0, 80)}`, decisao === 'corrigir' ? 'ok' : 'info', pasta)
     await gravarJson(join(dir, 'achados.json'), achados)
@@ -573,6 +576,8 @@ export async function retomarRoteiros(pasta = PASTA_CANAIS) {
     for (const e of await readdir(raiz, { withFileTypes: true }).catch(() => [])) {
       if (!e.isDirectory()) continue
       const estado = await lerJson(join(raiz, e.name, 'roteiro', 'estado.json'), null)
+      // Decisões tomadas por versões antigas podem não estar no texto: refaz a partir do original.
+      if (['revisao', 'conferido'].includes(estado?.etapa)) await comTranca(join(raiz, e.name, 'roteiro'), () => aplicarDecisoes(join(raiz, e.name, 'roteiro'))).catch(() => {})
       // Um link que estava sendo lido quando a Oficina fechou não volta sozinho: o Felipe manda de novo.
       const achados = await lerJson(join(raiz, e.name, 'roteiro', 'achados.json'), null)
       if (achados?.some((a) => a.verificando)) {

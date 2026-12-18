@@ -17,6 +17,7 @@ personagem = []
 
 # Roteiro: o que é "fato certo" para este canal. Usado na conferência de fatos do passo Roteiro.
 [roteiro]
+estrutura_padrao = "catalogo" # a que vale quando o Felipe não escolhe outra
 assunto = "o universo de League of Legends (Runeterra): lore oficial, campeões, regiões e histórias"
 fontes = [
   "universe.leagueoflegends.com (lore oficial: campeões, regiões, histórias curtas)",
@@ -26,3 +27,16 @@ fontes = [
   "Quadrinhos oficiais da Riot (Bandle City, Demacia e outros)",
   "Reddit: r/loreofleague e r/leagueoflegends (discussões e teorias, só como apoio)",
 ]
+
+# Estruturas de vídeo deste canal. O gerador de roteiro segue à risca a escolhida (e aprende o resto analisando as referências).
+[roteiro.estruturas.catalogo]
+nome = "Catálogo sequencial"
+descricao = """
+Vídeo em capítulos: cada capítulo aprofunda UM item do tema, do começo ao fim, e só então passa para o próximo. Não há abertura geral: o vídeo começa direto no nome do primeiro item, sem apresentação do tema. Não há encerramento: termina no último ponto do último item (o canal usa um plano de encerramento próprio, fora do roteiro). Todo o resto (como o item abre, como é construído por dentro, o gancho, a cadência dos rehooks, a ponte entre itens, o tamanho de cada um) deve ser extraído dos padrões que se repetem nas análises das referências, não inventado.
+"""
+
+[roteiro.estruturas.corrida]
+nome = "História corrida"
+descricao = """
+O vídeo conta UMA história só, de forma contínua, do começo ao fim, sem dividir em capítulos independentes por item. Quem conduz é a narrativa: acontecimentos encadeados por causa e consequência, com um arco claro (gancho, escalada, virada, desfecho). Os mesmos recursos de retenção e de estilo dos vídeos de referência valem; o que muda é que não há "próximo item da lista": há a próxima cena da mesma história.
+"""

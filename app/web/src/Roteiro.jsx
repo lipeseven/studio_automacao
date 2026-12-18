@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro } from './api.js'
+import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro, verificarPontoComLink } from './api.js'
 import { useAtualizado } from './useAtualizado.js'
 
 // Ícones de traço dos botões do cabeçalho (mesmo estilo do menu lateral).
@@ -15,6 +15,21 @@ function Ico({ nome }) {
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={ICONES[nome]} />
     </svg>
+  )
+}
+
+// Escolha da estrutura do vídeo (catálogo, história corrida...), quando o canal tem mais de uma.
+function Estruturas({ r, valor, mudar }) {
+  if (!r.estruturas || r.estruturas.length < 2) return null
+  return (
+    <div className="estruturas" role="radiogroup" aria-label="Estrutura do vídeo">
+      <span>Estrutura</span>
+      {r.estruturas.map((e) => (
+        <button key={e.id} role="radio" aria-checked={e.id === valor} aria-pressed={e.id === valor} onClick={() => mudar(e.id)}>
+          {e.nome}
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -52,7 +67,36 @@ function Conferindo({ desde, alvo, titulo = 'Conferindo os fatos', descricao }) 
   )
 }
 
-const SITUACAO = { diverge: 'A fonte diz diferente', em_parte: 'Confere em parte', sem_fonte: 'Sem fonte encontrada' }
+const PARECER = { trecho_confere: 'Link: o trecho confere.', sugestao_mantida: 'Link: a sugestão se mantém.', sugestao_nova: 'Link: nova sugestão.', sem_efeito: 'Link: sem efeito.' }
+const SITUACAO = { confere: 'Confirmado pelo link', diverge: 'A fonte diz diferente', em_parte: 'Confere em parte', sem_fonte: 'Sem fonte encontrada' }
+
+// Campo para o Felipe trazer um link (o conto, a página oficial) e o Sonnet conferir este ponto com ele.
+function LinkDoPonto({ a, n, enviar, ocupado }) {
+  const [url, setUrl] = useState('')
+  if (a.verificando) {
+    return <Conferindo titulo="Sonnet lendo o link" desde={a.verificando.desde} descricao={`Lendo ${a.verificando.url} e julgando este ponto com ele. Leva de 1 a 3 minutos; pode sair desta tela.`} />
+  }
+  return (
+    <div className="ponto-link">
+      <div className="ponto-link-campo">
+        <input
+          type="url"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && url.trim() && !ocupado && enviar(n, url.trim()).then(() => setUrl(''))}
+          placeholder="Tem a fonte? Cole o link aqui para o Sonnet conferir este ponto"
+          aria-label="Link da fonte deste ponto"
+          disabled={ocupado}
+        />
+        <button disabled={ocupado || !/^https?:\/\/\S{4,}$/i.test(url.trim())} onClick={() => enviar(n, url.trim()).then(() => setUrl(''))}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" /></svg> Verificar link
+        </button>
+      </div>
+      {a.erroLink && <p className="ruim">{a.erroLink}</p>}
+      {a.links?.length > 0 && <small className="ponto-link-usados">Links que você já mandou: {a.links.join(' · ')}</small>}
+    </div>
+  )
+}
 
 function Fontes({ fontes }) {
   if (!fontes?.length) return null
@@ -157,6 +201,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
   const [modo, setModo] = useState('pronto') // porta escolhida quando ainda não há roteiro
   const [painelGerar, setPainelGerar] = useState(false) // "Gerar novamente" aberto
   const [instrucao, setInstrucao] = useState('')
+  const [estrutura, setEstrutura] = useState('') // estrutura de vídeo escolhida para gerar; vazio = a padrão do canal
 
   const fazer = async (acao) => {
     setFalha('')
@@ -237,6 +282,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
           </div>
           {modo === 'tema' ? (
             <>
+              <Estruturas r={r} valor={estrutura || r.estrutura} mudar={setEstrutura} />
               <textarea
                 className="roteiro-texto"
                 placeholder="Diga o tema ou o que você quer (opcional: o título do vídeo já é a ideia). Ex.: foque na relação dos dois irmãos e termine com uma virada."
@@ -245,7 +291,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
                 rows={5}
               />
               <div className="roteiro-acoes">
-                <button className="principal" disabled={ocupado} onClick={() => fazer(() => gerarRoteiro(canal, formato, video, instrucao).then(() => setInstrucao('')))}>
+                <button className="principal" disabled={ocupado} onClick={() => fazer(() => gerarRoteiro(canal, formato, video, instrucao, estrutura || r.estrutura || '').then(() => setInstrucao('')))}>
                   Gerar roteiro com o Sonnet
                 </button>
                 {reenviar && <button onClick={() => setReenviar(false)}>Cancelar</button>}
@@ -283,10 +329,11 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
 
       {painelGerar && !escolhendo && (
         <div className="gerar-painel">
+          <Estruturas r={r} valor={estrutura || r.estrutura} mudar={setEstrutura} />
           <label htmlFor="instrucao-gerar">O que você quer nesta nova versão? (opcional)</label>
           <textarea id="instrucao-gerar" className="roteiro-texto" rows={4} value={instrucao} onChange={(e) => setInstrucao(e.target.value)} placeholder="Ex.: abertura mais forte, corte a parte do Swain pela metade, termine com uma piada." />
           <div className="roteiro-acoes">
-            <button className="principal" disabled={ocupado} onClick={() => fazer(() => gerarRoteiro(canal, formato, video, instrucao).then(() => { setInstrucao(''); setPainelGerar(false) }))}>
+            <button className="principal" disabled={ocupado} onClick={() => fazer(() => gerarRoteiro(canal, formato, video, instrucao, estrutura || r.estrutura || '').then(() => { setInstrucao(''); setPainelGerar(false) }))}>
               Gerar nova versão com o Sonnet
             </button>
             <button disabled={ocupado} onClick={() => setPainelGerar(false)}>Cancelar</button>
@@ -347,14 +394,20 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
                       <b>Sugestão:</b> {a.sugestao}
                     </p>
                   )}
+                  {a.pareceres?.map((p, i) => (
+                    <p key={i} className={`parecer-link ${p.veredito}`}>
+                      <b>{PARECER[p.veredito]}</b> {p.texto}
+                    </p>
+                  ))}
                   <Fontes fontes={a.fontes} />
+                  <LinkDoPonto a={a} n={n} ocupado={ocupado} enviar={(i, u) => fazer(() => verificarPontoComLink(canal, formato, video, i, u))} />
                   <div className="roteiro-acoes">
                     {a.sugestao && (
-                      <button className={a.decisao === 'corrigir' ? 'principal' : ''} disabled={ocupado || a.decisao === 'corrigir'} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'corrigir'))}>
+                      <button className={a.decisao === 'corrigir' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'corrigir'} disabled={ocupado} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'corrigir'))}>
                         {a.decisao === 'corrigir' ? '✓ Corrigir' : 'Corrigir'}
                       </button>
                     )}
-                    <button className={a.decisao === 'manter' ? 'principal' : ''} disabled={ocupado || a.decisao === 'manter'} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'manter'))}>
+                    <button className={a.decisao === 'manter' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'manter'} disabled={ocupado} onClick={() => fazer(() => decidirAchado(canal, formato, video, n, 'manter'))}>
                       {a.decisao === 'manter' ? '✓ Manter minha versão' : 'Manter minha versão'}
                     </button>
                   </div>
@@ -363,10 +416,10 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
             </ul>
           )}
 
-          {(r.etapa === 'conferido' || r.etapa === 'aprovado') && (
+          {(r.etapa === 'revisao' || r.etapa === 'conferido' || r.etapa === 'aprovado') && (
             r.alteracoes.length ? (
               <>
-                <p className="roteiro-resumo">O que mudou no seu roteiro:</p>
+                <p className="roteiro-resumo">O que mudou no seu roteiro{r.etapa === 'revisao' ? ' até agora' : ''}:</p>
                 <ul className="alteracoes">
                   {r.alteracoes.map((x, n) => (
                     <li key={n}>
@@ -378,9 +431,11 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
                 </ul>
               </>
             ) : (
-              <p className="roteiro-resumo">
-                {r.achados.length ? 'Você manteve o roteiro como estava.' : 'A conferência não achou nenhum erro de fatos.'}
-              </p>
+              r.etapa !== 'revisao' && (
+                <p className="roteiro-resumo">
+                  {r.achados.length ? 'Você manteve o roteiro como estava.' : 'A conferência não achou nenhum erro de fatos.'}
+                </p>
+              )
             )
           )}
 

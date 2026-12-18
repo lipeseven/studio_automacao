@@ -1,0 +1,104 @@
+[
+  { "titulo": "Página de slots", "momentos": [
+    { "inicio": 65.0, "fim": 72.5 },
+    { "inicio": 139.2, "fim": 146.0 },
+    { "inicio": 182.5, "fim": 189.0 }
+  ] },
+  { "titulo": "Âncora", "momentos": [
+    { "inicio": 112.4, "fim": 120.4 },
+    { "inicio": 244.0, "fim": 252.0 },
+    { "inicio": 320.5, "fim": 328.5 }
+  ] },
+  { "titulo": "Sem tarja e sem imagem reduzida", "momentos": [
+    { "inicio": 34.8, "fim": 40.5 },
+    { "inicio": 164.7, "fim": 170.5 }
+  ] },
+  { "titulo": "Ícone recorrente", "momentos": [
+    { "inicio": 76.2, "fim": 81.8 },
+    { "inicio": 569.8, "fim": 575.5 },
+    { "inicio": 421.5, "fim": 427.0 }
+  ] },
+  { "titulo": "Contração com entrada lateral", "momentos": [
+    { "inicio": 2.5, "fim": 8.0 },
+    { "inicio": 619.5, "fim": 625.0 },
+    { "inicio": 575.5, "fim": 580.5 }
+  ] },
+  { "titulo": "Esteira", "momentos": [
+    { "inicio": 110.5, "fim": 116.0 },
+    { "inicio": 136.8, "fim": 142.0 },
+    { "inicio": 278.0, "fim": 283.0 }
+  ] },
+  { "titulo": "Empurrão vertical", "momentos": [
+    { "inicio": 27.5, "fim": 33.0 },
+    { "inicio": 37.0, "fim": 42.5 },
+    { "inicio": 435.5, "fim": 441.0 }
+  ] },
+  { "titulo": "Faixa do topo", "momentos": [
+    { "inicio": 197.0, "fim": 202.5 }
+  ] },
+  { "titulo": "Troca de slot", "momentos": [
+    { "inicio": 74.0, "fim": 79.5 },
+    { "inicio": 245.0, "fim": 250.5 }
+  ] },
+  { "titulo": "Painel viajante", "momentos": [
+    { "inicio": 79.5, "fim": 85.0 }
+  ] },
+  { "titulo": "Recentralizar", "momentos": [
+    { "inicio": 148.0, "fim": 153.5 }
+  ] },
+  { "titulo": "Rolagem de quadrinho", "momentos": [
+    { "inicio": 307.5, "fim": 313.5 }
+  ] },
+  { "titulo": "Troca dentro da janela", "momentos": [
+    { "inicio": 218.5, "fim": 224.5 }
+  ] },
+  { "titulo": "Corte seco", "momentos": [
+    { "inicio": 341.5, "fim": 347.0 },
+    { "inicio": 409.0, "fim": 414.5 },
+    { "inicio": 92.5, "fim": 98.0 }
+  ] },
+  { "titulo": "Movimento interno lento", "momentos": [
+    { "inicio": 0.0, "fim": 4.5 },
+    { "inicio": 141.4, "fim": 146.0 },
+    { "inicio": 210.9, "fim": 216.3 }
+  ] },
+  { "titulo": "Painel sobre arte cheia,", "momentos": [
+    { "inicio": 12.5, "fim": 18.0 }
+  ] },
+  { "titulo": "Quadro emoldurado sobre a tela cheia", "momentos": [
+    { "inicio": 636.0, "fim": 641.0 }
+  ] },
+  { "titulo": "Janela de espetáculo (adaptar)", "momentos": [
+    { "inicio": 368.5, "fim": 374.5 }
+  ] },
+  { "titulo": "Carta que fura a faixa", "momentos": [
+    { "inicio": 397.5, "fim": 403.0 }
+  ] },
+  { "titulo": "Objeto-símbolo recortado", "momentos": [
+    { "inicio": 106.5, "fim": 112.0 },
+    { "inicio": 260.0, "fim": 265.5 },
+    { "inicio": 543.5, "fim": 549.0 }
+  ] },
+  { "titulo": "Fundo desfocado da própria arte", "momentos": [
+    { "inicio": 443.0, "fim": 449.0 },
+    { "inicio": 458.0, "fim": 464.0 }
+  ] },
+  { "titulo": "Três vozes", "momentos": [
+    { "inicio": 31.5, "fim": 38.5 },
+    { "inicio": 57.4, "fim": 63.0 }
+  ] },
+  { "titulo": "Texto que se acumula", "momentos": [
+    { "inicio": 482.0, "fim": 489.5 }
+  ] },
+  { "titulo": "Diagrama de relação em círculos", "momentos": [
+    { "inicio": 576.5, "fim": 581.5 }
+  ] },
+  { "titulo": "Plantio só visual", "momentos": [
+    { "inicio": 17.5, "fim": 23.5 },
+    { "inicio": 527.0, "fim": 533.0 }
+  ] },
+  { "titulo": "Silêncio com texto (adaptar)", "momentos": [
+    { "inicio": 457.8, "fim": 465.8 },
+    { "inicio": 464.5, "fim": 471.0 }
+  ] }
+]

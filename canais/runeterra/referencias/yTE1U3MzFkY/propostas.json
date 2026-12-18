@@ -1,0 +1,323 @@
+[
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Cinemática citada pelo nome",
+    "texto": "Quando a fala cita uma cinemática, o quadro dela entra na própria palavra com o nome escrito (numa faixa branca embaixo ou no espaço escuro do quadro), e os cortes seguintes usam só os planos que cada frase descreve (0:26.68 \"Call to Power\", depois Ryze pondo a runa em 0:28.72 e o close da runa em 0:30.05; 5:27.02 \"All That Will Ever Be\", depois o rosto falando em 5:32.25).",
+    "momentos": [
+      { "inicio": 26.4, "fim": 32.4 },
+      { "inicio": 326.8, "fim": 333.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Cinemática minerada plano a plano",
+    "texto": "Uma cinemática rende vários planos ao longo do capítulo, cada um ligado a uma frase diferente, e um plano só volta quando a frase volta ao mesmo assunto; na referência \"Call to Power\" dá cerca de 12 cenas entre 0:26 e 2:54 (pilares, plano anterior, petricita, Ryze triste, punho, citação).",
+    "momentos": [
+      { "inicio": 136.5, "fim": 143.0 },
+      { "inicio": 160.5, "fim": 166.0 },
+      { "inicio": 168.5, "fim": 174.5 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Rótulos e setas sobre o quadro de vídeo",
+    "texto": "O quadro da cinemática vira prova: o nome de cada objeto é escrito sobre ele (0:32.47), setas vermelhas finas apontam o detalhe que a fala comenta (0:40.98-0:46.55) e uma palavra com seta curva identifica o material (1:18.30). A posição de cada rótulo e seta é campo editável.",
+    "momentos": [
+      { "inicio": 32.3, "fim": 38.5 },
+      { "inicio": 41.0, "fim": 46.5 },
+      { "inicio": 77.8, "fim": 83.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Plano geral e detalhe lado a lado",
+    "texto": "No substantivo do detalhe, o quadro é cortado ao meio: uma metade continua mostrando o contexto e a outra vira o close do objeto com o nome escrito (0:30.05, o pilar e a runa; 1:15.55, a espada e a runa na água; 5:42.48, o olho com cerca de 60% da largura e a palavra ao lado).",
+    "momentos": [
+      { "inicio": 29.6, "fim": 33.0 },
+      { "inicio": 74.5, "fim": 79.0 },
+      { "inicio": 342.3, "fim": 348.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Golpe da cinemática no verbo",
+    "texto": "No verbo de ação forte entram de 0,5 a 1,5 s do movimento da cinemática, em tela cheia e com o borrão do próprio clipe, logo depois de uma reação (6:09.50-6:11.05, 0,67 + 0,88 s em \"smacking\"). Adaptar: uma vez por ideia; o som do clipe depende da decisão sobre SFX.",
+    "momentos": [
+      { "inicio": 366.8, "fim": 372.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Slot vazio preenchido na palavra",
+    "texto": "O primeiro painel entra ocupando uma parte e deixa o resto vazio de propósito; o painel seguinte preenche o vazio no instante em que o substantivo dele é dito, de 0,8 a 2,8 s depois (4:27.10→4:28.38 \"remake\"; 4:01.47→4:04.30 \"Shurima\"; 9:53.80-9:54.80, um nome por coluna). O vazio nunca fica parado sem ser preenchido.",
+    "momentos": [
+      { "inicio": 266.9, "fim": 271.0 },
+      { "inicio": 240.9, "fim": 246.0 },
+      { "inicio": 593.5, "fim": 599.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Fileira montada nome a nome",
+    "texto": "Na enumeração, a página se limpa e cada item entra na fileira no momento em que é nomeado, da esquerda para a direita, com o nome embaixo (0:17.45-0:22.60, cinco cartões); em lista de atributos, cada linha entra com a caixa marcada (10:43.10-10:53.68).",
+    "momentos": [
+      { "inicio": 17.2, "fim": 23.0 },
+      { "inicio": 642.8, "fim": 650.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Resumo montado com painéis já vistos",
+    "texto": "Na frase que resume o capítulo, um 2x2 se monta só com painéis que já apareceram, uma peça por frase; o primeiro entra em diagonal pelo canto e assenta no quadrante em cerca de 0,27 s enquanto o plano anterior sai pela diagonal oposta (2:24.88-2:35.48).",
+    "momentos": [
+      { "inicio": 144.5, "fim": 151.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Arte que encolhe para o canto",
+    "texto": "A arte cheia encolhe para um quadrante (cerca de 55% da largura e 50% da altura) em cerca de 0,3 s, levando o rótulo junto, e revela por baixo a arte nova em tela cheia (16:16.13); em diagonal, com a arte nova entrando pelo canto oposto, em 5:02.97.",
+    "momentos": [
+      { "inicio": 975.8, "fim": 981.0 },
+      { "inicio": 302.6, "fim": 308.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Recorte posto dentro da arte",
+    "texto": "Uma arte cheia recebe um rótulo sob cada sujeito e, quando a frase acrescenta alguém à mesma cena, o recorte dele é posto dentro da arte, entre os outros, como parte dela (13:58.03-14:05.47). Adaptar: usar o ponto de interesse para não cobrir rostos; posição editável.",
+    "momentos": [
+      { "inicio": 837.8, "fim": 845.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Soma de figuras com sinal",
+    "texto": "Fusão, absorção ou equivalência viram dois recortes com um \"+\" grande entre eles e o nome sob cada um (2:57.53); na equivalência de nome, o \"=\" faz o mesmo em texto (15:45.02).",
+    "momentos": [
+      { "inicio": 177.3, "fim": 182.5 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Página escura para o nada",
+    "texto": "Quando a fala trata do nada, do vazio ou do espaço, a página troca de cor para preto, com texto branco e uma palavra destacada em cor (3:24.03 \"It was nothing\"; 9:05.67-9:21.05, o Sol e o sistema solar). CONFLITO: depende do item adotado \"A cor do fundo dos slots fica a decidir pelo Felipe\".",
+    "momentos": [
+      { "inicio": 203.5, "fim": 209.0 },
+      { "inicio": 545.5, "fim": 552.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Analogia de fora com imagem ao lado",
+    "texto": "Para pôr um poder ou um lugar em perspectiva, a fala compara com algo de fora do universo e a imagem disso entra ao lado da arte do universo (4:10.38, o mundo invertido de uma série; 9:05.67, o que aconteceria sem o Sol; 17:41.97, a manopla de outro universo). Adaptar: uma ou duas vezes por vídeo.",
+    "momentos": [
+      { "inicio": 247.5, "fim": 253.0 },
+      { "inicio": 553.5, "fim": 560.0 },
+      { "inicio": 1061.5, "fim": 1067.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de lista de poder com medida e ressalva",
+    "texto": "Grade com todos os itens no primeiro quadro e o nome dito sozinho na virada; cada item tem epíteto em uma frase, uma pergunta curta respondida logo, a origem com uma virada, o grande feito com o material oficial como prova, a medida do poder comparada a algo já conhecido, uma ressalva honesta, um veredito ou potencial e elos com outros itens; na referência são 8 itens de 1:16 a 3:50, sem introdução e sem fecho."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Veredito com ressalva",
+    "texto": "Depois de afirmar o poder, uma frase curta o limita (\"isso se ele decidir usá-las\" em 2:35.5; \"não há prova de que seja a imperatriz\" em 6:11.1; \"isso se as estrelas forem reais\" em 9:24.2; \"teve derrotas questionáveis\" em 9:34.1)."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Elo cruzado entre itens da lista",
+    "texto": "Um fato plantado num item é cobrado em outro sem anúncio: \"e Aatrox também estava lá\" (3:07.8) abre o capítulo dele em 7:00; o gelo verdadeiro no copo (18:49.8) volta como criação de Anivia (20:17.3); os Vigias do capítulo 2 medem o poder dela (20:24)."
+  },
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "Confirmado em 8 viradas; na abertura a grade inteira fica só 0,4 s e a câmera aproxima em cerca de 0,13 s até os dois primeiros círculos (0:00.37-0:00.50); o nome do item é dito sozinho sobre a grade.",
+    "momentos": [
+      { "inicio": 0.0, "fim": 4.0 },
+      { "inicio": 189.8, "fim": 194.0 },
+      { "inicio": 419.8, "fim": 424.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Cabeçalho corrido do capítulo",
+    "texto": "Confirmado em toda página de todos os capítulos; aqui com cerca de 2,3% da altura, pequeno demais, o que reforça o mínimo do item \"Tamanho\".",
+    "momentos": [
+      { "inicio": 12.3, "fim": 17.3 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Rajada de cinemática em tela cheia",
+    "texto": "Também fora do clímax: quatro cortes de 0,28 a 1,13 s, um por palavra, seguem a explosão da cinemática em \"world runes can grow unstable\" (1:12.50-1:14.72), e o clarão branco do próprio clipe faz a ponte entre eles, sem efeito acrescentado.",
+    "momentos": [
+      { "inicio": 72.0, "fim": 76.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Contagem sobre a imagem",
+    "texto": "Também sobre quadro de vídeo: números 1 a 5 sobre os pilares da cinemática, no corte de \"five designated spots\" (0:36.80).",
+    "momentos": [
+      { "inicio": 36.5, "fim": 41.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Sobreposição literal do verbo",
+    "texto": "X vermelho sobre o sujeito negado (4:17.70) e grades que deslizam sobre a fila em \"prendeu\" (20:24.25). Cuidado: as grades devem cobrir só quem foi preso, e não quem prende.",
+    "momentos": [
+      { "inicio": 1222.5, "fim": 1228.0 },
+      { "inicio": 257.5, "fim": 262.0 }
+    ]
+  },
+  {
+    "secao": "Mapas",
+    "titulo": "Ficha no mapa com câmera que segue",
+    "texto": "O recorte fica parado no centro enquanto o mapa corre da origem ao destino em cerca de 0,9 s, e o nome do destino entra no fim (8:32.87-8:33.80).",
+    "momentos": [
+      { "inicio": 512.6, "fim": 518.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Texto que se acumula",
+    "texto": "Etimologia em três passos (nome, raiz, significado; 6:33.82-6:43.02) e equação de nome com as partes escritas ao lado (15:45.02).",
+    "momentos": [
+      { "inicio": 393.5, "fim": 401.0 },
+      { "inicio": 944.5, "fim": 951.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Esteira",
+    "texto": "Confirmada nos dois sentidos (3:28.67 e 4:38.22 para a direita; 11:16.33 para trás).",
+    "momentos": [
+      { "inicio": 208.5, "fim": 213.5 },
+      { "inicio": 277.9, "fim": 282.0 },
+      { "inicio": 676.0, "fim": 680.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Painel viajante",
+    "texto": "O painel centralizado encolhe e vai para a metade esquerda em cerca de 0,27 s, levando a legenda, para o contraste entrar à direita (13:18.73-13:19.10, \"while Xerath\").",
+    "momentos": [
+      { "inicio": 798.5, "fim": 803.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Ícone recorrente",
+    "texto": "A mesma faixa, o mesmo cartão ou a mesma página voltam quando o assunto volta (as runas em 0:05 e 2:46; os Vigias em 4:21, 6:15 e 20:30).",
+    "momentos": [
+      { "inicio": 165.9, "fim": 170.5 },
+      { "inicio": 375.5, "fim": 381.0 },
+      { "inicio": 1229.5, "fim": 1235.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Beat de reação com mascote",
+    "texto": "Cerca de 50 reações em 21 min, uma a cada 25 s; a mesma reação de ombros responde a cerca de 8 perguntas ou desmontes diferentes (6:07.05, 18:23.92).",
+    "momentos": [
+      { "inicio": 364.0, "fim": 369.5 },
+      { "inicio": 1103.5, "fim": 1108.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Fundo desfocado da própria arte",
+    "texto": "Usado aqui como slot de texto comum, fora do luto (\"The City of Gold and Silver\" em 7:16.45; \"3000+ years old\" em 11:41.32). CONFLITO: o item adotado restringe o fundo desfocado a luto ou significado; ampliar fica para o Felipe.",
+    "momentos": [
+      { "inicio": 436.3, "fim": 441.5 },
+      { "inicio": 701.0, "fim": 706.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diagrama de relação em círculos",
+    "texto": "Três círculos ligados num triângulo com o nome do conjunto no meio entram no slot vazio quando a fala diz os três valores (17:14.17).",
+    "momentos": [
+      { "inicio": 1031.0, "fim": 1037.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Ponte para o nome conhecido",
+    "texto": "\"Você talvez conheça como...\": o nome antigo no branco e a figura conhecida ao lado (16:05.13-16:09.22).",
+    "momentos": [
+      { "inicio": 965.0, "fim": 970.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diálogo resumido em texto de tela",
+    "texto": "Os outros em fila e o sujeito separado com uma fala curta acima (6:02.22); o personagem cedendo com uma fala de uma linha ao lado (18:09.23).",
+    "momentos": [
+      { "inicio": 359.0, "fim": 365.5 },
+      { "inicio": 1089.0, "fim": 1095.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Página de slots",
+    "texto": "Metade e metade com legenda sob cada lado (3:46.48) e L com um painel alto e dois empilhados (19:38.47).",
+    "momentos": [
+      { "inicio": 226.3, "fim": 232.0 },
+      { "inicio": 1178.3, "fim": 1186.5 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Âncora",
+    "texto": "O objeto da frase fica parado à direita enquanto o lado esquerdo troca de quem o fez para a palavra que o define (19:00.28-19:10.38).",
+    "momentos": [
+      { "inicio": 1140.0, "fim": 1148.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Pergunta curta com resposta imediata",
+    "texto": "A pergunta escrita ao lado de uma reação e a resposta na frase seguinte (7:03.68 \"what worlds?\").",
+    "momentos": [
+      { "inicio": 421.5, "fim": 427.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Aproximação seca",
+    "texto": "O círculo pequeno ao lado do mascote vira, por corte, o mesmo círculo no centro com o dobro do tamanho (7:37.72).",
+    "momentos": [
+      { "inicio": 455.0, "fim": 460.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Troca de estado no mesmo quadro",
+    "texto": "O mesmo recorte ganha olhos vermelhos quando a fala diz que ele foi possuído (7:39.85-7:49.05).",
+    "momentos": [
+      { "inicio": 463.5, "fim": 469.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Recorte que cruza a borda",
+    "texto": "O recorte grande do personagem entra por cima do painel do objeto que ele vai trabalhar e passa da borda dele (17:59.72).",
+    "momentos": [
+      { "inicio": 1076.5, "fim": 1081.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra-chave em vermelho na citação",
+    "texto": "Só o lugar conquistado fica em vermelho na citação do quadrinho (14:43.25).",
+    "momentos": [
+      { "inicio": 883.2, "fim": 888.1 }
+    ]
+  }
+]

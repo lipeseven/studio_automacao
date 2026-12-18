@@ -1,0 +1,202 @@
+[
+  {
+    "secao": "Sincronia",
+    "titulo": "Imagem no começo do sintagma",
+    "texto": "A imagem de um substantivo entra no artigo ou adjetivo que abre o grupo dele, cerca de 0,2 s antes da palavra (mediana medida de 0,23 s em 12 casos: corte em 51.88 para \"farm\" em 52.16; 400.50 para \"life\" em 400.86; 405.78 para \"joy\" em 405.96), com a legenda no mesmo quadro. Quando a novidade é o nome próprio, o rótulo vem logo depois do nome (0,15 a 0,3 s, \"Tibbers\" em 4:30.45 e \"Swain\" em 1:48.97).",
+    "momentos": [
+      { "inicio": 51.5, "fim": 56.5 },
+      { "inicio": 400.3, "fim": 406.8 },
+      { "inicio": 93.5, "fim": 96.5 }
+    ]
+  },
+  {
+    "secao": "Página e texto",
+    "titulo": "Cartão com legenda na página branca",
+    "texto": "Elemento centralizado de 30% a 70% da largura, sem moldura nem sombra, com a legenda embaixo igual ao sintagma que a voz diz (\"farm boy\", \"Ravenbloom Conservatory\", \"Fire magic\"), e alternância com tela cheia quase a cada corte (88 cenas de página e 67 de tela cheia, cerca de 45% e 53% do tempo). CONFLITO: reforça o Conflito 1 de Fp9rWZhfSRc contra o item adotado \"Sem tarja e sem imagem reduzida\"; fica para o Felipe decidir.",
+    "momentos": [
+      { "inicio": 296.5, "fim": 302.0 },
+      { "inicio": 143.8, "fim": 149.0 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Ilustração de fora para a palavra abstrata",
+    "texto": "Conceito que o universo não tem em imagem ganha uma ilustração do mundo real na página, com a palavra como legenda: diagrama da roda das emoções em \"fundamental emotions\" (0:11.97), pinturas clássicas em \"farm boy\" e \"bad harvest\" (0:51.88), gravura antiga em \"real demonology\" (1:59.38), mandala em \"collective unconscious\" (8:23.47). Adaptar: só material de domínio público ou livre, buscado e conferido como qualquer asset.",
+    "momentos": [
+      { "inicio": 11.5, "fim": 17.0 },
+      { "inicio": 499.0, "fim": 507.0 },
+      { "inicio": 114.8, "fim": 122.7 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Trocadilho visual da palavra",
+    "texto": "Uma palavra comum vira imagem literal e engraçada, um corte por verbo: \"myth\" com um programa sobre mitos (1:05.80), \"voice\", \"memories\" e \"craft illusions\" em três cortes seguidos (2:48.32-2:52.82), \"except for joy\" com um emoji sob o sinal de proibido (6:45.78). Adaptar: imagem própria ou livre, nunca meme ou vídeo viral de terceiro. CONFLITO: reforça o Conflito 3 de Fp9rWZhfSRc (memes e tom); frequência e tom ficam para o Felipe.",
+    "momentos": [
+      { "inicio": 65.0, "fim": 70.0 },
+      { "inicio": 167.8, "fim": 173.0 },
+      { "inicio": 405.3, "fim": 410.0 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Ícones de linha para conceitos",
+    "texto": "Dois conceitos em par viram ícones pretos de traço fino, lado a lado na página, cada um com a palavra embaixo e entrando na própria palavra (\"tales\" e \"stories\" em 1:00.72; \"Memories\" e \"Emotions\" em 2:40.20). Quando a frase diz de quem são, o recorte do sujeito cai por cima dos dois ícones (1:05.6).",
+    "momentos": [
+      { "inicio": 60.5, "fim": 66.0 },
+      { "inicio": 159.5, "fim": 165.5 }
+    ]
+  },
+  {
+    "secao": "Página e texto",
+    "titulo": "Termo e imagem lado a lado",
+    "texto": "Para definir um grupo ou um título, a palavra fica à esquerda e a imagem à direita, na página (\"Primordial\" e o manuscrito em 0:04.35; \"10 Kings\" e o selo em 0:08.38). O termo pode nascer grande e centralizado e, no corte seguinte, ficar menor à esquerda para a imagem entrar à direita (5:55.75 e 5:57.03).",
+    "momentos": [
+      { "inicio": 4.0, "fim": 10.2 },
+      { "inicio": 355.5, "fim": 360.5 }
+    ]
+  },
+  {
+    "secao": "Página e texto",
+    "titulo": "Soma de figuras com sinal",
+    "texto": "Na frase \"X é Y\", o recorte do sujeito desliza para a esquerda e encolhe em cerca de 0,45 s e \"= palavra\" surge à direita cerca de 0,6 s antes da palavra (0:32.72-0:33.15, \"= fear\" antes de \"fear\" em 33.78).",
+    "momentos": [
+      { "inicio": 30.0, "fim": 35.9 }
+    ]
+  },
+  {
+    "secao": "Página e texto",
+    "titulo": "Ícone recorrente",
+    "texto": "O mesmo painel, com a mesma posição e a mesma legenda, volta sempre que o conceito volta, inclusive em outro item: o selo \"10 Kings\" quatro vezes (0:08, 1:15, 5:58, 6:17), o manuscrito três, a roda das emoções duas (0:12 e 6:43). Uma arte mostrada sem legenda quando o termo é dito pode voltar depois com o nome (a guerra em 7:04 e \"The Rune Wars\" em 7:51).",
+    "momentos": [
+      { "inicio": 75.0, "fim": 78.0 },
+      { "inicio": 376.5, "fim": 380.5 }
+    ]
+  },
+  {
+    "secao": "Capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "Variante sem deslize lateral: na virada, a grade inteira com todos os itens fica parada cerca de 0,37 s e aproxima em 1,0 a 1,1 s até o círculo do próximo item enquanto o nome é dito sozinho, e corta seco para a página do item (1:40.90-1:42.30; 3:05.38-3:06.87). Na referência são 8 viradas, uma a cada cerca de 79 s.",
+    "momentos": [
+      { "inicio": 99.5, "fim": 104.5 },
+      { "inicio": 183.5, "fim": 188.5 }
+    ]
+  },
+  {
+    "secao": "Capítulos",
+    "titulo": "Recorte com epíteto na abertura do item",
+    "texto": "Logo depois da grade, o primeiro cartão do item é o próprio ser (recorte sem fundo ou arte) com o epíteto da frase como legenda: \"demon of secrets\" (1:42.30), \"Bringer of Ruin\" (3:06.87), \"The Demon of Agony\" (6:52.07), \"The River King\" (9:14.80).",
+    "momentos": [
+      { "inicio": 101.0, "fim": 106.0 },
+      { "inicio": 409.5, "fim": 415.0 },
+      { "inicio": 552.5, "fim": 558.0 }
+    ]
+  },
+  {
+    "secao": "Página e texto",
+    "titulo": "Slot vazio preenchido na palavra",
+    "texto": "A página fica só com cabeçalho e ícone e o elemento entra na palavra dele (2:40.20 vazio e os ícones depois; 4:28.43 vazio e o urso em 4:30.45 no nome). Limite: na referência a página inteira chega a ficar vazia 2,67 s (1:28.70), o que parece erro; com a página toda vazia, o elemento deve chegar em menos de 1 s.",
+    "momentos": [
+      { "inicio": 159.5, "fim": 164.5 },
+      { "inicio": 268.2, "fim": 272.5 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Várias formas para o que não tem forma",
+    "texto": "Quando a fala diz que o ser não tem forma fixa, a tela mostra muitas versões dele ou nenhuma: folha de estudos com versões numeradas percorrida pela câmera para a direita por 6,65 s em \"had no true form\" (3:30.83), partículas abstratas em tela cheia em \"she, or it\" (6:54.62), livro com \"different face & name\" (9:25.22).",
+    "momentos": [
+      { "inicio": 210.5, "fim": 217.5 },
+      { "inicio": 414.4, "fim": 419.0 }
+    ]
+  },
+  {
+    "secao": "Movimento",
+    "titulo": "Pan que revela a ameaça",
+    "texto": "Numa arte larga, a câmera anda devagar (de 8 a 9 s) e só no fim mostra o perigo que a frase anuncia: a árvore com lanterna que se revela cheia de olhos vermelhos (0:16.97-0:25.42) e a sombra que aparece ao lado da moça dormindo em \"manifest itself in reality\" (8:38.93-8:47.63). O enquadramento final é campo editável.",
+    "momentos": [
+      { "inicio": 17.0, "fim": 25.0 },
+      { "inicio": 518.9, "fim": 526.9 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Par de imagens opostas",
+    "texto": "Frase com contraste vira dois cortes seguidos com o contraste na própria imagem: pintura muito colorida em \"memories, hopes and dreams\" e ilustração em preto e branco em \"but also fears and darkness\" (8:12.35 e 8:15.88); a forma sedutora e depois a forma real do mesmo ser (7:34.92 e 7:39.67).",
+    "momentos": [
+      { "inicio": 491.5, "fim": 499.0 },
+      { "inicio": 454.5, "fim": 462.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Quadrinho quadro a quadro na janela",
+    "texto": "Um quadrinho oficial conta o episódio na janela da página, um quadro por frase, com as onomatopeias do próprio quadrinho, e a legenda do vídeo entra só no verbo decisivo (\"Bind it to Khatash-Li's helmet\" em 3:54.97; \"Enslaved Atakhan\" em 4:01.53); trecho de 3:37 a 4:07.",
+    "momentos": [
+      { "inicio": 217.4, "fim": 224.0 },
+      { "inicio": 234.9, "fim": 241.5 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Cinemática minerada plano a plano",
+    "texto": "Um curta oficial conta a história inteira de um personagem secundário, um plano por frase (5:00.23-5:26.80: o urso, o desenho da mãe com o nome, a família, a floresta, a menina com o urso), e um plano já usado volta com outra legenda quando a frase volta a ele (5:03.92 \"Amoline Kiosar\" e 5:23.85 \"She was never seen again\").",
+    "momentos": [
+      { "inicio": 300.2, "fim": 307.5 },
+      { "inicio": 315.0, "fim": 322.0 },
+      { "inicio": 251.5, "fim": 258.5 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Golpe da cinemática no verbo",
+    "texto": "No verbo \"summon\", dois cortes de cinemática de 0,52 e 0,33 s dentro da janela da página, com o borrão do próprio clipe, antes de o plano seguir mais longo (4:16.22-4:17.07).",
+    "momentos": [
+      { "inicio": 255.8, "fim": 259.5 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Rótulos e setas sobre o quadro de vídeo",
+    "texto": "O nome de um personagem citado aparece em branco, sem caixa, sobre a cabeça dele na arte em tela cheia, cerca de 0,3 s depois do nome e durante uma aproximação lenta (1:48.97, \"Swain\").",
+    "momentos": [
+      { "inicio": 106.0, "fim": 111.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Elo cruzado entre itens da lista",
+    "texto": "Dois itens do mesmo par aparecem juntos em dois círculos lado a lado quando a fala diz que são \"os dois\" (3:13.72), e o segundo é cobrado no item dele (\"the other of the two... along with Atakhan\", 4:31); o recorte do primeiro item volta no quarto quando a fala diz \"along with Fiddlesticks\" (5:53).",
+    "momentos": [
+      { "inicio": 193.0, "fim": 198.5 },
+      { "inicio": 350.5, "fim": 356.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Origem real do nome",
+    "texto": "Uma frase curta liga o nome ou a forma do ser a algo do mundo real, com a prova na página: o nome vem da demonologia real e uma gravura antiga aparece (1:54.82-2:02.72); a forma de peixe vira jogo de palavras \"literal e metafórico\" com o modelo do ser e a legenda (9:33.22-9:45.82).",
+    "momentos": [
+      { "inicio": 114.8, "fim": 122.7 },
+      { "inicio": 573.2, "fim": 580.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Do mito à aparição",
+    "texto": "A origem lendária é contada em versões (\"uma história diz... outra diz...\"), depois vem o fato que tira o ser do mito (\"até que começaram os desaparecimentos\"), a prova escrita (um poema ou registro) e uma especulação atribuída (\"muitos acreditam que...\"); na referência, 0:36-1:40, e em versão curta com três registros de três lugares em 8:47-9:13."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de bestiário por emoção",
+    "texto": "Grade com todos os itens no primeiro quadro e nenhuma introdução; cada item tem nome sozinho, epíteto com a emoção ou o papel, elo com o grupo ou outro item, origem com uma virada (\"até que\", \"originalmente\"), aparência quando houver, um episódio com um campeão conhecido e o material oficial dele, e uma frase final de ameaça presente; na referência são 8 itens de 62 a 101 s, um puxão a cada cerca de 25 s e o fecho na imagem da última frase."
+  },
+  {
+    "secao": "Som",
+    "titulo": "Pendente (Conflito 1 de PM4DC7FWjzI)",
+    "texto": "Dado novo para a decisão: este vídeo do mesmo canal mantém um leito de música tensa sob a voz do começo ao fim, a cerca de -20 dB (de -16,4 a -25,1), inclusive nas páginas e nas viradas, e some só nos últimos 8 s; continua sem SFX nos cortes (4,1% contra 4,5% do acaso). Fica para o Felipe decidir.",
+    "momentos": [
+      { "inicio": 0.0, "fim": 6.0 }
+    ]
+  }
+]

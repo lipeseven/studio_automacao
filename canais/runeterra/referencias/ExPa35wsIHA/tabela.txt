@@ -1,0 +1,175 @@
+{"n_cortes": 150, "n_suaves": 22, "dur_media_cena": 7.87, "dur_mediana_cena": 6.6, "corte_ate_batida_mediana": 0.08, "acaso_ate_batida_mediana": 0.1, "cortes_<=50ms_da_batida_%": 28.0, "acaso_<=50ms_da_batida_%": 28.1, "cortes_com_sfx_<=150ms_%": 14.0, "acaso_com_sfx_<=150ms_%": 6.5, "cortes_<=150ms_de_inicio_de_frase_%": 76.7, "cortes_<=150ms_de_qualquer_palavra_%": 88.0, "sfx_por_tipo": {"reverso": 6, "vazamento_voz": 255, "beep_ui": 69, "bass_drop": 101, "musica": 14, "glitch": 46, "pop_clique": 4, "dinheiro": 7, "whoosh": 3}, "tempos_bpm": [{"t": 0.0, "bpm": 139.5, "forca": 0.03}, {"t": 30.0, "bpm": 113.2, "forca": 0.05}, {"t": 60.0, "bpm": 171.4, "forca": 0.11}, {"t": 90.0, "bpm": 176.5, "forca": 0.09}, {"t": 120.0, "bpm": 113.2, "forca": 0.06}, {"t": 150.0, "bpm": 85.7, "forca": 0.05}, {"t": 180.0, "bpm": 150.0, "forca": 0.08}, {"t": 210.0, "bpm": 136.4, "forca": 0.09}, {"t": 240.0, "bpm": 81.1, "forca": 0.14}, {"t": 270.0, "bpm": 84.5, "forca": 0.05}, {"t": 300.0, "bpm": 153.8, "forca": 0.08}, {"t": 330.0, "bpm": 63.8, "forca": 0.1}, {"t": 360.0, "bpm": 95.2, "forca": 0.04}, {"t": 390.0, "bpm": 109.1, "forca": 0.12}, {"t": 420.0, "bpm": 60.0, "forca": 0.12}, {"t": 450.0, "bpm": 90.9, "forca": 0.09}, {"t": 480.0, "bpm": 78.9, "forca": 0.06}, {"t": 510.0, "bpm": 105.3, "forca": 0.07}, {"t": 540.0, "bpm": 69.0, "forca": 0.08}, {"t": 570.0, "bpm": 125.0, "forca": 0.08}, {"t": 600.0, "bpm": 60.6, "forca": 0.13}, {"t": 630.0, "bpm": 65.2, "forca": 0.05}, {"t": 660.0, "bpm": 63.8, "forca": 0.07}, {"t": 690.0, "bpm": 171.4, "forca": 0.04}, {"t": 720.0, "bpm": 98.4, "forca": 0.06}, {"t": 750.0, "bpm": 157.9, "forca": 0.2}, {"t": 780.0, "bpm": 153.8, "forca": 0.06}, {"t": 810.0, "bpm": 115.4, "forca": 0.11}, {"t": 840.0, "bpm": 61.2, "forca": 0.1}, {"t": 870.0, "bpm": 171.4, "forca": 0.07}, {"t": 900.0, "bpm": 133.3, "forca": 0.1}, {"t": 930.0, "bpm": 109.1, "forca": 0.08}, {"t": 960.0, "bpm": 73.2, "forca": 0.07}, {"t": 990.0, "bpm": 139.5, "forca": 0.06}, {"t": 1020.0, "bpm": 61.2, "forca": 0.1}, {"t": 1050.0, "bpm": 136.4, "forca": 0.07}, {"t": 1080.0, "bpm": 88.2, "forca": 0.15}, {"t": 1110.0, "bpm": 71.4, "forca": 0.1}, {"t": 1140.0, "bpm": 146.3, "forca": 0.06}, {"t": 1170.0, "bpm": 90.9, "forca": 0.07}]}
+  1 00:00.00-00:01.58  1.58s mov 16.9 br  156 bat0.01 sfx=None pal=None(1.26) | Jin
+  2 00:01.58-00:08.05  6.47s mov  0.1 br  116 bat0.14 sfx=None pal=is(0.28) | is one of the creepiest champions in Runeterra, but not in the most conventional sense.
+  3 00:08.05-00:19.55 11.50s mov  0.1 br  109 bat0.06 sfx=beep_ui(+0.35) pal=He's(0.01) | He's a tall slander guy that wears a mask, which does make him a bit creepy. But what make
+  4 00:19.55-00:25.68  6.13s mov  0.1 br   87 bat0.06 sfx=None pal=Jin(-0.01) | finds beauty in brutality, and believes that he can make someone perfect if he kills them.
+  5 00:25.68-00:34.80  9.12s mov  0.0 br   38 bat0.1 sfx=bass_drop(+0.07) pal=When(-0.06) | he was first introduced as a champion, we saw a small glimpse into his mind in his champio
+  6 00:34.80-00:49.23 14.43s mov  0.0 br  103 bat-0.02 sfx=None pal=really(0.06) | really bizarre about it though is that the video is from Jin's perspective and depicts the
+  7 00:49.23-00:55.00  5.77s mov  0.0 br  172 bat0.22 sfx=None pal=Also,(0.03) | Also, if you were paying close attention, you probably noticed that I said that he killed 
+  8 00:55.00-00:57.93  2.93s mov  0.0 br  188 bat0.21 sfx=None pal=Jin(0.0) | Jin has an obsession with the number four. Whenever
+  9 00:57.93-01:03.70  5.77s mov  0.1 br   57 bat0.07 sfx=bass_drop(+0.07) pal=Whenever(-0.01) | he executes a performance, the number of people he kills is always 4 or a multiple of it.
+ 10 01:03.70-01:22.72 19.02s mov  0.1 br   58 bat0.05 sfx=None pal=After(0.02) | After Jin met Hui, he did 4 things. He killed 4 of his former masters, destroyed 4 paintin
+ 11 01:22.72-01:27.08  4.37s mov  0.3 br  123 bat0.08 sfx=None pal=In(0.0) | In one of the Zed comics, Jin kills 4 of Zed students. It took
+ 12 01:27.08-01:48.97 21.88s mov  0.0 br   84 bat0.16 sfx=None pal=Shen,(0.02) | Shen, Zed and Master Kusho 4 years to uncover that Jin was the person who was behind the s
+ 13 01:48.97-01:54.40  5.43s mov  0.0 br  168 bat0.05 sfx=glitch(+0.16) pal=And(-0.05) | what's even more interesting is that Jin's fascination with the number 4 goes beyond the g
+ 14 01:54.40-02:04.88 10.48s mov  0.0 br  189 bat0.07 sfx=None pal=If(0.04) | If you get a standard keyboard and you trace the letters J, H, I, and N, it draws out the 
+ 15 02:04.88-02:18.80 13.92s mov  0.0 br  206 bat0.12 sfx=bass_drop(+0.15) pal=In(-0.0) | game, Jin's Q bounces 4 times. His W marks champions for 4 seconds, his E also reveals uni
+ 16 02:18.80-02:25.83  7.03s mov  0.0 br  225 bat0.06 sfx=None pal=And(-0.04) | of course, his passive makes his 4th bullet more powerful with a guaranteed crit that has 
+ 17 02:25.83-02:33.82  7.98s mov  0.0 br  213 bat0.09 sfx=None pal=If(0.07) | If Jhin executes an enemy with the Collector, the damage indicator displays 4 4s instead o
+ 18 02:33.82-02:40.38  6.57s mov  0.2 br   54 bat0.05 sfx=None pal=If(-0.02) | you press Ctrl 1 on most Jhin skins, he accidentally drops his gun and it fires 4 times. H
+ 19 02:40.38-02:44.78  4.40s mov  0.2 br   64 bat0.09 sfx=None pal=Honestly,(-0.0) | we could go on forever listing all of his different easter eggs. In
+ 20 02:44.78-02:49.80  5.02s mov  0.2 br   52 bat-0.0 sfx=None pal=In(-0.0) | my opinion, he is one of the coolest and most well -designed characters Riot has ever made
+ 21 02:49.80-02:55.55  5.75s mov  0.1 br   84 bat0.07 sfx=None pal=Still,(0.06) | Still, he is a ruthless serial killer and one of the creepiest characters in the lore.
+ 22 02:55.55-03:07.42 11.87s mov  0.1 br   58 bat0.47 sfx=None pal=lore.(-0.73) | Tam Kench is the closest equivalent to a crossroads demon in the League of Legends univers
+ 23 03:07.42-03:11.80  4.38s mov  0.1 br   64 bat0.05 sfx=None pal=Tam(-0.04) | Kench knows what people desire the most and offers it to them. In
+ 24 03:11.80-03:20.97  9.17s mov  0.0 br   57 bat0.04 sfx=None pal=In(-0.06) | the Gambler's wall short story, we hear the point of view of one of his victims, a sailor 
+ 25 03:20.97-03:33.88 12.92s mov  0.0 br  106 bat0.03 sfx=None pal=Kench(-0.09) | approached him and gave him a vision of a better life. Why slave away on someone else's sh
+ 26 03:33.88-03:39.83  5.95s mov  0.1 br   71 bat0.12 sfx=None pal=The(-0.04) | next morning, the man woke up after a long night of rolling the dice and he'd won enough m
+ 27 03:39.83-03:45.47  5.63s mov  0.1 br   30 bat0.04 sfx=beep_ui(+0.23) pal=But(-0.05) | then he remembered what Tom was saying, why have a single ship when you can have a whole f
+ 28 03:45.47-03:52.30  6.83s mov  0.1 br   41 bat0.02 sfx=None pal=then(0.07) | then spent the next few days doing the same thing, some nights he won a whole fortune, the
+ 29 03:52.30-03:58.05  5.75s mov  0.0 br  129 bat0.04 sfx=None pal=And(-0.06) | before he knew it, years had passed and the man started to even forget who he was. He
+ 30 03:58.05-04:10.53 12.48s mov  0.1 br   46 bat0.28 sfx=None pal=always(0.03) | always wanted more and eventually lost everything, his money, his friends and basically hi
+ 31 04:10.53-04:16.92  6.38s mov  0.2 br   72 bat0.06 sfx=None pal=And(-0.05) | this is basically what Tahm Kench does, he approaches anyone who is vulnerable and likely 
+ 32 04:16.92-04:24.05  7.13s mov  0.0 br  220 bat0.09 sfx=None pal=For(-0.02) | example, when he interacts with Darius in -game, he says that his strength is waning and t
+ 33 04:24.05-04:29.07  5.02s mov  0.2 br   98 bat0.09 sfx=None pal=Darius(-0.01) | values strength above all, so this is exactly why Tahm offers it to him. When
+ 34 04:29.07-04:34.13  5.07s mov  0.0 br  216 bat0.05 sfx=dinheiro(+0.08) pal=When(-0.07) | Tahm Kench interacts with Garen, he tells him that he can take him to Her. Her
+ 35 04:34.13-04:35.52  1.38s mov  0.0 br  109 bat0.18 sfx=None pal=as(0.03) | as in Katarina.
+ 36 04:35.52-04:42.20  6.68s mov  0.2 br   67 bat0.1 sfx=None pal=Garen(0.06) | Garen and Katarina have a secret romance, but cannot be together because they are from two
+ 37 04:42.20-04:50.10  7.90s mov  0.0 br  206 bat0.05 sfx=dinheiro(+0.28) pal=And(-0.04) | when Tahm Kench encounters Misfortune, he tells her that he can help her execute her reven
+ 38 04:50.10-05:07.05 16.95s mov  0.0 br   78 bat0.07 sfx=None pal=Tahm(0.0) | Tahm Kench is also one of the oldest beings in Runeterra. He's estimated to be almost 10 ,
+ 39 05:07.05-05:14.30  7.25s mov  0.1 br   76 bat0.05 sfx=None pal=Throughout(-0.03) | history, he has had many different names and has taken many different forms, but his true 
+ 40 05:14.30-05:21.63  7.33s mov  0.0 br   24 bat0.06 sfx=None pal=Some(0.0) | Some of Tom Kench's voiced lines also hint that he is a metaphysical demon that can travel
+ 41 05:21.63-05:37.68 16.05s mov  0.0 br  217 bat0.27 sfx=None pal=When(-0.01) | he interacts with Echo in -game, he says that time is but another river and I care not wha
+ 42 05:37.68-05:48.22 10.53s mov  0.0 br  108 bat0.48 sfx=None pal=None(-1.06) | Before we move on to Briar, did you guys know that only 7 .5 % of the people who watch my 
+ 43 05:48.22-05:59.13 10.92s mov  0.0 br  240 bat0.11 sfx=None pal=this,(-0.2) | but I recently noticed we have almost half of the subscribers of the official Navi League 
+ 44 05:59.13-06:01.13  2.00s mov  1.1 br  198 bat0.03 sfx=None pal=If(-0.01) | you like watching my videos and you wanna help
+ 45 06:01.13-06:01.97  0.83s mov  0.0 br  189 bat-0.11 sfx=None pal=me(0.03) | me win this fight,
+ 46 06:01.97-06:04.08  2.12s mov  0.0 br  196 bat-0.14 sfx=None pal=you(0.21) | you can help by subscribing. Thank
+ 47 06:04.08-06:06.42  2.33s mov  0.0 br  242 bat0.07 sfx=None pal=Thank(-0.0) | you so much and let's get back to the video. Briar
+ 48 06:06.42-06:16.48 10.07s mov  0.1 br   54 bat0.02 sfx=None pal=Briar(-0.04) | is a living weapon and has an insatiable hunger for blood. She was created by Vladimir thr
+ 49 06:16.48-06:20.77  4.28s mov  0.2 br   62 bat0.03 sfx=bass_drop(+0.09) pal=When(-0.0) | Briar was sent on her first mission, she went into a state of hemomania.
+ 50 06:20.77-06:33.30 12.53s mov  0.2 br  101 bat0.04 sfx=None pal=In(0.01) | In this form, she is entirely engulfed by her hunger for blood and turns into a monster. D
+ 51 06:33.30-06:36.23  2.93s mov  0.0 br  105 bat0.0 sfx=None pal=of(-0.04) | this, the Black Rose decided that she cannot be controlled,
+ 52 06:36.23-06:46.72 10.48s mov  0.0 br   68 bat0.01 sfx=None pal=so(0.07) | so they chained her up in a special pillory that emits magical energy to suppress her. Her
+ 53 06:46.72-06:56.63  9.92s mov  0.0 br   60 bat0.08 sfx=None pal=Sobriar(0.1) | Sobriar was imprisoned until Swain overthrew the regime of Borum Darkwill, which is when t
+ 54 06:56.63-06:58.72  2.08s mov  0.0 br   69 bat0.02 sfx=None pal=led(0.13) | led to Briar getting imprisoned.
+ 55 06:58.72-07:04.88  6.17s mov  0.1 br   52 bat0.03 sfx=None pal=After(0.02) | After this, Briar was kept in solitary confinement for years, dreaming about the world bey
+ 56 07:04.88-07:14.65  9.77s mov  0.0 br   44 bat0.09 sfx=bass_drop(+0.09) pal=The(-0.0) | facility that she was in also housed other failed experiments. Most of them were mindless 
+ 57 07:14.65-07:24.23  9.58s mov  0.1 br   30 bat0.1 sfx=None pal=Her(-0.01) | luck finally came when a guard was too close to her cell, which allowed her to pull him in
+ 58 07:24.23-07:30.02  5.78s mov  0.1 br   95 bat0.17 sfx=None pal=When(-0.01) | the rest of the guards tried to stop her, she went into a state of hemomania and devoured 
+ 59 07:30.02-07:43.67 13.65s mov  0.1 br   47 bat0.07 sfx=glitch(+0.25) pal=And(0.06) | And now, after escaping, she roams the streets of Noxus curious to explore the world aroun
+ 60 07:43.67-07:49.47  5.80s mov  0.1 br   74 bat0.15 sfx=None pal=She(-0.03) | is an artificial organic construct created through ancient blood magic. I
+ 61 07:49.47-07:57.47  8.00s mov  0.0 br   69 bat0.03 sfx=None pal=I(-0.01) | think that the fact that she seems childish and carefree but could turn into a blood -hung
+ 62 07:57.47-07:59.05  1.58s mov 17.9 br  164 bat-0.37 sfx=None pal=None(-1.03) | Speaking
+ 63 07:59.05-08:04.85  5.80s mov  0.0 br  160 bat0.06 sfx=None pal=of(0.23) | of terrifying, Thresh is without a doubt one of the creepiest characters in Runeterra. He'
+ 64 08:04.85-08:11.45  6.60s mov  0.1 br   45 bat0.1 sfx=None pal=He's(-0.03) | basically a violent and sadistic specter that roams the world and just looks for new victi
+ 65 08:11.45-08:37.27 25.82s mov  0.1 br   68 bat0.05 sfx=None pal=For(-0.05) | example, in the collection short story, we follow an old dying man in his home. He is in a
+ 66 08:37.27-08:41.97  4.70s mov  0.1 br   64 bat0.05 sfx=beep_ui(+0.12) pal=When(-0.07) | the man was almost ready to give up on life, Thresh approached him once again. He then
+ 67 08:41.97-08:46.43  4.47s mov  0.0 br   52 bat-0.07 sfx=bass_drop(-0.13) pal=showed(0.03) | showed his lantern and the man heard the screams of everyone he had lost.
+ 68 08:46.43-09:01.88 15.45s mov  0.5 br   75 bat0.09 sfx=bass_drop(+0.17) pal=So(0.03) | So not only did they suffer violent deaths, but they were also trapped for all of eternity
+ 69 09:01.88-09:10.27  8.38s mov  0.1 br   87 bat0.21 sfx=None pal=Like(-0.04) | he went to the guy's house just to rage bait him after he ruined his entire life and kille
+ 70 09:10.27-09:19.03  8.77s mov  0.1 br  115 bat0.06 sfx=None pal=About(-0.01) | a thousand years ago, Thresh was a normal human and his name was Urlok Grael. He used to b
+ 71 09:19.03-09:28.30  9.27s mov  0.1 br   86 bat0.02 sfx=None pal=In(-0.01) | Helia, there used to be a secret order of monks who protected powerful artifacts and dange
+ 72 09:28.30-09:44.90 16.60s mov  0.0 br   66 bat-0.16 sfx=None pal=Urlok(-0.08) | wasn't really accepted by the rest of the monks, which basically set him on a dark path. W
+ 73 09:44.90-09:50.22  5.32s mov  0.2 br  135 bat0.02 sfx=None pal=And(-0.04) | when the black mist was unleashed, Urlok was heard screaming ruination from afar.
+ 74 09:50.22-09:50.52  0.30s mov 25.9 br   96 bat0.22 sfx=bass_drop(+0.34) pal=And(0.2) | And
+ 75 09:50.52-10:01.30 10.78s mov  0.1 br   65 bat-0.08 sfx=bass_drop(+0.04) pal=this(0.02) | this is how he and everyone else on the Blessed Isles got turned into wraiths. And now, as
+ 76 10:01.30-10:13.13 11.83s mov  0.1 br   44 bat0.19 sfx=None pal=As(-0.04) | one of the most powerful wraiths, he is not bound to the Shadow Isles and can roam the res
+ 77 10:13.13-10:18.80  5.67s mov  0.0 br   64 bat0.23 sfx=pop_clique(+0.13) pal=He(-0.01) | was so terrifying that stories about him would become part of the folklore in many differe
+ 78 10:18.80-10:20.38  1.58s mov 39.0 br  164 bat-0.27 sfx=None pal=regions.(-0.96) | Twitch
+ 79 10:20.38-10:23.38  3.00s mov  0.0 br  234 bat0.11 sfx=None pal=may(0.2) | may not be as powerful or psychotic as the rest
+ 80 10:23.38-10:27.55  4.17s mov  0.0 br  204 bat0.03 sfx=None pal=of(0.08) | of the characters on the list, but he is without a doubt very creepy. He
+ 81 10:27.55-10:37.25  9.70s mov  0.1 br   90 bat0.07 sfx=None pal=He(-0.05) | is a giant mutated plague rat that lives in the sewers of Zaun. I still remember the one v
+ 82 10:37.25-10:40.28  3.03s mov  0.1 br  105 bat0.01 sfx=None pal=trash(-0.09) | container by an even bigger rat. This
+ 83 10:40.28-10:45.43  5.15s mov  0.0 br  140 bat0.19 sfx=whoosh(+0.09) pal=This(-0.06) | is one of the reasons why I'm putting Twitch on the list. Just imagine seeing a rat that's
+ 84 10:45.43-10:47.10  1.67s mov  0.0 br  150 bat-0.01 sfx=None pal=as(-0.07) | big as a human. His
+ 85 10:47.10-10:51.58  4.48s mov  0.1 br   51 bat0.1 sfx=None pal=His(-0.08) | true origin is unknown, but he was born somewhere in Zaun. There's
+ 86 10:51.58-11:07.38 15.80s mov  0.0 br   70 bat0.09 sfx=None pal=There's(-0.02) | a popular theory that the rat that's injected with Shimmer in episode 1 of Arcane is Twitc
+ 87 11:07.38-11:12.28  4.90s mov  0.1 br   42 bat0.12 sfx=None pal=In(-0.04) | his free time, Twitch likes to collect garbage which he sees as treasure. He
+ 88 11:12.28-11:17.98  5.70s mov  0.4 br   93 bat0.11 sfx=None pal=He(-0.06) | also doesn't like sharing and sees himself as a connoisseur of the finer things.
+ 89 11:17.98-11:19.57  1.58s mov 17.0 br  164 bat0.49 sfx=None pal=None(-1.04) | Next
+ 90 11:19.57-11:22.00  2.43s mov  0.0 br  202 bat0.07 sfx=None pal=we(0.21) | we have Camphor the Doubt. Camphor
+ 91 11:22.00-11:41.38 19.38s mov  0.1 br   76 bat0.05 sfx=None pal=Camphor(-0.08) | is a demon that manifested in Targon from the negative emotions of all the lost souls that
+ 92 11:41.38-11:55.40 14.02s mov  0.1 br   70 bat0.09 sfx=glitch(+0.10) pal=There(-0.0) | are countless legends and tales about it, so many people try to climb it. However, even th
+ 93 11:55.40-12:01.98  6.58s mov  0.1 br   71 bat0.12 sfx=None pal=It's(-0.02) | also possible that only the chosen few who are worthy of interacting with the Aspects are 
+ 94 12:01.98-12:11.72  9.73s mov  0.1 br   72 bat0.11 sfx=None pal=As(-0.02) | a result, the countless deaths and feelings of despair brought Camphor into the world. She
+ 95 12:11.72-12:37.88 26.17s mov  0.1 br   93 bat0.16 sfx=None pal=As(-0.02) | she grew in power, she even started to approach people beyond the mountain in Targon. One 
+ 96 12:37.88-12:39.47  1.58s mov 24.0 br  153 bat0.47 sfx=None pal=terror.(-0.84) | Carthus
+ 97 12:39.47-12:58.10 18.63s mov  0.0 br   64 bat0.07 sfx=None pal=Carthus(-0.03) | is the Deathsinger and one of the creepiest characters in Runeterra. Before he became a wr
+ 98 12:58.10-13:14.10 16.00s mov  0.1 br   66 bat0.07 sfx=None pal=And(-0.04) | in a maybe karmic turn of events, all three of Carthas's sisters would die from the plague
+ 99 13:14.10-13:17.57  3.47s mov  0.1 br   45 bat0.12 sfx=bass_drop(+0.17) pal=As(0.0) | As a result, he took on different jobs that all dealt with corpses. First,
+100 13:17.57-13:23.78  6.22s mov  0.1 br  225 bat0.06 sfx=None pal=First,(-0.35) | he was a gravedigger, and then he became a pyrebuilder, then he started collecting corpses
+101 13:23.78-13:26.63  2.85s mov  0.0 br  232 bat0.15 sfx=None pal=he(0.06) | he started tending to people before they died.
+102 13:26.63-13:36.35  9.72s mov  0.1 br  192 bat0.09 sfx=bass_drop(+0.10) pal=Unfortunately(0.05) | Unfortunately for him, he didn't really get the answers he was looking for, so he decided 
+103 13:36.35-13:40.37  4.02s mov  0.1 br   80 bat0.04 sfx=bass_drop(+0.39) pal=And(-0.05) | this is what prompted him to journey to the Shadow Isles and get his answers. As
+104 13:40.37-13:45.35  4.98s mov  0.1 br   57 bat0.03 sfx=None pal=As(-0.03) | soon as he arrived, he was taken by the Black Mist, which transformed him into an undead w
+105 13:45.35-13:47.53  2.18s mov  0.0 br  172 bat0.05 sfx=None pal=And(-0.05) | this was exactly what he was looking for, He
+106 13:47.53-13:50.63  3.10s mov  0.0 br  178 bat0.15 sfx=None pal=was(0.19) | was in the in -between of life and death. So
+107 13:50.63-13:57.60  6.97s mov  0.1 br   51 bat0.06 sfx=None pal=So(-0.01) | now, his new purpose was to share his amazing finding with the rest of humanity and bring 
+108 13:57.60-14:07.18  9.58s mov  0.1 br   61 bat0.09 sfx=None pal=Initially,(-0.06) | Carthus was just a guy who was fascinated by death, which is creepy enough for me, but now
+109 14:07.18-14:19.97 12.78s mov  0.0 br   49 bat0.12 sfx=None pal=He(-0.02) | is nicknamed the Deathsinger because all he does now is sing about death. And interestingl
+110 14:19.97-14:25.05  5.08s mov  0.1 br   55 bat0.19 sfx=None pal=While(0.11) | While we're still on the Shadow Isles, we cannot not talk about Hecarim. He was once
+111 14:25.05-14:31.18  6.13s mov  0.0 br   67 bat-0.1 sfx=bass_drop(-0.31) pal=once(-0.13) | a knight in the kingdom of Camovor and served under Viego's reign while they were both sti
+112 14:31.18-14:38.07  6.88s mov  0.2 br   63 bat0.02 sfx=None pal=And(-0.02) | even back then, Hecarim was still a bit of a scumbag. He was basically obsessed with gaini
+113 14:38.07-14:44.88  6.82s mov  0.1 br   83 bat0.06 sfx=None pal=His(-0.03) | only objective was to become the knight commander of the Iron Order, who were basically th
+114 14:44.88-14:52.63  7.75s mov  0.1 br  113 bat0.06 sfx=None pal=Hecarim,(-0.14) | however, was denied of becoming their leader by the reigning commander because it was obvi
+115 14:52.63-14:58.42  5.78s mov  0.2 br  211 bat0.04 sfx=bass_drop(+0.11) pal=So(-0.01) | one day, during an intense battle on a war campaign, the commander was surrounded by a lot
+116 14:58.42-15:07.43  9.02s mov  0.0 br  111 bat-0.07 sfx=bass_drop(-0.13) pal=helping(0.02) | helping him and sending out reinforcements, Hecarim decided to just let him die. And after
+117 15:07.43-15:16.68  9.25s mov  0.3 br  124 bat0.09 sfx=None pal=Fast(0.01) | Fast forward a couple of years and Viego, Hecarim, and the Iron Order, set sail to Helya a
+118 15:16.68-15:28.48 11.80s mov  0.1 br   43 bat0.1 sfx=None pal=This(-0.02) | is when Hecarim killed Calista and her lover, Ledross. Calista was a general in Viego's ki
+119 15:28.48-15:37.05  8.57s mov  0.0 br   35 bat0.08 sfx=None pal=An(-0.02) | interesting fact is that the spear that Hecarim backstabbed her with is the same spear tha
+120 15:37.05-15:43.88  6.83s mov  0.0 br   80 bat0.05 sfx=None pal=Viego(0.35) | Viego triggered the ruination, a powerful blast went off which turned everyone on the isla
+121 15:43.88-15:51.75  7.87s mov  0.1 br   79 bat0.14 sfx=None pal=Hecarim's(0.1) | Hecarim's fate was particularly brutal because he got infused with his horse and became an
+122 15:51.75-16:02.32 10.57s mov  0.1 br   68 bat0.06 sfx=None pal=In(-0.03) | his new form, all of Hecarim's negative character traits were greatly amplified. He is now
+123 16:02.32-16:17.47 15.15s mov  0.1 br   90 bat0.12 sfx=None pal=To(0.0) | To this day, Hecarim is still the commander of the Iron Order, but all of them are undead 
+124 16:17.47-16:19.05  1.58s mov 19.1 br  152 bat0.47 sfx=None pal=Runeterra.(-0.97) | And
+125 16:19.05-16:23.03  3.98s mov  0.0 br   44 bat0.05 sfx=None pal=finally,(0.15) | finally, we have Fiddlesticks, the Demon of Fear. He
+126 16:23.03-16:43.67 20.63s mov  0.0 br   34 bat0.18 sfx=bass_drop(+0.12) pal=He(-0.07) | is one of the oldest and most ancient beings in Runeterra. He predates basically every for
+127 16:43.67-16:50.97  7.30s mov  0.0 br  221 bat-0.17 sfx=None pal=Viego(0.09) | Viego has a voice line to Fiddlesticks that says that when all life ends, he will return t
+128 16:50.97-16:59.08  8.12s mov  0.0 br  139 bat0.07 sfx=None pal=Fiddlesticks(-0.21) | is the primordial demon of fear, so I think that when fear was felt the first time, Fiddle
+129 16:59.08-17:06.80  7.72s mov  0.1 br   67 bat0.11 sfx=bass_drop(+0.16) pal=Maybe(0.04) | Maybe he is a constant of the universe, and has always existed, but is only activated when
+130 17:06.80-17:30.13 23.33s mov  0.1 br  100 bat0.06 sfx=bass_drop(+0.13) pal=Another(-0.02) | interesting fact is that the short story called Voices starts with an old Demacian poem ab
+131 17:30.13-17:34.47  4.33s mov  0.1 br   36 bat0.14 sfx=None pal=The(0.03) | The other eight are unknown, and it's not been confirmed who they are. In
+132 17:34.47-17:38.57  4.10s mov  0.0 br  122 bat0.09 sfx=glitch(+0.09) pal=In(-0.01) | the Demonic Compendium, which was found in the Faelor Temple in Ionia, we
+133 17:38.57-17:38.83  0.27s mov 17.6 br  159 bat0.16 sfx=None pal=we(-0.03) | see
+134 17:38.83-18:00.63 21.80s mov  0.0 br  176 bat-0.1 sfx=None pal=see(-0.11) | Fear written at the top, which represents Fiddlesticks. And then, as we go down, we also s
+135 18:00.63-18:05.30  4.67s mov  0.0 br  174 bat-0.02 sfx=bass_drop(+0.06) pal=is(0.05) | is also one known demon there, the demon of secrets, which is Raum. There's
+136 18:05.30-18:07.87  2.57s mov  0.0 br  155 bat0.17 sfx=None pal=There's(-0.02) | also a small drawing of him right over here. Raum
+137 18:07.87-18:14.20  6.33s mov  0.1 br   29 bat0.1 sfx=None pal=Raum(-0.03) | has not been confirmed to be a primordial demon, even though he has been around in the lor
+138 18:14.20-18:26.28 12.08s mov  0.0 br  179 bat0.1 sfx=None pal=And(0.02) | And also, secrets and all of the rest of these words all come into being because of fear. 
+139 18:26.28-18:37.05 10.77s mov  0.1 br   91 bat0.05 sfx=None pal=Nightmares(0.12) | Nightmares also represent our subconscious fears when we dream. And we can also say simila
+140 18:37.05-18:47.37 10.32s mov  0.0 br  152 bat0.07 sfx=None pal=the(0.05) | the bottom of the diagram, however, we do see 9 other words in the same strange language t
+141 18:47.37-18:49.13  1.77s mov  0.0 br  156 bat0.06 sfx=None pal=Alright,(-0.01) | we got a little bit sidetracked there, but back
+142 18:49.13-18:50.53  1.40s mov  0.0 br  145 bat0.11 sfx=None pal=back(-0.01) | to Fiddlesticks. The
+143 18:50.53-18:59.08  8.55s mov  0.0 br   58 bat0.03 sfx=None pal=The(-0.05) | way he basically works is sort of like Pennywise from the Stephen King universe. He can se
+144 18:59.08-19:11.55 12.47s mov  0.1 br   57 bat0.09 sfx=glitch(+0.22) pal=In(0.02) | In the same short story that we talked about earlier, we see how Fiddlesticks terrorizes a
+145 19:11.55-19:19.57  8.02s mov  0.1 br   44 bat0.1 sfx=bass_drop(+0.10) pal=The(-0.05) | story goes into great detail when it describes the uncanny sounds that Fiddlesticks makes 
+146 19:19.57-19:30.27 10.70s mov  0.0 br   20 bat0.06 sfx=None pal=In(0.05) | In my eyes, he is without a doubt one of the creepiest and most disturbing characters in t
+147 19:30.27-19:31.50  1.23s mov  0.0 br  209 bat0.08 sfx=None pal=Thanks(-0.03) | for watching!
+148 19:31.50-19:36.65  5.15s mov  0.0 br  222 bat0.12 sfx=None pal=If(0.02) | If you enjoyed this content, please make sure to like the video and subscribe for more sim
+149 19:36.65-19:39.12  2.47s mov  0.0 br  229 bat0.07 sfx=bass_drop(+0.13) pal=Let(0.01) | Let me know as well if there was something interesting that I missed, or
+150 19:39.12-19:43.42  4.30s mov  0.0 br  230 bat-0.14 sfx=None pal=or(-0.04) | if you want me to explore a particular character in even more detail. That's
+151 19:43.42-19:48.57  5.15s mov  0.0 br  150 bat0.05 sfx=None pal=That's(-0.06) | all for now, and I'll see you in the next one. Take care.
+--- suaves
+00:00.32-00:01.27 0.95s en1470.7 br144.0->165.2 sfx=reverso(+0.15) bat-0.31 pal=Jin
+00:31.22-00:31.62 0.4s en210.9 br40.1->33.5 sfx=None bat0.03 pal=The
+01:26.70-01:26.90 0.2s en46.6 br118.0->87.6 sfx=None bat0.04 pal=took
+02:01.25-02:01.58 0.33s en157.8 br189.8->188.3 sfx=None bat-0.03 pal=Needless
+02:30.05-02:30.28 0.23s en63.8 br222.0->205.8 sfx=None bat-0.22 pal=4
+02:55.87-02:56.82 0.95s en1088.2 br164.3->144.0 sfx=reverso(+0.13) bat0.15 pal=Tam
+02:56.97-02:57.35 0.38s en108.4 br131.9->45.5 sfx=None bat0.2 pal=Tam
+05:38.00-05:38.95 0.95s en1354.5 br144.3->151.0 sfx=whoosh(+0.14) bat0.16 pal=Before
+05:40.63-05:41.05 0.42s en113.0 br162.9->79.3 sfx=None bat-0.29 pal=did
+05:56.97-05:57.23 0.27s en142.6 br242.7->244.7 sfx=None bat0.14 pal=Ascend
+06:40.50-06:40.92 0.42s en288.8 br79.0->58.1 sfx=None bat-0.27 pal=Her
+07:57.80-07:58.73 0.93s en1227.4 br151.1->179.6 sfx=whoosh(+0.10) bat0.15 pal=Speaking
+09:33.05-09:33.47 0.42s en287.5 br48.9->74.8 sfx=glitch(+0.06) bat0.05 pal=When
+10:19.12-10:20.07 0.95s en2593.6 br176.8->178.8 sfx=reverso(+0.14) bat0.15 pal=Twitch
+10:32.47-10:32.73 0.27s en150.0 br81.0->113.3 sfx=None bat-0.03 pal=still
+11:18.30-11:19.25 0.95s en1181.4 br177.9->153.7 sfx=reverso(+0.12) bat0.17 pal=Next
+12:38.20-12:39.15 0.95s en1523.3 br153.6->145.3 sfx=reverso(+0.11) bat0.15 pal=terror.
+12:44.52-12:44.90 0.38s en156.6 br73.6->56.3 sfx=glitch(+0.12) bat0.0 pal=Before
+12:47.93-12:48.35 0.42s en145.0 br56.3->52.6 sfx=None bat-0.29 pal=So
+16:17.80-16:18.73 0.93s en1273.9 br144.7->163.5 sfx=reverso(+0.12) bat0.14 pal=And
+17:42.37-17:42.95 0.58s en527.4 br166.6->184.2 sfx=None bat-0.21 pal=And
+19:01.57-19:01.78 0.22s en60.4 br118.0->61.5 sfx=None bat0.16 pal=we

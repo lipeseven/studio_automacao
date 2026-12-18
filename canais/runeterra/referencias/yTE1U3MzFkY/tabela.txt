@@ -1,0 +1,383 @@
+{"n_cortes": 364, "n_suaves": 16, "dur_media_cena": 3.51, "dur_mediana_cena": 3.15, "corte_ate_batida_mediana": 0.09, "acaso_ate_batida_mediana": 0.11, "cortes_<=50ms_da_batida_%": 22.8, "acaso_<=50ms_da_batida_%": 28.1, "cortes_com_sfx_<=150ms_%": 2.7, "acaso_com_sfx_<=150ms_%": 3.2, "cortes_<=150ms_de_inicio_de_frase_%": 62.6, "cortes_<=150ms_de_qualquer_palavra_%": 84.6, "sfx_por_tipo": {"vazamento_voz": 154, "glitch": 32, "beep_ui": 41, "musica": 4, "bass_drop": 40, "pop_clique": 7, "dinheiro": 4, "whoosh": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 87.0, "forca": 0.05}, {"t": 30.0, "bpm": 162.2, "forca": 0.05}, {"t": 60.0, "bpm": 87.0, "forca": 0.04}, {"t": 90.0, "bpm": 62.5, "forca": 0.09}, {"t": 120.0, "bpm": 115.4, "forca": 0.09}, {"t": 150.0, "bpm": 63.2, "forca": 0.08}, {"t": 180.0, "bpm": 107.1, "forca": 0.04}, {"t": 210.0, "bpm": 142.9, "forca": 0.07}, {"t": 240.0, "bpm": 90.9, "forca": 0.03}, {"t": 270.0, "bpm": 60.6, "forca": 0.07}, {"t": 300.0, "bpm": 107.1, "forca": 0.08}, {"t": 330.0, "bpm": 103.4, "forca": 0.1}, {"t": 360.0, "bpm": 60.0, "forca": 0.02}, {"t": 390.0, "bpm": 61.9, "forca": 0.05}, {"t": 420.0, "bpm": 125.0, "forca": 0.1}, {"t": 450.0, "bpm": 67.4, "forca": 0.09}, {"t": 480.0, "bpm": 100.0, "forca": 0.06}, {"t": 510.0, "bpm": 176.5, "forca": 0.04}, {"t": 540.0, "bpm": 71.4, "forca": 0.08}, {"t": 570.0, "bpm": 83.3, "forca": 0.04}, {"t": 600.0, "bpm": 62.5, "forca": 0.05}, {"t": 630.0, "bpm": 153.8, "forca": 0.05}, {"t": 660.0, "bpm": 62.5, "forca": 0.03}, {"t": 690.0, "bpm": 95.2, "forca": 0.1}, {"t": 720.0, "bpm": 115.4, "forca": 0.11}, {"t": 750.0, "bpm": 103.4, "forca": 0.1}, {"t": 780.0, "bpm": 78.9, "forca": 0.09}, {"t": 810.0, "bpm": 64.5, "forca": 0.03}, {"t": 840.0, "bpm": 90.9, "forca": 0.08}, {"t": 870.0, "bpm": 82.2, "forca": 0.06}, {"t": 900.0, "bpm": 142.9, "forca": 0.09}, {"t": 930.0, "bpm": 82.2, "forca": 0.08}, {"t": 960.0, "bpm": 146.3, "forca": 0.04}, {"t": 990.0, "bpm": 90.9, "forca": 0.09}, {"t": 1020.0, "bpm": 62.5, "forca": 0.12}, {"t": 1050.0, "bpm": 105.3, "forca": 0.07}, {"t": 1080.0, "bpm": 115.4, "forca": 0.08}, {"t": 1110.0, "bpm": 65.9, "forca": 0.07}, {"t": 1140.0, "bpm": 66.7, "forca": 0.11}, {"t": 1170.0, "bpm": 98.4, "forca": 0.03}, {"t": 1200.0, "bpm": 63.2, "forca": 0.1}, {"t": 1230.0, "bpm": 65.9, "forca": 0.03}, {"t": 1260.0, "bpm": 166.7, "forca": 0.11}]}
+  1 00:00.00-00:00.40  0.40s mov  0.0 br  158 bat0.01 sfx=None pal=Ryze.(0.24) | Ryze.
+  2 00:00.40-00:01.55  1.15s mov  0.0 br  192 bat0.21 sfx=None pal=Ryze.(-0.16) | Ryze
+  3 00:01.55-00:05.18  3.63s mov  0.1 br   56 bat0.12 sfx=None pal=Ryze(-0.07) | is one of the most powerful mages in Runeterra.
+  4 00:05.18-00:08.13  2.95s mov  0.0 br  193 bat0.17 sfx=None pal=He(0.02) | He is on a quest to keep the World Runes hidden. The
+  5 00:08.13-00:12.38  4.25s mov  0.0 br  132 bat0.03 sfx=None pal=The(-0.01) | World Runes are extremely powerful and dangerous magical artifacts, which
+  6 00:12.38-00:14.75  2.37s mov  0.0 br  175 bat0.07 sfx=None pal=which(-0.0) | were used to create Runeterra. There
+  7 00:14.75-00:17.45  2.70s mov  0.0 br  233 bat0.08 sfx=None pal=There(-0.01) | are currently five known World Runes. The
+  8 00:17.45-00:22.60  5.15s mov  0.0 br  210 bat0.03 sfx=None pal=The(-0.03) | Shards of Hope, Madness, Reverence, Betrayal, and Violence. It's
+  9 00:22.60-00:26.68  4.08s mov  0.0 br  238 bat0.16 sfx=None pal=It's(-0.06) | not currently known whether these are all of the world runes. In
+ 10 00:26.68-00:28.72  2.03s mov  0.0 br  139 bat0.07 sfx=None pal=In(-0.12) | the Call to Power cinematic,
+ 11 00:28.72-00:30.05  1.33s mov  0.0 br   91 bat0.22 sfx=None pal=we(0.14) | we see Ryze placing the
+ 12 00:30.05-00:32.47  2.42s mov  0.0 br   54 bat0.04 sfx=None pal=the(-0.07) | Shard of Violence in his Sanctum,
+ 13 00:32.47-00:36.78  4.32s mov  0.0 br   78 bat-0.34 sfx=None pal=where(0.03) | where we also see the rest of the runes except for the Shard of Hope. There
+ 14 00:36.78-00:39.05  2.27s mov  0.0 br   96 bat-0.09 sfx=None pal=There(-0.02) | are five designated spots,
+ 15 00:39.05-00:40.98  1.93s mov  0.0 br  181 bat-0.2 sfx=None pal=one(0.09) | one for each of the runes. However,
+ 16 00:40.98-00:46.55  5.57s mov  0.0 br  150 bat0.07 sfx=None pal=However,(-0.04) | if we rewind the video a bit, we can also see other similar empty pillars. Does
+ 17 00:46.55-00:49.30  2.75s mov  0.0 br  228 bat0.06 sfx=None pal=Does(-0.03) | this mean there are more than five world runes? Or
+ 18 00:49.30-00:50.40  1.10s mov  0.0 br  250 bat-0.18 sfx=None pal=Or(-0.02) | Or perhaps Ryze
+ 19 00:50.40-00:53.83  3.43s mov  0.0 br  166 bat-0.13 sfx=None pal=Ryze(-0.1) | uses them for other powerful artifacts. Ryze's
+ 20 00:53.83-00:55.27  1.43s mov  0.2 br  102 bat0.08 sfx=None pal=Ryze's(-0.09) | base is in the Petrified
+ 21 00:55.27-00:57.35  2.08s mov  0.0 br  173 bat-0.03 sfx=None pal=Petrified(-0.07) | Forest in Demacia.
+ 22 00:57.35-01:01.88  4.53s mov  0.1 br  159 bat0.06 sfx=None pal=Petricite(0.33) | Petricite is a magical material that can absorb and dispel magic. This
+ 23 01:01.88-01:05.10  3.22s mov  0.0 br  168 bat0.11 sfx=None pal=This(-0.04) | is the material that Galio is made from. So
+ 24 01:05.10-01:09.45  4.35s mov  0.0 br   96 bat0.05 sfx=None pal=it's(0.14) | it's not random that Ryze has chosen this spot to hide the runes. We've
+ 25 01:09.45-01:10.80  1.35s mov  0.0 br  245 bat0.02 sfx=None pal=We've(-0.07) | seen in other events,
+ 26 01:10.80-01:12.50  1.70s mov  0.0 br  113 bat0.01 sfx=None pal=such(0.16) | such as the Ruination, that world
+ 27 01:12.50-01:12.78  0.28s mov  0.2 br  147 bat-0.21 sfx=None pal=world(-0.06) | 
+ 28 01:12.78-01:13.30  0.52s mov  0.0 br  222 bat-0.07 sfx=None pal=runes(0.08) | runes
+ 29 01:13.30-01:13.58  0.28s mov  0.0 br  205 bat0.01 sfx=None pal=can(0.04) | can grow
+ 30 01:13.58-01:14.72  1.13s mov  0.0 br   99 bat0.07 sfx=None pal=grow(-0.06) | unstable,
+ 31 01:14.72-01:15.55  0.83s mov  0.0 br  144 bat0.2 sfx=glitch(+0.25) pal=especially(0.0) | especially if they come
+ 32 01:15.55-01:18.30  2.75s mov  0.0 br   80 bat-0.09 sfx=None pal=come(-0.01) | into contact with other magical objects. so
+ 33 01:18.30-01:23.03  4.73s mov  0.0 br   94 bat0.05 sfx=None pal=keeping(0.14) | keeping them in a secret base made out of petricite is great for suppressing them.
+ 34 01:23.03-01:25.68  2.65s mov  0.0 br  182 bat0.05 sfx=None pal=The(0.03) | The world runes have the power to create, but
+ 35 01:25.68-01:28.97  3.28s mov  0.0 br  121 bat0.11 sfx=None pal=they(0.08) | they also have the power to destroy.
+ 36 01:28.97-01:31.97  3.00s mov  0.0 br  190 bat0.18 sfx=None pal=Rhys(0.13) | Rhys learned this first hand during the Rune Wars,
+ 37 01:31.97-01:36.32  4.35s mov  0.0 br   89 bat0.08 sfx=None pal=when(0.03) | when his village was obliterated by the power of two world runes. When
+ 38 01:36.32-01:39.05  2.73s mov  0.0 br  182 bat0.05 sfx=None pal=When(-0.04) | Rhys was young, he had a mentor named Tyrus,
+ 39 01:39.05-01:41.05  2.00s mov  0.0 br  156 bat0.07 sfx=None pal=Tyrus,(-0.15) | who was a member of a secret
+ 40 01:41.05-01:42.88  1.83s mov  0.0 br  134 bat0.02 sfx=None pal=secret(-0.03) | order in Helia,
+ 41 01:42.88-01:46.12  3.23s mov  0.1 br   60 bat0.25 sfx=None pal=tasked(0.16) | tasked with keeping the knowledge of the world runes hidden. After
+ 42 01:46.12-01:50.23  4.12s mov  0.0 br  175 bat0.1 sfx=None pal=the(0.3) | the destruction of Helia, the knowledge of the world runes started to spread and
+ 43 01:50.23-01:52.80  2.57s mov  0.0 br  141 bat0.09 sfx=None pal=and(-0.11) | it culminated into the runewars,
+ 44 01:52.80-01:56.58  3.78s mov  0.1 br   78 bat0.06 sfx=None pal=one(0.04) | one of the most destructive events Runeterra has ever experienced. The
+ 45 01:56.58-01:58.05  1.47s mov  0.0 br  250 bat0.06 sfx=None pal=The(-0.04) | situation was so bad that
+ 46 01:58.05-02:01.47  3.42s mov  0.0 br  226 bat0.1 sfx=None pal=Ryze's(0.01) | Ryze's mentor thought that the only way to stop the war was to actually
+ 47 02:01.47-02:03.67  2.20s mov  0.0 br  192 bat0.07 sfx=None pal=actually(-0.01) | use the world runes. To
+ 48 02:03.67-02:09.73  6.07s mov  0.1 br   72 bat0.02 sfx=None pal=To(-0.05) | Ryze, it became evident that his mentor had also fallen into the temptation of the runes. 
+ 49 02:09.73-02:11.48  1.75s mov  0.0 br  216 bat0.09 sfx=None pal=So(-0.01) | in an attempt to stop him,
+ 50 02:11.48-02:16.72  5.23s mov  0.1 br   86 bat0.07 sfx=None pal=Ryze(0.02) | Ryze killed Tyrus and vowed to keep the runes away from the rest of the world. From
+ 51 02:16.72-02:24.60  7.88s mov  0.1 br  106 bat0.08 sfx=None pal=From(-0.02) | that moment forward, Ryze took the burden of finding the world runes to protect Runeterra 
+ 52 02:24.60-02:24.88  0.28s mov 22.1 br  147 bat0.1 sfx=None pal=Ryze(-0.04) | 
+ 53 02:24.88-02:31.32  6.43s mov  0.0 br  168 bat-0.06 sfx=None pal=is(0.26) | is currently in the possession of 4 world runes. If Runeterra really was created by the ru
+ 54 02:31.32-02:35.48  4.17s mov  0.0 br  110 bat0.18 sfx=None pal=this(0.08) | this would make Ryze one of the most powerful beings out there. That's
+ 55 02:35.48-02:38.02  2.53s mov  0.0 br  248 bat0.07 sfx=None pal=That's(-0.04) | if he decided to use them.
+ 56 02:38.02-02:42.53  4.52s mov  0.0 br  147 bat0.03 sfx=None pal=Unlike(0.0) | Unlike most, Ryze seems to be able to resist their temptation,
+ 57 02:42.53-02:46.15  3.62s mov  0.0 br   73 bat0.3 sfx=None pal=which(0.01) | which is where Ryze's true power really lies. The
+ 58 02:46.15-02:48.38  2.23s mov  0.0 br  193 bat0.13 sfx=None pal=The(-0.05) | negative side effect of the runes on Ryze is
+ 59 02:48.38-02:49.95  1.57s mov  0.0 br  182 bat-0.09 sfx=None pal=is(-0.02) | that they made him
+ 60 02:49.95-02:50.85  0.90s mov  0.0 br  163 bat-0.04 sfx=None pal=blue.(0.07) | blue. The
+ 61 02:50.85-02:54.60  3.75s mov  0.0 br  139 bat0.09 sfx=pop_clique(+0.06) pal=The(-0.03) | only time that Ryze has used the power of the world runes is in a what
+ 62 02:54.60-02:57.53  2.93s mov  0.0 br  115 bat-0.25 sfx=None pal=what(-0.12) | -if scenario from Legends of Runeterra, where
+ 63 02:57.53-03:01.65  4.12s mov  0.0 br  224 bat0.08 sfx=None pal=where(-0.05) | the Darken Zolani had absorbed the Aspect of Justice Mihira becoming
+ 64 03:01.65-03:04.12  2.47s mov  0.2 br   84 bat0.17 sfx=None pal=becoming(-0.27) | a world -ending threat. With
+ 65 03:04.12-03:07.80  3.68s mov  0.0 br  128 bat0.04 sfx=None pal=With(-0.06) | the power of the world runes, Ryze managed to defeat her, and
+ 66 03:07.80-03:10.22  2.42s mov  0.1 br  121 bat0.03 sfx=None pal=and(-0.08) | Aatrox was also there.
+ 67 03:10.22-03:10.63  0.42s mov  0.0 br  194 bat-0.57 sfx=None pal=Belveth.(0.6) | 
+ 68 03:10.63-03:11.77  1.13s mov  0.0 br  168 bat0.27 sfx=None pal=Belveth.(0.19) | Belveth. When
+ 69 03:11.77-03:13.35  1.58s mov  0.7 br  147 bat0.21 sfx=pop_clique(+0.13) pal=When(-0.17) | Runeterra was created,
+ 70 03:13.35-03:15.88  2.53s mov  0.0 br  229 bat0.04 sfx=None pal=it(0.01) | it did not only give birth to life,
+ 71 03:15.88-03:18.42  2.53s mov  0.0 br  250 bat0.33 sfx=None pal=it(0.04) | it also interrupted something. Something
+ 72 03:18.42-03:24.03  5.62s mov  0.0 br   63 bat0.17 sfx=None pal=Something(-0.14) | so ancient that it existed when there was nothing. Or to be more precise, it
+ 73 03:24.03-03:25.82  1.78s mov  0.0 br    3 bat0.04 sfx=None pal=it(-0.01) | was nothing. As
+ 74 03:25.82-03:27.63  1.82s mov  0.0 br  237 bat0.13 sfx=None pal=you(0.14) | you may have guessed, I'm talking about the
+ 75 03:27.63-03:28.67  1.03s mov  0.0 br  178 bat-0.28 sfx=None pal=the(-0.05) | Void. When
+ 76 03:28.67-03:28.97  0.30s mov 15.2 br  202 bat0.11 sfx=None pal=the(0.11) | the physical
+ 77 03:28.97-03:30.83  1.87s mov  0.0 br  206 bat0.0 sfx=None pal=physical(-0.11) | realm came into existence,
+ 78 03:30.83-03:33.63  2.80s mov  0.0 br  125 bat0.07 sfx=None pal=it(0.11) | it interrupted the Void's silence. This
+ 79 03:33.63-03:37.90  4.27s mov  0.1 br  100 bat0.14 sfx=None pal=This(-0.05) | is why the Watchers want to erase everything from existence, so
+ 80 03:37.90-03:40.05  2.15s mov  0.0 br  164 bat-0.18 sfx=None pal=so(-0.04) | that there's only Void. As
+ 81 03:40.05-03:46.48  6.43s mov  0.1 br   53 bat0.18 sfx=bass_drop(+0.34) pal=As(-0.01) | centuries passed, the countless wars on Runeterra started to create small tears in the fab
+ 82 03:46.48-03:52.13  5.65s mov  0.0 br  114 bat0.08 sfx=None pal=These(-0.0) | tears are called Void Rifts, the most notable of which is the giant rift in Ikathia that l
+ 83 03:52.13-03:53.92  1.78s mov  0.0 br  106 bat-0.05 sfx=None pal=to(0.09) | to the Void War. The
+ 84 03:53.92-03:57.08  3.17s mov  0.0 br  125 bat0.09 sfx=bass_drop(+0.12) pal=Void(0.2) | Void in the Physical Realm are polar opposites, so
+ 85 03:57.08-04:01.47  4.38s mov  0.0 br   70 bat0.06 sfx=None pal=so(-0.02) | when the Void was coming into contact with the material plane throughout history, it
+ 86 04:01.47-04:04.30  2.83s mov  0.0 br  156 bat0.08 sfx=None pal=it(-0.01) | created a cancerous pocket reality underneath
+ 87 04:04.30-04:06.18  1.88s mov  0.0 br   78 bat0.09 sfx=None pal=underneath(-0.28) | Shurima, called the
+ 88 04:06.18-04:07.85  1.67s mov  0.0 br  174 bat0.13 sfx=None pal=the(-0.1) | Lavender Sea. It
+ 89 04:07.85-04:10.38  2.53s mov  0.0 br  167 bat0.03 sfx=None pal=It(-0.21) | mimics the world above it, sort of
+ 90 04:10.38-04:12.95  2.57s mov  0.0 br   74 bat-0.28 sfx=None pal=like(0.02) | like the Upside Down from Stranger Things.
+ 91 04:12.95-04:16.40  3.45s mov  0.0 br   27 bat0.22 sfx=None pal=It's(0.01) | It's described as mutated and sentient. The
+ 92 04:16.40-04:17.70  1.30s mov  0.0 br  249 bat0.06 sfx=bass_drop(+0.21) pal=The(-0.04) | interesting thing here is
+ 93 04:17.70-04:21.47  3.77s mov  0.0 br  101 bat-0.17 sfx=None pal=that(0.14) | that it seems to deny the commands of the Watchers, who are the
+ 94 04:21.47-04:24.38  2.92s mov  0.0 br  150 bat0.0 sfx=None pal=the(-0.07) | masters and creators of all Voidborn. The
+ 95 04:24.38-04:27.10  2.72s mov  0.0 br  174 bat0.21 sfx=None pal=Lavender(0.14) | Lavender Sea has its own desires. It
+ 96 04:27.10-04:28.38  1.28s mov  0.0 br  162 bat-0.08 sfx=None pal=wants(0.2) | wants to consume and
+ 97 04:28.38-04:30.63  2.25s mov  0.0 br   98 bat-0.03 sfx=glitch(-0.25) pal=remake(0.1) | remake all of reality, rather
+ 98 04:30.63-04:33.82  3.18s mov  0.0 br   70 bat-0.14 sfx=None pal=than(0.05) | than erase it like the Void wants to. So
+ 99 04:33.82-04:38.22  4.40s mov  0.0 br  236 bat0.12 sfx=bass_drop(+0.13) pal=to(0.18) | to do this, it sent whispers to a Shuriman boy named Malzahar.
+100 04:38.22-04:38.55  0.33s mov 26.0 br  199 bat-0.21 sfx=None pal=The(0.2) | The
+101 04:38.55-04:41.63  3.08s mov  0.0 br  152 bat0.06 sfx=None pal=Lavender(0.01) | Lavender Sea declared him the prophet of the Void,
+102 04:41.63-04:45.88  4.25s mov  0.0 br   33 bat0.29 sfx=None pal=showing(0.11) | showing him visions of an empress that will reshape reality. Malzahar
+103 04:45.88-04:52.35  6.47s mov  0.1 br   38 bat0.08 sfx=None pal=Malzahar(-0.04) | took on his role as a prophet and gathered a large crowd of people to sacrifice to the Lav
+104 04:52.35-04:57.90  5.55s mov  0.0 br  126 bat0.2 sfx=None pal=He(-0.03) | opened a large rift and sank the Shreemun port city of Belveth into the void. After
+105 04:57.90-05:01.28  3.38s mov  0.2 br  126 bat0.08 sfx=None pal=After(-0.04) | consuming the collective consciousness of the entire city, Belveth
+106 05:01.28-05:02.97  1.68s mov  0.0 br  104 bat0.07 sfx=None pal=Belveth(-0.0) | was born,
+107 05:02.97-05:03.25  0.28s mov 16.6 br  131 bat0.21 sfx=None pal=naming(0.07) | naming
+108 05:03.25-05:06.13  2.88s mov  0.0 br  134 bat-0.07 sfx=None pal=herself(0.19) | herself after the city she devoured. The
+109 05:06.13-05:14.73  8.60s mov  0.5 br   61 bat0.05 sfx=None pal=The(-0.07) | combined memories, experience and emotions of the thousands of people that lived in the ci
+110 05:14.73-05:19.25  4.52s mov  0.0 br  247 bat0.06 sfx=None pal=She(-0.13) | gained thousands of years worth of knowledge and became omniscient. the
+111 05:19.25-05:22.72  3.47s mov  0.0 br  156 bat0.08 sfx=None pal=the(-0.15) | physical manifestation of the Lavender Sea. She
+112 05:22.72-05:27.02  4.30s mov  0.0 br   86 bat0.1 sfx=glitch(+0.22) pal=She(-0.16) | has one goal, consume and remake all of reality.
+113 05:27.02-05:32.25  5.23s mov  0.0 br   44 bat0.1 sfx=None pal=As(0.02) | As seen in the All That Will Ever Be Cinematic, she takes the appearance of a woman. Howev
+114 05:32.25-05:38.58  6.33s mov  0.0 br   44 bat0.14 sfx=None pal=However,(-0.23) | when she speaks, the movements of her mouth are weirdly not synchronized with the sound of
+115 05:38.58-05:42.48  3.90s mov  0.0 br   88 bat0.05 sfx=None pal=That's(-0.04) | because her true form is a giant monstrous stingray. After
+116 05:42.48-05:51.77  9.28s mov  0.0 br  103 bat0.08 sfx=None pal=After(-0.02) | she reveals herself to Kaisa, we see that her human face acts more as a lure. She is a pre
+117 05:51.77-05:59.17  7.40s mov  0.0 br  138 bat0.06 sfx=None pal=Belvete(0.03) | Belvete is arrogant. She calls herself Empress and believes that she is the true embodimen
+118 05:59.17-06:02.22  3.05s mov  0.0 br  218 bat0.09 sfx=None pal=She(-0.01) | even looks down on her creators, the Watchers, and
+119 06:02.22-06:04.35  2.13s mov  0.0 br  201 bat0.2 sfx=None pal=and(-0.08) | sees herself as superior. But
+120 06:04.35-06:07.05  2.70s mov  0.0 br  207 bat0.01 sfx=None pal=But(-0.05) | how strong is she in reality? The
+121 06:07.05-06:09.50  2.45s mov  0.0 br  237 bat0.07 sfx=None pal=The(-0.07) | biggest feat that we've seen from her so far is
+122 06:09.50-06:10.17  0.67s mov  0.1 br   52 bat0.1 sfx=whoosh(+0.25) pal=her(0.12) | her smacking
+123 06:10.17-06:11.05  0.88s mov  0.0 br   34 bat-0.11 sfx=None pal=Kaisa.(0.11) | Kaisa. There
+124 06:11.05-06:15.93  4.88s mov  0.0 br  248 bat0.05 sfx=None pal=There(-0.05) | isn't also any evidence that she is actually the Empress of the Void. The
+125 06:15.93-06:18.83  2.90s mov  0.0 br  173 bat0.06 sfx=None pal=The(-0.11) | true rulers of the Void are the Watchers. So
+126 06:18.83-06:22.75  3.92s mov  0.2 br   67 bat0.11 sfx=None pal=So(-0.01) | Belved is essentially a part of the Void that's gone rogue. She
+127 06:22.75-06:26.53  3.78s mov  0.1 br  128 bat0.1 sfx=None pal=She(-0.03) | has consumed the collective consciousness of thousands of humans, which could
+128 06:26.53-06:33.82  7.28s mov  0.0 br   86 bat-0.01 sfx=None pal=could(-0.01) | be the reason why she is arrogant and seeks to become a ruler rather than erase everything
+129 06:33.82-06:35.60  1.78s mov  0.0 br  250 bat0.04 sfx=None pal=Belved's(0.02) | Belved's name originates from Bao,
+130 06:35.60-06:43.02  7.42s mov  0.0 br  185 bat0.01 sfx=None pal=Bao,(-0.14) | a storm god and savior figure in Ugaritic tradition. It means lord or master. Additionally
+131 06:43.02-06:45.05  2.03s mov  0.2 br   62 bat0.05 sfx=None pal=Additionally,(-0.1) | in religious texts,
+132 06:45.05-06:46.77  1.72s mov  0.0 br   86 bat0.07 sfx=None pal=Maveth(0.09) | Maveth also means death.
+133 06:46.77-06:47.72  0.95s mov  0.0 br  209 bat0.18 sfx=None pal=death.(-0.25) | So could
+134 06:47.72-06:50.92  3.20s mov  0.0 br  180 bat0.07 sfx=None pal=could(-0.02) | Belveth be some sort of new lord of death? There
+135 06:50.92-06:54.87  3.95s mov  0.0 br  226 bat0.14 sfx=None pal=simply(0.14) | simply isn't much information to back any of this up. Hopefully
+136 06:54.87-07:00.03  5.17s mov  0.0 br  228 bat0.04 sfx=None pal=Hopefully(-0.03) | we'll get more information about her and how powerful she truly is in the future.
+137 07:00.03-07:00.43  0.40s mov  0.0 br  166 bat0.54 sfx=None pal=Aatrox.(0.57) | 
+138 07:00.43-07:01.57  1.13s mov  0.0 br  162 bat0.14 sfx=None pal=Aatrox.(0.17) | Aatrox.
+139 07:01.57-07:03.68  2.12s mov  0.0 br   79 bat0.11 sfx=None pal=Aatrox(0.05) | Aatrox is the world ender. But
+140 07:03.68-07:06.23  2.55s mov  0.0 br  174 bat0.28 sfx=None pal=But(-0.04) | which worlds has he ended? His
+141 07:06.23-07:08.97  2.73s mov  0.2 br  118 bat0.05 sfx=None pal=most(0.15) | most notable fight is against Pantheon,
+142 07:08.97-07:10.63  1.67s mov  0.0 br  127 bat0.16 sfx=None pal=the(0.09) | the Aspect of War. The
+143 07:10.63-07:16.45  5.82s mov  0.1 br   72 bat0.13 sfx=None pal=Aspects(0.15) | Aspects are celestial beings that live beyond the physical and spiritual planes of Runeter
+144 07:16.45-07:22.63  6.18s mov  0.0 br   96 bat0.05 sfx=None pal=They(-0.07) | come from the City of Gold and Silver, an extra -dimensional location in the celestial rea
+145 07:22.63-07:30.73  8.10s mov  0.1 br   40 bat0.14 sfx=None pal=The(0.01) | The celestial realm is a divine, otherworldly place outside of physical reality, where tim
+146 07:30.73-07:33.58  2.85s mov  0.0 br  214 bat0.1 sfx=None pal=Aatrox(0.03) | Aatrox has fought against the Aspect of War twice,
+147 07:33.58-07:35.73  2.15s mov  0.0 br  223 bat-0.16 sfx=None pal=the(0.06) | the first time Aatrox lost and
+148 07:35.73-07:37.72  1.98s mov  0.0 br  201 bat0.24 sfx=None pal=was(0.03) | was sealed in his blade. After
+149 07:37.72-07:39.85  2.13s mov  0.0 br  180 bat0.43 sfx=None pal=After(-0.02) | being trapped for thousands of years,
+150 07:39.85-07:49.05  9.20s mov  0.0 br  236 bat0.11 sfx=None pal=Aatrox's(0.13) | Aatrox's sword was found by an unknown mortal man. Upon touching the blade, Aatrox used he
+151 07:49.05-07:51.47  2.42s mov  0.0 br  219 bat0.12 sfx=None pal=Hemomancy(0.17) | Hemomancy is blood magic. It is
+152 07:51.47-07:57.48  6.02s mov  0.0 br  158 bat-0.01 sfx=None pal=is(-0.01) | a forbidden form of primal sorcery that the Darkin used to craft their flesh and armor. So
+153 07:57.48-08:03.55  6.07s mov  0.0 br  108 bat0.09 sfx=None pal=So(-0.02) | Aatrox took over the body of the man, reforming it to be as close as his ascended body onc
+154 08:03.55-08:05.22  1.67s mov  0.0 br  227 bat0.1 sfx=None pal=There(-0.01) | was one problem though, this
+155 08:05.22-08:08.08  2.87s mov  0.0 br  187 bat-0.02 sfx=None pal=host(0.06) | host was too weak to withstand him. So
+156 08:08.08-08:12.15  4.07s mov  0.0 br   28 bat0.13 sfx=None pal=So(-0.1) | for hundreds of years, Aatrox took over man after man,
+157 08:12.15-08:15.12  2.97s mov  0.1 br   50 bat0.18 sfx=None pal=searching(0.09) | searching for a vessel strong enough to contain him.
+158 08:15.12-08:19.43  4.32s mov  0.0 br  114 bat0.25 sfx=None pal=In(0.0) | In the end, he realized that he cannot return to his original ascended form. Filled
+159 08:19.43-08:25.17  5.73s mov  0.1 br   42 bat0.1 sfx=None pal=Filled(-0.09) | with anger and rage, Aatrox decided that he would end all of existence. He
+160 08:25.17-08:28.33  3.17s mov  0.2 br   82 bat0.09 sfx=None pal=brought(0.15) | brought war and death wherever he went. Speaking
+161 08:28.33-08:29.55  1.22s mov  0.0 br  246 bat0.16 sfx=None pal=Speaking(-0.17) | of war,
+162 08:29.55-08:32.87  3.32s mov  0.0 br  224 bat0.03 sfx=None pal=Aatrox(0.11) | Aatrox decided to take revenge against Pantheon, so
+163 08:32.87-08:34.48  1.62s mov  0.0 br   86 bat0.11 sfx=None pal=so(-0.01) | he flew to Mount Targon to
+164 08:34.48-08:37.87  3.38s mov  0.1 br   54 bat0.23 sfx=None pal=face(0.14) | face off against the aspect of war once again. After
+165 08:37.87-08:39.88  2.02s mov  0.1 br  103 bat0.02 sfx=None pal=After(-0.05) | a fierce battle in the skies,
+166 08:39.88-08:42.85  2.97s mov  0.0 br   73 bat0.07 sfx=None pal=Aatrox(0.08) | Aatrox did something that was thought to be impossible. He
+167 08:42.85-08:45.13  2.28s mov  0.0 br  168 bat0.08 sfx=None pal=He(-0.01) | stabbed Pantheon in the chest,
+168 08:45.13-08:46.80  1.67s mov  0.0 br  105 bat0.04 sfx=beep_ui(+0.06) pal=killing(0.03) | killing the aspect. This
+169 08:46.80-08:50.93  4.13s mov  0.0 br  118 bat0.1 sfx=dinheiro(+0.34) pal=This(-0.08) | also erased the constellation of war from the night sky. So
+170 08:50.93-08:56.32  5.38s mov  0.0 br   79 bat0.07 sfx=None pal=when(0.13) | when Aatrox calls himself the world ender, this is probably what he means. By
+171 08:56.32-08:58.25  1.93s mov  0.0 br  134 bat0.07 sfx=None pal=By(-0.04) | killing the aspect of war, he
+172 08:58.25-09:03.92  5.67s mov  0.1 br   61 bat0.0 sfx=None pal=he(-0.03) | erased entire stars, worlds, thousands of light years away. Just
+173 09:03.92-09:05.67  1.75s mov  0.0 br  237 bat0.15 sfx=None pal=Just(-0.06) | to put it into perspective, if
+174 09:05.67-09:21.05 15.38s mov  0.0 br   10 bat0.07 sfx=None pal=if(-0.01) | the sun from our solar system suddenly disappeared, temperatures would fall below minus 50
+175 09:21.05-09:24.23  3.18s mov  0.0 br  139 bat0.08 sfx=None pal=So(0.07) | So Aatrox really is an ender of worlds, that's
+176 09:24.23-09:28.53  4.30s mov  0.2 br   90 bat0.01 sfx=None pal=that's(-0.03) | if we assume that the stars from the Constellation of War are real. More
+177 09:28.53-09:34.05  5.52s mov  0.1 br   90 bat0.1 sfx=None pal=More(-0.03) | impressively, no other character from the lore has ever killed an Aspect. Of
+178 09:34.05-09:37.55  3.50s mov  0.0 br  133 bat0.05 sfx=None pal=Of(-0.05) | course, Aatrox has also had some questionable losses, such
+179 09:37.55-09:43.18  5.63s mov  0.0 br   69 bat-0.03 sfx=None pal=such(-0.05) | as losing to Pantheon's host Atreus, or getting defeated by Kao and Morgana. In
+180 09:43.18-09:46.08  2.90s mov  0.0 br  237 bat0.07 sfx=None pal=In(-0.04) | any case, the most impressive thing about Aatrox
+181 09:46.08-09:47.72  1.63s mov  0.0 br  215 bat-0.01 sfx=None pal=is(0.04) | is his potential. Everything
+182 09:47.72-09:52.02  4.30s mov  0.2 br   55 bat0.05 sfx=None pal=Everything(-0.06) | that we've mentioned so far was done with an imperfect host. If
+183 09:52.02-09:53.80  1.78s mov  0.0 br  251 bat0.19 sfx=None pal=If(-0.04) | Aatrox takes over someone like
+184 09:53.80-09:54.80  1.00s mov  0.0 br  170 bat0.16 sfx=None pal=Jax(0.06) | Jax or Tryndamere,
+185 09:54.80-09:59.70  4.90s mov  0.0 br   77 bat-0.06 sfx=None pal=Tryndamere,(-0.22) | or even Atreus, he would be unstoppable.
+186 09:59.70-10:00.10  0.40s mov  0.0 br  162 bat0.27 sfx=pop_clique(+0.30) pal=Nagakaboros(0.56) | 
+187 10:00.10-10:01.23  1.13s mov  0.0 br  185 bat0.02 sfx=pop_clique(-0.10) pal=Nagakaboros(0.16) | Nagakaboros The
+188 10:01.23-10:04.18  2.95s mov  0.0 br  158 bat0.27 sfx=None pal=The(-0.33) | Nagakaboros is an ancient spirit god.
+189 10:04.18-10:07.47  3.28s mov  0.1 br   59 bat0.16 sfx=None pal=The(0.04) | The spirit gods are a race of powerful spirits who represent
+190 10:07.47-10:11.55  4.08s mov  0.0 br   87 bat-0.09 sfx=None pal=ideas,(0.11) | ideas, cultures, or even entire civilizations. The
+191 10:11.55-10:14.80  3.25s mov  0.0 br  238 bat0.02 sfx=None pal=The(-0.05) | Nagakaboros is known as the goddess of motion, but
+192 10:14.80-10:18.88  4.08s mov  0.0 br  152 bat0.0 sfx=None pal=also(0.06) | also embodies the power of the ocean and the storms at sea. She
+193 10:18.88-10:22.40  3.52s mov  0.0 br  171 bat0.12 sfx=None pal=is(0.18) | is depicted as a giant kraken with many eyes. In
+194 10:22.40-10:30.97  8.57s mov  0.0 br  157 bat0.1 sfx=bass_drop(+0.08) pal=In(-0.04) | her avatar form, she has a humanoid appearance that manifests as a green -skinned woman wi
+195 10:30.97-10:34.47  3.50s mov  0.0 br   77 bat0.23 sfx=None pal=She(-0.01) | is worshipped as a deity in the Bilgewater region and
+196 10:34.47-10:34.77  0.30s mov 26.4 br  153 bat0.29 sfx=None pal=and(-0.19) | speaks
+197 10:34.77-10:39.07  4.30s mov  0.0 br  224 bat-0.01 sfx=None pal=speaks(-0.09) | to a select group of people known as her truth -bearers. The
+198 10:39.07-10:43.10  4.03s mov  0.1 br   50 bat0.06 sfx=None pal=stronger(0.13) | stronger the belief in a spirit god, the stronger it is. As
+199 10:43.10-10:53.68 10.58s mov  0.0 br  233 bat0.18 sfx=None pal=As(-0.2) | the goddess of motion, the Nagakaboros demands that people follow their desires, take owne
+200 10:53.68-10:56.12  2.43s mov  0.0 br  237 bat0.23 sfx=None pal=Which(-0.04) | is not a bad thing to believe in, especially
+201 10:56.12-11:05.62  9.50s mov  0.1 br   74 bat0.13 sfx=beep_ui(+0.23) pal=especially(-0.02) | in comparison to other spirit gods such as Volibear, who sees civilization as a weakness a
+202 11:05.62-11:09.03  3.42s mov  0.1 br   93 bat0.06 sfx=None pal=a(0.14) | a spirit god, the Nagakoboros is immortal.
+203 11:09.03-11:13.63  4.60s mov  0.1 br   48 bat0.08 sfx=None pal=So(0.01) | So long as the ocean and motion exist, so will she. Apart
+204 11:13.63-11:16.33  2.70s mov  0.0 br  123 bat0.24 sfx=None pal=Apart(-0.21) | from being a giant monstrous kraken,
+205 11:16.33-11:16.63  0.30s mov 16.5 br  191 bat-0.23 sfx=None pal=the(0.29) | the
+206 11:16.63-11:20.80  4.17s mov  0.0 br  176 bat0.05 sfx=None pal=the(-0.01) | Nagakoboros also has the power to judge your soul.
+207 11:20.80-11:24.63  3.83s mov  0.0 br  126 bat0.11 sfx=bass_drop(+0.17) pal=She(0.0) | She can divinely test those that she deems stagnant in life.
+208 11:24.63-11:26.52  1.88s mov  0.0 br  209 bat0.06 sfx=None pal=If(0.01) | If whoever is tested is too weak, the Nagakoboros
+209 11:26.52-11:29.42  2.90s mov  0.0 br  177 bat-0.02 sfx=None pal=Nagakoboros(-0.08) | will absorb their soul. In
+210 11:29.42-11:36.12  6.70s mov  0.1 br   44 bat0.09 sfx=None pal=current(0.2) | current times, Ilawi wields power and can rip the souls of her enemies from their bodies.
+211 11:36.12-11:36.55  0.43s mov  0.0 br  184 bat0.6 sfx=None pal=Xerath(0.54) | 
+212 11:36.55-11:37.65  1.10s mov  0.0 br  184 bat0.17 sfx=None pal=Xerath(0.11) | Xerath Xerath
+213 11:37.65-11:41.32  3.67s mov  0.1 br  128 bat0.02 sfx=None pal=Xerath(-0.41) | is an ascended being of pure arcane energy. He
+214 11:41.32-11:47.55  6.23s mov  0.0 br  116 bat0.11 sfx=beep_ui(+0.18) pal=He(-0.08) | is more than 3000 years old and is one of the main reasons for the fall of the Shuriman Em
+215 11:47.55-11:50.40  2.85s mov  0.2 br   99 bat0.07 sfx=None pal=he(0.15) | he was young, Xerath was a nameless slave. His
+216 11:50.40-11:54.43  4.03s mov  0.3 br   94 bat0.07 sfx=None pal=His(-0.02) | parents were scholars and taught him how to read and write. These
+217 11:54.43-11:57.27  2.83s mov  0.0 br  245 bat0.12 sfx=None pal=skills(0.15) | skills were especially useful because one day he befriended
+218 11:57.27-11:59.08  1.82s mov  0.0 br  221 bat0.03 sfx=None pal=befriended(-0.07) | a young Azir in
+219 11:59.08-12:03.82  4.73s mov  0.0 br  121 bat0.08 sfx=None pal=the(0.04) | the Shuriman library and helped him understand complex ancient texts.
+220 12:03.82-12:06.63  2.82s mov  0.0 br  185 bat0.14 sfx=None pal=Azir(0.04) | Azir is actually the one to give Zarath his name. In
+221 12:06.63-12:09.97  3.33s mov  0.3 br  128 bat0.07 sfx=None pal=In(-0.01) | Shurima, slaves were not allowed to have names.
+222 12:09.97-12:13.98  4.02s mov  0.0 br  128 bat0.34 sfx=None pal=Zarath(0.17) | Zarath means the one who shares in Shuriman.
+223 12:13.98-12:17.08  3.10s mov  0.2 br   64 bat0.13 sfx=None pal=After(0.08) | After Zarath saved Azir from a band of assassins,
+224 12:17.08-12:22.80  5.72s mov  0.2 br  109 bat-0.1 sfx=None pal=Azir(0.1) | Azir made him his right hand and promised to end all slavery if he became emperor.
+225 12:22.80-12:28.22  5.42s mov  0.0 br  185 bat0.09 sfx=None pal=During(0.04) | During his free time, Xerath would spend hours in the forbidden vaults of Farima's library
+226 12:28.22-12:29.97  1.75s mov  0.0 br   93 bat-0.02 sfx=None pal=studying(-0.14) | dark magic. Since
+227 12:29.97-12:36.38  6.42s mov  0.1 br  131 bat0.07 sfx=glitch(+0.13) pal=Since(-0.11) | Azir was more of an outcast in the royal family, Xerath was afraid that Azir might not bec
+228 12:36.38-12:44.65  8.27s mov  0.1 br  173 bat0.14 sfx=None pal=So(-0.02) | to protect his friend, Xerath secretly performed dark rituals to put a curse on the queen 
+229 12:44.65-12:49.98  5.33s mov  0.0 br  190 bat0.11 sfx=None pal=Once(-0.03) | Azir became emperor, Xerath was hopeful that he would put an end to slavery. However,
+230 12:49.98-12:52.55  2.57s mov  0.0 br  242 bat0.07 sfx=None pal=However,(-0.08) | this wasn't the case.
+231 12:52.55-12:58.13  5.58s mov  0.1 br  119 bat0.11 sfx=None pal=Azir(0.05) | Azir was concerned that putting an end to slavery would result in the collapse of the empi
+232 12:58.13-13:01.35  3.22s mov  0.0 br  102 bat-0.03 sfx=None pal=Xerath(-0.19) | was furious and felt betrayed, so in
+233 13:01.35-13:08.52  7.17s mov  0.0 br   91 bat-0.09 sfx=None pal=in(-0.05) | response he began secretly plotting against his friend, manipulating him from the shadows 
+234 13:08.52-13:12.35  3.83s mov  0.0 br  177 bat0.1 sfx=None pal=plans(0.2) | plans culminated on the day of Azir's ascension.
+235 13:12.35-13:16.65  4.30s mov  0.1 br  128 bat0.11 sfx=None pal=Xerath(0.07) | Xerath hijacked the ritual and stole the power of the Sun Disc. Azir
+236 13:16.65-13:18.88  2.23s mov  0.0 br  206 bat0.07 sfx=glitch(+0.16) pal=Azir(-0.01) | was obliterated in an instant,
+237 13:18.88-13:22.80  3.92s mov  0.0 br  194 bat0.38 sfx=None pal=while(0.08) | while Xerath became a being of limitless arcane energy.
+238 13:22.80-13:24.63  1.83s mov  0.0 br  158 bat0.14 sfx=None pal=The(0.0) | The Sun Disc was destroyed, and
+239 13:24.63-13:27.15  2.52s mov  0.0 br  130 bat0.23 sfx=None pal=anyone(0.05) | anyone in Scythe was vaporized. The
+240 13:27.15-13:30.30  3.15s mov  0.1 br   88 bat0.2 sfx=None pal=The(-0.03) | Ascended Brothers, Nassus and Renekton, came to stop Xerath,
+241 13:30.30-13:30.63  0.33s mov 24.4 br   91 bat0.15 sfx=None pal=and(0.24) | and
+242 13:30.63-13:36.02  5.38s mov  0.1 br  125 bat-0.18 sfx=None pal=after(0.07) | after a long battle, they were able to imprison him in the Tomb of Emperors. This
+243 13:36.02-13:44.75  8.73s mov  0.2 br  124 bat0.04 sfx=None pal=came(0.14) | came at the cost of locking Renekton away with Xerath, and the two of them continued their
+244 13:44.75-13:50.72  5.97s mov  0.0 br  170 bat0.3 sfx=None pal=An(0.09) | An interesting fact is that Renekton was actually leading the army that enslaved Xerath an
+245 13:50.72-13:54.55  3.83s mov  0.0 br  169 bat0.11 sfx=None pal=so(0.0) | so Xerath enjoyed the opportunity to torture Renekton and eventually
+246 13:54.55-13:56.40  1.85s mov  0.0 br  133 bat-0.14 sfx=None pal=broke(0.15) | broke his spirit. After
+247 13:56.40-13:58.03  1.63s mov  0.0 br  248 bat0.06 sfx=None pal=After(-0.06) | thousands of years,
+248 13:58.03-14:05.47  7.43s mov  0.0 br   59 bat-0.1 sfx=None pal=the(0.05) | the tomb was eventually unsealed by Cassiopeia, allowing Xerath to emerge, and the now ins
+249 14:05.47-14:09.30  3.83s mov  0.1 br   83 bat0.11 sfx=None pal=Xerath(-0.33) | proclaimed himself as the Emperor of Shurima and claimed
+250 14:09.30-14:12.22  2.92s mov  0.0 br   46 bat0.16 sfx=None pal=claimed(-0.1) | the city of Nerimazeth as its capital. Xerath
+251 14:12.22-14:15.88  3.67s mov  0.2 br  103 bat0.08 sfx=None pal=Xerath(-0.08) | is now the most powerful ascended alive. To
+252 14:15.88-14:18.08  2.20s mov  0.0 br  168 bat0.04 sfx=None pal=To(-0.02) | be more precise, he is a Bakai. Bakai
+253 14:18.08-14:23.47  5.38s mov  0.1 br   49 bat0.03 sfx=None pal=Bakai(-0.02) | is a term used by Shurimans to refer to beings unworthy of ascension. In
+254 14:23.47-14:27.47  4.00s mov  0.0 br  180 bat0.18 sfx=None pal=In(-0.03) | any case, Xerath has limitless arcane power. Combined
+255 14:27.47-14:29.80  2.33s mov  0.0 br  106 bat0.02 sfx=None pal=with(0.15) | with his knowledge of dark sorcery, he
+256 14:29.80-14:33.53  3.73s mov  0.1 br  128 bat0.15 sfx=None pal=is(0.12) | is one of the most powerful beings in Runeterra.
+257 14:33.53-14:33.97  0.43s mov  0.0 br  186 bat0.68 sfx=None pal=Mordekaiser.(0.75) | 
+258 14:33.97-14:35.18  1.22s mov  0.0 br  155 bat0.24 sfx=None pal=Mordekaiser.(0.31) | Mordekaiser.
+259 14:35.18-14:37.92  2.73s mov  0.0 br  145 bat0.16 sfx=bass_drop(+0.15) pal=Mordekaiser(0.16) | Mordekaiser is the Iron Revenant. When
+260 14:37.92-14:43.25  5.33s mov  0.1 br   77 bat0.06 sfx=None pal=When(-0.12) | he was still a human, he was recognized as one of the most brutal warlords in history.
+261 14:43.25-14:48.12  4.87s mov  0.0 br   88 bat0.07 sfx=None pal=Sanuzao(0.11) | Sanuzao conquered the Great Grass Ocean, slaying anyone in his way.
+262 14:48.12-14:50.47  2.35s mov  0.1 br   80 bat0.29 sfx=None pal=In(0.0) | In fact, he caused so much bloodshed that
+263 14:50.47-14:54.88  4.42s mov  0.0 br   86 bat-0.28 sfx=None pal=that(-0.05) | the Demon of Ruin was drawn to his encampment by the scent of death. What's
+264 14:54.88-15:02.88  8.00s mov  0.0 br   57 bat0.14 sfx=None pal=What's(-0.08) | even more impressive is that he single -handedly defeated the demon and enslaved him to hi
+265 15:02.88-15:06.25  3.37s mov  0.2 br  121 bat0.05 sfx=None pal=Even(-0.02) | in death, Sanu Zao remained a conqueror. After
+266 15:06.25-15:08.47  2.22s mov  0.1 br   63 bat0.07 sfx=None pal=After(-0.01) | finally passing into the afterlife,
+267 15:08.47-15:11.58  3.12s mov  0.0 br  141 bat0.29 sfx=None pal=he(0.03) | he defied death by sheer force of will. He
+268 15:11.58-15:15.57  3.98s mov  0.0 br  153 bat0.1 sfx=None pal=He(-0.0) | taught himself Uk 'nun, the language of the dead, and
+269 15:15.57-15:17.45  1.88s mov  0.0 br  120 bat0.2 sfx=None pal=learned(0.01) | learned necromancy. Centuries
+270 15:17.45-15:22.13  4.68s mov  0.0 br   46 bat-0.02 sfx=None pal=Centuries(-0.09) | after his death, he was eventually revived by a cult of sorcerers. They
+271 15:22.13-15:25.47  3.33s mov  0.1 br  176 bat0.05 sfx=None pal=bound(0.11) | bound his spirit to a massive suit of iron armor, and
+272 15:25.47-15:27.83  2.37s mov  0.0 br  200 bat0.2 sfx=None pal=and(-0.09) | sought to use him for their own ends. This
+273 15:27.83-15:29.55  1.72s mov  0.0 br  213 bat0.1 sfx=None pal=This(-0.03) | was a big mistake though,
+274 15:29.55-15:32.68  3.13s mov  0.0 br  145 bat0.02 sfx=None pal=because(0.07) | because Sanuzao was way more powerful than all of them. He
+275 15:32.68-15:33.05  0.37s mov  0.0 br   65 bat0.14 sfx=None pal=He(-0.04) | slayed
+276 15:33.05-15:39.32  6.27s mov  0.0 br   79 bat0.0 sfx=None pal=the(0.15) | the cult and forged a weapon for himself from their souls, the legendary mace Nightfall. H
+277 15:39.32-15:44.13  4.82s mov  0.0 br   50 bat0.07 sfx=None pal=now(0.12) | now went by a new name in the language of the dead, Mordekaiser, which
+278 15:44.13-15:45.02  0.88s mov  0.0 br  171 bat0.1 sfx=None pal=which(-0.09) | also means Lord
+279 15:45.02-15:50.97  5.95s mov  0.0 br  138 bat-0.15 sfx=None pal=Lord(-0.16) | of Death in German. Could German be the language of the dead in Runeterra? Anyway,
+280 15:50.97-15:51.45  0.48s mov  0.0 br  246 bat0.13 sfx=None pal=Anyway,(-0.03) | 
+281 15:51.45-15:55.38  3.93s mov  0.1 br   65 bat0.06 sfx=None pal=after(0.09) | after defying death, Mordekaiser sought to rebuild his empire.
+282 15:55.38-15:59.85  4.47s mov  0.0 br  117 bat0.22 sfx=None pal=He(0.02) | He quickly amassed a large army and brought Atakan back from the spirit realm. He
+283 15:59.85-16:02.47  2.62s mov  0.1 br   97 bat0.04 sfx=None pal=also(0.11) | also enslaved the giant fiery demon Taibok
+284 16:02.47-16:05.13  2.67s mov  0.0 br  150 bat0.01 sfx=None pal=Taibok(-0.15) | to lay waste on his enemies. You
+285 16:05.13-16:06.92  1.78s mov  0.0 br  237 bat0.04 sfx=None pal=You(-0.05) | might recognize Taibok as
+286 16:06.92-16:09.22  2.30s mov  0.0 br  214 bat0.27 sfx=None pal=Annie's(0.04) | Annie's teddy bear Tibbers. Mordekaiser
+287 16:09.22-16:12.87  3.65s mov  0.2 br   70 bat0.04 sfx=None pal=Mordekaiser(-0.06) | forged an empire that lasted for generations. At
+288 16:12.87-16:16.13  3.27s mov  0.0 br  108 bat0.04 sfx=beep_ui(+0.39) pal=At(-0.01) | the center of it, he raised the Immortal Bastion,
+289 16:16.13-16:23.87  7.73s mov  0.1 br   61 bat-0.25 sfx=None pal=which(0.05) | which became a symbol of his power. It also hosted the dark and forbidden magic he learned
+290 16:23.87-16:32.12  8.25s mov  0.1 br   48 bat0.11 sfx=None pal=After(-0.03) | many years though, his reign came to an end when Leblanc and Vladimir formed a secret caba
+291 16:32.12-16:36.70  4.58s mov  0.1 br   66 bat0.09 sfx=None pal=They(-0.04) | conspired with the Noxie tribes and managed to kill him. Little
+292 16:36.70-16:41.98  5.28s mov  0.0 br   70 bat0.04 sfx=None pal=Little(-0.08) | did they know that this is exactly what Mordekaiser he'd been planning all along. Once
+293 16:41.98-16:47.52  5.53s mov  0.2 br   68 bat0.06 sfx=None pal=Once(-0.06) | he came back to the realm of the dead, he molded all the souls of the mortals he had slain
+294 16:47.52-16:51.47  3.95s mov  0.2 br  117 bat0.04 sfx=None pal=and(0.04) | and laid the foundations of his afterworld, Midna Roknun,
+295 16:51.47-16:55.52  4.05s mov  0.0 br   69 bat0.31 sfx=None pal=and(0.13) | and thus becoming the ruler of the realm of the dead. He
+296 16:55.52-17:02.47  6.95s mov  0.1 br   35 bat0.1 sfx=None pal=now(0.06) | now continues to grow stronger in preparation for his return and final rule over Runeterra
+297 17:02.47-17:08.27  5.80s mov  0.2 br  122 bat0.06 sfx=None pal=To(-0.03) | this day, Mordekaiser is still one of the most influential figures in Runeterra.
+298 17:08.27-17:11.05  2.78s mov  0.0 br   73 bat0.09 sfx=None pal=His(0.01) | His quote, destiny, domination and deceit is
+299 17:11.05-17:14.17  3.12s mov  0.0 br  153 bat0.04 sfx=None pal=what(0.09) | what inspired the Noxian trepharix, vision,
+300 17:14.17-17:16.00  1.83s mov  0.0 br  126 bat0.03 sfx=None pal=vision,(-0.01) | might and guile. It
+301 17:16.00-17:22.27  6.27s mov  0.1 br   50 bat0.21 sfx=None pal=It(-0.18) | seems that every time Mordekaiser dies, he comes back stronger and more dangerous than eve
+302 17:22.27-17:26.32  4.05s mov  0.0 br   39 bat0.03 sfx=pop_clique(+0.31) pal=It(-0.11) | is unknown what the true extent of his power may be.
+303 17:26.32-17:26.72  0.40s mov  0.0 br  154 bat0.5 sfx=None pal=Orn.(0.36) | Orn.
+304 17:26.72-17:27.68  0.97s mov  0.0 br  157 bat0.1 sfx=None pal=Orn.(-0.04) | Orn
+305 17:27.68-17:30.47  2.78s mov  0.0 br   82 bat0.09 sfx=None pal=Orn(-0.2) | is the fire below the mountain, or
+306 17:30.47-17:33.85  3.38s mov  0.0 br   54 bat0.51 sfx=None pal=or(-0.05) | the grumpy old goat as Xante likes to call him.
+307 17:33.85-17:41.97  8.12s mov  0.0 br   75 bat0.49 sfx=None pal=Orn(0.01) | Orn is a demigod from the Freljord. He is a master of the forge and the most skillful craf
+308 17:41.97-17:47.22  5.25s mov  0.0 br  146 bat0.1 sfx=None pal=Maybe(-0.17) | Orn could forge a powerful gauntlet that can hold Thryse's world runes. One
+309 17:47.22-17:51.22  4.00s mov  0.0 br  232 bat0.06 sfx=bass_drop(+0.16) pal=day,(0.18) | day, the three sisters Avarosa, Cyrilda and Lysandra asked
+310 17:51.22-17:56.75  5.53s mov  0.1 br   45 bat0.22 sfx=None pal=asked(-0.18) | Orn to forge a giant bridge made out of metal that fell from the sky. The
+311 17:56.75-17:59.72  2.97s mov  0.0 br  178 bat0.15 sfx=None pal=The(-0.05) | metal was so durable and unyielding that only
+312 17:59.72-18:01.55  1.83s mov  0.0 br   89 bat-0.16 sfx=None pal=only(-0.06) | he could forge it.
+313 18:01.55-18:05.65  4.10s mov  0.0 br   38 bat0.06 sfx=None pal=In(0.01) | In the lore, Ornn is described as grumpy and solitary. He
+314 18:05.65-18:09.23  3.58s mov  0.1 br   45 bat0.08 sfx=None pal=often(0.13) | often denies requests and wants to be left alone. Still,
+315 18:09.23-18:12.50  3.27s mov  0.0 br  129 bat0.04 sfx=None pal=Still,(-0.03) | he agreed to help the three sisters and accepted
+316 18:12.50-18:15.40  2.90s mov  0.0 br  100 bat0.07 sfx=None pal=accepted(-0.1) | the alien metal as payment. He
+317 18:15.40-18:17.47  2.07s mov  0.1 br   97 bat0.17 sfx=None pal=built(0.12) | built the bridge which is now known as
+318 18:17.47-18:19.12  1.65s mov  0.0 br  120 bat-0.02 sfx=None pal=the(0.09) | the Howling Abyss. It's
+319 18:19.12-18:23.92  4.80s mov  0.0 br   61 bat0.08 sfx=None pal=It's(-0.02) | said that it's so durable that it can withstand until the end of time. This,
+320 18:23.92-18:26.30  2.38s mov  0.0 br  238 bat0.06 sfx=None pal=This,(-0.04) | however, is not likely. After
+321 18:26.30-18:29.97  3.67s mov  0.0 br   75 bat0.06 sfx=None pal=After(-0.06) | Lysandra sealed the waters under the Howling Abyss, they slowly
+322 18:29.97-18:35.50  5.53s mov  0.0 br   80 bat-0.03 sfx=None pal=slowly(-0.03) | started to corrupt the ice around them, and the bridge is now slowly crumbling. One
+323 18:35.50-18:39.72  4.22s mov  0.0 br  105 bat0.19 sfx=bass_drop(+0.20) pal=One(-0.22) | of Orn's other creations was an indestructible vault door.
+324 18:39.72-18:42.63  2.92s mov  0.0 br  217 bat0.0 sfx=bass_drop(+0.07) pal=Orn(0.0) | Orn forged it after losing a bet to the troll Grubgrac,
+325 18:42.63-18:44.23  1.60s mov  0.0 br  115 bat0.23 sfx=None pal=Grubgrac,(-0.37) | the hideous. They
+326 18:44.23-18:47.13  2.90s mov  0.0 br  196 bat0.06 sfx=None pal=They(-0.03) | had a drinking competition that Orn lost, but
+327 18:47.13-18:49.80  2.67s mov  0.0 br  191 bat0.21 sfx=None pal=but(-0.09) | it was because Grubgrac cheated. He
+328 18:49.80-18:56.67  6.87s mov  0.0 br  234 bat0.05 sfx=None pal=He(-0.08) | put a shard of true ice in Orn's drink, which caused it to infinitely melt and refill Orn'
+329 18:56.67-19:00.28  3.62s mov  0.1 br   53 bat0.44 sfx=None pal=Ornn(-0.07) | was angry because of the cheating, but still built the door.
+330 19:00.28-19:06.58  6.30s mov  0.0 br   94 bat0.07 sfx=None pal=However,(0.02) | However, once Grubcrack closed the door, he couldn't get it to open, no matter how hard he
+331 19:06.58-19:08.55  1.97s mov  0.0 br  138 bat0.16 sfx=None pal=The(0.04) | The door was indestructible, and
+332 19:08.55-19:10.38  1.83s mov  0.0 br   58 bat0.25 sfx=None pal=Ornn(0.05) | Ornn didn't care. He
+333 19:10.38-19:13.43  3.05s mov  0.0 br  149 bat0.1 sfx=None pal=He(-0.04) | considered it justice for Grubcrack's cheating.
+334 19:13.43-19:22.85  9.42s mov  0.1 br   62 bat0.04 sfx=None pal=After(0.03) | After many years, legend says that a mysterious moustached man managed to break the door o
+335 19:22.85-19:24.45  1.60s mov  0.0 br  202 bat0.07 sfx=None pal=man(0.15) | man then took the door and
+336 19:24.45-19:27.13  2.68s mov  0.0 br  212 bat-0.64 sfx=None pal=started(0.11) | started using it as his shield. Apart
+337 19:27.13-19:29.72  2.58s mov  0.3 br   82 bat0.06 sfx=None pal=Apart(-0.03) | from being a master craftsman,
+338 19:29.72-19:32.27  2.55s mov  0.0 br   50 bat-0.61 sfx=None pal=Ornn(0.0) | Ornn is also a spirit god. When
+339 19:32.27-19:38.47  6.20s mov  0.1 br   85 bat0.08 sfx=None pal=When(-0.05) | he was young, he challenged the land around him to a battle, reshaping it with each blow.
+340 19:38.47-19:46.95  8.48s mov  0.0 br  112 bat0.36 sfx=None pal=He(0.07) | He headbutted the mountains, carved valleys, and shaped the earth into the landscape of wh
+341 19:46.95-19:55.18  8.23s mov  0.1 br   58 bat0.12 sfx=None pal=After(-0.03) | the battle, legend says that to thank him for the match, the land opened itself to Ornn, s
+342 19:55.18-20:01.57  6.38s mov  0.0 br  135 bat0.09 sfx=None pal=This(-0.06) | gave Ornn the power of the primordial flame, which is what makes his creation so durable. 
+343 20:01.57-20:04.42  2.85s mov  0.0 br  175 bat0.09 sfx=None pal=They(-0.13) | are forged from Runeterra's core.
+344 20:04.42-20:04.85  0.43s mov  0.0 br  157 bat0.55 sfx=None pal=Anivia.(0.26) | Anivia.
+345 20:04.85-20:05.78  0.93s mov  0.0 br  181 bat0.12 sfx=None pal=Anivia.(-0.17) | Anivia
+346 20:05.78-20:08.55  2.77s mov  0.0 br  104 bat0.13 sfx=None pal=Anivia(-0.18) | is the fury of the blizzard. She
+347 20:08.55-20:15.23  6.68s mov  0.1 br   81 bat0.17 sfx=None pal=She(-0.05) | is a benevolent spirit god that was born from the unforgiving cold of the first winter in 
+348 20:15.23-20:17.30  2.07s mov  0.0 br  158 bat0.16 sfx=None pal=She(-0.05) | wields elemental powers and
+349 20:17.30-20:19.63  2.33s mov  0.0 br  109 bat0.0 sfx=None pal=is(0.0) | is the creator of True Ice. True
+350 20:19.63-20:22.92  3.28s mov  0.1 br   96 bat0.17 sfx=None pal=True(-0.03) | Ice is magical and can never melt.
+351 20:22.92-20:24.25  1.33s mov  0.0 br  208 bat0.12 sfx=None pal=Lissandra(0.02) | Lissandra famously trapped the
+352 20:24.25-20:26.57  2.32s mov  0.0 br  190 bat0.08 sfx=None pal=the(-0.05) | Watchers in True Ice. The
+353 20:26.57-20:30.47  3.90s mov  0.1 br   93 bat0.05 sfx=None pal=The(-0.09) | Watchers are one of the most powerful entities in the lore. They are
+354 20:30.47-20:34.47  4.00s mov  0.0 br  127 bat-0.13 sfx=None pal=are(-0.07) | extra -dimensional, the masters of the Void. So this
+355 20:34.47-20:38.68  4.22s mov  0.0 br  113 bat-0.17 sfx=None pal=this(-0.07) | just goes to show how powerful Anivia's True Ice is. Anivia
+356 20:38.68-20:43.58  4.90s mov  0.0 br  222 bat0.16 sfx=None pal=Anivia(-0.14) | also represents the eternal cycle of life, death, and rebirth. She
+357 20:43.58-20:45.22  1.63s mov  0.0 br  152 bat0.13 sfx=None pal=She(-0.0) | is immortal. If
+358 20:45.22-20:49.60  4.38s mov  0.1 br   89 bat-0.14 sfx=None pal=If(-0.02) | she is slain, she is brought back to life in a magnificent rebirth. Each
+359 20:49.60-20:52.92  3.32s mov  0.0 br  168 bat0.14 sfx=None pal=Each(-0.06) | rebirth of Anivia may take thousands of years, and
+360 20:52.92-20:58.02  5.10s mov  0.1 br   78 bat-0.19 sfx=None pal=is(0.08) | is thought to always coincide with the dawn of a new era for the Freljord. She
+361 20:58.02-21:02.82  4.80s mov  0.0 br  213 bat0.06 sfx=None pal=She(-0.08) | is seen both as a blessing and as an omen of terrible changes.
+362 21:02.82-21:09.62  6.80s mov  0.1 br   82 bat0.21 sfx=None pal=Most(0.0) | Most recently, Anivia has again re -emerged, marking the start of a new era for the Freljo
+363 21:09.62-21:11.55  1.93s mov  0.1 br   86 bat0.07 sfx=None pal=She(-0.08) | has appeared before Ash,
+364 21:11.55-21:14.12  2.57s mov  0.0 br  108 bat0.1 sfx=None pal=the(0.09) | the leader of the Averossan tribe, who
+365 21:14.12-21:20.15  6.03s mov  0.2 br  123 bat0.1 sfx=None pal=who(-0.08) | is seen by Anivia as the one who will finally reunite the tribes of the Freljord.
+--- suaves
+02:29.13-02:29.35 0.22s en94.4 br169.9->130.6 sfx=None bat0.03 pal=Runeterra
+03:48.68-03:49.02 0.33s en148.5 br152.8->84.7 sfx=None bat-0.14 pal=the
+04:54.02-04:54.32 0.3s en158.7 br157.7->111.2 sfx=None bat0.02 pal=sank
+05:59.23-05:59.45 0.22s en301.8 br247.6->216.5 sfx=None bat0.03 pal=She
+08:33.13-08:33.75 0.62s en286.7 br91.8->79.5 sfx=None bat-0.03 pal=flew
+09:40.43-09:40.67 0.23s en128.7 br72.3->70.5 sfx=None bat0.08 pal=getting
+10:46.77-10:46.97 0.2s en117.8 br237.5->235.0 sfx=None bat-0.07 pal=people
+11:43.38-11:43.62 0.23s en149.3 br134.5->103.0 sfx=None bat0.15 pal=is
+12:00.72-12:00.95 0.23s en117.0 br130.4->113.3 sfx=None bat0.08 pal=helped
+15:57.33-15:57.65 0.32s en157.1 br162.9->69.4 sfx=None bat0.06 pal=brought
+16:27.22-16:27.63 0.42s en272.5 br60.4->38.1 sfx=None bat0.01 pal=Leblanc
+16:50.27-16:50.48 0.22s en124.4 br113.1->126.7 sfx=None bat-0.02 pal=Midna
+18:37.68-18:37.98 0.3s en191.6 br137.3->53.0 sfx=None bat0.19 pal=indestructible
+19:58.63-19:58.83 0.2s en105.4 br145.5->115.5 sfx=None bat0.06 pal=is
+20:12.97-20:13.22 0.25s en91.0 br82.8->77.7 sfx=None bat-0.5 pal=the
+20:32.18-20:32.40 0.22s en87.6 br136.8->114.2 sfx=None bat-0.05 pal=masters

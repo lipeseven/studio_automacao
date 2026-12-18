@@ -1,0 +1,237 @@
+[
+  {
+    "secao": "Composição",
+    "titulo": "Dupla fixa como âncora do par",
+    "texto": "Quando o item é um par (casal, rivais, mestre e aprendiz), os dois ocupam 2 slots lado a lado com o mesmo recorte e o rótulo de cada um, A à esquerda e B à direita, de preferência olhando para a costura; a dupla volta como \"casa\" sempre que a frase cita os dois (6 vezes entre 7:21 e 8:11). O que liga os dois entra seco e parado em cima da costura: o círculo do juramento (7:34.60) e a foto da pessoa real que inspirou o par (8:11.75).",
+    "momentos": [
+      { "inicio": 452.5, "fim": 458.5 },
+      { "inicio": 488.0, "fim": 494.0 },
+      { "inicio": 262.5, "fim": 268.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Empurrão vertical",
+    "texto": "Num 2 slots, o lado de quem a frase fala recebe a imagem nova por cima e empurra a antiga para fora pela base, enquanto o outro lado fica parado: de 0,16 a 0,35 s (mediana perto de 0,22 s), desacelerando, sem overshoot, inclinação ou sombra, com o rótulo preso à imagem (0:20.33; 23:41.35; 29:00.80). É o gesto mais usado na referência (22 de 34 transições suaves vistas), mas 19 dos 22 vêm por cima: variar a direção e alternar com outras entradas para o ritmo não ficar previsível.",
+    "momentos": [
+      { "inicio": 19.0, "fim": 24.0 },
+      { "inicio": 1420.0, "fim": 1424.5 },
+      { "inicio": 536.0, "fim": 541.5 }
+    ]
+  },
+  {
+    "secao": "Capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "Com itens que são pares, cada capítulo da fila é um par de círculos com \"A & B\" embaixo. Na virada, a fila fica cerca de 0,57 s parada no par anterior enquanto o primeiro nome é dito, anda até o par novo e segura cerca de 1,8 s enquanto o nome termina; o corte para o conteúdo cai quando a narração repete o nome no começo da frase seguinte (4:59.10-5:01.53; 8:31.13-8:33.55).",
+    "momentos": [
+      { "inicio": 298.5, "fim": 303.5 },
+      { "inicio": 510.5, "fim": 515.5 }
+    ]
+  },
+  {
+    "secao": "Material",
+    "titulo": "Rolagem da lista oficial até o escolhido",
+    "texto": "Em \"se há um personagem que todos associam a X, é ele\", a lista completa de personagens rola para baixo em ordem alfabética em cerca de 3 s, acelerando, e para no escolhido, que vem em tela cheia na palavra do nome (0:55.22-0:58.22). Adaptar: em vez de gravar a tela do site com cursor, rolar uma grade montada com os retratos do acervo, no render direto.",
+    "momentos": [
+      { "inicio": 54.5, "fim": 61.0 }
+    ]
+  },
+  {
+    "secao": "Composição",
+    "titulo": "Cartão de grupo que sobe",
+    "texto": "Quando a frase nomeia um povo ou uma facção, um cartão branco com o nome no alto e uma fileira de 4 figuras recortadas sobe de fora do quadro até o centro em cerca de 0,27 s, desacelerando, sobre os 2 slots que ficam parados (12:23.73-12:24.00); entra no começo da frase, antes de o nome ser dito, e segura cerca de 6 s.",
+    "momentos": [
+      { "inicio": 742.5, "fim": 748.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra-chave em vermelho na citação",
+    "texto": "Quando duas falas de lados diferentes estão na mesma tela, cada uma fica sob o retrato de quem fala e a palavra-chave ganha a cor desse personagem (\"to him\" em azul sob um, \"to her\" em vermelho sob o outro, 4:23.33; \"silver's glow\" em azul e \"golden flame\" em amarelo no poema, 11:52); com um só falante, continua o vermelho. Adaptar: sem a faixa escura que a referência usa embaixo da citação (Conflito 1 de ExPa35wsIHA).",
+    "momentos": [
+      { "inicio": 262.8, "fim": 268.8 },
+      { "inicio": 711.5, "fim": 718.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Troca de falas com o nome de quem fala",
+    "texto": "Um diálogo citado vira texto com o nome antes de cada fala (\"A: ... / B: ... / A: ...\") e só a frase que prova o ponto em vermelho (17:47.90). Na pergunta e resposta, a pergunta fica no painel de quem pergunta com o slot ao lado vazio, e a resposta preenche esse slot na palavra \"respondeu\", 4,95 s depois (23:09.60 e 23:14.55).",
+    "momentos": [
+      { "inicio": 1067.5, "fim": 1074.5 },
+      { "inicio": 1388.5, "fim": 1396.0 }
+    ]
+  },
+  {
+    "secao": "Composição",
+    "titulo": "Contagem sobre a imagem",
+    "texto": "Na enumeração, o mosaico das partes vira o mesmo mosaico muito desfocado com o número grande no centro (\"3 Tribes\", cerca de 8% da altura) na palavra do número, e segura 3 s; depois cada parte desce por cima do desfoque, uma coluna por nome, em cerca de 0,25 s cada, com o rótulo preso (5:16.55, 5:19.55, 5:22.90, 5:25.63).",
+    "momentos": [
+      { "inicio": 315.5, "fim": 321.5 },
+      { "inicio": 321.5, "fim": 327.0 }
+    ]
+  },
+  {
+    "secao": "Composição",
+    "titulo": "Slot vazio preenchido na palavra",
+    "texto": "Um lado da tela fica vazio de propósito por 2 a 5 s e é preenchido por cima, em cerca de 0,25 s, na palavra que o nomeia: o segundo parceiro do par (14:41.93 vazio, 14:46.60 preenchido), o antes e depois do mesmo lugar (11:30.63 e 11:33.42). Adaptar: o vazio fica escuro ou com o desfoque da cor vizinha, não branco, enquanto o Conflito 1 de Fp9rWZhfSRc não for decidido.",
+    "momentos": [
+      { "inicio": 883.0, "fim": 889.0 },
+      { "inicio": 690.5, "fim": 696.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Contração com entrada lateral",
+    "texto": "Para dar lugar a uma citação, a arte centrada anda para um lado em cerca de 0,2 s e a citação aparece em fusão de cerca de 0,1 s no espaço que abriu, sobre o desfoque da própria arte (18:45.00-18:45.30).",
+    "momentos": [
+      { "inicio": 1123.0, "fim": 1129.0 }
+    ]
+  },
+  {
+    "secao": "Material",
+    "titulo": "Página da fonte quando a obra é citada",
+    "texto": "Quando a frase cita uma obra oficial pelo nome (um conto, um quadrinho), a página dela aparece na mesma frase, com a capa e o título legíveis, e segura cerca de 8 s (19:45.97). Adaptar: print guardado no acervo com a origem, recortado sem a barra de navegação do site.",
+    "momentos": [
+      { "inicio": 1184.5, "fim": 1191.0 }
+    ]
+  },
+  {
+    "secao": "Material",
+    "titulo": "Vitrine dos vídeos do canal na menção",
+    "texto": "Quando o narrador diz que já contou aquilo em outros vídeos, as miniaturas desses vídeos aparecem no corte da frase, em página branca, ao lado de uma reação, e seguram cerca de 10 s (32:43.05). Adaptar: só com vídeos que o canal realmente tem, com as miniaturas do acervo do próprio canal.",
+    "momentos": [
+      { "inicio": 1961.5, "fim": 1968.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Aviso de spoiler com emote oficial",
+    "texto": "Antes de um item tirado de uma série, o aviso de spoiler entra na própria palavra, em letra de mão, ao lado do emote oficial do personagem com a mão espalmada, em página branca, por cerca de 3,4 s (20:47.85); no item seguinte da mesma série, o aviso volta menor, por cima da cena (23:20).",
+    "momentos": [
+      { "inicio": 1246.5, "fim": 1251.5 },
+      { "inicio": 1400.0, "fim": 1407.0 }
+    ]
+  },
+  {
+    "secao": "Material",
+    "titulo": "Emote oficial como reação",
+    "texto": "No lugar do meme de terceiro, o emote oficial do próprio personagem faz a reação: o emote com o sinal de proibido em \"queria evitar isso\" (7:50.35) e o emote feliz logo depois, ao lado do outro parceiro (7:52.30). Adaptar: emotes do acervo como categoria própria; pode servir de saída para o Conflito 3 de Fp9rWZhfSRc, mas a frequência fica com o Felipe.",
+    "momentos": [
+      { "inicio": 469.5, "fim": 476.0 }
+    ]
+  },
+  {
+    "secao": "Material",
+    "titulo": "Tomada longa que segura a frase",
+    "texto": "Na frase do atentado, uma só tomada de cinemática em câmera lenta, com a lâmina cruzando a tela da esquerda para a direita, segura cerca de 12 s; os rótulos do ato e de quem intervém entram sobre ela, e ela entra por um borrão horizontal de cerca de 0,1 s da pintura anterior (9:38.22-9:50). Adaptar: só com câmera lenta que já vem na fonte; desacelerar um trecho de 60 fps fica a confirmar em teste.",
+    "momentos": [
+      { "inicio": 577.0, "fim": 585.0 }
+    ]
+  },
+  {
+    "secao": "Ritmo",
+    "titulo": "Respiro preto antes do registro solene",
+    "texto": "Quando o item muda de tom (do leve para um poema ou mito), a fila de capítulos corta seco para preto total por pelo menos 0,23 s antes de a cinemática com a citação solene entrar (11:51.95). Adaptar: no máximo uma vez por vídeo; a duração ideal fica a confirmar.",
+    "momentos": [
+      { "inicio": 709.0, "fim": 715.0 }
+    ]
+  },
+  {
+    "secao": "Composição",
+    "titulo": "Detalhe em janela no canto",
+    "texto": "A janela do detalhe entra deslizando e para fora do centro, em cerca de 0,2 s, desacelerando, sobre a cena que segue rodando: pela esquerda no canto inferior, com o rótulo do detalhe escondido escrito nela (25:04.73), ou por baixo, com cerca de 38% da largura (15:12.87).",
+    "momentos": [
+      { "inicio": 1503.5, "fim": 1509.0 },
+      { "inicio": 911.5, "fim": 916.5 }
+    ]
+  },
+  {
+    "secao": "Material",
+    "titulo": "Crédito discreto da fonte na tela",
+    "texto": "Quando a fonte é um gráfico ou documento feito por fã, o cartão do autor (avatar, nome de usuário e data) fica sobre o documento desde o corte e sai antes de a câmera aproximar os trechos citados (33:12.67-33:23).",
+    "momentos": [
+      { "inicio": 1991.5, "fim": 1998.0 }
+    ]
+  },
+  {
+    "secao": "Composição",
+    "titulo": "Par de imagens opostas",
+    "texto": "Em \"personalidades opostas\", cada adjetivo fica escrito no retrato de quem ele descreve, preso à imagem: o close do primeiro desce no slot com o adjetivo na palavra dele (29:00.80), e o do segundo já entra rotulado no corte de \"já ela, ao contrário\" (29:07.80); os dois ficam lado a lado até o fim da frase.",
+    "momentos": [
+      { "inicio": 1737.5, "fim": 1743.5 },
+      { "inicio": 1747.0, "fim": 1753.0 }
+    ]
+  },
+  {
+    "secao": "Composição",
+    "titulo": "Analogia de fora com imagem ao lado",
+    "texto": "A analogia com uma história de fora usa uma pintura clássica reconhecível: ou ela ocupa o lado direito com o rótulo da ideia no alto, ao lado do par (0:07.60), ou cai emoldurada sobre a página do item, que continua visível em volta (4:53.05).",
+    "momentos": [
+      { "inicio": 6.5, "fim": 12.5 },
+      { "inicio": 291.5, "fim": 297.5 }
+    ]
+  },
+  {
+    "secao": "Ritmo",
+    "titulo": "Rajada de cinemática em tela cheia",
+    "texto": "No clímax de um item, no verbo da hesitação, a página de slots dá lugar a 6 cortes de 0,3 a 0,8 s em tela cheia, começando por um close dos olhos (22:18.55-22:24.97); depois a página volta.",
+    "momentos": [
+      { "inicio": 1337.5, "fim": 1345.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Objeção antecipada do público",
+    "texto": "Depois de mostrar que um gosta do outro, o roteiro faz a pergunta do público escrita na tela (\"então eles não são um casal?\", ao lado de um painel e de uma reação) e responde \"sim e não\", com as duas palavras dos dois lados da mesma reação (3:40.13-3:48).",
+    "momentos": [
+      { "inicio": 219.5, "fim": 227.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Categoria do par na primeira frase",
+    "texto": "A primeira frase de cada item diz que tipo de par ele é antes de qualquer história: \"um dos romances mais românticos\" (0:02), \"o primeiro casal casado da lista\" (5:01), \"uma das histórias de amor mais trágicas\" (8:33), \"um exemplo clássico de opostos que se atraem\" (20:43), \"mais um casal que na verdade não é um casal\" (32:55). Dá ao espectador a régua do item logo de saída."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Dois retratos com a virada \"por outro lado\"",
+    "texto": "Cada item retrata primeiro um dos dois (origem, família, poder) e abre o segundo com \"já ele, por outro lado,\" ou \"já ela, ao contrário,\", o que marca a troca de lado na tela (9 vezes: 1:44, 2:50, 6:05, 13:31, 21:21, 24:07, 26:13, 28:14, 29:07). Adaptar: variar a expressão de ligação em português para não repetir a mesma frase em todos os itens."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Escada de provas",
+    "texto": "Quando a relação não é oficial, as provas sobem da mais fraca para a mais forte: falas do jogo que se referem ao par, falas de terceiros sobre os dois, interações de outro jogo, o apelido do par entre os fãs e, por último, o quadrinho que mostra a cena (3:48-4:56); o veredito vem só depois da escada, com a ressalva (4:46).",
+    "momentos": [
+      { "inicio": 228.0, "fim": 236.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Veredito com ressalva",
+    "texto": "Cada item fecha dizendo o grau de oficialidade com a ressalva clara: \"não é dito diretamente, mas é fortemente sugerido\" (4:40-4:50), \"isso não está em nenhum lugar da história, mas a empresa confirmou\" (20:24-20:30). Nunca vende como oficial o que é dos fãs."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Pedido de comentário como fecho do item",
+    "texto": "Quando um item toca uma história grande demais para caber nele, o narrador fecha o item oferecendo contá-la inteira se o público pedir nos comentários (14:34; 25:10), em vez de resumir. Adaptar: no máximo duas vezes por vídeo, e só para histórias que o canal de fato pode fazer depois."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Último item leve com especulação aberta",
+    "texto": "A lista termina no item mais curto e leve (um par que nem se conhece), que fecha numa especulação aberta sobre um material de fãs (\"então quem sabe, talvez exista mesmo alguma coisa ali\", 33:28), seguida só do agradecimento; o vídeo não volta ao começo.",
+    "momentos": [
+      { "inicio": 2006.0, "fim": 2013.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Elo cruzado entre itens da lista",
+    "texto": "Um fato plantado num item é cobrado em outro sem aviso: a morte do rei no primeiro item (0:33) vira o desejo do pai no capítulo do filho (28:14); quem salvou o rei num item (9:40) ganha o próprio capítulo depois (30:55); o deus citado como prova no primeiro item (3:54) volta no capítulo da sacerdotisa (14:39)."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de lista de pares por status",
+    "texto": "1) Grade com todos os pares no primeiro quadro; 2) em cada item, o nome do par dito sozinho sobre a fila e repetido na frase seguinte, com a categoria do par; 3) retrato de A e de B com a virada \"por outro lado\"; 4) o encontro em ordem, com a fonte mostrada; 5) o obstáculo; 6) a escada de provas; 7) o veredito com ressalva; 8) itens encolhendo, do mais contado (299 s) ao mais leve (39 s), que fecha em especulação."
+  }
+]

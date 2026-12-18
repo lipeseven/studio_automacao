@@ -1,0 +1,274 @@
+[
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "Na virada de capítulo, a fila de círculos da capa em grade aparece com o capítulo anterior e o atual; depois de cerca de 0,15 s parada, desliza um quarto da largura para a esquerda em cerca de 0,2 s, o próximo círculo entra pela borda, segura cerca de 1,3 s enquanto o título é dito e corta seco para a data sozinha na página. Na referência isso se repete nas 12 viradas (1:51, 3:04, 4:57...), e a grade inteira abre o vídeo no primeiro quadro.",
+    "momentos": [
+      { "inicio": 111.0, "fim": 115.0 },
+      { "inicio": 184.3, "fim": 188.6 },
+      { "inicio": 296.9, "fim": 301.0 }
+    ]
+  },
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Régua do tempo recorrente",
+    "texto": "Uma linha preta com círculos pequenos dos capítulos em cima e as datas embaixo se monta ao longo da explicação da unidade de tempo (linha, depois círculos, depois a equivalência escrita por cima) e volta resumida, só com o trecho do capítulo, nas viradas. Na referência ela se monta em 1:37-1:51 e volta em 3:06 e 17:39.",
+    "momentos": [
+      { "inicio": 97.4, "fim": 104.5 },
+      { "inicio": 105.2, "fim": 111.2 },
+      { "inicio": 186.4, "fim": 191.5 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Cartão com legenda na página branca",
+    "texto": "Imagem centralizada com cerca de 65% a 80% da largura, sem moldura nem sombra, e embaixo a legenda com o substantivo da frase (cerca de 5% da altura); a página alterna com arte em tela cheia quase a cada corte (cerca de metade dos quadros em cada). CONFLITO: a imagem reduzida com margem branca contraria o item adotado \"Sem tarja e sem imagem reduzida\"; fica para o Felipe decidir se entra como exceção.",
+    "momentos": [
+      { "inicio": 57.8, "fim": 63.8 },
+      { "inicio": 1365.2, "fim": 1373.0 },
+      { "inicio": 1543.7, "fim": 1549.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Cabeçalho corrido do capítulo",
+    "texto": "O nome do capítulo fica no alto, centralizado, em toda página de slots do capítulo, como cabeçalho de livro; muda só na virada. Na referência ele tem cerca de 3% da altura, o que fica pequeno no celular: usar o mínimo do item \"Tamanho\".",
+    "momentos": [
+      { "inicio": 113.2, "fim": 119.4 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Contração com entrada lateral",
+    "texto": "Confirmada em outro vídeo: a borda direita da arte cheia corre até a metade em cerca de 0,15 s, o conteúdo anda cerca de 10%, o texto aparece no alto da metade branca e, na palavra seguinte, uma segunda imagem entra por corte embaixo do texto (11:58.08 e 11:59.38).",
+    "momentos": [
+      { "inicio": 717.0, "fim": 722.0 },
+      { "inicio": 1073.0, "fim": 1078.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Painel viajante",
+    "texto": "Variação mais forte: a imagem centralizada na página cresce cerca de 1,5 vez e desliza até encostar na borda esquerda com a altura toda, em cerca de 0,2 s, levando a legenda antiga junto, e o texto novo entra na metade direita (11:52.82).",
+    "momentos": [
+      { "inicio": 710.5, "fim": 716.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Esteira",
+    "texto": "Com objeto: o recorte sai pela direita e uma carta entra pela esquerda empurrando, assentando na palavra que ela representa, em cerca de 0,25 s e sem overshoot (14:50.88).",
+    "momentos": [
+      { "inicio": 888.5, "fim": 894.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Página contínua com pan lateral",
+    "texto": "A página branca é uma tira larga: quando a cena seguinte é continuação, tudo o que está na tela anda junto para um lado em cerca de 0,3 s e o próximo elemento já espera no branco, em vez de cortar. Na referência são três vezes (19:06.92, 20:39.92, 23:17.52), sempre na primeira palavra do assunto novo.",
+    "momentos": [
+      { "inicio": 1145.0, "fim": 1150.5 },
+      { "inicio": 1238.0, "fim": 1243.0 },
+      { "inicio": 1395.0, "fim": 1400.5 }
+    ]
+  },
+  {
+    "secao": "Mapas",
+    "titulo": "Ficha no mapa com câmera que segue",
+    "texto": "Na frase de viagem, um recorte pequeno do personagem fica parado perto do centro da tela enquanto o mapa corre por baixo dele, da origem ao destino, em cerca de 0,6 s; no fim a câmera pode passar da borda do mapa e mostrar a página (19:40.53).",
+    "momentos": [
+      { "inicio": 1178.5, "fim": 1183.5 }
+    ]
+  },
+  {
+    "secao": "Mapas",
+    "titulo": "Mapa com território pintado e rótulo",
+    "texto": "Mapa em tela cheia com as regiões citadas em cor chapada translúcida e contorno claro, e o nome do lugar sublinhado na mesma fonte das legendas; quando a frase nega o lugar, um X entra sobre ele (7:04, 25:28; X em 5:29).",
+    "momentos": [
+      { "inicio": 424.0, "fim": 429.0 },
+      { "inicio": 329.5, "fim": 334.0 },
+      { "inicio": 1528.5, "fim": 1533.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Sobreposição literal do verbo",
+    "texto": "Um desenho por cima da imagem diz o verbo da frase: grades de cela entram da esquerda em cerca de 0,35 s em \"aprisionado\" (4:46.48) e um X vermelho grosso cobre a imagem logo depois da palavra negada (7:21, 15:06), com um segundo X na frase seguinte quando a negação se estende (15:09). Adaptar: desenho próprio e uma vez por ideia.",
+    "momentos": [
+      { "inicio": 285.5, "fim": 290.0 },
+      { "inicio": 441.5, "fim": 446.0 },
+      { "inicio": 906.0, "fim": 911.4 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Troca de estado no mesmo quadro",
+    "texto": "O cartão fica igual e só um detalhe muda para mostrar a consequência: as figuras ganham olhos de X quando morrem (16:00.58), um retrato já visto volta 47 s depois com um selo sobre o rosto de quem traiu (3:14 e 4:01), o mascote ganha óculos (5:24).",
+    "momentos": [
+      { "inicio": 960.0, "fim": 967.0 },
+      { "inicio": 241.0, "fim": 245.3 },
+      { "inicio": 324.4, "fim": 329.8 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Pilha que se sobrepõe",
+    "texto": "Em trecho de muitas pistas sem resposta, os elementos caem uns sobre os outros na página sem respeitar slot; o último desliza do alto à esquerda e cobre cerca de 40% da pilha em cerca de 0,26 s, sem giro nem sombra (18:54-19:04). Adaptar: só nesse tipo de trecho.",
+    "momentos": [
+      { "inicio": 1138.0, "fim": 1145.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diálogo resumido em texto de tela",
+    "texto": "Dois lados recortados na página, cada um com uma fala curta escrita acima da cabeça, resumem o conflito enquanto a narração conta o fato em tom sério; a mesma figura volta em várias cenas seguidas do diálogo (4:08, 7:52, 17:59, 19:20-19:42). Adaptar: falas próprias em português, de no máximo uma linha.",
+    "momentos": [
+      { "inicio": 248.5, "fim": 254.4 },
+      { "inicio": 472.3, "fim": 480.3 },
+      { "inicio": 1079.9, "fim": 1084.2 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Beat de reação com mascote",
+    "texto": "Depois de uma frase irônica ou de um absurdo da história, uma reação sozinha na página (na referência, um emoji de ombros 9 vezes e memes, cerca de 9% das cenas, uma a cada 36 s). Adaptar: mascote e reações próprias, nunca meme de terceiro; frequência a decidir pelo Felipe.",
+    "momentos": [
+      { "inicio": 1186.1, "fim": 1192.6 },
+      { "inicio": 89.2, "fim": 95.0 },
+      { "inicio": 1614.5, "fim": 1620.9 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Rajada de cinemática em tela cheia",
+    "texto": "Cortes de 0,27 a 0,5 s, um por palavra, entre quadros de cinemática em tela cheia, só na volta do vilão e no clímax (15:42-15:44, cinco cortes; 21:44-21:51, oito cortes).",
+    "momentos": [
+      { "inicio": 941.5, "fim": 947.6 },
+      { "inicio": 1304.0, "fim": 1311.6 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Tela dividida de cinemática",
+    "texto": "Duas cenas de vídeo lado a lado, metade e metade, por corte, quando causa e efeito acontecem juntos; a da esquerda continua andando (21:45.97, 22:03.97).",
+    "momentos": [
+      { "inicio": 1305.0, "fim": 1309.0 },
+      { "inicio": 1323.0, "fim": 1327.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Troca dentro da janela",
+    "texto": "Com vídeo: a janela fica parada na página com o cabeçalho e o clipe dentro dela se transforma, com um clarão de um quadro no meio (22:06-22:10).",
+    "momentos": [
+      { "inicio": 1325.5, "fim": 1331.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Fundo desfocado da própria arte",
+    "texto": "Também para revelar um nome: no fim da cena a arte cheia perde foco e o nome aparece em serifada branca no centro, na palavra do nome (16:07-16:12).",
+    "momentos": [
+      { "inicio": 967.3, "fim": 972.4 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Três vozes",
+    "texto": "Confirmada a citação: serifada itálica branca sobre uma faixa preta translúcida no terço de baixo da arte, segurando de 4 a 6 s, cinco vezes no vídeo (0:45, 12:36, 14:22, 14:54, 15:19).",
+    "momentos": [
+      { "inicio": 45.3, "fim": 50.4 },
+      { "inicio": 862.8, "fim": 869.4 },
+      { "inicio": 756.4, "fim": 760.2 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Texto que se acumula",
+    "texto": "Rótulos entram um por um, por corte, na palavra de cada um, sobre um diagrama ou ao redor de um centro fixo (26:37-26:46; 27:09-27:11, um tema de cada lado do mascote).",
+    "momentos": [
+      { "inicio": 1598.0, "fim": 1606.0 },
+      { "inicio": 1628.5, "fim": 1635.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diagrama de relação em círculos",
+    "texto": "Três retratos em círculo nos vértices de um triângulo de linhas grossas, com o nome do grupo no centro; cada papel é escrito ao lado do retrato quando é dito (26:32).",
+    "momentos": [
+      { "inicio": 1592.0, "fim": 1598.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Âncora",
+    "texto": "Confirmada com slot reservado: a primeira imagem já entra fora do centro, deixando o lado vazio, e a segunda entra nele por corte na sílaba do nome (3:34.97 e 3:36.22; 1:27.03 e 1:29.22).",
+    "momentos": [
+      { "inicio": 214.9, "fim": 219.0 },
+      { "inicio": 87.0, "fim": 91.5 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Ícone recorrente",
+    "texto": "A mesma figura recortada, com a mesma pose, volta em todas as cenas de diálogo do mesmo personagem (seis cenas entre 19:20 e 21:26).",
+    "momentos": [
+      { "inicio": 1172.0, "fim": 1179.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Dissolve semântico",
+    "texto": "A única fusão do vídeo (cerca de 0,25 s) fica na palavra que significa aparecer ou materializar; no resto é corte ou movimento (4:18.53).",
+    "momentos": [
+      { "inicio": 256.5, "fim": 261.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Ponte para o nome conhecido",
+    "texto": "Quando um lugar ou alguém antigo vira algo que o público conhece, dizer \"se o nome soa familiar, é porque...\" e mostrar a troca na tela: emblema antigo, nome antigo, depois a imagem atual (7:08-7:15; também 7:27 e 26:46).",
+    "momentos": [
+      { "inicio": 428.7, "fim": 436.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Contradição de fontes com prova e duas hipóteses",
+    "texto": "Quando duas fontes oficiais se contradizem, mostrar a prova na tela (um recorte da data ao lado do personagem) e oferecer duas explicações sem escolher uma (23:38-24:01).",
+    "momentos": [
+      { "inicio": 1427.2, "fim": 1433.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Pergunta curta com resposta imediata",
+    "texto": "Uma pergunta direta de uma linha (\"então como...?\") seguida da resposta na frase seguinte, com a pergunta escrita na tela ao lado de uma reação (0:21, 2:12).",
+    "momentos": [
+      { "inicio": 132.4, "fim": 137.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de linha do tempo por eras",
+    "texto": "Capa em grade inteira no primeiro quadro; mito curto com um mistério resolvido em menos de 10 s; apresentar e montar a régua do tempo; uma era por capítulo, em ordem, cada uma com data, lugar, quem, conflito, reviravolta e ponte para o presente (\"até hoje...\"); o clímax é a era mais longa e a única com espetáculo; fecho admite o resumo, nomeia o que ficou de fora e pede o próximo tema nos comentários."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Promessa de cobrança adiante",
+    "texto": "Plantar um fato e dizer em voz que ele volta num capítulo nomeado (\"vamos ver isso quando chegarmos a...\"), e cobrar lá e de novo perto do fim; na referência o continente esquecido é plantado em 5:56 e pago em 17:37 e 24:09."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fecho com recompensa",
+    "texto": "Depois do pedido de comentário, um cartão final não falado agradece quem chegou ao fim com um presente simbólico do universo do vídeo, segurando cerca de 6 s (27:15).",
+    "momentos": [
+      { "inicio": 1635.7, "fim": 1642.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Pendente (Conflito 1 de PM4DC7FWjzI)",
+    "texto": "Segundo vídeo do mesmo canal confirma o dado: nenhuma música em 164 de 164 janelas de 10 s, nenhum SFX nas transições (2,2% dos cortes com som contra 3,6% do acaso) e voz a -21 LUFS. A decisão sobre som nas transições e música sob a voz continua com o Felipe."
+  }
+]

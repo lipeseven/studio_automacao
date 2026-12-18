@@ -1,0 +1,6 @@
+{
+  "name": "@studio/maquina",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs"
+}

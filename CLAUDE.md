@@ -1,4 +1,5 @@
-# Studio 2.0
+# Oficina (Oficina do Lipeset)
+O sistema se chama **Oficina**; é assim que se fala dele. "Studio 2.0" é nome antigo e segue só em pastas e pacotes.
 
 Estúdio local de automação de vídeos do Felipe, com canais isolados sobre um núcleo comum.
 Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alterado sem pedido do Felipe.
@@ -17,6 +18,7 @@ Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alt
 
 ## Regras decididas
 - Objetivo: o Studio produz vídeos sozinho e o Felipe só analisa. No uso normal ele não abre o Claude Code, só para recursos novos e correções.
+- Otimização é a palavra guia: cada passo vai para onde roda mais rápido (processador, placa ou memória) e o que puder roda em paralelo, sem nunca perder qualidade. Ganho de velocidade medido, faz.
 - Toda ação resolve a própria falha (tenta outro caminho ou menos carga). Nada trava esperando o Felipe, e um atalho nunca pode ser pior que o caminho normal.
 - Sempre 60 fps, na melhor qualidade possível, em todos os canais.
 - Cena que pode ser desenhada inteira em canvas usa o render direto.
@@ -31,28 +33,49 @@ Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alt
 - Fluxo no chat: Felipe → Sonnet 5.5 (esforço médio) → subagente Opus 5.5 (esforço médio) → motor. Ação por botão: o servidor chama o Opus direto. Quem fala com os motores é o Opus, nunca o Sonnet.
 - Claude roda por `claude -p` (login do plano), nunca com `--bare` (exige API paga).
 - Sonnet: chat do estúdio e buscas na internet. Opus: direção, arte, edição, áudio e SFX.
+- Tela Fila (todos os canais): mostra o que roda agora (passo e %), o que espera e o que terminou, com o canal de cada tarefa. Quem enfileira passa `{ nome, canal, tipo }` a `enfileirar()` e recebe `{ etapa(texto, pct), nome(texto) }` para contar o andamento; o registro é do servidor aberto (outra janela da Oficina aparece só como "usando a fila").
 - Fila única: uma tarefa pesada por vez (render, Blender, transcrição, IA visual, apps Craft); downloads e buscas em paralelo. Render entra por vídeo, do início ao fim, na ordem de chegada, sem urgência.
 - Antes de tarefa pesada, conferir RAM e VRAM livres.
 - Versões dos motores travadas. Atualizar só quando o ganho compensar.
 - Mudança em código compartilhado exige render de referência de cada canal.
 
-## Esteira do vídeo (a detalhar com os prints do painel)
-1. Roteiro e capa aprovados.
-2. Voz guia (Fish Audio `s2.1-pro-free`, a mesma voz do legado; reserva Piper, sempre uma voz só por vídeo).
-3. Vídeo montado sobre a voz guia e storyboard, onde o Felipe ajusta quase tudo.
-4. O Felipe grava a voz dele; ela é cortada pelo roteiro e ressincronizada no vídeo inteiro.
-5. O Felipe assiste e aprova.
+## Esteira do vídeo (aparece dentro do card)
+São 8 passos; a quantidade pode mudar, e barras e contador saem da lista.
+
+| Coluna | Passos |
+|---|---|
+| Ideia | nenhum |
+| Roteiro | 1. Roteiro (enviar `.txt` ou gerar; roteiro e capa aprovados) |
+| Montagem | 2. Voz guia, 3. Direção, 4. Rascunho |
+| Gravação | 5. Gravação |
+| Revisão | 6. Ressincronização, 7. Render, 8. Publicação |
+| Publicado | os 8 concluídos |
+
+- Voz guia: Fish Audio `s2.1-pro-free`, a mesma voz do legado; reserva Piper, sempre uma voz só por vídeo.
+- Rascunho: vídeo montado sobre a voz guia e storyboard, onde o Felipe ajusta quase tudo; ele assiste e valida.
+- O Felipe grava a voz dele; ela é cortada pelo roteiro e ressincronizada no vídeo inteiro.
+- O card na coluna: capa (quando existe), título, uma barra por passo (verde concluído, laranja aguardando o Felipe, cinza não iniciado), o que ele precisa fazer, "N/8 etapas", hora da última alteração, contador de avisos (a explicar) e menu com Travar e Excluir.
+- Travar: o passo em andamento termina e o próximo não começa.
+- O Felipe começa o vídeo arrastando o card de Ideia para Roteiro, e pode arrastar para onde quiser para refazer um passo. Voltar não apaga nada: só se refaz o que mudar.
+- "vN" é a versão do rascunho: v1 é a do sistema, as seguintes vêm das mudanças do Felipe.
 
 - A linha do tempo se prende às palavras do roteiro, não a segundos: trocar a voz recalcula os tempos sem perder os ajustes do storyboard.
 
-- Gerenciador (igual em todos os canais e nos dois formatos): Ideia, Roteiro, Gravação, Montagem, Revisão, Publicado. O card muda de coluna sozinho, pelo andamento das etapas dentro dele.
-- Menu lateral do canal: Quadro de vídeos, Acervo, Regras aprendidas (com contador de pendentes), Fila (com % e mostrando todos os canais), Configurações (voz, logo, link e ferramentas, sem editar arquivo). Chat do estúdio é botão flutuante em qualquer tela (Sonnet 5.5, esforço médio).
+- Gerenciador (igual em todos os canais e nos dois formatos): Ideia, Roteiro, Montagem, Gravação, Revisão, Publicado. O card muda de coluna sozinho, pelo andamento das etapas dentro dele.
+- Menu lateral do canal: Quadro de vídeos, Acervo, Regras aprendidas (com contador de pendentes), Fila (com % e mostrando todos os canais), Vídeos para referência (colar link, acompanhar e ler a análise), Configurações (voz, logo, link e ferramentas, sem editar arquivo). Chat do estúdio é botão flutuante em qualquer tela (Sonnet 5.5, esforço médio).
 - Regra proposta esperando aprovação é avisada com a contagem de pendentes no ícone do menu e no cartão do canal na tela inicial. Sem notificação do Windows.
 - Publicados não têm tela própria: ficam na coluna Publicado do quadro, com capa e resumo.
 
 ## Capa em grade
 - Ferramenta do núcleo, sem nada de assunto: monta a capa de itens em círculos (arte do acervo, recorte e nome) e guarda esses dados.
 - O vídeo lê os mesmos dados: cada item vira um capítulo, redesenhado em alta, sem detectar nada na imagem. Estilo, margens e acervo são do canal.
+
+## Roteiro (passo 1)
+- O roteiro chega de três formas, escolhidas na tela do vídeo. Só o assunto do canal (`[roteiro]` no `canal.toml`: `assunto` e `fontes`) fica no canal; o fluxo é do núcleo (`nucleo/roteiro`).
+  1. **Já tenho o roteiro** (feito): o Felipe envia o .txt; o Sonnet 5.5 confere os fatos com busca na internet (lore oficial primeiro, material complementar como apoio) e aponta só o que contradiz o material ou não faz sentido, nunca estilo. Cada ponto mostra o trecho, a observação, a sugestão e as fontes, com "Corrigir" e "Manter minha versão"; decididos todos, o roteiro é atualizado e a tela mostra o que saiu e o que entrou. Aprovar leva o card para a Montagem.
+  2. **A partir de um tema** (a fazer): o Felipe dá uma ideia abstrata; o Sonnet pesquisa tudo (lore oficial e paralela: Wild Rift, Legends of Runeterra, quadrinhos, Reddit etc.) e monta o roteiro nos moldes dos vídeos estudados: piadas, trocadilhos, boas referências, etimologias quando couber, paralelos com a realidade e técnicas de retenção (hooks, rehooks, payoff).
+  3. **Modelar um vídeo** (a fazer): a partir de um vídeo pronto em outro idioma, nunca tradução 1:1; pegar o que funcionou e melhorar, pegar o que não funcionou e melhorar mais; trocar a ordem dos capítulos quando a história não for linear.
+- Guardado em `dados/videos/<video>/roteiro/` (roteiro.md, original.md, achados.json, estado.json). A capa também precisa de aprovação neste passo (ainda não feita).
 
 ## Publicação e aprendizado
 - O botão "VÍDEO PUBLICADO" dispara, nesta ordem: aprender com as alterações, guardar o resumo em texto (roteiro, linha do tempo, dados da capa, créditos e origem dos trechos) e só então apagar a pasta do vídeo. Do vídeo fica só a capa, que vai para a esteira do painel (a ver no front). Acervo do canal nunca entra na limpeza.
@@ -61,10 +84,21 @@ Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alt
 - Na tela Regras aprendidas o Felipe também cria, edita e remove regras à mão; o que ele remover ou trocar o aprendizado não propõe de novo.
 - No storyboard, a alteração do Felipe vence qualquer regra.
 
+## Referências de estilo
+- Cada canal tem a pasta `referencias/`; canal com mais de um formato tem uma por formato (`canais/f1/horizontal/referencias/`), porque o estilo não passa de um para o outro.
+- Nela fica uma análise profunda de cada vídeo enviado para aprender o estilo. Antes de analisar, ler `nucleo/referencias/METODO.md`; a análise grava `propostas.json` e a tela mostra cada técnica para o Felipe decidir (Adotar, Descartar, Depois); só o adotado entra em `referencias/folha_estilo.md` (repertório), nunca direto para `regras.md`. O mesmo vídeo não entra duas vezes (aviso "você já usou esse vídeo como referência"). Técnica descartada que aparecer em outro vídeo volta para decidir com o aviso de que já foi descartada (e em qual vídeo), e o Felipe adota ou mantém descartada. Cada proposta aceita uma observação curta do Felipe (até 200 caracteres), que vai junto para a folha quando adotada.
+- O adotado é repertório, não receita: o diretor segue a intenção e o espírito das técnicas adotadas, mas tem liberdade criativa para variar (inverter a direção de um pan, trocar o efeito, combinar ou inventar) e deve variar, para o canal não ficar repetitivo nem previsível. Regra aprovada em `regras.md` e a observação do Felipe numa proposta continuam valendo à risca; a folha de estilo, não. Repetir um efeito de um vídeo para outro é normal; o que não pode é repetir a ordem e o ritmo em que os efeitos aparecem, porque isso entrega a cara de produção em série. O diretor deve receber o histórico da sequência usada nos vídeos recentes para variar a ordem.
+- O roteiro dirige a escolha: o diretor de edição lê o que a frase faz e escolhe o efeito que serve a ela (uma enumeração de itens pede mosaico ou sobreposição; dois lados em conflito ou uma perseguição pedem tela dividida; uma virada pede troca de estado), em vez de sortear da folha. A mesma frase pode ter mais de uma boa saída, e a escolha entre elas também varia.
+- Tela "Vídeos para referência": o link entra na fila única, que baixa, mede e analisa (Opus, só grava na pasta de referências). Depois da análise, vídeo e áudio separado são apagados. Os tempos de cada passo ficam no `estado.json`. Quando a tela Fila existir, esse processo aparece nela.
+- No git entram só os textos e dados da análise; vídeo, áudio, quadros e folhas não.
+
 ## Acervo
 - Fica em `canais/<nome>/acervo/`, fora do git. Todo asset baixado da internet (vídeo ou imagem) vai para `acervo/baixados/`.
 - O roteiro diz o que precisa aparecer e o Studio acha e recorta sozinho (uma luta específica de LoL, em gameplay ou cinemática; uma volta específica de F1), sem o Felipe descrever nem passar minutagem. Há acervo local.
 - A busca é do núcleo; acervo, etiquetas e sinais próprios do assunto (contador de voltas, placar, aviso de abate) ficam no canal.
+- Tela Acervo (todos os canais): busca por texto livre e etiquetas, com filtros opcionais (tipo, largura mínima, duração, ordem, "qualquer etiqueta"). Itens entram por envio na tela, por link (`acervo/baixados/`) ou por arquivo colocado direto na pasta (a Oficina indexa sozinha, inclusive ao ligar). O índice é `acervo/.indice.json`; miniaturas em `acervo/.cache/`; o que sai vai para `acervo/lixeira/`, nunca é apagado de vez.
+- Etiquetas: o vocabulário de cada canal fica no `canal.toml` (`[etiquetas]`, um grupo por chave; grupo com lista vazia é aberto e aceita nomes próprios, como personagens). O Opus (esforço baixo) etiqueta cada item novo olhando a miniatura; a etiqueta e a descrição que o Felipe editar nunca são refeitas pela etiquetagem automática.
+- Quando o roteiro pedir algo que o acervo não tem, um subagente Sonnet procura na internet e traz a imagem ou o vídeo; se não achar nada satisfatório, o take sai com o texto "[sem imagem/vídeo]" na tela, nunca com um substituto aleatório. (Busca na internet ainda não implementada; a tela Acervo busca só o acervo local.)
 - Um caminho só de busca, com a mesma conferência para qualquer origem. Todo trecho sai com situação (validado, não validado, não encontrado) e nota mínima: nunca entregar o "menos pior" como se fosse certo.
 
 - Imagem repetida em qualidades diferentes: fica só a melhor; as outras vão para a lixeira. Vale na migração do acervo e a cada entrada, em todos os canais. Mesma imagem com cor diferente conta como outra imagem (o hash perceptual comum ignora cor: comparar a cor também).

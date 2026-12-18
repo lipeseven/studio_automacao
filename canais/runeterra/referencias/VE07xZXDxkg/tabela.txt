@@ -1,0 +1,196 @@
+{"n_cortes": 173, "n_suaves": 20, "dur_media_cena": 6.52, "dur_mediana_cena": 5.88, "corte_ate_batida_mediana": 0.1, "acaso_ate_batida_mediana": 0.11, "cortes_<=50ms_da_batida_%": 13.3, "acaso_<=50ms_da_batida_%": 27.1, "cortes_com_sfx_<=150ms_%": 8.1, "acaso_com_sfx_<=150ms_%": 2.7, "cortes_<=150ms_de_inicio_de_frase_%": 59.0, "cortes_<=150ms_de_qualquer_palavra_%": 74.6, "sfx_por_tipo": {"vazamento_voz": 111, "bass_drop": 29, "glitch": 19, "beep_ui": 47, "whoosh": 4, "pop_clique": 6, "reverso": 2, "dinheiro": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 71.4, "forca": 0.05}, {"t": 30.0, "bpm": 171.4, "forca": 0.06}, {"t": 60.0, "bpm": 146.3, "forca": 0.03}, {"t": 90.0, "bpm": 60.6, "forca": 0.07}, {"t": 120.0, "bpm": 61.2, "forca": 0.03}, {"t": 150.0, "bpm": 83.3, "forca": 0.13}, {"t": 180.0, "bpm": 125.0, "forca": 0.07}, {"t": 210.0, "bpm": 60.0, "forca": 0.04}, {"t": 240.0, "bpm": 83.3, "forca": 0.07}, {"t": 270.0, "bpm": 82.2, "forca": 0.06}, {"t": 300.0, "bpm": 69.8, "forca": 0.04}, {"t": 330.0, "bpm": 92.3, "forca": 0.06}, {"t": 360.0, "bpm": 133.3, "forca": 0.18}, {"t": 390.0, "bpm": 77.9, "forca": 0.05}, {"t": 420.0, "bpm": 93.8, "forca": 0.02}, {"t": 450.0, "bpm": 80.0, "forca": 0.1}, {"t": 480.0, "bpm": 120.0, "forca": 0.08}, {"t": 510.0, "bpm": 69.0, "forca": 0.08}, {"t": 540.0, "bpm": 92.3, "forca": 0.2}, {"t": 570.0, "bpm": 150.0, "forca": 0.11}, {"t": 600.0, "bpm": 78.9, "forca": 0.2}, {"t": 630.0, "bpm": 63.2, "forca": 0.12}, {"t": 660.0, "bpm": 69.8, "forca": 0.05}, {"t": 690.0, "bpm": 166.7, "forca": 0.22}, {"t": 720.0, "bpm": 95.2, "forca": 0.04}, {"t": 750.0, "bpm": 66.7, "forca": 0.05}, {"t": 780.0, "bpm": 109.1, "forca": 0.11}, {"t": 810.0, "bpm": 87.0, "forca": 0.05}, {"t": 840.0, "bpm": 69.0, "forca": 0.05}, {"t": 870.0, "bpm": 142.9, "forca": 0.04}, {"t": 900.0, "bpm": 92.3, "forca": 0.06}, {"t": 930.0, "bpm": 90.9, "forca": 0.03}, {"t": 960.0, "bpm": 66.7, "forca": 0.03}, {"t": 990.0, "bpm": 75.0, "forca": 0.07}, {"t": 1020.0, "bpm": 65.2, "forca": 0.04}, {"t": 1050.0, "bpm": 115.4, "forca": 0.09}, {"t": 1080.0, "bpm": 88.2, "forca": 0.07}, {"t": 1110.0, "bpm": 73.2, "forca": 0.05}]}
+  1 00:00.00-00:00.33  0.33s mov  0.0 br  156 bat0.01 sfx=None pal=Sion.(0.21) | Sion.
+  2 00:00.33-00:01.42  1.08s mov  0.0 br  179 bat0.28 sfx=None pal=Sion.(-0.12) | Before
+  3 00:01.42-00:03.88  2.47s mov  0.0 br   86 bat0.03 sfx=bass_drop(+0.05) pal=Before(-0.19) | becoming an undead abomination,
+  4 00:03.88-00:07.05  3.17s mov  0.1 br  109 bat0.16 sfx=None pal=Sion(0.17) | Sion was a Noxian war hero. He was
+  5 00:07.05-00:11.05  4.00s mov  0.0 br  134 bat0.09 sfx=None pal=was(-0.04) | a ruthless warrior that never backed away from battle. As
+  6 00:11.05-00:12.97  1.92s mov  0.0 br  248 bat0.11 sfx=None pal=As(-0.02) | powerful as Sion was, he
+  7 00:12.97-00:16.38  3.42s mov  0.0 br  196 bat0.18 sfx=beep_ui(+0.08) pal=met(0.04) | met his end in the First Demacian -Noxian War. During
+  8 00:16.38-00:27.93 11.55s mov  0.1 br   68 bat0.08 sfx=None pal=During(-0.05) | that time, he strangled and killed Jarvan I, the king of Demacia, with his own bare hands 
+  9 00:27.93-00:34.60  6.67s mov  0.0 br   44 bat0.07 sfx=None pal=Sion(0.18) | Sion was remembered as a hero, and the Noxians built an entire memorial for his tomb. As
+ 10 00:34.60-00:37.97  3.37s mov  0.0 br  233 bat0.08 sfx=None pal=As(-0.01) | you all know, this was not the end of his story. In
+ 11 00:37.97-00:40.13  2.17s mov  0.0 br  248 bat0.11 sfx=None pal=In(-0.04) | 942, the Grand
+ 12 00:40.13-00:43.13  3.00s mov  0.0 br  194 bat-0.05 sfx=None pal=General(0.14) | General of Noxus, Borum Darkwill, was obsessed
+ 13 00:43.13-00:46.47  3.33s mov  0.0 br  159 bat0.14 sfx=None pal=obsessed(-0.14) | with restoring Noxus to its former glory. In
+ 14 00:46.47-00:48.18  1.72s mov  0.1 br  167 bat0.04 sfx=None pal=In(-0.06) | a desperate attempt, he tasked
+ 15 00:48.18-00:53.50  5.32s mov  0.0 br  137 bat-0.0 sfx=None pal=the(0.11) | the Black Rose with using forbidden dark magic to bring Sion back to life. So
+ 16 00:53.50-01:00.90  7.40s mov  0.1 br   37 bat0.12 sfx=None pal=Sion(0.25) | Sion was denied the peace of death, and was resurrected by the Black Rose with the power o
+ 17 01:00.90-01:11.63 10.73s mov  0.0 br  215 bat0.09 sfx=None pal=When(-0.01) | he was still alive, Sion was a towering giant, and it was said that he was not even a huma
+ 18 01:11.63-01:16.18  4.55s mov  0.0 br  137 bat-0.18 sfx=None pal=as(0.26) | as an undead, he is even larger and more terrifying. His
+ 19 01:16.18-01:21.43  5.25s mov  0.2 br   46 bat0.15 sfx=None pal=His(-0.11) | skin is grey and scarred, held together by dark metal plates. His
+ 20 01:21.43-01:29.48  8.05s mov  0.1 br   32 bat0.1 sfx=None pal=stomach(0.14) | stomach is replaced by a glowing furnace and his eyes now glow in red because of the blood
+ 21 01:29.48-01:37.28  7.80s mov  0.0 br  178 bat0.09 sfx=None pal=most(0.17) | most unsettling thing about him is his jaw. It was replaced by the crown of Jarvan I. On
+ 22 01:37.28-01:48.85 11.57s mov  0.0 br  221 bat0.09 sfx=None pal=On(-0.19) | the back of his head he also has a ponytail, which is actually a dagger that's pierced int
+ 23 01:48.85-01:54.92  6.07s mov  0.1 br   54 bat-0.38 sfx=None pal=The(0.02) | The only thing that he now feels is an insatiable rage and a hunger for violence. The
+ 24 01:54.92-02:01.38  6.47s mov  0.0 br  214 bat0.13 sfx=None pal=The(-0.11) | reason why I decided to put him on this list though is because sometimes Sion experiences 
+ 25 02:01.38-02:02.78  1.40s mov  0.0 br    3 bat-0.36 sfx=None pal=the(-0.07) | clarity.
+ 26 02:02.78-02:08.53  5.75s mov  0.1 br   75 bat0.09 sfx=None pal=In(0.01) | In the short story, In the Mind of Madness, we get a glimpse inside Sion's head. The
+ 27 02:08.53-02:30.90 22.37s mov  0.0 br   48 bat0.09 sfx=None pal=The(-0.02) | first half of the story showcases random thoughts of rage that Sion has and demonstrates h
+ 28 02:30.90-02:40.55  9.65s mov  0.0 br   85 bat-0.39 sfx=None pal=All(-0.07) | of this shows us that Sion does not know that he is dead. He actually thinks that he is be
+ 29 02:40.55-02:49.03  8.48s mov  0.1 br   51 bat0.13 sfx=None pal=Sion(-0.1) | then starts hearing a triumphant march, the cadence of Noxian drums, but no one appears. H
+ 30 02:49.03-03:02.88 13.85s mov  0.0 br   11 bat0.16 sfx=None pal=starts(0.12) | starts thinking that he is imagining it and notices that one of his legs is gone and repla
+ 31 03:02.88-03:11.10  8.22s mov  0.1 br   70 bat0.08 sfx=None pal=So(0.09) | So every now and then, Scion gains consciousness and sees what he has become, which I find
+ 32 03:11.10-03:27.63 16.53s mov  0.0 br   41 bat0.13 sfx=None pal=To(0.05) | To me, this makes him one of the most tortured characters in the lore, because he doesn't 
+ 33 03:27.63-03:29.50  1.87s mov  0.0 br  165 bat0.58 sfx=None pal=None(-1.0) | Dr.
+ 34 03:29.50-03:35.48  5.98s mov  0.1 br   44 bat0.11 sfx=None pal=Dr.(-0.17) | Mundo is another character that became what he is today because of the torture that he has
+ 35 03:35.48-03:50.88 15.40s mov  0.0 br  139 bat0.07 sfx=bass_drop(+0.11) pal=Mundo(-0.11) | was born and raised in Zon. He was a big guy who worked as a henchman for one of the Kim B
+ 36 03:50.88-03:53.38  2.50s mov  0.0 br   83 bat-0.34 sfx=None pal=Mondo(-0.15) | to the Oswald Asylum. This
+ 37 03:53.38-04:00.33  6.95s mov  0.1 br   58 bat0.06 sfx=None pal=was(0.11) | was one of the worst places in Zong, known for inhumane treatment and questionable cures. 
+ 38 04:00.33-04:00.75  0.42s mov 21.6 br  220 bat0.08 sfx=beep_ui(+0.16) pal=Mondo(0.2) | Mondo
+ 39 04:00.75-04:07.42  6.67s mov  0.0 br  208 bat0.25 sfx=bass_drop(-0.11) pal=was(0.14) | was put in the asylum's most secure cell, and for many months they conducted various exper
+ 40 04:07.42-04:13.80  6.38s mov  0.3 br   32 bat0.17 sfx=None pal=suffered(0.19) | suffered unspeakable horrors, and all kinds of different experimental treatments were test
+ 41 04:13.80-04:16.20  2.40s mov  0.0 br  218 bat0.11 sfx=None pal=This(-0.03) | included his nerves getting prodded, his
+ 42 04:16.20-04:18.38  2.18s mov  0.0 br  182 bat-0.08 sfx=None pal=organs(0.09) | organs and limbs were severed, and
+ 43 04:18.38-04:25.05  6.67s mov  0.0 br  137 bat0.46 sfx=None pal=all(0.01) | all kinds of untested medicine was administered on him. As a result, Mundo began to change
+ 44 04:25.05-04:31.52  6.47s mov  0.1 br   58 bat0.07 sfx=None pal=His(-0.04) | body started to morph and gain more mass, but it was his mind that suffered the most. He
+ 45 04:31.52-04:35.97  4.45s mov  0.0 br  199 bat0.13 sfx=None pal=lost(0.17) | lost all of his memories and couldn't make sense of the world around him.
+ 46 04:35.97-04:41.68  5.72s mov  0.2 br   65 bat-0.37 sfx=None pal=One(0.02) | One day, he looked at himself in the mirror and saw the white restraining jacket that he w
+ 47 04:41.68-04:48.73  7.05s mov  0.0 br  220 bat0.16 sfx=None pal=The(-0.03) | jacket looked somewhat similar to the ones the doctors were wearing, so he assumed that he
+ 48 04:48.73-04:55.38  6.65s mov  0.2 br   71 bat0.06 sfx=None pal=So(0.08) | So that's how he became Dr. Mundo. The name Mundo itself is actually not his real name, bu
+ 49 04:55.38-04:58.45  3.07s mov  0.1 br   92 bat0.34 sfx=None pal=was(-0.19) | something he misread from his uniform.
+ 50 04:58.45-05:08.78 10.33s mov  0.1 br   40 bat0.19 sfx=None pal=Apart(0.02) | Apart from this, Mundo thought that all of the people in the asylum were his patients. so 
+ 51 05:08.78-05:14.80  6.02s mov  0.1 br   69 bat0.08 sfx=beep_ui(+0.11) pal=Once(-0.01) | Mundil broke out of the asylum, he realized that there is a whole world outside to be trea
+ 52 05:14.80-05:16.68  1.88s mov  0.0 br  154 bat-0.27 sfx=None pal=treated.(-0.87) | Urgot
+ 53 05:16.68-05:22.72  6.03s mov  0.0 br  153 bat0.08 sfx=None pal=was(0.31) | was born in Noxus and later became a headsman, carrying out missions for the Noxian Empero
+ 54 05:22.72-05:33.60 10.88s mov  0.1 br   43 bat0.09 sfx=None pal=When(-0.03) | Swain was coming to power, he saw Urgot as a threat to his plans. So he sent him to Zon, o
+ 55 05:33.60-05:39.25  5.65s mov  0.0 br   39 bat0.08 sfx=None pal=When(-0.07) | Urgot arrived, he was captured by the Kembarons and taken to the Dredge. The
+ 56 05:39.25-05:49.22  9.97s mov  0.0 br   48 bat0.0 sfx=None pal=Dredge(0.08) | Dredge is probably one of the worst prisons in Runeterra. It's a mine for chemical compoun
+ 57 05:49.22-05:53.72  4.50s mov  0.1 br   40 bat0.05 sfx=None pal=prisoners(0.13) | prisoners there are routinely tortured and killed by the guards. Vos
+ 58 05:53.72-05:54.05  0.33s mov 23.5 br   42 bat0.16 sfx=None pal=Vos(-0.23) | 
+ 59 05:54.05-06:03.53  9.48s mov  0.0 br   48 bat-0.17 sfx=None pal=was(0.24) | was a member of the Camberons and served as a Warden of the prison. She was a figure that 
+ 60 06:03.53-06:10.53  7.00s mov  0.0 br  224 bat0.07 sfx=dinheiro(+0.15) pal=Sometimes(-0.0) | she would offer prisoners freedom in exchange for their confessions, which she would carve
+ 61 06:10.53-06:24.45 13.92s mov  0.1 br   55 bat0.11 sfx=None pal=So(0.04) | So Urgot served a similar fate to most of the other prisoners. He was tortured and poisone
+ 62 06:24.45-06:31.25  6.80s mov  0.1 br   36 bat0.05 sfx=None pal=Although(-0.06) | this was quite unsettling, he would actually start to develop a feeling that there was som
+ 63 06:31.25-06:34.15  2.90s mov  0.0 br   59 bat0.06 sfx=None pal=Or(-0.02) | maybe he was just starting to lose his mind.
+ 64 06:34.15-06:42.13  7.98s mov  0.0 br   26 bat0.1 sfx=None pal=One(0.02) | One day, Orgot was finally brought before Baron Vos. As she was carving her knife through 
+ 65 06:42.13-06:49.35  7.22s mov  0.1 br   41 bat-0.32 sfx=None pal=He(0.08) | He realized that his entire body was already filled with agony far greater than anything V
+ 66 06:49.35-06:57.15  7.80s mov  0.0 br   45 bat0.07 sfx=None pal=So(-0.16) | in that moment, he realized that pain was on secret and that fear and pain were the master
+ 67 06:57.15-07:02.35  5.20s mov  1.8 br   59 bat0.14 sfx=None pal=He(-0.06) | started laughing like a maniac, which even drove Vos back to the surface.
+ 68 07:02.35-07:13.37 11.02s mov  0.0 br  139 bat0.04 sfx=None pal=So(0.04) | So essentially, Urgot felt so much pain that he realized that pain is weakness and evolved
+ 69 07:13.37-07:16.45  3.08s mov  0.0 br  152 bat0.07 sfx=None pal=He(-0.06) | then cut off all parts of his body that he deemed weak and
+ 70 07:16.45-07:19.72  3.27s mov  0.0 br   76 bat-0.38 sfx=None pal=replace(0.1) | replace them with weapons and machines.
+ 71 07:19.72-07:33.97 14.25s mov  0.1 br   91 bat0.08 sfx=None pal=In(0.03) | In Noxian culture, strength is valued above everything. During his time in the Dredge, Urg
+ 72 07:33.97-07:46.22 12.25s mov  0.0 br   50 bat0.09 sfx=None pal=So(-0.04) | now he has decided to plunge the world into chaos in order to cull it from those who are n
+ 73 07:46.22-07:48.08  1.87s mov  0.0 br  168 bat-0.53 sfx=None pal=None(-1.45) | Okay,
+ 74 07:48.08-07:48.38  0.30s mov  0.0 br  250 bat0.19 sfx=whoosh(+0.33) pal=I(0.35) | 
+ 75 07:48.38-07:51.30  2.92s mov  0.0 br  191 bat0.05 sfx=whoosh(+0.03) pal=I(0.05) | I know this is the fourth video where I'm mentioning Aatrox,
+ 76 07:51.30-07:52.65  1.35s mov  0.0 br  224 bat-0.14 sfx=None pal=but(0.07) | but hear me out.
+ 77 07:52.65-07:56.40  3.75s mov  0.1 br   36 bat0.1 sfx=None pal=Aatrox(0.27) | Aatrox really is one of the most tortured characters in League.
+ 78 07:56.40-08:00.33  3.93s mov  0.0 br  239 bat0.37 sfx=None pal=His(0.03) | His torture is more existential than physical though. In
+ 79 08:00.33-08:10.73 10.40s mov  0.0 br  166 bat0.09 sfx=None pal=In(-0.0) | ancient times, Aatrox used to be an ascended god warrior. He had golden wings and was one 
+ 80 08:10.73-08:14.22  3.48s mov  0.0 br   52 bat-0.06 sfx=None pal=the(0.02) | the Void War happened, which broke his mind. As
+ 81 08:14.22-08:23.15  8.93s mov  0.1 br  106 bat0.07 sfx=None pal=As(-0.01) | a result, Aatrox, along with the rest of the Crazy Ascended, went on a rampage and began e
+ 82 08:23.15-08:24.82  1.67s mov  0.0 br  203 bat0.07 sfx=None pal=With(0.0) | With no Emperor to lead them, they
+ 83 08:24.82-08:28.60  3.78s mov  0.0 br  162 bat0.1 sfx=None pal=they(-0.05) | believed that they were the rightful inheritors of the world. Eventually,
+ 84 08:28.60-08:32.77  4.17s mov  0.1 br   52 bat0.12 sfx=None pal=Eventually,(-0.01) | they were stopped thanks to the help of the Aspect of Twilight.
+ 85 08:32.77-08:37.70  4.93s mov  0.0 br  147 bat0.1 sfx=None pal=Aatrox(0.0) | Aatrox and the rest of the Darkin were sealed in their weapons, and that was that. Well,
+ 86 08:37.70-08:39.33  1.63s mov  0.0 br  230 bat0.11 sfx=None pal=Well,(-0.01) | not quite. After
+ 87 08:39.33-08:46.57  7.23s mov  0.0 br  205 bat0.09 sfx=None pal=a(0.28) | a while, an unknown man found Aatrox's sword, and the moment he touched it, Aatrox took ov
+ 88 08:46.57-08:52.55  5.98s mov  0.0 br  163 bat0.01 sfx=None pal=then(0.08) | then twisted it with hemomancy to try and resemble his true ascended form as much as possi
+ 89 08:52.55-08:57.05  4.50s mov  0.0 br  217 bat0.09 sfx=None pal=There(-0.02) | was one problem though, the host was too weak to hold his essence. So
+ 90 08:57.05-09:05.95  8.90s mov  0.1 br   90 bat0.08 sfx=None pal=So(-0.02) | Aatrox spent the next years trying to find a suitable vessel for himself. He killed thousa
+ 91 09:05.95-09:10.95  5.00s mov  0.0 br   81 bat0.0 sfx=None pal=in(0.06) | in the end, he realized there was no hope for him to return to what he once was. He
+ 92 09:10.95-09:16.63  5.68s mov  0.1 br   39 bat0.14 sfx=None pal=He(-0.06) | was filled with so much sorrow and anger that he decided that if he cannot have it his way
+ 93 09:16.63-09:18.03  1.40s mov  0.0 br    3 bat0.11 sfx=None pal=no(-0.16) | one will. The
+ 94 09:18.03-09:22.22  4.18s mov  0.1 br   50 bat0.06 sfx=None pal=The(-0.06) | only solution now was to end all of existence.
+ 95 09:22.22-09:24.10  1.88s mov  0.0 br  173 bat-0.41 sfx=None pal=None(-1.21) | Renekton
+ 96 09:24.10-09:29.85  5.75s mov  0.1 br  109 bat0.17 sfx=None pal=Renekton(-0.07) | is a Shuriman god warrior and one of the few ascended who never became Darkin. Renekton
+ 97 09:29.85-09:33.17  3.32s mov  0.0 br  221 bat0.16 sfx=bass_drop(+0.22) pal=Renekton(-0.02) | would actually suffer an arguably worse fate after
+ 98 09:33.17-09:37.95  4.78s mov  0.0 br   94 bat-0.12 sfx=None pal=getting(0.1) | getting sealed with Xerath in the Tomb of emperors for thousands of years.
+ 99 09:37.95-09:46.98  9.03s mov  0.2 br  124 bat0.07 sfx=None pal=Before(0.02) | Before all of this, Renekton led Shurima's armies in ancient times. He conquered many vill
+100 09:46.98-10:03.43 16.45s mov  0.0 br   78 bat0.06 sfx=None pal=One(-0.05) | of these settlements was Saikau, which is the birthplace of Xerath and his family. Renekto
+101 10:03.43-10:15.10 11.67s mov  0.1 br   88 bat0.09 sfx=None pal=Fast(-0.08) | forward a couple of decades, and the events of the Void War took place. At that time, both
+102 10:15.10-10:27.23 12.13s mov  0.0 br  106 bat0.1 sfx=None pal=parallel(-0.03) | to this, Xerath overthrew Azir's ascension and took the power of the Sun Disc for himself.
+103 10:27.23-10:39.73 12.50s mov  0.2 br  121 bat0.13 sfx=None pal=So(-0.12) | both of them fought an intense battle against Xerath. In the end, they were able to stop h
+104 10:39.73-10:48.58  8.85s mov  0.1 br   90 bat0.11 sfx=None pal=So(-0.16) | for eons, Xerath had the opportunity to torture Renekton both physically and psychological
+105 10:48.58-10:53.67  5.08s mov  0.1 br   80 bat0.08 sfx=None pal=This(-0.03) | broke Renekton's mind and he became a shell of his former self. Xerath
+106 10:53.67-11:03.97 10.30s mov  0.3 br  121 bat0.06 sfx=None pal=Xerath(-0.16) | would also take the opportunity to poison Renekton's mind with thoughts that Nassus was je
+107 11:03.97-11:09.63  5.67s mov  0.1 br   66 bat0.1 sfx=None pal=After(-0.04) | thousands of years of torture, both of them were eventually unsealed by Cassiopeia. Upon
+108 11:09.63-11:15.55  5.92s mov  0.1 br   93 bat0.07 sfx=None pal=Upon(-0.04) | his release, Renekton immediately set out to find Nassus and take his revenge against him.
+109 11:15.55-11:17.42  1.87s mov  0.0 br  175 bat0.74 sfx=None pal=him.(-0.8) | Raoul
+110 11:17.42-11:26.22  8.80s mov  0.0 br   89 bat0.14 sfx=None pal=Raoul(-0.19) | was born in Noxus and was a part of House Canwell, a lower noble family that fell out of f
+111 11:26.22-11:32.05  5.83s mov  0.2 br  124 bat0.21 sfx=beep_ui(+0.15) pal=When(0.01) | When she was just a child, her family lost their estate and were forced to live in the slu
+112 11:32.05-11:36.55  4.50s mov  0.0 br  160 bat0.18 sfx=beep_ui(+0.02) pal=Rel(0.02) | Rel was a feisty kid though, and would often get into fights. She
+113 11:36.55-11:41.45  4.90s mov  0.2 br  111 bat-0.01 sfx=None pal=would(0.0) | would also often sneak into the Belzun arena and watch the Reckoners. The
+114 11:41.45-11:46.30  4.85s mov  0.1 br   80 bat0.06 sfx=None pal=The(-0.04) | Reckoners are gladiator warriors that fight in vicious arenas. Rel
+115 11:46.30-11:48.72  2.42s mov  0.0 br  185 bat0.17 sfx=None pal=Rel(-0.17) | became a big fan of the games,
+116 11:48.72-11:57.08  8.37s mov  0.0 br  181 bat-0.19 sfx=None pal=and(0.01) | and although her parents initially refused to let her fight, they changed their minds when
+117 11:57.08-12:07.83 10.75s mov  0.1 br   47 bat0.15 sfx=bass_drop(+0.17) pal=When(-0.15) | Rael finally became a Reckoner, her parents would train her relentlessly, and when she won
+118 12:07.83-12:24.67 16.83s mov  0.1 br   69 bat-0.17 sfx=None pal=In(0.02) | In any case, Rael was proving to be a skilled fighter, and would eventually manage to beat
+119 12:24.67-12:29.55  4.88s mov  0.0 br  220 bat0.17 sfx=None pal=Rel(0.12) | Rel immediately accepted, because she had grown to resent her family.
+120 12:29.55-12:35.53  5.98s mov  0.1 br   79 bat0.14 sfx=None pal=So(0.0) | So Ambessa and Rictus became Rel's mentors, training her as they crossed the Great Barrier
+121 12:35.53-12:40.88  5.35s mov  0.1 br   90 bat0.11 sfx=None pal=After(-0.04) | several months of journeying together, Ambessa and Rel grew to care deeply for each other.
+122 12:40.88-12:45.55  4.67s mov  0.1 br   66 bat0.1 sfx=None pal=During(-0.01) | one battle, both of them were about to die to Jintara's Basilisk, until Rel
+123 12:45.55-12:54.63  9.08s mov  0.0 br   67 bat-0.21 sfx=None pal=Rel(-0.08) | awakened her latent ability to control metal. Rel used the basilisk's armor to crush it, s
+124 12:54.63-13:02.30  7.67s mov  0.0 br  194 bat0.14 sfx=None pal=So(0.04) | So it turned out that Rel was a mage without knowing it and had the ability to manipulate 
+125 13:02.30-13:09.87  7.57s mov  0.1 br   72 bat0.1 sfx=None pal=After(0.03) | After some time passed, Ambessa offered Rel to become one of her adopted children and to o
+126 13:09.87-13:12.85  2.98s mov  0.0 br  220 bat0.11 sfx=None pal=After(0.02) | After some hesitation, Rel accepted. During
+127 13:12.85-13:16.37  3.52s mov  0.1 br   46 bat0.12 sfx=glitch(+0.10) pal=During(-0.04) | the same night, a feast was held in celebration. This
+128 13:16.37-13:20.32  3.95s mov  0.0 br  139 bat0.11 sfx=None pal=was(0.14) | was the first time Rel felt truly happy in her life. Later
+129 13:20.32-13:24.02  3.70s mov  0.1 br  152 bat0.1 sfx=None pal=Later(-0.03) | in the night, Ambessa asked Rel to speak in private. They
+130 13:24.02-13:30.20  6.18s mov  0.0 br   44 bat0.12 sfx=None pal=They(-0.03) | went in a dark, unpopulated street, and that's when Rel realized that something was not ri
+131 13:30.20-13:33.80  3.60s mov  0.0 br  223 bat0.03 sfx=None pal=Ambessa(-0.05) | smiled at Rel in a weird, wicked way, and several
+132 13:33.80-13:37.90  4.10s mov  0.0 br  114 bat0.03 sfx=None pal=several(-0.15) | cloaked figures emerged behind her and kidnapped Rel.
+133 13:37.90-13:42.17  4.27s mov  0.1 br   62 bat0.13 sfx=None pal=Turned(0.01) | Turned out this was actually LeBlanc, disguised as Ambessa. Leblanc
+134 13:42.17-13:50.38  8.22s mov  0.0 br  100 bat0.08 sfx=None pal=Leblanc(-0.34) | had been made aware of Rael's metal manipulation abilities, and took Rael to use her for t
+135 13:50.38-13:55.02  4.63s mov  0.0 br   71 bat0.02 sfx=None pal=sense,(0.05) | sense, because Rael's abilities would be especially useful against Mordekaiser. So
+136 13:55.02-14:09.05 14.03s mov  0.0 br   78 bat0.02 sfx=None pal=So(-0.05) | Rael woke up in a pit resembling the Belzon arena. In the middle of the arena, there was a
+137 14:09.05-14:19.88 10.83s mov  0.1 br   41 bat0.04 sfx=None pal=the(0.12) | the end, Rel was victorious, although she tried to reason with Saida and avoid fighting. S
+138 14:19.88-14:36.88 17.00s mov  0.0 br   52 bat0.12 sfx=None pal=After(0.05) | After the fight, Leblanc began experimenting both on Rel and Saida. She violently ripped o
+139 14:36.88-14:45.00  8.12s mov  0.0 br  106 bat0.06 sfx=None pal=speculated(0.19) | speculated that Leblanc continued to experiment on Rao and to put her against other mages 
+140 14:45.00-14:45.30  0.30s mov 15.8 br  108 bat0.4 sfx=None pal=Rao,(0.19) | Rao,
+141 14:45.30-14:53.82  8.52s mov  0.0 br  117 bat0.1 sfx=bass_drop(+0.12) pal=Rao,(-0.11) | on the other hand, has vowed to tear apart everyone who has wronged her, and to bring down
+142 14:53.82-14:55.82  2.00s mov  0.0 br  172 bat0.87 sfx=None pal=happen.(-0.89) | In
+143 14:55.82-14:59.55  3.73s mov  0.0 br  189 bat0.09 sfx=None pal=the(0.19) | the lore, Amumu is cursed to be forever alone. If he touches
+144 14:59.55-15:04.92  5.37s mov  0.0 br  175 bat-0.09 sfx=None pal=touches(-0.04) | anyone, they would wither and die, which is why he is wrapped in bandages. It's
+145 15:04.92-15:09.13  4.22s mov  0.1 br   57 bat0.16 sfx=None pal=It's(-0.01) | unknown how he got the curse, nor what his true origins are.
+146 15:09.13-15:09.47  0.33s mov 17.3 br   86 bat-0.57 sfx=None pal=Amumu(0.22) | Amumu
+147 15:09.47-15:17.05  7.58s mov  0.1 br  109 bat0.6 sfx=None pal=Amumu(-0.12) | is actually quite ancient. There are numerous myths and legends about him in Shuriman cult
+148 15:17.05-15:21.12  4.07s mov  0.0 br  147 bat-0.04 sfx=None pal=people(-0.06) | claim that he was a member of the first ruling family of Shurima. The
+149 15:21.12-15:34.25 13.13s mov  0.0 br  128 bat0.09 sfx=None pal=The(-0.07) | story goes that when he was young, Amumu contracted a dangerous disease that required him 
+150 15:34.25-15:46.05 11.80s mov  0.2 br   50 bat0.07 sfx=None pal=One(-0.02) | of their servant girls was a close friend of Amumu and went into his chamber to comfort hi
+151 15:46.05-15:51.52  5.47s mov  0.1 br   72 bat0.07 sfx=beep_ui(+0.05) pal=grandmother(-0.06) | of the girl cursed Amumu to remain in this state of grief for all of eternity. Another
+152 15:51.52-16:02.48 10.97s mov  0.0 br  219 bat0.12 sfx=bass_drop(+0.12) pal=popular(0.33) | popular theory, which I think has actually been confirmed to be true, is that Amumu is a Y
+153 16:02.48-16:07.22  4.73s mov  0.1 br   52 bat0.09 sfx=None pal=The(-0.05) | story goes that Amumu was the first and last Yordle ruler of Shurima.
+154 16:07.22-16:17.67 10.45s mov  0.0 br  208 bat0.03 sfx=beep_ui(+0.08) pal=Amumu(0.01) | Amumu believed that there was pure goodness in the human heart, so to prove it to everyone
+155 16:17.67-16:25.72  8.05s mov  0.0 br  103 bat0.18 sfx=None pal=So,(-0.22) | that's what he did. it, for thousands of days he pretended to be a beggar, and no one befr
+156 16:25.72-16:32.55  6.83s mov  0.1 br   52 bat0.13 sfx=None pal=The(-0.03) | story goes that because of this, he died of a broken heart. This makes the situation even 
+157 16:32.55-16:41.92  9.37s mov  0.0 br   91 bat-0.41 sfx=None pal=are(0.26) | are immortal, so Amumu -So is probably broken and now he is cursed to live in a state of s
+158 16:41.92-16:43.78  1.87s mov  0.9 br  175 bat0.49 sfx=None pal=None(-1.01) | Yorick
+159 16:43.78-16:47.38  3.60s mov  0.2 br   76 bat0.08 sfx=None pal=Yorick(-0.21) | is the last survivor of the Blessed Isles. Before the
+160 16:47.38-16:53.47  6.08s mov  0.0 br   72 bat0.13 sfx=None pal=the(-0.07) | events of the Ruination, Yorick was a member of a small religious order named the Brethren
+161 16:53.47-17:00.93  7.47s mov  0.0 br   70 bat-0.02 sfx=None pal=All(-0.1) | monks within the organization carried a small vial around their necks containing a sample 
+162 17:00.93-17:17.80 16.87s mov  0.1 br   88 bat0.05 sfx=None pal=The(-0.08) | Waters of Life is a powerful, magical substance. It's said that it can cure any ailment, d
+163 17:17.80-17:25.47  7.67s mov  0.1 br   42 bat0.06 sfx=None pal=The(-0.15) | monks from the order actually disliked Yorick because he had a special gift that allowed h
+164 17:25.47-17:32.47  7.00s mov  0.0 br  213 bat0.09 sfx=None pal=were(0.18) | were basically jealous of Yorick, which in turn resulted in him being isolated and alone a
+165 17:32.47-17:36.38  3.92s mov  0.0 br  102 bat0.06 sfx=None pal=When(-0.04) | the ruination happened, all the monks pulled the vials from their necks and
+166 17:36.38-17:42.55  6.17s mov  0.0 br   93 bat0.24 sfx=None pal=their(0.01) | their souls were consumed by the black mist. The only one who didn't do so was Yorick. Whe
+167 17:42.55-17:55.18 12.63s mov  0.0 br   51 bat0.05 sfx=None pal=When(-0.02) | the whole situation settled and Yorick woke up, he realized that there was no one else ali
+168 17:55.18-18:00.72  5.53s mov  0.1 br   35 bat0.15 sfx=None pal=He(-0.11) | realized that the only thing keeping him alive was the vial around his neck. In
+169 18:00.72-18:14.80 14.08s mov  0.0 br   55 bat0.07 sfx=None pal=that(0.17) | that moment, Yorick felt as if he was left alone in the world. In his grief, he started to
+170 18:14.80-18:25.37 10.57s mov  0.1 br   86 bat0.16 sfx=None pal=So(-0.11) | now, as the last living survivor of the Blessed Isles, Yorick digs up graves for those who
+171 18:25.37-18:33.17  7.80s mov  0.2 br  128 bat0.17 sfx=None pal=An(-0.12) | interesting fact is that Yorick's cape is made up of thousands of undead souls who are con
+172 18:33.17-18:42.47  9.30s mov  0.2 br  119 bat0.02 sfx=None pal=Yorick's(-0.14) | biggest companion, the Maiden, is the amalgamation of all those souls who are held togethe
+173 18:42.47-18:43.93  1.47s mov  0.0 br  245 bat0.06 sfx=None pal=None(-1.14) | 
+174 18:43.93-18:54.30 10.37s mov  0.0 br  155 bat0.08 sfx=None pal=None(-2.6) | 
+--- suaves
+01:40.75-01:40.97 0.22s en121.3 br227.1->221.3 sfx=None bat0.63 pal=which
+03:18.80-03:19.22 0.42s en230.1 br56.6->26.3 sfx=None bat0.06 pal=To
+03:27.97-03:28.87 0.9s en832.4 br182.1->152.9 sfx=whoosh(+0.15) bat0.24 pal=that.
+03:42.43-03:42.85 0.42s en222.5 br133.8->143.5 sfx=None bat-0.21 pal=day,
+05:15.13-05:16.05 0.92s en1078.7 br152.7->150.5 sfx=reverso(+0.18) bat0.18 pal=treated.
+06:19.33-06:19.57 0.23s en106.6 br53.9->63.9 sfx=None bat-0.0 pal=Urgot
+06:59.47-07:01.53 2.07s en1236.0 br72.7->50.4 sfx=None bat0.26 pal=which
+07:23.80-07:24.18 0.38s en146.8 br108.2->84.4 sfx=None bat0.07 pal=During
+07:46.55-07:47.45 0.9s en956.8 br150.2->181.9 sfx=whoosh(+0.16) bat0.29 pal=Okay,
+08:06.30-08:06.52 0.22s en80.1 br176.1->138.6 sfx=None bat0.06 pal=one
+09:22.55-09:23.47 0.92s en2108.9 br178.7->187.8 sfx=reverso(+0.28) bat0.18 pal=Renekton
+11:15.88-11:16.78 0.9s en893.9 br186.4->168.0 sfx=pop_clique(+0.23) bat0.41 pal=him.
+14:31.63-14:31.83 0.2s en41.4 br45.9->37.3 sfx=None bat0.03 pal=left
+14:54.28-14:55.18 0.9s en993.6 br168.2->159.5 sfx=beep_ui(+0.27) bat0.41 pal=In
+16:12.55-16:12.90 0.35s en139.9 br214.5->185.6 sfx=None bat0.09 pal=swore
+16:42.23-16:43.15 0.92s en915.1 br159.5->184.6 sfx=beep_ui(+0.24) bat0.18 pal=eternity.
+17:09.63-17:10.03 0.4s en208.3 br72.7->67.4 sfx=None bat0.28 pal=This
+17:39.72-17:39.98 0.27s en133.0 br100.1->76.8 sfx=None bat-0.13 pal=only
+18:05.47-18:05.73 0.27s en131.5 br65.9->51.1 sfx=None bat-0.1 pal=his
+18:09.22-18:09.42 0.2s en42.9 br39.3->35.0 sfx=None bat-0.08 pal=started

@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=PM4DC7FWjzI",
+  "foco": "quero que foque em como esse vídeo usa sobreposições, transições de tela das mais variadas e sempre procura usar bem o espaço em tela",
+  "etapa": "pronto",
+  "criado": "2026-12-15T03:48:00.097Z",
+  "tempos": {
+    "baixar": 13.7,
+    "transcrever": 36.5,
+    "separar": 32.8,
+    "diferencas": 73.4,
+    "sons": 22.8,
+    "batida": 3.5,
+    "alinhar": 0.1,
+    "quadros": 88.3,
+    "ocr": 85.1,
+    "folhas": 10.4,
+    "analisar": 477
+  },
+  "atualizado": "2026-12-15T15:02:44.472Z",
+  "passo": null,
+  "titulo": "The Noxian Invasion of Ionia Lore Explained in 11 Minutes",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Navi",
+    "duracao_s": 668,
+    "fps": 60,
+    "resolucao": "1920x1040",
+    "publicado": "20260207",
+    "views": 98380,
+    "inscritos": 34800,
+    "lido_em": "2026-12-15T15:02:44.468Z"
+  },
+  "lufs": -20.4,
+  "erro": ""
+}

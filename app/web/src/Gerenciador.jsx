@@ -1,29 +1,73 @@
 // Quadro de produção. Vale para qualquer canal e formato.
-// O card muda de coluna sozinho, pelo andamento das etapas: não se arrasta.
-const COLUNAS = [
-  { id: 'ideia', nome: 'Ideia', h: 265 },
-  { id: 'roteiro', nome: 'Roteiro', h: 225 },
-  { id: 'gravacao', nome: 'Gravação', h: 190 },
-  { id: 'montagem', nome: 'Montagem', h: 40 },
-  { id: 'revisao', nome: 'Revisão', h: 320 },
-  { id: 'publicado', nome: 'Publicado', h: 145 },
-]
+// O card muda de coluna sozinho, pelo andamento das etapas; arrastar serve para começar ou refazer.
+import { useState } from 'react'
+import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo } from './api.js'
+import { Card } from './Card.jsx'
+import { NovaIdeia } from './Ideias.jsx'
+import { COLUNAS } from './telas.js'
+import { useAtualizado } from './useAtualizado.js'
 
-export function Gerenciador({ videos = [] }) {
+export function Gerenciador({ canal, formato, abrir }) {
+  const [videos, erro, recarregar] = useAtualizado(() => listarVideos(canal, formato), [canal, formato])
+  const [falha, setFalha] = useState('')
+  const [sobre, setSobre] = useState('') // coluna com um card passando por cima
+
+  const fazer = async (acao) => {
+    setFalha('')
+    try {
+      await acao()
+    } catch (e) {
+      setFalha(e.message)
+    }
+    await recarregar()
+  }
+  const criar = async (titulo) => {
+    await criarVideo(canal, formato, titulo)
+    setFalha('')
+    await recarregar()
+  }
+  const travar = (id, travado) => fazer(() => travarVideo(canal, formato, id, travado))
+  const excluir = (id) => fazer(() => excluirVideo(canal, formato, id))
+  const soltar = (e, coluna) => {
+    e.preventDefault()
+    setSobre('')
+    const id = e.dataTransfer.getData('text/video')
+    if (id) fazer(() => moverVideo(canal, formato, id, coluna))
+  }
+
   return (
-    <div className="quadro-de-producao">
-      {COLUNAS.map((coluna) => {
-        const daColuna = videos.filter((v) => v.etapa === coluna.id)
-        return (
-          <section key={coluna.id} className="coluna" style={{ '--h': coluna.h }} aria-label={coluna.nome}>
-            <header>
-              <h2>{coluna.nome}</h2>
-              <span>{daColuna.length}</span>
-            </header>
-            {daColuna.length === 0 && <p className="vazio">Nenhum vídeo</p>}
-          </section>
-        )
-      })}
-    </div>
+    <>
+      {(falha || erro) && <p className="ruim">{falha || erro}</p>}
+      <div className="quadro-de-producao">
+        {COLUNAS.map((coluna) => {
+          const daColuna = (videos ?? []).filter((v) => v.etapa === coluna.id)
+          return (
+            <section
+              key={coluna.id}
+              className={sobre === coluna.id ? 'coluna alvo' : 'coluna'}
+              style={{ '--h': coluna.h }}
+              aria-label={coluna.nome}
+              onDragOver={(e) => {
+                if (!e.dataTransfer.types.includes('text/video')) return
+                e.preventDefault()
+                setSobre(coluna.id)
+              }}
+              onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setSobre('')}
+              onDrop={(e) => soltar(e, coluna.id)}
+            >
+              <header>
+                <h2>{coluna.nome}</h2>
+                <span>{daColuna.length}</span>
+              </header>
+              {coluna.id === 'ideia' && <NovaIdeia criar={criar} />}
+              {daColuna.map((v) => (
+                <Card key={v.id} video={v} abrir={abrir} travar={travar} excluir={excluir} />
+              ))}
+              {daColuna.length === 0 && coluna.id !== 'ideia' && <p className="vazio">Nenhum vídeo</p>}
+            </section>
+          )
+        })}
+      </div>
+    </>
   )
 }

@@ -1,13 +1,6 @@
 import { useState } from 'react'
 import { criarCanal } from './api.js'
-import { matiz } from './telas.js'
-
-// O brilho do cartão segue o ponteiro.
-function seguir(e) {
-  const caixa = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--x', `${e.clientX - caixa.left}px`)
-  e.currentTarget.style.setProperty('--y', `${e.clientY - caixa.top}px`)
-}
+import { matiz, seguir } from './telas.js'
 
 export function Inicio({ telas, abrir, criado }) {
   return (

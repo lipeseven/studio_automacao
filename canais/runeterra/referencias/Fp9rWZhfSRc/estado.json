@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=Fp9rWZhfSRc",
+  "foco": "estilo, roteiro, sobreposições, pan crops, dollys, zooms",
+  "etapa": "pronto",
+  "criado": "2026-12-15T16:57:44.889Z",
+  "tempos": {
+    "baixar": 21.7,
+    "transcrever": 0,
+    "separar": 0,
+    "sons": 0,
+    "batida": 0,
+    "diferencas": 0,
+    "alinhar": 0.3,
+    "quadros": 90.2,
+    "ocr": 242.3,
+    "folhas": 23.1,
+    "analisar": 659.7
+  },
+  "atualizado": "2026-12-15T17:24:25.204Z",
+  "passo": null,
+  "titulo": "Every Major Event in League of Legends Lore Explained in 27 Minutes",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Navi",
+    "duracao_s": 1642,
+    "fps": 60,
+    "resolucao": "1920x1040",
+    "publicado": "20260110",
+    "views": 945243,
+    "inscritos": 34800,
+    "lido_em": "2026-12-15T16:58:01.058Z"
+  },
+  "lufs": -21,
+  "erro": ""
+}

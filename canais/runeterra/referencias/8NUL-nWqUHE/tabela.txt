@@ -1,0 +1,311 @@
+{"n_cortes": 307, "n_suaves": 1, "dur_media_cena": 2.8, "dur_mediana_cena": 2.67, "corte_ate_batida_mediana": 0.12, "acaso_ate_batida_mediana": 0.11, "cortes_<=50ms_da_batida_%": 17.3, "acaso_<=50ms_da_batida_%": 27.1, "cortes_com_sfx_<=150ms_%": 1.0, "acaso_com_sfx_<=150ms_%": 1.3, "cortes_<=150ms_de_inicio_de_frase_%": 59.3, "cortes_<=150ms_de_qualquer_palavra_%": 78.8, "sfx_por_tipo": {"bass_drop": 18, "vazamento_voz": 29, "pop_clique": 2, "beep_ui": 9, "musica": 10, "glitch": 2, "dinheiro": 1, "whoosh": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 69.8, "forca": 0.04}, {"t": 30.0, "bpm": 67.4, "forca": 0.01}, {"t": 60.0, "bpm": 67.4, "forca": 0.06}, {"t": 90.0, "bpm": 67.4, "forca": 0.07}, {"t": 120.0, "bpm": 60.6, "forca": 0.08}, {"t": 150.0, "bpm": 133.3, "forca": 0.11}, {"t": 180.0, "bpm": 69.8, "forca": 0.05}, {"t": 210.0, "bpm": 60.6, "forca": 0.11}, {"t": 240.0, "bpm": 60.0, "forca": 0.07}, {"t": 270.0, "bpm": 113.2, "forca": 0.04}, {"t": 300.0, "bpm": 67.4, "forca": 0.04}, {"t": 330.0, "bpm": 61.2, "forca": 0.12}, {"t": 360.0, "bpm": 93.8, "forca": 0.06}, {"t": 390.0, "bpm": 66.7, "forca": 0.02}, {"t": 420.0, "bpm": 95.2, "forca": 0.29}, {"t": 450.0, "bpm": 70.6, "forca": 0.05}, {"t": 480.0, "bpm": 60.0, "forca": 0.05}, {"t": 510.0, "bpm": 76.9, "forca": 0.26}, {"t": 540.0, "bpm": 61.9, "forca": 0.05}, {"t": 570.0, "bpm": 60.0, "forca": 0.08}, {"t": 600.0, "bpm": 162.2, "forca": 0.08}, {"t": 630.0, "bpm": 142.9, "forca": 0.1}, {"t": 660.0, "bpm": 60.0, "forca": 0.14}, {"t": 690.0, "bpm": 109.1, "forca": 0.04}, {"t": 720.0, "bpm": 68.2, "forca": 0.03}, {"t": 750.0, "bpm": 100.0, "forca": 0.03}, {"t": 780.0, "bpm": 166.7, "forca": 0.09}, {"t": 810.0, "bpm": 176.5, "forca": 0.06}, {"t": 840.0, "bpm": 146.3, "forca": 0.07}]}
+  1 00:00.00-00:00.30  0.30s mov  0.0 br  153 bat0.01 sfx=None pal=Fiddlesticks(0.08) | Fiddlesticks
+  2 00:00.30-00:01.33  1.03s mov  0.0 br  168 bat0.15 sfx=None pal=Fiddlesticks(-0.22) | Fiddlesticks
+  3 00:01.33-00:04.47  3.13s mov  0.0 br  232 bat0.1 sfx=None pal=Fiddlesticks(-0.25) | is the primordial demon of fear.
+  4 00:04.47-00:06.93  2.47s mov  0.0 br  239 bat0.19 sfx=None pal=He(0.01) | He is not a spirit or a ghost, he
+  5 00:06.93-00:09.47  2.53s mov  0.0 br  185 bat0.03 sfx=None pal=is(0.09) | is the concept of fear itself. He
+  6 00:09.47-00:12.53  3.07s mov  0.1 br   68 bat0.18 sfx=None pal=He(-0.07) | is probably one of the oldest beings on this list,
+  7 00:12.53-00:15.65  3.12s mov  0.3 br   71 bat-0.32 sfx=None pal=being(0.03) | being born when the first breath of life screamed. He
+  8 00:15.65-00:19.05  3.40s mov  0.0 br  248 bat0.11 sfx=bass_drop(+0.28) pal=He(-0.15) | is known as the first of ten, the ten being the
+  9 00:19.05-00:20.98  1.93s mov  0.0 br  176 bat-0.17 sfx=None pal=the(-0.03) | ten primordial demons. They
+ 10 00:20.98-00:24.57  3.58s mov  0.3 br  198 bat0.12 sfx=None pal=They(-0.04) | are some of the most mysterious beings in Runeterra. Other
+ 11 00:24.57-00:26.72  2.15s mov  0.0 br  240 bat0.17 sfx=None pal=demons(0.35) | demons like Evelyn or Atakan
+ 12 00:26.72-00:29.13  2.42s mov  0.0 br  196 bat-0.56 sfx=None pal=have(0.14) | have certain goals or desires,
+ 13 00:29.13-00:29.63  0.50s mov 15.0 br  231 bat-0.25 sfx=None pal=whereas(0.19) | whereas Fiddlesticks
+ 14 00:29.63-00:32.42  2.78s mov  0.0 br  231 bat0.2 sfx=None pal=Fiddlesticks(-0.09) | is just a force of entropy. He
+ 15 00:32.42-00:36.53  4.12s mov  0.1 br   27 bat-0.02 sfx=None pal=can(0.06) | can manipulate space and manifest anything that someone fears. Apart
+ 16 00:36.53-00:44.55  8.02s mov  0.0 br  232 bat0.14 sfx=None pal=Apart(-0.11) | from this, there are no actual feats that show how powerful Fiddlesticks is. He hasn't kil
+ 17 00:44.55-00:45.58  1.03s mov  0.0 br  192 bat-0.09 sfx=None pal=aspects.(-0.49) | There
+ 18 00:45.58-00:48.38  2.80s mov  0.0 br   31 bat0.08 sfx=None pal=is(0.16) | is one feat though that I find really interesting. In
+ 19 00:48.38-00:52.45  4.07s mov  0.0 br  134 bat0.15 sfx=None pal=In(-0.04) | the game, Fiddlesticks has unique interactions with every champion. His
+ 20 00:52.45-00:56.63  4.18s mov  0.4 br   60 bat0.17 sfx=None pal=His(-0.19) | voice lines are references to something that the champions fear. For
+ 21 00:56.63-00:59.97  3.33s mov  0.0 br  231 bat0.1 sfx=None pal=example,(0.15) | example, when he interacts with Garen, this is what he says.
+ 22 00:59.97-01:00.25  0.28s mov  8.7 br  108 bat-0.05 sfx=None pal=says.(-0.49) | 
+ 23 01:00.25-01:07.57  7.32s mov  0.0 br   26 bat-0.33 sfx=None pal=says.(-0.77) | The
+ 24 01:07.57-01:09.67  2.10s mov  0.0 br  179 bat0.26 sfx=None pal=reason(0.22) | reason why he says this is because in
+ 25 01:09.67-01:12.82  3.15s mov  0.1 br   76 bat0.08 sfx=None pal=Demacia,(0.04) | Demacia, mages are despised. They
+ 26 01:12.82-01:16.48  3.67s mov  0.8 br   32 bat0.08 sfx=None pal=They(-0.09) | are usually executed or thrown in prison.
+ 27 01:16.48-01:19.88  3.40s mov  0.1 br   67 bat0.06 sfx=None pal=Garen's(0.05) | Garen's uncle was also killed by mage, so
+ 28 01:19.88-01:22.55  2.67s mov  0.0 br  185 bat0.3 sfx=None pal=so(-0.13) | Garen hates mages. The
+ 29 01:22.55-01:25.98  3.43s mov  0.2 br   84 bat0.18 sfx=None pal=conflict(0.1) | conflict here comes from Garen's little sister,
+ 30 01:25.98-01:27.12  1.13s mov  0.0 br  132 bat0.09 sfx=None pal=Lux.(0.09) | Lux. He
+ 31 01:27.12-01:30.38  3.27s mov  0.0 br  194 bat0.13 sfx=None pal=loves(0.17) | loves her more than anything, but she was born a
+ 32 01:30.38-01:32.32  1.93s mov  0.0 br  135 bat-1.89 sfx=None pal=a(-0.17) | mage. So
+ 33 01:32.32-01:37.30  4.98s mov  0.0 br  233 bat0.1 sfx=None pal=with(0.21) | with this, we can see that Fiddlesticks knows what everyone fears the most. So the
+ 34 01:37.30-01:41.45  4.15s mov  0.0 br  203 bat0.08 sfx=None pal=the(-0.01) | voice line that I find particularly interesting is the one that he has
+ 35 01:41.45-01:42.10  0.65s mov  0.0 br  249 bat-0.25 sfx=None pal=with(0.0) | with Kindred.
+ 36 01:42.10-01:45.07  2.97s mov  0.0 br  165 bat-0.14 sfx=pop_clique(+0.20) pal=Kindred.(-0.01) | Let's listen.
+ 37 01:45.07-01:49.13  4.07s mov  0.0 br   28 bat0.78 sfx=None pal=None(-1.52) | We
+ 38 01:49.13-01:53.00  3.87s mov  0.1 br  118 bat0.38 sfx=None pal=will(0.31) | will cover Kindred separately later in the video, but for now,
+ 39 01:53.00-01:58.83  5.83s mov  0.0 br  247 bat0.15 sfx=None pal=the(0.14) | the gray man that Fiddlesticks mentions refers to death, Kindred's initial form. Death
+ 40 01:58.83-02:02.38  3.55s mov  0.0 br  211 bat0.02 sfx=None pal=Death(-0.15) | comes for everyone, and the thing that it fears the most is being
+ 41 02:02.38-02:04.65  2.27s mov  0.0 br    2 bat0.08 sfx=None pal=being(-0.02) | alone. If
+ 42 02:04.65-02:09.10  4.45s mov  0.0 br  141 bat0.01 sfx=None pal=everyone(0.11) | everyone dies, then death has no choice but to be alone. Let's
+ 43 02:09.10-02:11.90  2.80s mov  0.0 br  249 bat0.15 sfx=None pal=Let's(-0.18) | listen to one of Kindred's voice lines now.
+ 44 02:11.90-02:45.68 33.78s mov  0.0 br   18 bat0.38 sfx=None pal=Lamb,(0.02) | Lamb, tell me a story. There was once a pale man with dark hair who was very lonely. Why w
+ 45 02:45.68-02:54.30  8.62s mov  0.1 br   51 bat0.1 sfx=None pal=means(0.14) | means that the extent of fiddles power can also touch death in a way something that no oth
+ 46 02:54.30-02:54.63  0.33s mov  0.0 br  169 bat0.45 sfx=None pal=lysandra(-0.84) | 
+ 47 02:54.63-02:55.62  0.98s mov  0.0 br  146 bat0.12 sfx=None pal=lysandra(0.67) | lysandra
+ 48 02:55.62-02:58.27  2.65s mov  0.0 br  212 bat0.37 sfx=None pal=lysandra(-0.32) | is the Ice Witch. She
+ 49 02:58.27-03:02.27  4.00s mov  0.0 br   63 bat0.12 sfx=None pal=lives(0.17) | lives in the Freljord and is thousands of years old. She
+ 50 03:02.27-03:06.13  3.87s mov  0.0 br  214 bat0.11 sfx=None pal=She(-0.13) | has two sisters, Avarosa and Zerilda. At
+ 51 03:06.13-03:09.85  3.72s mov  0.2 br  101 bat0.15 sfx=None pal=one(0.11) | one point, Lysandra was attacked and blinded by Volibear.
+ 52 03:09.85-03:13.02  3.17s mov  0.0 br  232 bat0.18 sfx=None pal=This,(0.01) | This, however, was a blessing in disguise. Lysandra
+ 53 03:13.02-03:15.23  2.22s mov  0.0 br  186 bat0.11 sfx=None pal=Lysandra(-0.14) | was no longer able to see, but
+ 54 03:15.23-03:18.27  3.03s mov  0.1 br   66 bat0.22 sfx=None pal=but(-0.05) | was able to access the Dream Plane. This
+ 55 03:18.27-03:20.82  2.55s mov  0.1 br   77 bat0.03 sfx=None pal=is(0.11) | is how she established a connection with the
+ 56 03:20.82-03:22.05  1.23s mov  0.0 br  208 bat0.29 sfx=None pal=the(-0.12) | Watchers. These
+ 57 03:22.05-03:22.38  0.33s mov 20.2 br  181 bat0.22 sfx=None pal=These(-0.25) | 
+ 58 03:22.38-03:26.17  3.78s mov  0.0 br  182 bat0.04 sfx=None pal=are(0.02) | are extremely powerful extra -dimensional beings from the Void.
+ 59 03:26.17-03:28.65  2.48s mov  0.0 br  188 bat0.22 sfx=None pal=Lysandra(0.01) | Lysandra was able to make a deal with them. In
+ 60 03:28.65-03:32.07  3.42s mov  0.1 br   79 bat0.1 sfx=None pal=In(-0.01) | exchange for granting her and her sisters immortality, they
+ 61 03:32.07-03:34.88  2.82s mov  0.0 br  182 bat0.11 sfx=None pal=they(-0.05) | would prepare Runeterra for the arrival of the
+ 62 03:34.88-03:35.78  0.90s mov  0.0 br  154 bat0.32 sfx=None pal=Void.(0.08) | Void. Her
+ 63 03:35.78-03:39.63  3.85s mov  0.0 br  216 bat0.15 sfx=None pal=sisters(0.16) | sisters thought this is actually not a really good deal. If
+ 64 03:39.63-03:42.67  3.03s mov  0.2 br  102 bat0.14 sfx=None pal=If(-0.07) | the Watchers came, they would destroy the world. There's
+ 65 03:42.67-03:45.80  3.13s mov  0.0 br  162 bat0.08 sfx=None pal=There's(-0.01) | no point in being the ruler of nothingness. So
+ 66 03:45.80-03:49.00  3.20s mov  0.1 br   81 bat0.08 sfx=None pal=So(-0.02) | they asked the demigod Ornn for a favor,
+ 67 03:49.00-03:49.72  0.72s mov  0.0 br  175 bat0.19 sfx=None pal=to(0.0) | to build a prison
+ 68 03:49.72-03:51.00  1.28s mov  0.0 br  162 bat-0.22 sfx=None pal=for(0.02) | for the Watchers. This
+ 69 03:51.00-03:54.00  3.00s mov  0.1 br  111 bat0.03 sfx=None pal=This(-0.06) | is how the Howling Abyss came into existence. In
+ 70 03:54.00-03:56.35  2.35s mov  0.0 br  202 bat0.24 sfx=None pal=In(-0.04) | the end, Lysandra also thought it's
+ 71 03:56.35-03:59.00  2.65s mov  0.0 br  201 bat0.14 sfx=None pal=not(0.15) | not a good idea to bring the Watchers into the world, so
+ 72 03:59.00-04:00.65  1.65s mov  0.0 br  214 bat0.04 sfx=None pal=so(-0.24) | she betrayed them,
+ 73 04:00.65-04:03.95  3.30s mov  0.1 br   75 bat0.12 sfx=None pal=sealing(0.07) | sealing them in true eyes under the Howling Abyss. She
+ 74 04:03.95-04:06.17  2.22s mov  0.0 br  238 bat0.15 sfx=None pal=She(-0.11) | now keeps watch over the
+ 75 04:06.17-04:07.75  1.58s mov  0.0 br  213 bat0.14 sfx=None pal=Watchers,(0.07) | Watchers, ironically, and
+ 76 04:07.75-04:10.32  2.57s mov  0.0 br  103 bat0.26 sfx=None pal=and(-0.01) | is preventing their release and the end
+ 77 04:10.32-04:12.42  2.10s mov  0.0 br  172 bat0.32 sfx=None pal=end(-0.12) | of the world. So
+ 78 04:12.42-04:14.97  2.55s mov  0.0 br  225 bat0.01 sfx=None pal=what(0.14) | what are Lysandra's powers? Well,
+ 79 04:14.97-04:18.22  3.25s mov  0.0 br  238 bat0.07 sfx=None pal=Well,(-0.31) | she is a true Iceborne, which makes her immortal
+ 80 04:18.22-04:21.15  2.93s mov  0.1 br   96 bat-0.23 sfx=None pal=immortal(-0.16) | and able to resist any type of cold.
+ 81 04:21.15-04:25.22  4.07s mov  0.0 br  178 bat0.11 sfx=None pal=She(0.01) | She is also capable of wielding and manipulating true ice. True
+ 82 04:25.22-04:28.92  3.70s mov  0.4 br  114 bat0.17 sfx=None pal=True(-0.14) | ice is magical and can never melt.
+ 83 04:28.92-04:32.60  3.68s mov  0.0 br  159 bat0.27 sfx=None pal=Lissandra(0.04) | Lissandra is also a powerful and knowledgeable witch. She
+ 84 04:32.60-04:36.93  4.33s mov  0.1 br   70 bat0.1 sfx=None pal=She(-0.02) | can enslave other beings with her will and enter their dreams. This
+ 85 04:36.93-04:39.30  2.37s mov  0.0 br  171 bat0.2 sfx=None pal=This(-0.07) | way she can manipulate memories and even rewrite
+ 86 04:39.30-04:44.72  5.42s mov  0.0 br  235 bat0.02 sfx=None pal=rewrite(-0.1) | the history that people remember. This may not sound like much, but she
+ 87 04:44.72-04:47.32  2.60s mov  0.0 br  208 bat0.07 sfx=None pal=can(0.16) | can enter the dreams of the Watchers,
+ 88 04:47.32-04:49.35  2.03s mov  0.0 br  240 bat-0.43 sfx=None pal=which(0.02) | which is no small feat. Speaking
+ 89 04:49.35-04:50.53  1.18s mov  0.0 br   61 bat0.02 sfx=None pal=Speaking(-0.13) | of the Watchers, the
+ 90 04:50.53-04:54.08  3.55s mov  0.1 br   66 bat-0.13 sfx=None pal=the(-0.01) | true power that Lysandra holds is that without her,
+ 91 04:54.08-04:57.03  2.95s mov  0.0 br  174 bat0.39 sfx=None pal=all(0.18) | all of Runeterra would get destroyed by them. She
+ 92 04:57.03-04:58.58  1.55s mov  0.0 br  249 bat-0.6 sfx=None pal=now(0.17) | now seeks to find the
+ 93 04:58.58-05:00.30  1.72s mov  0.0 br  181 bat0.06 sfx=None pal=Heart(0.14) | Heart of Blue, a
+ 94 05:00.30-05:04.28  3.98s mov  0.1 br   81 bat0.26 sfx=None pal=mysterious(0.06) | mysterious artifact that can help create more true eyes and
+ 95 05:04.28-05:06.88  2.60s mov  0.2 br   76 bat-0.22 sfx=None pal=keep(0.16) | keep the Watchers at bay.
+ 96 05:06.88-05:07.22  0.33s mov  0.0 br  145 bat0.32 sfx=None pal=Bart.(0.2) | Bart.
+ 97 05:07.22-05:08.20  0.98s mov  0.0 br  150 bat-0.02 sfx=None pal=Bart.(-0.14) | Bart
+ 98 05:08.20-05:10.43  2.23s mov  0.0 br  228 bat0.02 sfx=None pal=is(0.3) | is the wandering caretaker. Bard
+ 99 05:10.43-05:14.08  3.65s mov  0.1 br   66 bat0.1 sfx=None pal=has(0.29) | has existed since before the creation of the universe. He
+100 05:14.08-05:18.22  4.13s mov  0.0 br  182 bat0.1 sfx=None pal=He(-0.02) | is a wandering celestial who drifts like a note in an endless song. To
+101 05:18.22-05:20.70  2.48s mov  0.1 br   70 bat0.2 sfx=None pal=To(-0.02) | some, he is the great caretaker. To
+102 05:20.70-05:24.53  3.83s mov  0.0 br  169 bat0.24 sfx=None pal=To(-0.06) | others, he is a strange omen wrapped in floating bells and laughter. But
+103 05:24.53-05:26.65  2.12s mov  0.0 br  231 bat0.05 sfx=None pal=But(-0.07) | his purpose never changes. Preserve
+104 05:26.65-05:27.53  0.88s mov  0.0 br  243 bat0.06 sfx=None pal=Preserve(-0.03) | balance,
+105 05:27.53-05:33.15  5.62s mov  0.0 br  213 bat-0.07 sfx=None pal=protect(0.09) | protect creation, and intervene only when the cosmic melody itself falls out of tune. He
+106 05:33.15-05:36.28  3.13s mov  0.1 br   50 bat0.12 sfx=None pal=He(-0.09) | appears in places where reality grows unstable, where
+107 05:36.28-05:39.05  2.77s mov  0.3 br  130 bat0.06 sfx=None pal=where(-0.04) | forgotten relics hum with too much power,
+108 05:39.05-05:43.08  4.03s mov  0.1 br   74 bat-0.48 sfx=None pal=or(0.09) | or where reckless mortals awaken forces they cannot contain.
+109 05:43.08-05:46.13  3.05s mov  0.0 br  229 bat0.11 sfx=None pal=Bard(0.1) | Bard does not warn, negotiate, or threaten.
+110 05:46.13-05:50.22  4.08s mov  0.0 br  229 bat0.4 sfx=None pal=He(0.01) | He simply acts. A simple gesture or a quiet adjustment, and fate
+111 05:50.22-05:52.88  2.67s mov  0.0 br  202 bat0.08 sfx=None pal=fate(-0.04) | itself shifts back into harmony. Bard
+112 05:52.88-05:55.77  2.88s mov  0.3 br  148 bat0.17 sfx=None pal=Bard(-0.0) | also has meeps that follow him around. These
+113 05:55.77-06:01.63  5.87s mov  0.5 br  104 bat0.05 sfx=None pal=These(-0.07) | are celestial spirits that were created from the residual inspiration used to create the s
+114 06:01.63-06:07.97  6.33s mov  0.0 br  239 bat-0.28 sfx=None pal=They(0.05) | They carry his tools, alter the world in his direction, and guide those who stumble into h
+115 06:07.97-06:11.48  3.52s mov  0.0 br  186 bat0.31 sfx=None pal=Entire(-0.07) | cultures have myths about Bard, the spirit
+116 06:11.48-06:14.10  2.62s mov  0.5 br   74 bat-0.02 sfx=bass_drop(-0.00) pal=spirit(-0.14) | who fixes what should not break, the
+117 06:14.10-06:16.32  2.22s mov  0.1 br   66 bat0.03 sfx=None pal=the(-0.08) | wanderer who mends the stars,
+118 06:16.32-06:19.22  2.90s mov  0.1 br  106 bat-0.31 sfx=None pal=the(0.0) | the protector who comes before disaster. Bard
+119 06:19.22-06:22.32  3.10s mov  0.0 br  238 bat0.25 sfx=None pal=Bard(-0.12) | is not a warrior or a conqueror. His
+120 06:22.32-06:26.23  3.92s mov  0.1 br   74 bat0.18 sfx=None pal=His(-0.24) | strength is quiet, cosmic, and precise. He
+121 06:26.23-06:27.80  1.57s mov  0.0 br  197 bat0.07 sfx=None pal=He(-0.03) | can warp reality and
+122 06:27.80-06:29.12  1.32s mov  0.0 br  221 bat0.26 sfx=None pal=avert(0.12) | avert catastrophes before
+123 06:29.12-06:33.78  4.67s mov  0.0 br  214 bat-0.02 sfx=None pal=before(-0.1) | mortals ever realize they were moments away from extinction. If
+124 06:33.78-06:38.13  4.35s mov  0.0 br  235 bat0.09 sfx=None pal=If(-0.08) | it'll six is fear incarnate then bard is balance where
+125 06:38.13-06:41.30  3.17s mov  0.0 br  145 bat0.08 sfx=None pal=the(0.13) | the universe falters bard appears when
+126 06:41.30-06:44.70  3.40s mov  0.0 br  167 bat0.13 sfx=None pal=the(0.28) | the balance is restored he simply drifts away humming
+127 06:44.70-06:48.33  3.63s mov  0.0 br  192 bat0.05 sfx=None pal=the(0.22) | the eternal song only he can hear kindred
+128 06:48.33-06:48.68  0.35s mov  0.0 br  148 bat0.47 sfx=None pal=kindred(-0.63) | 
+129 06:48.68-06:49.67  0.98s mov  0.0 br  168 bat0.12 sfx=None pal=kindred(0.64) | kindred
+130 06:49.67-06:53.80  4.13s mov  0.0 br  147 bat0.16 sfx=None pal=kindred(-0.35) | is the living embodiment of death in room terra not
+131 06:53.80-06:55.67  1.87s mov  0.0 br  212 bat0.04 sfx=None pal=a(0.16) | a villain not a savior but
+132 06:55.67-06:55.97  0.30s mov  9.5 br  233 bat0.04 sfx=None pal=the(0.11) | the inevitable
+133 06:55.97-06:59.07  3.10s mov  0.0 br  220 bat-0.11 sfx=None pal=inevitable(-0.03) | balance that everyone must face. They
+134 06:59.07-07:01.40  2.33s mov  0.4 br  120 bat0.07 sfx=None pal=appear(0.13) | appear as a dual entity, lamb
+135 07:01.40-07:03.02  1.62s mov  0.0 br  224 bat0.24 sfx=None pal=lamb(-0.04) | and wolf. When
+136 07:03.02-07:05.37  2.35s mov  0.2 br  146 bat0.15 sfx=None pal=a(0.22) | a soul reaches its final moment,
+137 07:05.37-07:07.25  1.88s mov  0.0 br  118 bat0.16 sfx=None pal=kindred(0.11) | kindred offers a choice, acceptance
+138 07:07.25-07:08.70  1.45s mov  0.0 br  240 bat0.11 sfx=None pal=acceptance(-0.09) | or denial.
+139 07:08.70-07:09.93  1.23s mov  0.0 br  214 bat0.29 sfx=None pal=denial.(-0.38) | If
+140 07:09.93-07:11.35  1.42s mov  0.0 br  241 bat0.1 sfx=None pal=you(0.09) | you come willingly,
+141 07:11.35-07:15.13  3.78s mov  0.0 br  148 bat0.11 sfx=None pal=lamb's(0.09) | lamb's arrow will end your life swiftly and peacefully. If
+142 07:15.13-07:18.90  3.77s mov  0.1 br   96 bat0.51 sfx=None pal=you(0.03) | you deny though, wolf will hunt you down violently.
+143 07:18.90-07:22.77  3.87s mov  0.0 br  141 bat0.2 sfx=None pal=Kindred's(0.12) | Kindred's presence weaves into the mythologies of many cultures. To
+144 07:22.77-07:29.43  6.67s mov  0.0 br  204 bat0.23 sfx=None pal=To(-0.07) | some, they are poetic and inevitable, to others terrifying and unavoidable.
+145 07:29.43-07:32.38  2.95s mov  0.1 br   70 bat0.06 sfx=None pal=Kindred(0.01) | Kindred does not kill indiscriminately. Instead,
+146 07:32.38-07:35.38  3.00s mov  0.0 br  219 bat0.12 sfx=None pal=Instead,(-0.02) | they respect the natural order,
+147 07:35.38-07:38.13  2.75s mov  0.0 br  219 bat0.25 sfx=None pal=closing(0.14) | closing the cycle of life and death. They
+148 07:38.13-07:41.15  3.02s mov  0.1 br   43 bat0.1 sfx=None pal=They(-0.03) | are drawn to souls who are meeting their end and
+149 07:41.15-07:44.42  3.27s mov  0.0 br  198 bat-0.03 sfx=None pal=those(0.09) | those who are desperately trying to flee from it. When
+150 07:44.42-07:46.12  1.70s mov  0.0 br  222 bat0.13 sfx=None pal=When(-0.04) | someone meets their end, whether
+151 07:46.12-07:47.43  1.32s mov  0.0 br  176 bat0.05 sfx=None pal=whether(-0.04) | on a battlefield or from
+152 07:47.43-07:48.77  1.33s mov  0.0 br  145 bat0.08 sfx=None pal=from(-0.05) | a dying heart,
+153 07:48.77-07:50.65  1.88s mov  0.0 br  156 bat0.11 sfx=None pal=Kindred(0.09) | Kindred arrives. When
+154 07:50.65-07:51.38  0.73s mov  0.0 br  118 bat0.03 sfx=None pal=Lamb's(0.17) | Lamb's arrow
+155 07:51.38-07:52.48  1.10s mov  0.0 br  182 bat-0.11 sfx=None pal=arrow(-0.18) | is loose or
+156 07:52.48-07:54.72  2.23s mov  0.0 br  129 bat-0.1 sfx=None pal=or(-0.06) | wolf's jaw snaps shut,
+157 07:54.72-07:56.65  1.93s mov  0.2 br  206 bat0.05 sfx=None pal=the(0.06) | the soul moves on, and
+158 07:56.65-08:02.38  5.73s mov  0.1 br   68 bat0.09 sfx=None pal=and(-0.01) | in the act, Kindred maintains the balance of life and death across Runeterra.
+159 08:02.38-08:03.38  1.00s mov  0.0 br  237 bat0.13 sfx=None pal=Power(0.04) | Power -wise,
+160 08:03.38-08:05.50  2.12s mov  0.0 br  227 bat0.03 sfx=None pal=Kindred's(0.02) | Kindred's dominion is absolute.
+161 08:05.50-08:08.62  3.12s mov  0.1 br   70 bat-0.02 sfx=None pal=Death(0.04) | Death is not a power to be challenged indefinitely. In
+162 08:08.62-08:09.80  1.18s mov  0.0 br  234 bat0.11 sfx=None pal=In(-0.06) | a world of war,
+163 08:09.80-08:10.58  0.78s mov  0.0 br  201 bat0.05 sfx=None pal=magic,(0.06) | magic, and chaos,
+164 08:10.58-08:11.78  1.20s mov  0.0 br  179 bat0.09 sfx=None pal=chaos,(-0.04) | Kindred's
+165 08:11.78-08:15.10  3.32s mov  0.1 br   81 bat0.02 sfx=None pal=Kindred's(-0.0) | dance is the ultimate constant.
+166 08:15.10-08:15.47  0.37s mov  0.0 br  166 bat0.52 sfx=None pal=Soraka.(0.34) | Soraka.
+167 08:15.47-08:16.42  0.95s mov  0.0 br  178 bat0.15 sfx=None pal=Soraka.(-0.03) | 
+168 08:16.42-08:18.67  2.25s mov  0.0 br  235 bat0.27 sfx=None pal=Soraka(0.02) | Soraka is the star child. She
+169 08:18.67-08:20.10  1.43s mov  0.0 br  170 bat0.16 sfx=None pal=She(-0.07) | is a celestial being who
+170 08:20.10-08:23.30  3.20s mov  0.0 br  156 bat0.2 sfx=None pal=who(-0.12) | abandoned immortality to walk among mortals. She
+171 08:23.30-08:26.55  3.25s mov  0.2 br   71 bat0.2 sfx=None pal=She(-0.06) | saw suffering and needless pain in the mortal world, and
+172 08:26.55-08:30.88  4.33s mov  0.1 br   89 bat0.09 sfx=None pal=and(-0.03) | rather than judge from above, she descended to heal it herself. Villages
+173 08:30.88-08:35.72  4.83s mov  0.0 br  156 bat-0.06 sfx=None pal=Villages(-0.22) | tell stories of a gentle horned healer arriving on moonlit nights,
+174 08:35.72-08:38.55  2.83s mov  0.2 br   62 bat-0.31 sfx=None pal=leaving(0.0) | leaving peace and life in her footsteps. To
+175 08:38.55-08:40.38  1.83s mov  0.0 br  224 bat0.15 sfx=None pal=To(-0.01) | the dying, she is hope.
+176 08:40.38-08:42.75  2.37s mov  0.0 br  200 bat-0.05 sfx=None pal=To(0.02) | To the desperate, she is light. To
+177 08:42.75-08:47.22  4.47s mov  0.0 br  179 bat-0.73 sfx=None pal=the(0.03) | the wicked, she is forgiveness, even when they do not deserve it.
+178 08:47.22-08:48.97  1.75s mov  0.3 br   57 bat0.26 sfx=None pal=Unlike(0.14) | Unlike other celestials,
+179 08:48.97-08:53.35  4.38s mov  0.0 br  238 bat-0.2 sfx=None pal=Soraka(0.07) | Soraka does not impose order or chase grand cosmic goals. She
+180 08:53.35-08:55.55  2.20s mov  0.0 br  192 bat0.15 sfx=None pal=She(-0.03) | cares about the small things. A
+181 08:55.55-08:56.87  1.32s mov  0.0 br  219 bat0.07 sfx=None pal=A(-0.05) | wounded traveler, a
+182 08:56.87-08:58.48  1.62s mov  0.0 br  200 bat0.02 sfx=None pal=starving(0.01) | starving child, or
+183 08:58.48-09:01.22  2.73s mov  0.0 br  174 bat0.14 sfx=None pal=a(0.1) | a lost warrior who has forgotten kindness. Her
+184 09:01.22-09:06.97  5.75s mov  0.1 br   73 bat0.03 sfx=None pal=Her(-0.1) | compassion is her power, and it radiates like a quiet star in the darkness. Her
+185 09:06.97-09:09.88  2.92s mov  0.0 br  225 bat0.15 sfx=None pal=Her(-0.03) | magic is pure restoration. Each
+186 09:09.88-09:13.52  3.63s mov  0.0 br  151 bat0.36 sfx=None pal=Each(-0.02) | time she heals, she uses her own celestial essence.
+187 09:13.52-09:17.67  4.15s mov  0.0 br  154 bat0.06 sfx=None pal=This(0.0) | This is why in -game she loses health whenever she heals someone. Beneath
+188 09:17.67-09:21.57  3.90s mov  0.1 br  109 bat0.31 sfx=None pal=Beneath(-0.11) | her gentleness though lies something vast. She
+189 09:21.57-09:24.27  2.70s mov  0.2 br   63 bat0.21 sfx=None pal=She(-0.01) | has seen worlds rise and fall, watched
+190 09:24.27-09:25.90  1.63s mov  0.0 br  194 bat0.39 sfx=None pal=watched(-0.03) | stars be born and
+191 09:25.90-09:26.82  0.92s mov  0.0 br  161 bat-0.09 sfx=None pal=die.(0.02) | die.
+192 09:26.82-09:30.40  3.58s mov  0.2 br  104 bat0.03 sfx=None pal=Still,(0.0) | Still, she chooses to care for fragile mortal hearts.
+193 09:30.40-09:32.97  2.57s mov  0.0 br  172 bat-0.13 sfx=None pal=Soraka's(0.1) | Soraka's strength is not destructive,
+194 09:32.97-09:34.53  1.57s mov  0.0 br  248 bat0.21 sfx=None pal=it's(0.07) | it's transformative.
+195 09:34.53-09:37.80  3.27s mov  0.0 br  213 bat0.17 sfx=None pal=She(0.03) | She changes people by showing them a better way. In
+196 09:37.80-09:38.20  0.40s mov 14.9 br  232 bat0.25 sfx=None pal=In(-0.04) | a
+197 09:38.20-09:39.13  0.93s mov  0.0 br  195 bat0.04 sfx=None pal=world(0.0) | world of gods, monsters,
+198 09:39.13-09:41.35  2.22s mov  0.0 br  119 bat0.08 sfx=None pal=monsters,(-0.21) | and endless war,
+199 09:41.35-09:43.28  1.93s mov  0.0 br  148 bat0.11 sfx=None pal=Soraka(0.03) | Soraka stands as a reminder.
+200 09:43.28-09:47.13  3.85s mov  0.1 br   89 bat0.24 sfx=None pal=Sometimes(0.16) | Sometimes the greatest power is simply choosing to heal.
+201 09:47.13-09:47.47  0.33s mov  0.0 br  182 bat0.35 sfx=None pal=Aurelian(0.13) | Aurelian
+202 09:47.47-09:48.58  1.12s mov  0.0 br  160 bat0.01 sfx=None pal=Aurelian(-0.21) | Sol Aurelian
+203 09:48.58-09:51.15  2.57s mov  0.0 br  162 bat0.31 sfx=None pal=Aurelian(-0.34) | Sol is the Star Forger.
+204 09:51.15-09:53.65  2.50s mov  0.0 br  199 bat0.15 sfx=None pal=Long(0.01) | Long before Runeterra ever existed,
+205 09:53.65-09:56.12  2.47s mov  0.4 br   69 bat0.14 sfx=None pal=Aurelian(0.03) | Aurelian Sol was sculpting the heavens. He
+206 09:56.12-09:59.58  3.47s mov  0.1 br   58 bat0.09 sfx=None pal=He(-0.02) | is a celestial born in the beginning of creation. He
+207 09:59.58-10:02.93  3.35s mov  0.0 br  157 bat0.05 sfx=None pal=He(-0.06) | can create stars and form entire galaxies.
+208 10:02.93-10:05.07  2.13s mov  0.1 br   77 bat0.12 sfx=None pal=To(0.09) | To him, stars are not miracles,
+209 10:05.07-10:06.47  1.40s mov  0.0 br  165 bat0.14 sfx=None pal=they(0.05) | they are art. Even
+210 10:06.47-10:09.23  2.77s mov  0.0 br  233 bat0.2 sfx=None pal=though(0.21) | though we know him as a big celestial dragon,
+211 10:09.23-10:13.55  4.32s mov  0.1 br   84 bat0.07 sfx=None pal=his(0.05) | his true form is something unimaginable that cannot be described. Once
+212 10:13.55-10:14.92  1.37s mov  0.0 br  186 bat0.08 sfx=None pal=Once(-0.19) | upon a time,
+213 10:14.92-10:18.80  3.88s mov  0.1 br   86 bat-0.22 sfx=None pal=Aurelian(0.06) | Aurelian Sol returned to one of his earlier creations, but
+214 10:18.80-10:22.45  3.65s mov  0.0 br  167 bat0.02 sfx=None pal=but(-0.12) | noticed that a world he had not created was orbiting it.
+215 10:22.45-10:23.90  1.45s mov  0.0 br  250 bat-0.16 sfx=None pal=This(0.01) | This world was Runeterra.
+216 10:23.90-10:25.07  1.17s mov  0.0 br  199 bat-0.17 sfx=None pal=Runeterra.(-0.24) | So
+217 10:25.07-10:27.12  2.05s mov  0.0 br  226 bat0.19 sfx=None pal=So(-0.25) | who created Runeterra? Well,
+218 10:27.12-10:29.88  2.77s mov  0.0 br  235 bat0.09 sfx=None pal=Well,(-0.04) | that's a topic for another video. Let
+219 10:29.88-10:32.58  2.70s mov  0.0 br  173 bat0.13 sfx=None pal=Let(-0.12) | me know in the comments if you'd like to see that. Anyway,
+220 10:32.58-10:33.17  0.58s mov  0.0 br  244 bat0.2 sfx=None pal=Anyway,(-0.4) | 
+221 10:33.17-10:38.30  5.13s mov  0.0 br  206 bat0.32 sfx=None pal=the(0.07) | the Aspects of Targon invited him to Runeterra to guide its inhabitants.
+222 10:38.30-10:42.50  4.20s mov  0.1 br   85 bat0.1 sfx=None pal=Flattered(0.02) | Flattered by the offer, Aurelian descended in the form of a dragon.
+223 10:42.50-10:46.18  3.68s mov  0.0 br  222 bat0.28 sfx=None pal=The(0.0) | The Targonians named him Sol after their son.
+224 10:46.18-10:50.83  4.65s mov  0.0 br  188 bat0.36 sfx=None pal=To(0.06) | To thank him for honoring their request, they gave him a golden crown.
+225 10:50.83-10:55.12  4.28s mov  0.0 br  224 bat0.27 sfx=None pal=As(0.05) | As soon as he touched it though, he realized that it was not a gift, but a
+226 10:55.12-10:56.10  0.98s mov  0.0 br  200 bat0.45 sfx=None pal=a(-0.1) | prison. The
+227 10:56.10-11:00.77  4.67s mov  0.1 br   31 bat0.05 sfx=None pal=The(-0.04) | crown was imbued in magic so powerful that even he couldn't fight against. Now,
+228 11:00.77-11:03.50  2.73s mov  0.2 br   39 bat0.06 sfx=None pal=Now,(-0.01) | with Aurelion Sol's power in their hands,
+229 11:03.50-11:07.97  4.47s mov  0.1 br  125 bat-0.16 sfx=None pal=the(0.06) | the Targonians used it to channel power into a man -made structure, the
+230 11:07.97-11:09.30  1.33s mov  0.0 br  166 bat0.25 sfx=None pal=Sun(0.11) | Sun Disc. Aurelion
+231 11:09.30-11:16.98  7.68s mov  0.1 br   81 bat0.12 sfx=None pal=Aurelion(-0.14) | Sol decided that when he escaped, he would take revenge on the Aspects and destroy Runeter
+232 11:16.98-11:21.25  4.27s mov  0.0 br  183 bat0.1 sfx=None pal=To(-0.04) | anger the Starforger is to challenge the Cosmos itself, and
+233 11:21.25-11:24.13  2.88s mov  0.1 br   58 bat0.38 sfx=None pal=the(0.15) | the Cosmos rarely loses. Zoe.
+234 11:24.13-11:24.47  0.33s mov  0.0 br  158 bat0.23 sfx=whoosh(+0.25) pal=Zoe.(-0.01) | 
+235 11:24.47-11:25.57  1.10s mov  0.0 br  163 bat0.01 sfx=whoosh(-0.09) pal=Zoe.(-0.35) | Zoe
+236 11:25.57-11:28.08  2.52s mov  0.0 br  198 bat-0.08 sfx=bass_drop(-0.06) pal=is(0.17) | is the aspect of Twilight. She
+237 11:28.08-11:30.32  2.23s mov  0.3 br  100 bat0.05 sfx=None pal=looks(0.08) | looks like a little girl but is actually thousands
+238 11:30.32-11:32.22  1.90s mov  0.0 br  166 bat0.28 sfx=None pal=thousands(-0.18) | of years old. She
+239 11:32.22-11:33.55  1.33s mov  0.0 br  180 bat0.15 sfx=None pal=was(0.1) | was born as a human and
+240 11:33.55-11:33.88  0.33s mov 25.8 br  159 bat-0.33 sfx=None pal=and(-0.07) | chosen
+241 11:33.88-11:36.80  2.92s mov  0.0 br  156 bat0.04 sfx=None pal=chosen(-0.04) | by the aspects to be one of their hosts.
+242 11:36.80-11:40.02  3.22s mov  0.2 br   50 bat0.08 sfx=None pal=As(0.02) | As the aspect of Twilight, she heralds change.
+243 11:40.02-11:41.92  1.90s mov  0.0 br  251 bat0.11 sfx=None pal=She(0.04) | She embodies the moment between what
+244 11:41.92-11:42.92  1.00s mov  0.0 br  220 bat-0.24 sfx=None pal=was(0.12) | was and what
+245 11:42.92-11:44.07  1.15s mov  0.0 br  189 bat-0.11 sfx=None pal=what(-0.02) | will be.
+246 11:44.07-11:45.78  1.72s mov  0.0 br   75 bat0.22 sfx=None pal=A(0.05) | A moment of upheaval.
+247 11:45.78-11:47.25  1.47s mov  0.0 br  237 bat0.12 sfx=None pal=Just(0.04) | Just like in the real world, Twilight
+248 11:47.25-11:47.88  0.63s mov  0.0 br  159 bat0.08 sfx=None pal=Twilight(-0.03) | is
+249 11:47.88-11:50.88  3.00s mov  0.0 br  208 bat-0.55 sfx=None pal=the(0.08) | the moment before the day turns into night. Her
+250 11:50.88-11:54.22  3.33s mov  0.0 br  102 bat0.11 sfx=None pal=Her(-0.12) | arrival often marks turning points in history.
+251 11:54.22-11:55.87  1.65s mov  0.0 br  162 bat0.19 sfx=None pal=Old(0.04) | Old orders crumble, new
+252 11:55.87-11:57.22  1.35s mov  0.0 br  132 bat0.04 sfx=None pal=new(-0.01) | threats awaken, and
+253 11:57.22-11:59.80  2.58s mov  0.1 br   55 bat-0.2 sfx=None pal=and(-0.06) | cosmic forces shift. Essentially,
+254 11:59.80-12:04.07  4.27s mov  0.0 br  232 bat-0.04 sfx=None pal=Essentially,(-0.4) | if you see her, it means that something big is about to happen.
+255 12:04.07-12:07.52  3.45s mov  0.3 br  154 bat0.24 sfx=None pal=Zoe(0.21) | Zoe is also chaotic and childish. She
+256 12:07.52-12:10.13  2.62s mov  0.0 br  230 bat0.05 sfx=None pal=She(-0.08) | is friends with Aurelian Soul, and
+257 12:10.13-12:13.47  3.33s mov  0.1 br   58 bat0.01 sfx=None pal=even(0.03) | even though he is one of the most powerful beings in the universe, she
+258 12:13.47-12:15.43  1.97s mov  0.0 br  188 bat0.0 sfx=None pal=she(-0.09) | treats him as a puppy. She
+259 12:15.43-12:19.33  3.90s mov  0.2 br  120 bat0.07 sfx=None pal=can(0.11) | can create miniature stars and blast them into her enemies. She
+260 12:19.33-12:22.80  3.47s mov  0.2 br  102 bat0.16 sfx=None pal=She(-0.03) | can also teleport and travel between dimensions. Behind
+261 12:22.80-12:26.55  3.75s mov  0.2 br  122 bat-0.23 sfx=None pal=Behind(-0.06) | her playful grin lies undeniable truth.
+262 12:26.55-12:29.42  2.87s mov  0.2 br   91 bat-0.58 sfx=None pal=The(0.01) | The universe bends around her whims. She
+263 12:29.42-12:32.65  3.23s mov  0.0 br  226 bat0.15 sfx=None pal=She(-0.06) | is both harmless and utterly terrifying. A
+264 12:32.65-12:36.00  3.35s mov  0.1 br   84 bat0.22 sfx=None pal=A(-0.07) | paradox wrapped in sparkles and laughter.
+265 12:36.00-12:36.32  0.32s mov  0.0 br  162 bat0.35 sfx=None pal=Volibear.(0.1) | Volibear.
+266 12:36.32-12:37.43  1.12s mov  0.0 br  178 bat0.03 sfx=None pal=Volibear.(-0.22) | Volibear
+267 12:37.43-12:39.38  1.95s mov  0.0 br  161 bat0.16 sfx=None pal=Volibear(-0.11) | is ancient,
+268 12:39.38-12:41.07  1.68s mov  0.0 br  220 bat0.12 sfx=None pal=older(0.1) | older than mortal kingdoms,
+269 12:41.07-12:43.42  2.35s mov  0.0 br  189 bat0.07 sfx=None pal=older(0.05) | older than frail your tribes. He
+270 12:43.42-12:48.38  4.97s mov  0.1 br   78 bat0.11 sfx=None pal=is(0.16) | is storm made flesh, the primal fury of nature incarnate. To
+271 12:48.38-12:51.63  3.25s mov  0.0 br  228 bat0.21 sfx=None pal=To(-0.04) | many, he is the thunder's roar, the great storm,
+272 12:51.63-12:54.63  3.00s mov  0.0 br  204 bat0.17 sfx=None pal=the(0.09) | the primal god of war and survival. Legend
+273 12:54.63-13:00.47  5.83s mov  0.1 br   87 bat0.1 sfx=None pal=Legend(-0.21) | says he and his demigod kin shaped the land long before mortals walked it. With
+274 13:00.47-13:03.35  2.88s mov  0.2 br  103 bat0.09 sfx=None pal=With(-0.03) | a swipe of his claws, he carved fjords.
+275 13:03.35-13:06.55  3.20s mov  0.1 br   74 bat-0.21 sfx=None pal=In(0.03) | In a titanic battle against the magma serpent, he forged
+276 13:06.55-13:10.18  3.63s mov  0.1 br  118 bat-0.52 sfx=None pal=forged(-0.15) | rivers and mountains from its blood and corpse. For
+277 13:10.18-13:13.92  3.73s mov  0.0 br   50 bat0.15 sfx=None pal=countless(0.18) | countless generations, the tribes of the Freljord worshipped him,
+278 13:13.92-13:15.43  1.52s mov  0.0 br  199 bat-0.53 sfx=None pal=offering(0.12) | offering blood and strength.
+279 13:15.43-13:16.13  0.70s mov  0.0 br  157 bat0.11 sfx=None pal=strength.(-0.21) | 
+280 13:16.13-13:18.17  2.03s mov  0.1 br   98 bat0.14 sfx=None pal=Volibear(0.07) | Volibear led them into war,
+281 13:18.17-13:20.05  1.88s mov  0.0 br  193 bat0.07 sfx=None pal=equipped(0.01) | equipped with runic armor forged
+282 13:20.05-13:23.10  3.05s mov  0.0 br  183 bat0.27 sfx=None pal=by(0.13) | by his brother, the Divine Smith. But
+283 13:23.10-13:25.43  2.33s mov  0.2 br  164 bat0.03 sfx=None pal=But(-0.1) | time and civilization softened many.
+284 13:25.43-13:27.15  1.72s mov  0.0 br  178 bat0.1 sfx=None pal=Fields(0.05) | Fields replaced hunts, walls
+285 13:27.15-13:29.03  1.88s mov  0.0 br  163 bat0.06 sfx=None pal=walls(-0.03) | replaced wild roaming. Volibear
+286 13:29.03-13:30.88  1.85s mov  0.0 br  223 bat0.02 sfx=None pal=Volibear(-0.01) | saw this as decay, weakness
+287 13:30.88-13:33.03  2.15s mov  0.0 br  197 bat0.09 sfx=None pal=weakness(-0.02) | born out of comfort. He
+288 13:33.03-13:34.62  1.58s mov  0.0 br  171 bat0.08 sfx=None pal=He(-0.03) | cast aside armor,
+289 13:34.62-13:36.05  1.43s mov  0.0 br  142 bat0.1 sfx=None pal=discarded(0.04) | discarded restraint, and
+290 13:36.05-13:39.03  2.98s mov  0.0 br  197 bat0.11 sfx=None pal=and(-0.09) | embraced pure elemental rage. Now
+291 13:39.03-13:41.92  2.88s mov  0.0 br  200 bat0.08 sfx=None pal=he(0.21) | he calls for a return to the old ways.
+292 13:41.92-13:47.22  5.30s mov  0.1 br   96 bat-0.15 sfx=None pal=He(0.0) | He seeks to strip civilization away and resurrect the primal spirit of the land.
+293 13:47.22-13:48.62  1.40s mov  0.0 br  243 bat0.06 sfx=None pal=To(0.06) | To him, strength,
+294 13:48.62-13:48.93  0.32s mov  0.0 br  215 bat0.04 sfx=None pal=blood,(0.02) | blood, and
+295 13:48.93-13:51.82  2.88s mov  0.0 br  197 bat0.02 sfx=None pal=struggle(0.05) | struggle are what makes life meaningful.
+296 13:51.82-13:53.27  1.45s mov  0.0 br  194 bat0.11 sfx=None pal=Civilization(0.08) | Civilization is a cage.
+297 13:53.27-13:53.98  0.72s mov  0.0 br  181 bat0.07 sfx=None pal=cage.(-0.03) | 
+298 13:53.98-13:56.23  2.25s mov  0.0 br  183 bat0.13 sfx=None pal=Wilderness(0.06) | Wilderness is the truth. In
+299 13:56.23-14:01.93  5.70s mov  0.1 br   77 bat0.08 sfx=None pal=In(-0.05) | terms of power, Volibear is as close as Runeterra gets to an avatar of nature's fury.
+300 14:01.93-14:02.90  0.97s mov  0.0 br  216 bat0.06 sfx=None pal=Storm(0.05) | Storm magic,
+301 14:02.90-14:04.35  1.45s mov  0.0 br  183 bat-0.24 sfx=None pal=godlike(0.06) | godlike strength, and near
+302 14:04.35-14:07.82  3.47s mov  0.0 br  160 bat0.1 sfx=None pal=immortality(0.13) | immortality so long as the old beliefs endure. The
+303 14:07.82-14:09.78  1.97s mov  0.0 br   49 bat0.09 sfx=beep_ui(+0.24) pal=stronger(0.1) | stronger they believe in Volabear, the
+304 14:09.78-14:11.63  1.85s mov  0.0 br  131 bat0.04 sfx=None pal=the(-0.08) | stronger he gets. He
+305 14:11.63-14:13.95  2.32s mov  0.2 br  134 bat0.12 sfx=None pal=He(-0.01) | does not just fight armies,
+306 14:13.95-14:16.50  2.55s mov  0.0 br  229 bat0.17 sfx=None pal=he(0.13) | he embodies unstoppable force, a
+307 14:16.50-14:18.33  1.83s mov  0.3 br  114 bat0.3 sfx=None pal=a(-0.04) | tempest given form, and
+308 14:18.33-14:22.28  3.95s mov  0.1 br   84 bat0.27 sfx=None pal=and(-0.03) | brings war into the bones of the land itself.
+--- suaves
+06:36.07-06:36.30 0.23s en145.1 br235.5->234.6 sfx=None bat0.22 pal=bard

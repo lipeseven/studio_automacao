@@ -2,14 +2,12 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { ErroDeCanal, ler, PASTA_CANAIS } from '@studio/canais'
+import { ErroDeCanal, exigirCanal, PASTA_CANAIS } from '@studio/canais'
 
 const CABECALHO = '# Regras aprendidas\n\nSó entram aqui as regras que o Felipe aprovou.\n'
 
 async function caminhos(id, formato, pasta) {
-  // id vem da URL: só um canal válido que tenha esse formato.
-  const canal = /^[a-z0-9-]+$/.test(id) ? await ler(id, pasta) : null
-  if (!canal || canal.erro || !canal.formatos.includes(formato)) throw new ErroDeCanal('Canal ou formato desconhecido.')
+  const canal = await exigirCanal(id, formato, pasta)
   const separado = canal.formatos.length > 1
   return {
     aprovadas: join(pasta, id, separado ? formato : '', 'regras.md'),

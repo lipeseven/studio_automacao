@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=p9DWAvjDjP4",
+  "foco": "muitas imagens tiradas de vídeo, fanarts, cinemáticas, vídeo tá bem completo",
+  "etapa": "pronto",
+  "criado": "2026-12-16T04:37:13.157Z",
+  "tempos": {
+    "baixar": 30.4,
+    "transcrever": 70.9,
+    "separar": 57.3,
+    "sons": 45.1,
+    "batida": 6.9,
+    "diferencas": 0,
+    "alinhar": 0.2,
+    "quadros": 44.1,
+    "ocr": 82,
+    "folhas": 11.6,
+    "analisar": 645.7
+  },
+  "atualizado": "2026-12-16T04:53:47.244Z",
+  "passo": null,
+  "titulo": "The Lore of Every LoL Music Band Explained",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Navi",
+    "duracao_s": 1255,
+    "fps": 60,
+    "resolucao": "1920x1040",
+    "publicado": "20261008",
+    "views": 468454,
+    "inscritos": 34800,
+    "lido_em": "2026-12-16T04:37:39.813Z"
+  },
+  "lufs": -17.5,
+  "erro": ""
+}

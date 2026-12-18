@@ -18,3 +18,20 @@ export function matiz(id) {
   for (const letra of id) h = (h * 31 + letra.charCodeAt(0)) % 360
   return (h + 190) % 360
 }
+
+// O brilho do cartão segue o ponteiro.
+export function seguir(e) {
+  const caixa = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--x', `${e.clientX - caixa.left}px`)
+  e.currentTarget.style.setProperty('--y', `${e.clientY - caixa.top}px`)
+}
+
+// Colunas do quadro e a cor de cada uma, usada também na tela do vídeo.
+export const COLUNAS = [
+  { id: 'ideia', nome: 'Ideia', h: 265 },
+  { id: 'roteiro', nome: 'Roteiro', h: 225 },
+  { id: 'montagem', nome: 'Montagem', h: 40 },
+  { id: 'gravacao', nome: 'Gravação', h: 190 },
+  { id: 'revisao', nome: 'Revisão', h: 320 },
+  { id: 'publicado', nome: 'Publicado', h: 145 },
+]

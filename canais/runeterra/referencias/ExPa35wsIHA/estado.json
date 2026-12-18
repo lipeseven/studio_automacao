@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=ExPa35wsIHA",
+  "foco": "transições, uso da tela, sobreposições, elementos que passam por cima de outro, assets que não respeitam espaços pré-definidos e invadem outros assets (é um uso interessante que deve ser feito com cuidado)",
+  "etapa": "pronto",
+  "criado": "2026-12-15T19:04:56.083Z",
+  "tempos": {
+    "baixar": 35.6,
+    "transcrever": 89.8,
+    "separar": 58.2,
+    "sons": 56,
+    "batida": 8.8,
+    "diferencas": 0,
+    "alinhar": 0.2,
+    "quadros": 38.9,
+    "ocr": 83.3,
+    "folhas": 13.8,
+    "analisar": 537.7
+  },
+  "atualizado": "2026-12-15T19:20:18.468Z",
+  "passo": null,
+  "titulo": "The Most Terrifying Characters in League of Legends Lore Explained",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Navi",
+    "duracao_s": 1189,
+    "fps": 60,
+    "resolucao": "1920x1040",
+    "publicado": "20260905",
+    "views": 887543,
+    "inscritos": 34800,
+    "lido_em": "2026-12-15T19:05:27.505Z"
+  },
+  "lufs": -18.3,
+  "erro": ""
+}

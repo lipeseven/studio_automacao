@@ -1,0 +1,242 @@
+[
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "Refinamento: na abertura, a câmera aproxima a grade inteira até o primeiro círculo ocupar cerca de 40% da largura em cerca de 1,3 s e corta seco para a arte dele (0:00-0:01.58). Quando o próximo item está na fileira de baixo, a câmera recua até mostrar as duas fileiras e desce na diagonal até ele em cerca de 1 s, sem corte (10:19-10:20).",
+    "momentos": [
+      { "inicio": 0.0, "fim": 4.0 },
+      { "inicio": 617.5, "fim": 622.0 },
+      { "inicio": 475.5, "fim": 481.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Fusão do círculo para a arte",
+    "texto": "Na virada de capítulo, a grade aproximada desliza uma largura de círculo em cerca de 0,9 s até o próximo círculo ficar no centro e faz uma fusão de cerca de 0,45 s para a arte cheia de onde o círculo foi recortado, com olhos e boca no mesmo lugar (2:55.8-2:57.4). CONFLITO: o item adotado \"Dissolve semântico\" pede uma fusão só, na palavra de aparecer; esta seria uma segunda fusão, reservada à virada de capítulo, e fica para o Felipe decidir.",
+    "momentos": [
+      { "inicio": 174.5, "fim": 179.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Janela que cresce até a tela cheia",
+    "texto": "Um vídeo ou documento aparece como cartão de cerca de 50% da largura sobre o próprio quadro desfocado e, na palavra que o descreve, cresce até cobrir a tela em 0,35 a 0,5 s, desacelerando no fim; o rótulo some em fusão durante o crescimento (0:31.17-0:31.67 e 17:38.68-17:39.05).",
+    "momentos": [
+      { "inicio": 29.5, "fim": 34.5 },
+      { "inicio": 1056.5, "fim": 1061.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Empurrão vertical",
+    "texto": "Confirmado em tela cheia: a arte nova desce do alto e empurra o quadrinho para baixo em cerca de 0,4 s, com uma calha escura de cerca de 5% da altura entre as duas, na primeira palavra da consequência (9:50.22). Em slot, 0,4 s (6:40.53).",
+    "momentos": [
+      { "inicio": 588.5, "fim": 593.0 },
+      { "inicio": 398.5, "fim": 403.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Esteira",
+    "texto": "Confirmado: o painel novo entra pela esquerda e empurra a fila de três colunas para a direita em cerca de 0,3 s; o da direita sai pela borda (3:20.9).",
+    "momentos": [
+      { "inicio": 199.0, "fim": 204.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Contração com entrada lateral",
+    "texto": "Confirmado: a arte cheia é comprimida para a direita enquanto o painel novo entra pela esquerda em cerca de 0,2 s (12:44.63-12:44.82); depois o slot da direita recebe um empurrão vertical (12:47.93).",
+    "momentos": [
+      { "inicio": 762.5, "fim": 767.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Painel viajante",
+    "texto": "Confirmado: quando o painel novo entra pela esquerda, o painel do meio anda para a direita e cresce cerca de 10% em cerca de 0,35 s, em vez de ser cortado (8:41.83-8:42.20).",
+    "momentos": [
+      { "inicio": 519.5, "fim": 525.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Página que fica transparente",
+    "texto": "A página branca com texto perde opacidade e a arte do próximo assunto aparece por trás; no corte seguinte a arte ocupa a metade de cima e o mesmo texto continua embaixo, no branco (16:43.7-16:51). Liga a prova escrita à cena sem corte seco.",
+    "momentos": [
+      { "inicio": 1007.0, "fim": 1013.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Aproximação seca",
+    "texto": "Na frase-piada ou na ênfase, corte seco para a mesma imagem cerca de 2 vezes mais próxima, às vezes com um detalhe desenhado novo, como uma lágrima (10:45.43 e 13:26.63). Uma vez por ideia.",
+    "momentos": [
+      { "inicio": 804.5, "fim": 809.5 },
+      { "inicio": 642.5, "fim": 648.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Dissolve semântico",
+    "texto": "Confirmado: a fusão de cerca de 0,25 s cai na palavra \"aterroriza\"; a arte da aldeia escurece e um rosto fantasma surge na fusão (19:01.57-19:01.82).",
+    "momentos": [
+      { "inicio": 1139.5, "fim": 1144.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Círculo citado sobre a arte",
+    "texto": "Quando a fala cita outro personagem, lugar ou conceito, um círculo sem contorno de 25% a 35% da altura, com rótulo embaixo, pousa sobre a arte atual sem trocá-la; com dois citados, um fica de cada lado do rosto do sujeito, que fica livre (8:55.9, 6:06, 9:27). Na referência são cerca de 10 vezes em 20 min.",
+    "momentos": [
+      { "inicio": 853.0, "fim": 859.0 },
+      { "inicio": 563.0, "fim": 569.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Círculo na costura",
+    "texto": "Quando a frase une duas coisas que estão em painéis vizinhos, um círculo grande (cerca de 55% da altura) pousa exatamente na divisa entre eles e quebra a grade (3:28). Adaptar: ele pode cobrir texto já lido, nunca o que a fala ainda está explicando.",
+    "momentos": [
+      { "inicio": 206.0, "fim": 213.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Painel que cai sobre a página",
+    "texto": "Depois que a fala da página foi lida, um painel alto (cerca de 45% da largura e a altura toda) cai no centro e cobre o texto e parte dos círculos; a página vira fundo da cena nova (4:47). Adaptar: só sobre conteúdo já lido e no máximo uma vez por capítulo.",
+    "momentos": [
+      { "inicio": 284.0, "fim": 290.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Recorte que cruza a borda",
+    "texto": "Recorte de corpo inteiro na página ao lado de um painel ou mosaico, com a mão ou a arma passando por cima da borda do painel (0:49); a ordem inversa, com o painel cobrindo o braço, também aparece (0:08). Usar o ponto de interesse para que o rosto nunca fique coberto.",
+    "momentos": [
+      { "inicio": 49.0, "fim": 55.0 },
+      { "inicio": 7.5, "fim": 12.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Sobreposição literal do verbo",
+    "texto": "Confirmado e ampliado: barras de cela descem sobre a arte, o emote e o recorte ao mesmo tempo (6:56.63), e um número gigante branco com contorno preto, de cerca de 35% da altura, é carimbado no centro de um mosaico 2x2 na palavra que diz a quantidade (0:52-0:55).",
+    "momentos": [
+      { "inicio": 414.5, "fim": 419.5 },
+      { "inicio": 50.5, "fim": 55.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Os anteriores em pilha",
+    "texto": "Quando a fala compara o item atual com os já vistos, os recortes deles sobem do canto inferior esquerdo em cerca de 0,2 s, um sobre o outro, e o recorte atual anda cerca de 15% da largura para dar espaço (10:23.30-10:23.50).",
+    "momentos": [
+      { "inicio": 622.5, "fim": 627.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Mascote fixo com fundo que troca",
+    "texto": "O mascote grande (cerca de 45% da largura, saindo pela borda de baixo) fica parado na frente enquanto os painéis de trás deslizam e trocam em cerca de 0,3 s; ele só muda de expressão a cada frase (5:48.18-5:48.45, 5:59). Adaptar: depende do mascote próprio, ainda a decidir pelo Felipe.",
+    "momentos": [
+      { "inicio": 347.0, "fim": 352.0 },
+      { "inicio": 357.5, "fim": 362.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Quadro emoldurado sobre a tela cheia",
+    "texto": "Confirmado: uma pintura em cerca de 62% da largura fica centralizada sobre a arte anterior escurecida enquanto a fala descreve a cena dela (12:57).",
+    "momentos": [
+      { "inicio": 773.5, "fim": 778.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Beat de reação com mascote",
+    "texto": "Confirmado com frequência menor: cerca de 8 reações em 20 min, uma a cada 2,5 min. Em 10:32 o painel de vídeo e o mascote sobem juntos de baixo em cerca de 0,25 s, um em cada canto, cobrindo a arte.",
+    "momentos": [
+      { "inicio": 632.0, "fim": 638.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra-chave em vermelho na citação",
+    "texto": "Na citação, só 1 a 3 palavras ficam em vermelho (0:19.55; 3:39.83); quando a narração parafraseia outra parte da mesma fala, o vermelho passa para essa parte (4:16.92 e depois cerca de 4:22). Adaptar: sem a faixa escura que a referência usa embaixo da citação, porque ela contraria \"Sem tarja e sem imagem reduzida\".",
+    "momentos": [
+      { "inicio": 256.5, "fim": 263.5 },
+      { "inicio": 19.5, "fim": 25.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diálogo de interação em dois círculos",
+    "texto": "Página branca com quem fala à esquerda e quem ouve à direita, em círculos de cerca de 40% da altura, e a fala citada centralizada embaixo, com cerca de 4,5% da altura; usado como prova de um padrão, três vezes seguidas com o mesmo falante (4:16, 4:29, 4:42).",
+    "momentos": [
+      { "inicio": 256.5, "fim": 262.5 },
+      { "inicio": 269.0, "fim": 275.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Texto que se acumula",
+    "texto": "Confirmado: quatro ícones entram juntos e a legenda de cada um só aparece quando a fala chega nele (2:04.88-2:18); três citações se empilham, uma por item enumerado (1:03-1:16).",
+    "momentos": [
+      { "inicio": 124.5, "fim": 131.0 },
+      { "inicio": 64.0, "fim": 71.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Contagem sobre a imagem",
+    "texto": "Na enumeração, números brancos com contorno preto surgem sobre as figuras ou palavras da própria imagem, um por item (2:44.78-2:49.80, números 1 a 4 sobre figuras; 18:37, números 1 a 9 sobre um documento).",
+    "momentos": [
+      { "inicio": 164.5, "fim": 169.5 },
+      { "inicio": 1116.5, "fim": 1121.5 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Documento percorrido pela câmera",
+    "texto": "Um documento em alta é lido pela câmera: ela entra nele e desce trecho por trecho, cerca de 0,7 s por movimento, na ordem em que a fala cita as palavras, e recortes aparecem ao lado da palavra citada (17:38-18:47). Posição de cada palavra é campo editável.",
+    "momentos": [
+      { "inicio": 1061.0, "fim": 1066.0 },
+      { "inicio": 1083.5, "fim": 1088.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Assobio reverso na virada de capítulo",
+    "texto": "O único som de desenho do vídeo é um whoosh reverso de cerca de 0,8 s, a cerca de -17,5 dB, em cada virada da grade de capítulos (0:00.47, 2:55.87, 10:19.12, 11:18.30, 12:38.20, 16:17.80). Adaptar com som próprio.",
+    "momentos": [
+      { "inicio": 616.5, "fim": 621.5 },
+      { "inicio": 756.5, "fim": 761.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Pendente (Conflito 1 de PM4DC7FWjzI)",
+    "texto": "Segunda referência do mesmo canal com o mesmo padrão: 110 de 119 janelas de 10 s sem música sob a voz (38 a 44 dB abaixo dela) e transições de página mudas; só a virada de capítulo leva som. Evidência para o Felipe decidir, sem mudar nada sozinho."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de lista por adjetivo",
+    "texto": "Grade com todos os itens no primeiro quadro; cada item abre com o adjetivo e uma ressalva que gera curiosidade, diz o que ele é numa frase, conta um mini-conto oficial, dá três provas do mesmo padrão, mostra origem ou transformação, um fato que o liga a outro item e uma opinião curta, e passa ao próximo por uma ponte verbal; ordem crescente de escala, com um desvio assumido antes do último, e fecho que deixa sobra para outro vídeo."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Mini-conto da vítima",
+    "texto": "A prova principal do item é uma história oficial curta recontada do ponto de vista de quem sofreu (na referência, 3:11-4:10 e 8:11-8:46, de 35 a 60 s), com uma frase de cumplicidade no fim (\"como você deve ter adivinhado\")."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Três falas como prova",
+    "texto": "Para provar um padrão de comportamento, três falas citadas em sequência, cada uma com quem ouve, o que essa pessoa mais quer e o que é oferecido; a terceira fecha com a mais grave (4:16-4:50). A revelação de uma palavra (\"Ela, no caso...\") ganha corte próprio de cerca de 1,4 s (4:34.13)."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Ponte entre itens",
+    "texto": "A passagem para o próximo item reaproveita a última palavra ou o último lugar do item anterior (\"Falando em assustador...\" em 7:57; \"Já que ainda estamos em...\" em 14:20), em vez de um anúncio seco do próximo nome."
+  }
+]

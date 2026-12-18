@@ -1,0 +1,1976 @@
+{
+ "fps": 60.0,
+ "duracao": 1254.85,
+ "cenas": [
+  {
+   "n": 1,
+   "inicio": 0.0,
+   "fim": 1.583,
+   "dur": 1.58,
+   "movimento": 13.58,
+   "brilho": 188.0
+  },
+  {
+   "n": 2,
+   "inicio": 1.583,
+   "fim": 5.967,
+   "dur": 4.38,
+   "movimento": 0.0,
+   "brilho": 158.1
+  },
+  {
+   "n": 3,
+   "inicio": 5.967,
+   "fim": 11.233,
+   "dur": 5.27,
+   "movimento": 0.0,
+   "brilho": 90.5
+  },
+  {
+   "n": 4,
+   "inicio": 11.233,
+   "fim": 16.783,
+   "dur": 5.55,
+   "movimento": 0.0,
+   "brilho": 85.1
+  },
+  {
+   "n": 5,
+   "inicio": 16.783,
+   "fim": 19.717,
+   "dur": 2.93,
+   "movimento": 0.0,
+   "brilho": 158.1
+  },
+  {
+   "n": 6,
+   "inicio": 19.717,
+   "fim": 24.55,
+   "dur": 4.83,
+   "movimento": 0.0,
+   "brilho": 81.3
+  },
+  {
+   "n": 7,
+   "inicio": 24.55,
+   "fim": 28.383,
+   "dur": 3.83,
+   "movimento": 0.0,
+   "brilho": 86.2
+  },
+  {
+   "n": 8,
+   "inicio": 28.383,
+   "fim": 42.8,
+   "dur": 14.42,
+   "movimento": 0.18,
+   "brilho": 73.8
+  },
+  {
+   "n": 9,
+   "inicio": 42.8,
+   "fim": 58.233,
+   "dur": 15.43,
+   "movimento": 0.09,
+   "brilho": 121.1
+  },
+  {
+   "n": 10,
+   "inicio": 58.233,
+   "fim": 63.717,
+   "dur": 5.48,
+   "movimento": 0.08,
+   "brilho": 106.3
+  },
+  {
+   "n": 11,
+   "inicio": 63.717,
+   "fim": 66.467,
+   "dur": 2.75,
+   "movimento": 0.19,
+   "brilho": 193.9
+  },
+  {
+   "n": 12,
+   "inicio": 66.467,
+   "fim": 72.217,
+   "dur": 5.75,
+   "movimento": 0.0,
+   "brilho": 125.5
+  },
+  {
+   "n": 13,
+   "inicio": 72.217,
+   "fim": 79.15,
+   "dur": 6.93,
+   "movimento": 0.0,
+   "brilho": 115.5
+  },
+  {
+   "n": 14,
+   "inicio": 79.15,
+   "fim": 81.3,
+   "dur": 2.15,
+   "movimento": 0.0,
+   "brilho": 134.3
+  },
+  {
+   "n": 15,
+   "inicio": 81.3,
+   "fim": 82.883,
+   "dur": 1.58,
+   "movimento": 0.01,
+   "brilho": 110.9
+  },
+  {
+   "n": 16,
+   "inicio": 82.883,
+   "fim": 84.383,
+   "dur": 1.5,
+   "movimento": 0.0,
+   "brilho": 135.7
+  },
+  {
+   "n": 17,
+   "inicio": 84.383,
+   "fim": 87.917,
+   "dur": 3.53,
+   "movimento": 0.0,
+   "brilho": 212.0
+  },
+  {
+   "n": 18,
+   "inicio": 87.917,
+   "fim": 95.05,
+   "dur": 7.13,
+   "movimento": 0.0,
+   "brilho": 218.4
+  },
+  {
+   "n": 19,
+   "inicio": 95.05,
+   "fim": 95.333,
+   "dur": 0.28,
+   "movimento": 30.44,
+   "brilho": 175.9
+  },
+  {
+   "n": 20,
+   "inicio": 95.333,
+   "fim": 105.217,
+   "dur": 9.88,
+   "movimento": 0.0,
+   "brilho": 138.5
+  },
+  {
+   "n": 21,
+   "inicio": 105.217,
+   "fim": 110.433,
+   "dur": 5.22,
+   "movimento": 0.0,
+   "brilho": 190.4
+  },
+  {
+   "n": 22,
+   "inicio": 110.433,
+   "fim": 117.2,
+   "dur": 6.77,
+   "movimento": 0.0,
+   "brilho": 103.2
+  },
+  {
+   "n": 23,
+   "inicio": 117.2,
+   "fim": 124.05,
+   "dur": 6.85,
+   "movimento": 0.0,
+   "brilho": 99.3
+  },
+  {
+   "n": 24,
+   "inicio": 124.05,
+   "fim": 131.867,
+   "dur": 7.82,
+   "movimento": 0.1,
+   "brilho": 83.2
+  },
+  {
+   "n": 25,
+   "inicio": 131.867,
+   "fim": 137.55,
+   "dur": 5.68,
+   "movimento": 0.0,
+   "brilho": 173.8
+  },
+  {
+   "n": 26,
+   "inicio": 137.55,
+   "fim": 141.3,
+   "dur": 3.75,
+   "movimento": 0.15,
+   "brilho": 76.3
+  },
+  {
+   "n": 27,
+   "inicio": 141.3,
+   "fim": 145.233,
+   "dur": 3.93,
+   "movimento": 0.0,
+   "brilho": 80.1
+  },
+  {
+   "n": 28,
+   "inicio": 145.233,
+   "fim": 153.0,
+   "dur": 7.77,
+   "movimento": 0.0,
+   "brilho": 56.8
+  },
+  {
+   "n": 29,
+   "inicio": 153.0,
+   "fim": 158.467,
+   "dur": 5.47,
+   "movimento": 0.16,
+   "brilho": 79.7
+  },
+  {
+   "n": 30,
+   "inicio": 158.467,
+   "fim": 163.683,
+   "dur": 5.22,
+   "movimento": 0.0,
+   "brilho": 107.9
+  },
+  {
+   "n": 31,
+   "inicio": 163.683,
+   "fim": 167.2,
+   "dur": 3.52,
+   "movimento": 0.0,
+   "brilho": 162.2
+  },
+  {
+   "n": 32,
+   "inicio": 167.2,
+   "fim": 178.033,
+   "dur": 10.83,
+   "movimento": 0.13,
+   "brilho": 65.9
+  },
+  {
+   "n": 33,
+   "inicio": 178.033,
+   "fim": 186.35,
+   "dur": 8.32,
+   "movimento": 0.09,
+   "brilho": 78.8
+  },
+  {
+   "n": 34,
+   "inicio": 186.35,
+   "fim": 190.733,
+   "dur": 4.38,
+   "movimento": 0.14,
+   "brilho": 181.1
+  },
+  {
+   "n": 35,
+   "inicio": 190.733,
+   "fim": 196.883,
+   "dur": 6.15,
+   "movimento": 0.21,
+   "brilho": 59.5
+  },
+  {
+   "n": 36,
+   "inicio": 196.883,
+   "fim": 205.05,
+   "dur": 8.17,
+   "movimento": 0.08,
+   "brilho": 176.0
+  },
+  {
+   "n": 37,
+   "inicio": 205.05,
+   "fim": 209.333,
+   "dur": 4.28,
+   "movimento": 0.0,
+   "brilho": 129.5
+  },
+  {
+   "n": 38,
+   "inicio": 209.333,
+   "fim": 211.15,
+   "dur": 1.82,
+   "movimento": 0.0,
+   "brilho": 63.7
+  },
+  {
+   "n": 39,
+   "inicio": 211.15,
+   "fim": 224.767,
+   "dur": 13.62,
+   "movimento": 0.0,
+   "brilho": 70.2
+  },
+  {
+   "n": 40,
+   "inicio": 224.767,
+   "fim": 232.883,
+   "dur": 8.12,
+   "movimento": 0.0,
+   "brilho": 24.8
+  },
+  {
+   "n": 41,
+   "inicio": 232.883,
+   "fim": 238.65,
+   "dur": 5.77,
+   "movimento": 0.0,
+   "brilho": 70.2
+  },
+  {
+   "n": 42,
+   "inicio": 238.65,
+   "fim": 242.883,
+   "dur": 4.23,
+   "movimento": 0.0,
+   "brilho": 102.5
+  },
+  {
+   "n": 43,
+   "inicio": 242.883,
+   "fim": 245.717,
+   "dur": 2.83,
+   "movimento": 0.0,
+   "brilho": 53.3
+  },
+  {
+   "n": 44,
+   "inicio": 245.717,
+   "fim": 249.017,
+   "dur": 3.3,
+   "movimento": 0.0,
+   "brilho": 99.3
+  },
+  {
+   "n": 45,
+   "inicio": 249.017,
+   "fim": 249.283,
+   "dur": 0.27,
+   "movimento": 31.55,
+   "brilho": 81.5
+  },
+  {
+   "n": 46,
+   "inicio": 249.283,
+   "fim": 254.0,
+   "dur": 4.72,
+   "movimento": 0.0,
+   "brilho": 72.6
+  },
+  {
+   "n": 47,
+   "inicio": 254.0,
+   "fim": 254.283,
+   "dur": 0.28,
+   "movimento": 27.96,
+   "brilho": 77.8
+  },
+  {
+   "n": 48,
+   "inicio": 254.283,
+   "fim": 259.767,
+   "dur": 5.48,
+   "movimento": 0.0,
+   "brilho": 110.2
+  },
+  {
+   "n": 49,
+   "inicio": 259.767,
+   "fim": 261.883,
+   "dur": 2.12,
+   "movimento": 0.0,
+   "brilho": 79.0
+  },
+  {
+   "n": 50,
+   "inicio": 261.883,
+   "fim": 263.833,
+   "dur": 1.95,
+   "movimento": 0.08,
+   "brilho": 70.5
+  },
+  {
+   "n": 51,
+   "inicio": 263.833,
+   "fim": 266.967,
+   "dur": 3.13,
+   "movimento": 0.0,
+   "brilho": 92.7
+  },
+  {
+   "n": 52,
+   "inicio": 266.967,
+   "fim": 276.383,
+   "dur": 9.42,
+   "movimento": 0.0,
+   "brilho": 72.0
+  },
+  {
+   "n": 53,
+   "inicio": 276.383,
+   "fim": 280.2,
+   "dur": 3.82,
+   "movimento": 0.0,
+   "brilho": 74.3
+  },
+  {
+   "n": 54,
+   "inicio": 280.2,
+   "fim": 281.633,
+   "dur": 1.43,
+   "movimento": 0.08,
+   "brilho": 91.0
+  },
+  {
+   "n": 55,
+   "inicio": 281.633,
+   "fim": 285.383,
+   "dur": 3.75,
+   "movimento": 0.0,
+   "brilho": 91.4
+  },
+  {
+   "n": 56,
+   "inicio": 285.383,
+   "fim": 290.017,
+   "dur": 4.63,
+   "movimento": 0.0,
+   "brilho": 77.5
+  },
+  {
+   "n": 57,
+   "inicio": 290.017,
+   "fim": 296.8,
+   "dur": 6.78,
+   "movimento": 0.0,
+   "brilho": 69.0
+  },
+  {
+   "n": 58,
+   "inicio": 296.8,
+   "fim": 302.05,
+   "dur": 5.25,
+   "movimento": 0.0,
+   "brilho": 78.8
+  },
+  {
+   "n": 59,
+   "inicio": 302.05,
+   "fim": 309.967,
+   "dur": 7.92,
+   "movimento": 0.0,
+   "brilho": 34.9
+  },
+  {
+   "n": 60,
+   "inicio": 309.967,
+   "fim": 313.633,
+   "dur": 3.67,
+   "movimento": 0.0,
+   "brilho": 86.2
+  },
+  {
+   "n": 61,
+   "inicio": 313.633,
+   "fim": 318.417,
+   "dur": 4.78,
+   "movimento": 0.0,
+   "brilho": 106.5
+  },
+  {
+   "n": 62,
+   "inicio": 318.417,
+   "fim": 332.967,
+   "dur": 14.55,
+   "movimento": 0.0,
+   "brilho": 37.9
+  },
+  {
+   "n": 63,
+   "inicio": 332.967,
+   "fim": 333.25,
+   "dur": 0.28,
+   "movimento": 0.09,
+   "brilho": 90.4
+  },
+  {
+   "n": 64,
+   "inicio": 333.25,
+   "fim": 333.55,
+   "dur": 0.3,
+   "movimento": 0.02,
+   "brilho": 89.2
+  },
+  {
+   "n": 65,
+   "inicio": 333.55,
+   "fim": 333.833,
+   "dur": 0.28,
+   "movimento": 0.08,
+   "brilho": 108.5
+  },
+  {
+   "n": 66,
+   "inicio": 333.833,
+   "fim": 334.983,
+   "dur": 1.15,
+   "movimento": 0.0,
+   "brilho": 73.2
+  },
+  {
+   "n": 67,
+   "inicio": 334.983,
+   "fim": 339.55,
+   "dur": 4.57,
+   "movimento": 0.0,
+   "brilho": 52.7
+  },
+  {
+   "n": 68,
+   "inicio": 339.55,
+   "fim": 348.0,
+   "dur": 8.45,
+   "movimento": 0.0,
+   "brilho": 63.8
+  },
+  {
+   "n": 69,
+   "inicio": 348.0,
+   "fim": 353.05,
+   "dur": 5.05,
+   "movimento": 0.0,
+   "brilho": 66.8
+  },
+  {
+   "n": 70,
+   "inicio": 353.05,
+   "fim": 354.55,
+   "dur": 1.5,
+   "movimento": 0.0,
+   "brilho": 55.8
+  },
+  {
+   "n": 71,
+   "inicio": 354.55,
+   "fim": 356.55,
+   "dur": 2.0,
+   "movimento": 0.0,
+   "brilho": 44.4
+  },
+  {
+   "n": 72,
+   "inicio": 356.55,
+   "fim": 361.217,
+   "dur": 4.67,
+   "movimento": 0.0,
+   "brilho": 39.3
+  },
+  {
+   "n": 73,
+   "inicio": 361.217,
+   "fim": 366.05,
+   "dur": 4.83,
+   "movimento": 0.0,
+   "brilho": 61.7
+  },
+  {
+   "n": 74,
+   "inicio": 366.05,
+   "fim": 368.883,
+   "dur": 2.83,
+   "movimento": 0.0,
+   "brilho": 44.1
+  },
+  {
+   "n": 75,
+   "inicio": 368.883,
+   "fim": 373.467,
+   "dur": 4.58,
+   "movimento": 0.0,
+   "brilho": 83.9
+  },
+  {
+   "n": 76,
+   "inicio": 373.467,
+   "fim": 375.433,
+   "dur": 1.97,
+   "movimento": 0.0,
+   "brilho": 127.0
+  },
+  {
+   "n": 77,
+   "inicio": 375.433,
+   "fim": 376.3,
+   "dur": 0.87,
+   "movimento": 0.05,
+   "brilho": 60.9
+  },
+  {
+   "n": 78,
+   "inicio": 376.3,
+   "fim": 378.05,
+   "dur": 1.75,
+   "movimento": 0.03,
+   "brilho": 78.8
+  },
+  {
+   "n": 79,
+   "inicio": 378.05,
+   "fim": 387.2,
+   "dur": 9.15,
+   "movimento": 0.0,
+   "brilho": 79.4
+  },
+  {
+   "n": 80,
+   "inicio": 387.2,
+   "fim": 389.5,
+   "dur": 2.3,
+   "movimento": 0.0,
+   "brilho": 95.4
+  },
+  {
+   "n": 81,
+   "inicio": 389.5,
+   "fim": 394.067,
+   "dur": 4.57,
+   "movimento": 0.0,
+   "brilho": 45.4
+  },
+  {
+   "n": 82,
+   "inicio": 394.067,
+   "fim": 398.0,
+   "dur": 3.93,
+   "movimento": 0.0,
+   "brilho": 91.9
+  },
+  {
+   "n": 83,
+   "inicio": 398.0,
+   "fim": 400.35,
+   "dur": 2.35,
+   "movimento": 0.0,
+   "brilho": 100.9
+  },
+  {
+   "n": 84,
+   "inicio": 400.35,
+   "fim": 401.933,
+   "dur": 1.58,
+   "movimento": 17.82,
+   "brilho": 176.8
+  },
+  {
+   "n": 85,
+   "inicio": 401.933,
+   "fim": 405.967,
+   "dur": 4.03,
+   "movimento": 0.13,
+   "brilho": 79.0
+  },
+  {
+   "n": 86,
+   "inicio": 405.967,
+   "fim": 414.55,
+   "dur": 8.58,
+   "movimento": 0.1,
+   "brilho": 88.5
+  },
+  {
+   "n": 87,
+   "inicio": 414.55,
+   "fim": 418.967,
+   "dur": 4.42,
+   "movimento": 0.0,
+   "brilho": 198.4
+  },
+  {
+   "n": 88,
+   "inicio": 418.967,
+   "fim": 422.667,
+   "dur": 3.7,
+   "movimento": 0.0,
+   "brilho": 191.2
+  },
+  {
+   "n": 89,
+   "inicio": 422.667,
+   "fim": 427.217,
+   "dur": 4.55,
+   "movimento": 0.19,
+   "brilho": 94.1
+  },
+  {
+   "n": 90,
+   "inicio": 427.217,
+   "fim": 436.15,
+   "dur": 8.93,
+   "movimento": 0.09,
+   "brilho": 117.7
+  },
+  {
+   "n": 91,
+   "inicio": 436.15,
+   "fim": 439.783,
+   "dur": 3.63,
+   "movimento": 0.11,
+   "brilho": 168.0
+  },
+  {
+   "n": 92,
+   "inicio": 439.783,
+   "fim": 447.4,
+   "dur": 7.62,
+   "movimento": 0.0,
+   "brilho": 207.8
+  },
+  {
+   "n": 93,
+   "inicio": 447.4,
+   "fim": 447.7,
+   "dur": 0.3,
+   "movimento": 0.02,
+   "brilho": 47.2
+  },
+  {
+   "n": 94,
+   "inicio": 447.7,
+   "fim": 447.983,
+   "dur": 0.28,
+   "movimento": 0.04,
+   "brilho": 48.5
+  },
+  {
+   "n": 95,
+   "inicio": 447.983,
+   "fim": 448.283,
+   "dur": 0.3,
+   "movimento": 0.04,
+   "brilho": 94.2
+  },
+  {
+   "n": 96,
+   "inicio": 448.283,
+   "fim": 458.417,
+   "dur": 10.13,
+   "movimento": 0.08,
+   "brilho": 88.7
+  },
+  {
+   "n": 97,
+   "inicio": 458.417,
+   "fim": 462.6,
+   "dur": 4.18,
+   "movimento": 0.13,
+   "brilho": 65.4
+  },
+  {
+   "n": 98,
+   "inicio": 462.6,
+   "fim": 465.517,
+   "dur": 2.92,
+   "movimento": 0.0,
+   "brilho": 72.1
+  },
+  {
+   "n": 99,
+   "inicio": 465.517,
+   "fim": 476.583,
+   "dur": 11.07,
+   "movimento": 0.05,
+   "brilho": 78.7
+  },
+  {
+   "n": 100,
+   "inicio": 476.583,
+   "fim": 483.117,
+   "dur": 6.53,
+   "movimento": 0.08,
+   "brilho": 111.2
+  },
+  {
+   "n": 101,
+   "inicio": 483.117,
+   "fim": 489.717,
+   "dur": 6.6,
+   "movimento": 0.23,
+   "brilho": 130.8
+  },
+  {
+   "n": 102,
+   "inicio": 489.717,
+   "fim": 499.45,
+   "dur": 9.73,
+   "movimento": 0.13,
+   "brilho": 59.4
+  },
+  {
+   "n": 103,
+   "inicio": 499.45,
+   "fim": 512.083,
+   "dur": 12.63,
+   "movimento": 0.04,
+   "brilho": 47.3
+  },
+  {
+   "n": 104,
+   "inicio": 512.083,
+   "fim": 516.9,
+   "dur": 4.82,
+   "movimento": 0.0,
+   "brilho": 161.4
+  },
+  {
+   "n": 105,
+   "inicio": 516.9,
+   "fim": 521.9,
+   "dur": 5.0,
+   "movimento": 0.19,
+   "brilho": 123.4
+  },
+  {
+   "n": 106,
+   "inicio": 521.9,
+   "fim": 527.817,
+   "dur": 5.92,
+   "movimento": 0.22,
+   "brilho": 89.3
+  },
+  {
+   "n": 107,
+   "inicio": 527.817,
+   "fim": 537.133,
+   "dur": 9.32,
+   "movimento": 0.0,
+   "brilho": 130.9
+  },
+  {
+   "n": 108,
+   "inicio": 537.133,
+   "fim": 539.9,
+   "dur": 2.77,
+   "movimento": 0.23,
+   "brilho": 112.3
+  },
+  {
+   "n": 109,
+   "inicio": 539.9,
+   "fim": 550.583,
+   "dur": 10.68,
+   "movimento": 0.0,
+   "brilho": 101.7
+  },
+  {
+   "n": 110,
+   "inicio": 550.583,
+   "fim": 553.05,
+   "dur": 2.47,
+   "movimento": 0.06,
+   "brilho": 115.4
+  },
+  {
+   "n": 111,
+   "inicio": 553.05,
+   "fim": 568.283,
+   "dur": 15.23,
+   "movimento": 0.0,
+   "brilho": 35.1
+  },
+  {
+   "n": 112,
+   "inicio": 568.283,
+   "fim": 577.333,
+   "dur": 9.05,
+   "movimento": 0.08,
+   "brilho": 133.4
+  },
+  {
+   "n": 113,
+   "inicio": 577.333,
+   "fim": 582.683,
+   "dur": 5.35,
+   "movimento": 0.02,
+   "brilho": 144.6
+  },
+  {
+   "n": 114,
+   "inicio": 582.683,
+   "fim": 592.55,
+   "dur": 9.87,
+   "movimento": 0.0,
+   "brilho": 93.9
+  },
+  {
+   "n": 115,
+   "inicio": 592.55,
+   "fim": 597.2,
+   "dur": 4.65,
+   "movimento": 0.1,
+   "brilho": 44.1
+  },
+  {
+   "n": 116,
+   "inicio": 597.2,
+   "fim": 602.383,
+   "dur": 5.18,
+   "movimento": 0.17,
+   "brilho": 39.6
+  },
+  {
+   "n": 117,
+   "inicio": 602.383,
+   "fim": 612.467,
+   "dur": 10.08,
+   "movimento": 0.0,
+   "brilho": 50.2
+  },
+  {
+   "n": 118,
+   "inicio": 612.467,
+   "fim": 619.133,
+   "dur": 6.67,
+   "movimento": 0.24,
+   "brilho": 101.7
+  },
+  {
+   "n": 119,
+   "inicio": 619.133,
+   "fim": 627.2,
+   "dur": 8.07,
+   "movimento": 0.0,
+   "brilho": 99.4
+  },
+  {
+   "n": 120,
+   "inicio": 627.2,
+   "fim": 634.433,
+   "dur": 7.23,
+   "movimento": 0.13,
+   "brilho": 171.7
+  },
+  {
+   "n": 121,
+   "inicio": 634.433,
+   "fim": 640.817,
+   "dur": 6.38,
+   "movimento": 0.21,
+   "brilho": 65.0
+  },
+  {
+   "n": 122,
+   "inicio": 640.817,
+   "fim": 648.6,
+   "dur": 7.78,
+   "movimento": 0.06,
+   "brilho": 152.5
+  },
+  {
+   "n": 123,
+   "inicio": 648.6,
+   "fim": 654.033,
+   "dur": 5.43,
+   "movimento": 0.14,
+   "brilho": 74.6
+  },
+  {
+   "n": 124,
+   "inicio": 654.033,
+   "fim": 668.567,
+   "dur": 14.53,
+   "movimento": 0.0,
+   "brilho": 212.7
+  },
+  {
+   "n": 125,
+   "inicio": 668.567,
+   "fim": 680.167,
+   "dur": 11.6,
+   "movimento": 0.12,
+   "brilho": 135.1
+  },
+  {
+   "n": 126,
+   "inicio": 680.167,
+   "fim": 689.8,
+   "dur": 9.63,
+   "movimento": 0.0,
+   "brilho": 208.0
+  },
+  {
+   "n": 127,
+   "inicio": 689.8,
+   "fim": 693.917,
+   "dur": 4.12,
+   "movimento": 0.0,
+   "brilho": 138.0
+  },
+  {
+   "n": 128,
+   "inicio": 693.917,
+   "fim": 700.4,
+   "dur": 6.48,
+   "movimento": 0.25,
+   "brilho": 84.0
+  },
+  {
+   "n": 129,
+   "inicio": 700.4,
+   "fim": 705.883,
+   "dur": 5.48,
+   "movimento": 0.0,
+   "brilho": 187.5
+  },
+  {
+   "n": 130,
+   "inicio": 705.883,
+   "fim": 707.9,
+   "dur": 2.02,
+   "movimento": 0.0,
+   "brilho": 104.8
+  },
+  {
+   "n": 131,
+   "inicio": 707.9,
+   "fim": 708.183,
+   "dur": 0.28,
+   "movimento": 28.94,
+   "brilho": 106.5
+  },
+  {
+   "n": 132,
+   "inicio": 708.183,
+   "fim": 712.717,
+   "dur": 4.53,
+   "movimento": 0.0,
+   "brilho": 117.2
+  },
+  {
+   "n": 133,
+   "inicio": 712.717,
+   "fim": 713.05,
+   "dur": 0.33,
+   "movimento": 44.78,
+   "brilho": 136.2
+  },
+  {
+   "n": 134,
+   "inicio": 713.05,
+   "fim": 717.683,
+   "dur": 4.63,
+   "movimento": 0.0,
+   "brilho": 119.9
+  },
+  {
+   "n": 135,
+   "inicio": 717.683,
+   "fim": 725.9,
+   "dur": 8.22,
+   "movimento": 0.0,
+   "brilho": 115.2
+  },
+  {
+   "n": 136,
+   "inicio": 725.9,
+   "fim": 728.05,
+   "dur": 2.15,
+   "movimento": 0.0,
+   "brilho": 142.4
+  },
+  {
+   "n": 137,
+   "inicio": 728.05,
+   "fim": 737.983,
+   "dur": 9.93,
+   "movimento": 0.0,
+   "brilho": 146.4
+  },
+  {
+   "n": 138,
+   "inicio": 737.983,
+   "fim": 742.083,
+   "dur": 4.1,
+   "movimento": 0.0,
+   "brilho": 147.7
+  },
+  {
+   "n": 139,
+   "inicio": 742.083,
+   "fim": 750.317,
+   "dur": 8.23,
+   "movimento": 0.0,
+   "brilho": 117.9
+  },
+  {
+   "n": 140,
+   "inicio": 750.317,
+   "fim": 759.083,
+   "dur": 8.77,
+   "movimento": 0.17,
+   "brilho": 74.7
+  },
+  {
+   "n": 141,
+   "inicio": 759.083,
+   "fim": 767.283,
+   "dur": 8.2,
+   "movimento": 0.19,
+   "brilho": 115.6
+  },
+  {
+   "n": 142,
+   "inicio": 767.283,
+   "fim": 771.733,
+   "dur": 4.45,
+   "movimento": 0.12,
+   "brilho": 92.4
+  },
+  {
+   "n": 143,
+   "inicio": 771.733,
+   "fim": 776.717,
+   "dur": 4.98,
+   "movimento": 0.23,
+   "brilho": 141.5
+  },
+  {
+   "n": 144,
+   "inicio": 776.717,
+   "fim": 779.25,
+   "dur": 2.53,
+   "movimento": 0.02,
+   "brilho": 71.9
+  },
+  {
+   "n": 145,
+   "inicio": 779.25,
+   "fim": 788.683,
+   "dur": 9.43,
+   "movimento": 0.0,
+   "brilho": 142.5
+  },
+  {
+   "n": 146,
+   "inicio": 788.683,
+   "fim": 792.05,
+   "dur": 3.37,
+   "movimento": 0.0,
+   "brilho": 146.3
+  },
+  {
+   "n": 147,
+   "inicio": 792.05,
+   "fim": 799.55,
+   "dur": 7.5,
+   "movimento": 0.18,
+   "brilho": 123.7
+  },
+  {
+   "n": 148,
+   "inicio": 799.55,
+   "fim": 806.9,
+   "dur": 7.35,
+   "movimento": 0.0,
+   "brilho": 134.9
+  },
+  {
+   "n": 149,
+   "inicio": 806.9,
+   "fim": 812.883,
+   "dur": 5.98,
+   "movimento": 0.0,
+   "brilho": 209.6
+  },
+  {
+   "n": 150,
+   "inicio": 812.883,
+   "fim": 814.45,
+   "dur": 1.57,
+   "movimento": 20.2,
+   "brilho": 183.1
+  },
+  {
+   "n": 151,
+   "inicio": 814.45,
+   "fim": 818.8,
+   "dur": 4.35,
+   "movimento": 0.23,
+   "brilho": 162.8
+  },
+  {
+   "n": 152,
+   "inicio": 818.8,
+   "fim": 826.3,
+   "dur": 7.5,
+   "movimento": 0.18,
+   "brilho": 93.6
+  },
+  {
+   "n": 153,
+   "inicio": 826.3,
+   "fim": 826.917,
+   "dur": 0.62,
+   "movimento": 0.02,
+   "brilho": 94.7
+  },
+  {
+   "n": 154,
+   "inicio": 826.917,
+   "fim": 830.683,
+   "dur": 3.77,
+   "movimento": 0.01,
+   "brilho": 111.2
+  },
+  {
+   "n": 155,
+   "inicio": 830.683,
+   "fim": 831.283,
+   "dur": 0.6,
+   "movimento": 0.0,
+   "brilho": 223.9
+  },
+  {
+   "n": 156,
+   "inicio": 831.283,
+   "fim": 832.2,
+   "dur": 0.92,
+   "movimento": 0.0,
+   "brilho": 184.4
+  },
+  {
+   "n": 157,
+   "inicio": 832.2,
+   "fim": 833.85,
+   "dur": 1.65,
+   "movimento": 0.0,
+   "brilho": 150.7
+  },
+  {
+   "n": 158,
+   "inicio": 833.85,
+   "fim": 837.717,
+   "dur": 3.87,
+   "movimento": 0.0,
+   "brilho": 106.7
+  },
+  {
+   "n": 159,
+   "inicio": 837.717,
+   "fim": 847.783,
+   "dur": 10.07,
+   "movimento": 0.26,
+   "brilho": 156.6
+  },
+  {
+   "n": 160,
+   "inicio": 847.783,
+   "fim": 856.35,
+   "dur": 8.57,
+   "movimento": 0.26,
+   "brilho": 125.1
+  },
+  {
+   "n": 161,
+   "inicio": 856.35,
+   "fim": 862.283,
+   "dur": 5.93,
+   "movimento": 0.26,
+   "brilho": 83.1
+  },
+  {
+   "n": 162,
+   "inicio": 862.283,
+   "fim": 868.017,
+   "dur": 5.73,
+   "movimento": 0.01,
+   "brilho": 107.3
+  },
+  {
+   "n": 163,
+   "inicio": 868.017,
+   "fim": 883.15,
+   "dur": 15.13,
+   "movimento": 0.0,
+   "brilho": 219.1
+  },
+  {
+   "n": 164,
+   "inicio": 883.15,
+   "fim": 886.317,
+   "dur": 3.17,
+   "movimento": 0.0,
+   "brilho": 162.1
+  },
+  {
+   "n": 165,
+   "inicio": 886.317,
+   "fim": 892.433,
+   "dur": 6.12,
+   "movimento": 0.0,
+   "brilho": 153.3
+  },
+  {
+   "n": 166,
+   "inicio": 892.433,
+   "fim": 900.533,
+   "dur": 8.1,
+   "movimento": 0.18,
+   "brilho": 79.1
+  },
+  {
+   "n": 167,
+   "inicio": 900.533,
+   "fim": 906.3,
+   "dur": 5.77,
+   "movimento": 0.04,
+   "brilho": 190.2
+  },
+  {
+   "n": 168,
+   "inicio": 906.3,
+   "fim": 911.767,
+   "dur": 5.47,
+   "movimento": 0.23,
+   "brilho": 144.3
+  },
+  {
+   "n": 169,
+   "inicio": 911.767,
+   "fim": 916.967,
+   "dur": 5.2,
+   "movimento": 0.19,
+   "brilho": 92.2
+  },
+  {
+   "n": 170,
+   "inicio": 916.967,
+   "fim": 921.3,
+   "dur": 4.33,
+   "movimento": 0.0,
+   "brilho": 183.1
+  },
+  {
+   "n": 171,
+   "inicio": 921.3,
+   "fim": 921.583,
+   "dur": 0.28,
+   "movimento": 0.09,
+   "brilho": 141.1
+  },
+  {
+   "n": 172,
+   "inicio": 921.583,
+   "fim": 925.667,
+   "dur": 4.08,
+   "movimento": 0.0,
+   "brilho": 140.9
+  },
+  {
+   "n": 173,
+   "inicio": 925.667,
+   "fim": 931.2,
+   "dur": 5.53,
+   "movimento": 0.0,
+   "brilho": 66.5
+  },
+  {
+   "n": 174,
+   "inicio": 931.2,
+   "fim": 935.967,
+   "dur": 4.77,
+   "movimento": 0.19,
+   "brilho": 119.9
+  },
+  {
+   "n": 175,
+   "inicio": 935.967,
+   "fim": 940.383,
+   "dur": 4.42,
+   "movimento": 0.0,
+   "brilho": 95.5
+  },
+  {
+   "n": 176,
+   "inicio": 940.383,
+   "fim": 941.467,
+   "dur": 1.08,
+   "movimento": 1.77,
+   "brilho": 146.8
+  },
+  {
+   "n": 177,
+   "inicio": 941.467,
+   "fim": 944.05,
+   "dur": 2.58,
+   "movimento": 0.0,
+   "brilho": 108.5
+  },
+  {
+   "n": 178,
+   "inicio": 944.05,
+   "fim": 952.8,
+   "dur": 8.75,
+   "movimento": 0.1,
+   "brilho": 83.6
+  },
+  {
+   "n": 179,
+   "inicio": 952.8,
+   "fim": 953.217,
+   "dur": 0.42,
+   "movimento": 0.01,
+   "brilho": 100.9
+  },
+  {
+   "n": 180,
+   "inicio": 953.217,
+   "fim": 953.55,
+   "dur": 0.33,
+   "movimento": 0.0,
+   "brilho": 103.9
+  },
+  {
+   "n": 181,
+   "inicio": 953.55,
+   "fim": 960.1,
+   "dur": 6.55,
+   "movimento": 0.0,
+   "brilho": 89.3
+  },
+  {
+   "n": 182,
+   "inicio": 960.1,
+   "fim": 967.05,
+   "dur": 6.95,
+   "movimento": 0.16,
+   "brilho": 88.5
+  },
+  {
+   "n": 183,
+   "inicio": 967.05,
+   "fim": 972.967,
+   "dur": 5.92,
+   "movimento": 0.18,
+   "brilho": 163.6
+  },
+  {
+   "n": 184,
+   "inicio": 972.967,
+   "fim": 981.217,
+   "dur": 8.25,
+   "movimento": 0.0,
+   "brilho": 208.3
+  },
+  {
+   "n": 185,
+   "inicio": 981.217,
+   "fim": 984.283,
+   "dur": 3.07,
+   "movimento": 0.0,
+   "brilho": 164.9
+  },
+  {
+   "n": 186,
+   "inicio": 984.283,
+   "fim": 985.85,
+   "dur": 1.57,
+   "movimento": 27.78,
+   "brilho": 190.0
+  },
+  {
+   "n": 187,
+   "inicio": 985.85,
+   "fim": 991.833,
+   "dur": 5.98,
+   "movimento": 0.2,
+   "brilho": 147.4
+  },
+  {
+   "n": 188,
+   "inicio": 991.833,
+   "fim": 997.3,
+   "dur": 5.47,
+   "movimento": 0.0,
+   "brilho": 231.0
+  },
+  {
+   "n": 189,
+   "inicio": 997.3,
+   "fim": 1000.0,
+   "dur": 2.7,
+   "movimento": 0.0,
+   "brilho": 186.4
+  },
+  {
+   "n": 190,
+   "inicio": 1000.0,
+   "fim": 1005.583,
+   "dur": 5.58,
+   "movimento": 0.23,
+   "brilho": 73.4
+  },
+  {
+   "n": 191,
+   "inicio": 1005.583,
+   "fim": 1013.95,
+   "dur": 8.37,
+   "movimento": 0.14,
+   "brilho": 60.5
+  },
+  {
+   "n": 192,
+   "inicio": 1013.95,
+   "fim": 1018.333,
+   "dur": 4.38,
+   "movimento": 1.14,
+   "brilho": 65.4
+  },
+  {
+   "n": 193,
+   "inicio": 1018.333,
+   "fim": 1025.967,
+   "dur": 7.63,
+   "movimento": 0.09,
+   "brilho": 81.3
+  },
+  {
+   "n": 194,
+   "inicio": 1025.967,
+   "fim": 1031.617,
+   "dur": 5.65,
+   "movimento": 0.25,
+   "brilho": 90.0
+  },
+  {
+   "n": 195,
+   "inicio": 1031.617,
+   "fim": 1037.233,
+   "dur": 5.62,
+   "movimento": 0.11,
+   "brilho": 33.5
+  },
+  {
+   "n": 196,
+   "inicio": 1037.233,
+   "fim": 1038.8,
+   "dur": 1.57,
+   "movimento": 17.44,
+   "brilho": 186.9
+  },
+  {
+   "n": 197,
+   "inicio": 1038.8,
+   "fim": 1043.85,
+   "dur": 5.05,
+   "movimento": 0.18,
+   "brilho": 41.1
+  },
+  {
+   "n": 198,
+   "inicio": 1043.85,
+   "fim": 1051.8,
+   "dur": 7.95,
+   "movimento": 0.11,
+   "brilho": 42.5
+  },
+  {
+   "n": 199,
+   "inicio": 1051.8,
+   "fim": 1058.133,
+   "dur": 6.33,
+   "movimento": 0.0,
+   "brilho": 157.1
+  },
+  {
+   "n": 200,
+   "inicio": 1058.133,
+   "fim": 1065.217,
+   "dur": 7.08,
+   "movimento": 0.0,
+   "brilho": 217.4
+  },
+  {
+   "n": 201,
+   "inicio": 1065.217,
+   "fim": 1071.05,
+   "dur": 5.83,
+   "movimento": 0.2,
+   "brilho": 216.3
+  },
+  {
+   "n": 202,
+   "inicio": 1071.05,
+   "fim": 1075.567,
+   "dur": 4.52,
+   "movimento": 0.64,
+   "brilho": 179.7
+  },
+  {
+   "n": 203,
+   "inicio": 1075.567,
+   "fim": 1080.733,
+   "dur": 5.17,
+   "movimento": 0.17,
+   "brilho": 73.0
+  },
+  {
+   "n": 204,
+   "inicio": 1080.733,
+   "fim": 1086.117,
+   "dur": 5.38,
+   "movimento": 0.12,
+   "brilho": 47.5
+  },
+  {
+   "n": 205,
+   "inicio": 1086.117,
+   "fim": 1089.467,
+   "dur": 3.35,
+   "movimento": 0.16,
+   "brilho": 45.4
+  },
+  {
+   "n": 206,
+   "inicio": 1089.467,
+   "fim": 1092.333,
+   "dur": 2.87,
+   "movimento": 0.0,
+   "brilho": 102.2
+  },
+  {
+   "n": 207,
+   "inicio": 1092.333,
+   "fim": 1102.633,
+   "dur": 10.3,
+   "movimento": 0.09,
+   "brilho": 189.2
+  },
+  {
+   "n": 208,
+   "inicio": 1102.633,
+   "fim": 1107.3,
+   "dur": 4.67,
+   "movimento": 0.05,
+   "brilho": 33.0
+  },
+  {
+   "n": 209,
+   "inicio": 1107.3,
+   "fim": 1115.183,
+   "dur": 7.88,
+   "movimento": 0.19,
+   "brilho": 94.0
+  },
+  {
+   "n": 210,
+   "inicio": 1115.183,
+   "fim": 1124.65,
+   "dur": 9.47,
+   "movimento": 0.11,
+   "brilho": 189.1
+  },
+  {
+   "n": 211,
+   "inicio": 1124.65,
+   "fim": 1136.617,
+   "dur": 11.97,
+   "movimento": 0.04,
+   "brilho": 83.9
+  },
+  {
+   "n": 212,
+   "inicio": 1136.617,
+   "fim": 1138.55,
+   "dur": 1.93,
+   "movimento": 0.0,
+   "brilho": 232.9
+  },
+  {
+   "n": 213,
+   "inicio": 1138.55,
+   "fim": 1143.583,
+   "dur": 5.03,
+   "movimento": 0.24,
+   "brilho": 51.1
+  },
+  {
+   "n": 214,
+   "inicio": 1143.583,
+   "fim": 1148.1,
+   "dur": 4.52,
+   "movimento": 0.14,
+   "brilho": 51.1
+  },
+  {
+   "n": 215,
+   "inicio": 1148.1,
+   "fim": 1155.983,
+   "dur": 7.88,
+   "movimento": 0.16,
+   "brilho": 32.5
+  },
+  {
+   "n": 216,
+   "inicio": 1155.983,
+   "fim": 1159.05,
+   "dur": 3.07,
+   "movimento": 0.19,
+   "brilho": 111.0
+  },
+  {
+   "n": 217,
+   "inicio": 1159.05,
+   "fim": 1165.35,
+   "dur": 6.3,
+   "movimento": 0.23,
+   "brilho": 101.3
+  },
+  {
+   "n": 218,
+   "inicio": 1165.35,
+   "fim": 1174.35,
+   "dur": 9.0,
+   "movimento": 0.08,
+   "brilho": 34.4
+  },
+  {
+   "n": 219,
+   "inicio": 1174.35,
+   "fim": 1177.567,
+   "dur": 3.22,
+   "movimento": 0.18,
+   "brilho": 63.9
+  },
+  {
+   "n": 220,
+   "inicio": 1177.567,
+   "fim": 1182.617,
+   "dur": 5.05,
+   "movimento": 0.0,
+   "brilho": 212.8
+  },
+  {
+   "n": 221,
+   "inicio": 1182.617,
+   "fim": 1187.183,
+   "dur": 4.57,
+   "movimento": 0.16,
+   "brilho": 72.8
+  },
+  {
+   "n": 222,
+   "inicio": 1187.183,
+   "fim": 1192.75,
+   "dur": 5.57,
+   "movimento": 0.08,
+   "brilho": 63.8
+  },
+  {
+   "n": 223,
+   "inicio": 1192.75,
+   "fim": 1200.317,
+   "dur": 7.57,
+   "movimento": 0.17,
+   "brilho": 103.3
+  },
+  {
+   "n": 224,
+   "inicio": 1200.317,
+   "fim": 1205.867,
+   "dur": 5.55,
+   "movimento": 0.09,
+   "brilho": 63.4
+  },
+  {
+   "n": 225,
+   "inicio": 1205.867,
+   "fim": 1223.683,
+   "dur": 17.82,
+   "movimento": 0.0,
+   "brilho": 46.3
+  },
+  {
+   "n": 226,
+   "inicio": 1223.683,
+   "fim": 1231.267,
+   "dur": 7.58,
+   "movimento": 0.15,
+   "brilho": 47.2
+  },
+  {
+   "n": 227,
+   "inicio": 1231.267,
+   "fim": 1242.2,
+   "dur": 10.93,
+   "movimento": 0.14,
+   "brilho": 76.5
+  },
+  {
+   "n": 228,
+   "inicio": 1242.2,
+   "fim": 1244.383,
+   "dur": 2.18,
+   "movimento": 0.0,
+   "brilho": 146.6
+  },
+  {
+   "n": 229,
+   "inicio": 1244.383,
+   "fim": 1245.633,
+   "dur": 1.25,
+   "movimento": 0.0,
+   "brilho": 242.6
+  },
+  {
+   "n": 230,
+   "inicio": 1245.633,
+   "fim": 1249.7,
+   "dur": 4.07,
+   "movimento": 0.0,
+   "brilho": 188.0
+  },
+  {
+   "n": 231,
+   "inicio": 1249.7,
+   "fim": 1253.6,
+   "dur": 3.9,
+   "movimento": 0.0,
+   "brilho": 180.3
+  },
+  {
+   "n": 232,
+   "inicio": 1253.6,
+   "fim": 1254.85,
+   "dur": 1.25,
+   "movimento": 0.0,
+   "brilho": 59.8
+  }
+ ],
+ "suaves": [
+  {
+   "ini": 0.317,
+   "fim": 1.3,
+   "dur": 0.98,
+   "energia": 1104.0,
+   "brilho_ini": 191.0,
+   "brilho_fim": 190.8
+  },
+  {
+   "ini": 45.383,
+   "fim": 45.733,
+   "dur": 0.35,
+   "energia": 113.7,
+   "brilho_ini": 209.8,
+   "brilho_fim": 102.8
+  },
+  {
+   "ini": 114.133,
+   "fim": 114.467,
+   "dur": 0.33,
+   "energia": 107.3,
+   "brilho_ini": 130.2,
+   "brilho_fim": 51.0
+  },
+  {
+   "ini": 119.05,
+   "fim": 119.4,
+   "dur": 0.35,
+   "energia": 190.6,
+   "brilho_ini": 141.0,
+   "brilho_fim": 77.7
+  },
+  {
+   "ini": 376.833,
+   "fim": 377.233,
+   "dur": 0.4,
+   "energia": 158.0,
+   "brilho_ini": 78.8,
+   "brilho_fim": 71.2
+  },
+  {
+   "ini": 400.667,
+   "fim": 401.65,
+   "dur": 0.98,
+   "energia": 1274.6,
+   "brilho_ini": 189.7,
+   "brilho_fim": 185.7
+  },
+  {
+   "ini": 534.083,
+   "fim": 534.283,
+   "dur": 0.2,
+   "energia": 118.6,
+   "brilho_ini": 134.4,
+   "brilho_fim": 104.0
+  },
+  {
+   "ini": 545.65,
+   "fim": 545.9,
+   "dur": 0.25,
+   "energia": 104.2,
+   "brilho_ini": 98.5,
+   "brilho_fim": 104.5
+  },
+  {
+   "ini": 616.183,
+   "fim": 616.417,
+   "dur": 0.23,
+   "energia": 78.0,
+   "brilho_ini": 86.4,
+   "brilho_fim": 136.5
+  },
+  {
+   "ini": 813.2,
+   "fim": 814.15,
+   "dur": 0.95,
+   "energia": 1421.1,
+   "brilho_ini": 185.9,
+   "brilho_fim": 200.1
+  },
+  {
+   "ini": 919.383,
+   "fim": 919.6,
+   "dur": 0.22,
+   "energia": 81.0,
+   "brilho_ini": 185.9,
+   "brilho_fim": 170.6
+  },
+  {
+   "ini": 974.717,
+   "fim": 974.95,
+   "dur": 0.23,
+   "energia": 47.3,
+   "brilho_ini": 246.7,
+   "brilho_fim": 236.4
+  },
+  {
+   "ini": 984.6,
+   "fim": 985.567,
+   "dur": 0.97,
+   "energia": 1787.4,
+   "brilho_ini": 198.6,
+   "brilho_fim": 206.6
+  },
+  {
+   "ini": 1037.55,
+   "fim": 1038.517,
+   "dur": 0.97,
+   "energia": 1268.5,
+   "brilho_ini": 205.3,
+   "brilho_fim": 191.6
+  }
+ ]
+}

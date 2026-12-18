@@ -4,3 +4,25 @@ formatos = [ "horizontal" ]
 fps = 60
 motor_preferido = ""
 
+
+# Vocabulário de etiquetas do acervo. Grupo com lista vazia é aberto (aceita nomes próprios).
+# Rascunho inicial: revisar junto com o Felipe na tela Acervo.
+[etiquetas]
+regiao = ["Demacia", "Noxus", "Ionia", "Piltover", "Zaun", "Freljord", "Shurima", "Targon", "Ilhas das Sombras", "Águas de Sentina", "Ixtal", "Vazio", "Bandópolis", "Camavor", "Icathia", "Ilhas Abençoadas", "mapa de Runeterra"]
+tipo = ["personagem", "retrato", "paisagem", "cidade", "mapa", "batalha", "cinemática", "arte conceitual", "ilustração", "quadrinho", "print de jogo", "modelo 3D", "carta", "ícone", "símbolo", "emblema", "logo", "meme", "reação", "print de site", "documento", "mascote", "criatura", "monstro", "arma", "objeto"]
+elemento = ["fogo", "gelo", "água", "terra", "vento", "raio", "luz", "trevas", "sombra", "sangue", "névoa", "veneno", "cristal", "ouro", "metal", "natureza", "magia", "energia", "vazio"]
+tema = ["guerra", "vingança", "traição", "morte", "tristeza", "alegria", "medo", "raiva", "poder", "tecnologia", "religião", "mistério", "queda", "ascensão", "nascimento", "amor", "humor", "ruínas", "tesouro", "coroa", "espada", "escudo", "mar", "montanha", "floresta", "deserto", "neve", "noite", "dia", "céu", "estrelas", "multidão", "exército", "rei", "rainha", "dragão", "espírito", "demônio", "fantasma"]
+composicao = ["close", "plano geral", "fundo escuro", "fundo claro", "página branca", "com texto", "sem texto", "cartoon", "realista", "preto e branco", "recorte sem fundo"]
+personagem = []
+
+# Roteiro: o que é "fato certo" para este canal. Usado na conferência de fatos do passo Roteiro.
+[roteiro]
+assunto = "o universo de League of Legends (Runeterra): lore oficial, campeões, regiões e histórias"
+fontes = [
+  "universe.leagueoflegends.com (lore oficial: campeões, regiões, histórias curtas)",
+  "wiki.leagueoflegends.com e a wiki do Fandom (apoio; conferir com o oficial)",
+  "Legends of Runeterra (textos de cartas e de campeões)",
+  "Wild Rift (textos e eventos)",
+  "Quadrinhos oficiais da Riot (Bandle City, Demacia e outros)",
+  "Reddit: r/loreofleague e r/leagueoflegends (discussões e teorias, só como apoio)",
+]

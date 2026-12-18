@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=dPl10unTdSU",
+  "foco": "material visual apoiando o roteiro",
+  "etapa": "pronto",
+  "criado": "2026-12-16T03:27:31.041Z",
+  "tempos": {
+    "baixar": 21,
+    "transcrever": 98.9,
+    "separar": 52.4,
+    "sons": 55.9,
+    "batida": 4.6,
+    "diferencas": 0,
+    "alinhar": 0.2,
+    "quadros": 33.3,
+    "ocr": 104,
+    "folhas": 11.7,
+    "analisar": 496.4
+  },
+  "atualizado": "2026-12-16T03:42:09.572Z",
+  "passo": null,
+  "titulo": "The Demons in League of Legends Lore Explained in 10 Minutes",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Navi",
+    "duracao_s": 638,
+    "fps": 60,
+    "resolucao": "1920x1040",
+    "publicado": "20250824",
+    "views": 422987,
+    "inscritos": 34800,
+    "lido_em": "2026-12-16T03:27:45.694Z"
+  },
+  "lufs": -19.7,
+  "erro": ""
+}

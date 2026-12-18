@@ -1,0 +1,175 @@
+{"n_cortes": 170, "n_suaves": 2, "dur_media_cena": 3.73, "dur_mediana_cena": 3.37, "corte_ate_batida_mediana": 0.11, "acaso_ate_batida_mediana": 0.12, "cortes_<=50ms_da_batida_%": 23.5, "acaso_<=50ms_da_batida_%": 26.5, "cortes_com_sfx_<=150ms_%": 4.1, "acaso_com_sfx_<=150ms_%": 4.5, "cortes_<=150ms_de_inicio_de_frase_%": 21.2, "cortes_<=150ms_de_qualquer_palavra_%": 56.5, "sfx_por_tipo": {"bass_drop": 84, "vazamento_voz": 33, "musica": 10, "pop_clique": 8, "dinheiro": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 92.3, "forca": 0.18}, {"t": 30.0, "bpm": 92.3, "forca": 0.1}, {"t": 60.0, "bpm": 111.1, "forca": 0.07}, {"t": 90.0, "bpm": 60.0, "forca": 0.07}, {"t": 120.0, "bpm": 63.2, "forca": 0.09}, {"t": 150.0, "bpm": 101.7, "forca": 0.1}, {"t": 180.0, "bpm": 101.7, "forca": 0.05}, {"t": 210.0, "bpm": 77.9, "forca": 0.09}, {"t": 240.0, "bpm": 77.9, "forca": 0.08}, {"t": 270.0, "bpm": 122.4, "forca": 0.01}, {"t": 300.0, "bpm": 95.2, "forca": 0.04}, {"t": 330.0, "bpm": 153.8, "forca": 0.06}, {"t": 360.0, "bpm": 120.0, "forca": 0.08}, {"t": 390.0, "bpm": 153.8, "forca": 0.08}, {"t": 420.0, "bpm": 139.5, "forca": 0.04}, {"t": 450.0, "bpm": 60.0, "forca": 0.04}, {"t": 480.0, "bpm": 68.2, "forca": 0.04}, {"t": 510.0, "bpm": 120.0, "forca": 0.18}, {"t": 540.0, "bpm": 69.0, "forca": 0.08}, {"t": 570.0, "bpm": 96.8, "forca": 0.06}, {"t": 600.0, "bpm": 75.9, "forca": 0.1}]}
+  1 00:00.00-00:00.42  0.42s mov 31.9 br  148 bat0.28 sfx=None pal=Fiddlesticks.(0.0) | Fiddlesticks.
+  2 00:00.42-00:01.40  0.98s mov  0.0 br  169 bat0.07 sfx=None pal=Fiddlesticks.(-0.42) | Fiddlesticks
+  3 00:01.40-00:04.35  2.95s mov  0.0 br   38 bat0.23 sfx=bass_drop(-0.05) pal=Fiddlesticks(-0.22) | is the demon of fear. He
+  4 00:04.35-00:08.38  4.03s mov  0.0 br  226 bat0.09 sfx=None pal=is(0.13) | is one of the ten primordial demons, also known as the
+  5 00:08.38-00:10.25  1.87s mov  0.0 br  191 bat0.12 sfx=None pal=ten(0.08) | ten kings. These
+  6 00:10.25-00:11.97  1.72s mov  0.1 br   61 bat0.08 sfx=None pal=are(0.21) | are ancient beings that
+  7 00:11.97-00:16.97  5.00s mov  0.0 br  233 bat0.06 sfx=None pal=embody(0.07) | embody fundamental emotions and concepts of mortal life. They
+  8 00:16.97-00:25.42  8.45s mov  0.6 br   49 bat0.18 sfx=None pal=emerged(0.23) | emerged naturally from Runeterra itself when mortals first experienced powerful emotions l
+  9 00:25.42-00:30.23  4.82s mov  0.0 br   31 bat0.24 sfx=bass_drop(-0.07) pal=They(-0.12) | are ancient, the first and most powerful of their kind. As
+ 10 00:30.23-00:35.93  5.70s mov  0.0 br  237 bat-0.18 sfx=bass_drop(-0.28) pal=As(-0.05) | the primordial demon of fear, Fiddlesticks is fear itself. He
+ 11 00:35.93-00:40.72  4.78s mov  0.0 br  207 bat0.3 sfx=None pal=He(-0.25) | was initially thought to be a myth, or just a horror story. One
+ 12 00:40.72-00:44.97  4.25s mov  0.3 br  100 bat0.07 sfx=None pal=such(0.14) | such story is that Fiddlesticks was accidentally released by a mage tampering
+ 13 00:44.97-00:45.25  0.28s mov 18.9 br   95 bat-0.05 sfx=None pal=tampering(-0.23) | 
+ 14 00:45.25-00:48.38  3.13s mov  0.0 br   94 bat-0.11 sfx=None pal=with(0.05) | with powers beyond their understanding. Another
+ 15 00:48.38-00:49.53  1.15s mov  0.0 br  247 bat0.1 sfx=None pal=story(0.36) | story from Noxus
+ 16 00:49.53-00:51.88  2.35s mov  0.0 br   51 bat-0.23 sfx=None pal=Noxus(-0.09) | depicts Fiddlesticks as
+ 17 00:51.88-00:53.48  1.60s mov  0.0 br  219 bat0.11 sfx=None pal=a(0.16) | a farm boy who was blamed
+ 18 00:53.48-00:57.73  4.25s mov  0.0 br  195 bat-0.1 sfx=None pal=blamed(-0.04) | for a bad harvest and fed to the crows, and
+ 19 00:57.73-01:00.72  2.98s mov  0.0 br  127 bat0.02 sfx=None pal=later(0.13) | later came back as a demon. Despite
+ 20 01:00.72-01:05.80  5.08s mov  0.0 br  236 bat0.07 sfx=None pal=the(0.36) | the many tales and stories about fiddlesticks, its existence was treated as a
+ 21 01:05.80-01:07.47  1.67s mov  0.0 br  219 bat-0.1 sfx=None pal=a(-0.06) | myth by many, until
+ 22 01:07.47-01:13.18  5.72s mov  0.0 br  134 bat0.01 sfx=None pal=disappearances(0.31) | disappearances and sightings started happening in the Demacian hinterlands. A
+ 23 01:13.18-01:15.18  2.00s mov  0.0 br  137 bat0.02 sfx=None pal=Demacian(0.1) | Demacian poem mentions the
+ 24 01:15.18-01:17.20  2.02s mov  0.0 br  191 bat0.15 sfx=None pal=ten(0.02) | ten kings. Ten
+ 25 01:17.20-01:28.70 11.50s mov  0.0 br  111 bat-0.04 sfx=None pal=great(0.12) | great kings took ten great thrones, nine crowns adorned nine heads, one left to scratch up
+ 26 01:28.70-01:31.37  2.67s mov  0.0 br  248 bat0.09 sfx=None pal=people(0.2) | people speculate that the Ten Kings refers to
+ 27 01:31.37-01:33.85  2.48s mov  0.0 br  226 bat-0.1 sfx=None pal=to(-0.05) | the Ten Primordial Demons, and
+ 28 01:33.85-01:35.77  1.92s mov  0.0 br  205 bat0.25 sfx=None pal=the(0.21) | the one without a crown is
+ 29 01:35.77-01:40.90  5.13s mov  0.8 br   30 bat0.0 sfx=None pal=Fiddlesticks,(0.05) | Fiddlesticks, the most ancient and powerful of the Ten.
+ 30 01:40.90-01:41.27  0.37s mov  0.0 br  144 bat0.48 sfx=None pal=Raum(0.28) | Raum
+ 31 01:41.27-01:42.30  1.03s mov  0.0 br  141 bat0.11 sfx=None pal=Raum(-0.09) | Raum
+ 32 01:42.30-01:45.50  3.20s mov  0.0 br  232 bat0.31 sfx=pop_clique(-0.39) pal=is(0.46) | is the demon of secrets. He
+ 33 01:45.50-01:49.50  4.00s mov  0.0 br   18 bat0.04 sfx=None pal=is(0.08) | is a malevolent being that serves as the source of power for Swain, the
+ 34 01:49.50-01:51.85  2.35s mov  0.0 br  175 bat-0.53 sfx=None pal=the(-0.1) | Grand Noxian General. Raum
+ 35 01:51.85-01:54.82  2.97s mov  0.0 br  200 bat0.04 sfx=None pal=usually(0.29) | usually appears in the form of a raven. Raum
+ 36 01:54.82-01:59.38  4.57s mov  0.0 br  233 bat0.1 sfx=None pal=Raum(-0.26) | is also a reference to Raum in real demonology. He
+ 37 01:59.38-02:02.72  3.33s mov  0.0 br  227 bat0.16 sfx=None pal=is(0.1) | is a demon that appears in the shape of a crow. He
+ 38 02:02.72-02:11.30  8.58s mov  0.0 br  147 bat0.08 sfx=None pal=also(0.12) | also appears in the TV show Arcane, likely under the control of Swain to gather intel, how
+ 39 02:11.30-02:15.33  4.03s mov  0.2 br  130 bat0.51 sfx=None pal=Runeterra(0.2) | Runeterra lore, Raum has existed for centuries in the depths
+ 40 02:15.33-02:19.30  3.97s mov  0.1 br  123 bat0.05 sfx=None pal=depths(-0.01) | of the Immortal Bastion in Noxus. No
+ 41 02:19.30-02:23.05  3.75s mov  0.1 br   76 bat0.07 sfx=None pal=one(0.16) | one knows where he came from or how he came to be. Many,
+ 42 02:23.05-02:26.22  3.17s mov  0.0 br  200 bat0.05 sfx=None pal=however,(0.25) | however, have sought the demon's power, including the
+ 43 02:26.22-02:28.15  1.93s mov  0.0 br  182 bat-0.19 sfx=None pal=Black(0.1) | Black Rose. The
+ 44 02:28.15-02:32.35  4.20s mov  0.0 br  109 bat0.0 sfx=None pal=Black(0.11) | Black Rose needed the demon's power to fight against the regime of Borum
+ 45 02:32.35-02:36.58  4.23s mov  0.0 br  216 bat0.02 sfx=None pal=Borum(-0.07) | Darkwill, the last emperor of Noxus.
+ 46 02:36.58-02:40.20  3.62s mov  0.0 br  149 bat0.44 sfx=None pal=Rom(0.08) | Rom has the power to collect soul fragments. These
+ 47 02:40.20-02:45.15  4.95s mov  0.0 br  246 bat0.06 sfx=None pal=fragments(0.1) | fragments can hold memories, emotions, or knowledge. With
+ 48 02:45.15-02:48.32  3.17s mov  0.0 br  186 bat0.12 sfx=None pal=a(0.13) | a piece of someone's soul, he can mimic the person's voice,
+ 49 02:48.32-02:48.98  0.67s mov  0.1 br  235 bat0.28 sfx=None pal=voice,(-0.02) | recall
+ 50 02:48.98-02:50.85  1.87s mov  0.0 br  214 bat0.2 sfx=None pal=personal(0.26) | personal memories, and
+ 51 02:50.85-02:52.82  1.97s mov  0.0 br  201 bat0.04 sfx=None pal=even(0.13) | even craft illusions.
+ 52 02:52.82-02:53.65  0.83s mov  0.3 br  201 bat-0.01 sfx=None pal=At(0.24) | At
+ 53 02:53.65-02:55.20  1.55s mov  0.0 br  105 bat0.35 sfx=None pal=the(0.13) | the invasion of Ionia,
+ 54 02:55.20-02:59.53  4.33s mov  0.1 br   54 bat0.09 sfx=None pal=Rome(0.08) | Rome approaches a gravely wounded Swain in the form of a raven, which
+ 55 02:59.53-03:05.38  5.85s mov  0.1 br  132 bat0.35 sfx=bass_drop(-0.20) pal=which(-0.17) | ultimately leads to Swain outsmarting Rome and taking his powers for himself.
+ 56 03:05.38-03:05.75  0.37s mov  0.0 br  144 bat0.49 sfx=bass_drop(-0.18) pal=Atakan.(0.44) | 
+ 57 03:05.75-03:06.87  1.12s mov  0.0 br  142 bat0.12 sfx=None pal=Atakan.(0.07) | Atakan. Atakan
+ 58 03:06.87-03:09.78  2.92s mov  0.0 br  152 bat0.1 sfx=None pal=Atakan(-0.27) | is the bringer of ruin. He
+ 59 03:09.78-03:13.72  3.93s mov  0.1 br   80 bat0.13 sfx=None pal=is(0.12) | is an ancient demon that feeds on violence and carnage. He
+ 60 03:13.72-03:17.02  3.30s mov  0.0 br  213 bat0.2 sfx=None pal=is(0.1) | is also one of the two powerful demon beasts that served San
+ 61 03:17.02-03:18.10  1.08s mov  0.0 br  165 bat0.0 sfx=None pal=San(-0.06) | Uzao, who
+ 62 03:18.10-03:20.97  2.87s mov  0.0 br  177 bat-0.02 sfx=None pal=who(-0.04) | would later on become Mordekaiser.
+ 63 03:20.97-03:30.83  9.87s mov  0.1 br   59 bat0.31 sfx=bass_drop(-0.24) pal=Atakan(0.25) | Atakan is tall and wears a tattered black cloak. Its head is crowned with a spiked helmet,
+ 64 03:30.83-03:37.48  6.65s mov  1.5 br  100 bat0.18 sfx=None pal=Originally,(-0.13) | it had no true form, simply following the scent of death of battlefields. This
+ 65 03:37.48-03:46.38  8.90s mov  0.0 br  195 bat0.32 sfx=bass_drop(+0.35) pal=This(-0.32) | is what led Atakan to San Uzao's encampment in the first place, because he was drawn by th
+ 66 03:46.38-03:49.63  3.25s mov  0.0 br  199 bat0.06 sfx=None pal=San(-0.02) | Uzao's most loyal general, Katashli, fought
+ 67 03:49.63-03:52.55  2.92s mov  0.0 br  200 bat0.04 sfx=None pal=to(0.17) | to protect him from Atakan and was slain
+ 68 03:52.55-03:54.97  2.42s mov  0.0 br  195 bat-0.02 sfx=None pal=slain(-0.03) | in the process. San
+ 69 03:54.97-04:01.53  6.57s mov  0.0 br  151 bat0.21 sfx=None pal=Uzao,(0.33) | Uzao, however, managed to strike down the demon and bind it to the general's helmet. By
+ 70 04:01.53-04:07.15  5.62s mov  0.0 br  184 bat0.11 sfx=None pal=doing(0.17) | doing so, he enslaved Atakan and used his powers for his conquests. A
+ 71 04:07.15-04:11.55  4.40s mov  0.0 br  160 bat0.18 sfx=None pal=A(-0.23) | few thousand years later, Katashli's helmet would come into the possession of
+ 72 04:11.55-04:13.65  2.10s mov  0.0 br  182 bat0.26 sfx=None pal=the(0.21) | the Black Rose. Leblanc
+ 73 04:13.65-04:16.22  2.57s mov  0.0 br  109 bat0.09 sfx=None pal=and(0.63) | and Vladimir would use it to
+ 74 04:16.22-04:16.73  0.52s mov  0.0 br  146 bat-0.06 sfx=None pal=summon(0.06) | summon Atakan
+ 75 04:16.73-04:17.07  0.33s mov  0.0 br  184 bat-0.0 sfx=None pal=Atakan(-0.05) | 
+ 76 04:17.07-04:19.22  2.15s mov  0.0 br  166 bat0.02 sfx=None pal=and(0.13) | and use him to find
+ 77 04:19.22-04:23.52  4.30s mov  0.0 br  202 bat0.0 sfx=None pal=find(-0.12) | the location of a darkened weapon hidden in Ionia in
+ 78 04:23.52-04:26.97  3.45s mov  0.4 br   37 bat-0.24 sfx=None pal=exchange(0.14) | exchange for the demon's freedom.
+ 79 04:26.97-04:27.33  0.37s mov  0.0 br  144 bat-0.45 sfx=None pal=Taibok(0.47) | 
+ 80 04:27.33-04:28.43  1.10s mov  0.0 br  172 bat0.14 sfx=None pal=Taibok(0.11) | Taibok Taibok,
+ 81 04:28.43-04:30.43  2.00s mov  0.0 br  248 bat0.3 sfx=None pal=Taibok,(-0.49) | also known as Tiburs,
+ 82 04:30.43-04:31.43  1.00s mov  0.0 br  222 bat0.1 sfx=None pal=Tiburs,(-0.13) | is
+ 83 04:31.43-04:38.63  7.20s mov  0.1 br   41 bat0.07 sfx=None pal=a(0.13) | a fire demon and the other of the two great demon beasts that served Mordekaiser, along wi
+ 84 04:38.63-04:51.30 12.67s mov  0.1 br  108 bat0.03 sfx=None pal=Taibok(-0.33) | is a gigantic fiery monster. He has a huge fanged mouth, with two other smaller mouths on 
+ 85 04:51.30-04:57.75  6.45s mov  0.1 br   57 bat0.27 sfx=None pal=After(0.12) | After Mordekaiser fell, the Blanc and the Black Rose sealed Tybulk in a vial, which was se
+ 86 04:57.75-05:00.23  2.48s mov  0.0 br  148 bat0.11 sfx=None pal=the(0.03) | the Ravenbloom Conservatory. Afterwards,
+ 87 05:00.23-05:03.92  3.68s mov  0.1 br   37 bat0.14 sfx=None pal=Afterwards,(-0.07) | the demon was infused into a mage named Ameline
+ 88 05:03.92-05:05.83  1.92s mov  0.0 br  188 bat-0.04 sfx=bass_drop(-0.02) pal=Ameline(-0.24) | Kiosar,
+ 89 05:05.83-05:08.47  2.63s mov  0.1 br   80 bat0.28 sfx=None pal=who(0.01) | who is also Annie's mother. At
+ 90 05:08.47-05:15.15  6.68s mov  0.0 br   22 bat0.17 sfx=None pal=one(0.15) | one point, Annie fell critically ill. Ameline used the powers of Taibok to heal her. She
+ 91 05:15.15-05:20.85  5.70s mov  0.1 br   70 bat0.1 sfx=None pal=She(-0.19) | then transferred the demon from herself into the teddy bear that she made for her,
+ 92 05:20.85-05:23.85  3.00s mov  0.0 br   42 bat0.12 sfx=None pal=to(0.11) | to serve as her guardian. Afterwards,
+ 93 05:23.85-05:26.80  2.95s mov  0.0 br  187 bat0.07 sfx=None pal=Afterwards,(-0.29) | she disappeared. This
+ 94 05:26.80-05:34.02  7.22s mov  0.1 br   75 bat0.16 sfx=None pal=is(0.22) | is how Taibok became Annie's companion, and he remains under her control. Annie
+ 95 05:34.02-05:40.62  6.60s mov  0.0 br  174 bat0.08 sfx=None pal=Annie(-0.13) | herself has a natural affinity towards fire magic, which she inherited from her mother. Af
+ 96 05:40.62-05:44.40  3.78s mov  0.1 br   62 bat0.02 sfx=None pal=bonding(0.26) | bonding with Taibok, her abilities were greatly amplified,
+ 97 05:44.40-05:49.07  4.67s mov  0.2 br   79 bat0.21 sfx=None pal=becoming(0.1) | becoming one of the most powerful and destructive fire mages.
+ 98 05:49.07-05:49.43  0.37s mov  0.0 br  144 bat0.4 sfx=None pal=Ashlesh(0.41) | 
+ 99 05:49.43-05:50.55  1.12s mov  0.0 br  174 bat0.04 sfx=None pal=Ashlesh(0.05) | Ashlesh Ashlesh
+100 05:50.55-05:55.75  5.20s mov  0.0 br  243 bat0.11 sfx=None pal=Ashlesh(-0.35) | is the Lord of Joy. He, along with Fiddlesticks, is one of the
+101 05:55.75-05:57.03  1.28s mov  0.0 br  243 bat-0.09 sfx=None pal=Ten(0.03) | Ten Primordial Demons,
+102 05:57.03-05:58.63  1.60s mov  0.0 br  225 bat-0.1 sfx=None pal=Demons,(-0.21) | also known as
+103 05:58.63-06:00.55  1.92s mov  0.0 br  191 bat0.11 sfx=None pal=the(0.17) | the Ten Kings.
+104 06:00.55-06:04.10  3.55s mov  0.0 br  169 bat0.07 sfx=None pal=Ashlesh(0.09) | Ashlesh feeds on Primal Joy. One
+105 06:04.10-06:14.70 10.60s mov  0.6 br  156 bat0.09 sfx=None pal=story,(0.2) | story, called The Psycho of Ashlesh, speaks of a many -limbed beast who terrorized the wor
+106 06:14.70-06:17.07  2.37s mov  0.0 br  238 bat0.19 sfx=None pal=implying(-0.02) | that Ashlesh is a part of the
+107 06:17.07-06:18.80  1.73s mov  0.0 br  191 bat0.15 sfx=None pal=the(-0.03) | Ten Kings. At
+108 06:18.80-06:21.55  2.75s mov  0.4 br   73 bat0.14 sfx=bass_drop(+0.39) pal=some(0.12) | some point, Ashlesh tried to devour the
+109 06:21.55-06:23.17  1.62s mov  0.0 br  150 bat0.14 sfx=None pal=Celestial(0.11) | Celestial Kingdom, but the
+110 06:23.17-06:28.47  5.30s mov  0.1 br  109 bat0.16 sfx=bass_drop(-0.25) pal=the(-0.07) | Aspects managed to defeat Ashlesh and lock it in a magical prison, where
+111 06:28.47-06:32.95  4.48s mov  0.0 br   78 bat0.32 sfx=None pal=it's(0.17) | it's said to be protected by a mythical order of heroes. After
+112 06:32.95-06:37.05  4.10s mov  0.1 br  119 bat0.02 sfx=None pal=many(0.19) | many centuries passed, a young woman, now named Naila, made
+113 06:37.05-06:40.50  3.45s mov  0.2 br  154 bat0.05 sfx=None pal=contact(0.17) | contact with the demon. In exchange for her
+114 06:40.50-06:41.50  1.00s mov  0.0 br  192 bat-0.07 sfx=None pal=former(0.0) | former life,
+115 06:41.50-06:43.47  1.97s mov  0.0 br  200 bat0.03 sfx=None pal=so(0.16) | so after death and giving
+116 06:43.47-06:45.78  2.32s mov  0.0 br  235 bat0.06 sfx=None pal=it(0.19) | it a taste of every other emotion except for
+117 06:45.78-06:46.80  1.02s mov  0.0 br  212 bat-0.19 sfx=None pal=for(-0.08) | joy, she
+118 06:46.80-06:50.60  3.80s mov  0.1 br  153 bat0.22 sfx=None pal=now(0.16) | now wields the power of Ashlesh.
+119 06:50.60-06:50.97  0.37s mov  0.0 br  144 bat0.52 sfx=None pal=Evelyn.(0.2) | Evelyn.
+120 06:50.97-06:52.07  1.10s mov  0.0 br  145 bat0.15 sfx=None pal=Evelyn.(-0.17) | Evelyn
+121 06:52.07-06:54.62  2.55s mov  0.0 br  239 bat0.11 sfx=None pal=Evelyn(-0.25) | is the demon of agony. Initially
+122 06:54.62-06:56.92  2.30s mov  0.1 br   19 bat0.11 sfx=pop_clique(-0.35) pal=she,(0.38) | she, or it, was
+123 06:56.92-07:04.18  7.27s mov  0.0 br  137 bat0.13 sfx=None pal=was(-0.02) | a primordial, shapeless and barely sentient entity, numb to everything in existence. That
+124 07:04.18-07:07.05  2.87s mov  0.1 br   51 bat0.07 sfx=None pal=was(0.14) | was the case until the Rune Wars happened where thousands
+125 07:07.05-07:09.38  2.33s mov  0.1 br   84 bat0.14 sfx=None pal=thousands(-0.27) | of people died. This
+126 07:09.38-07:14.53  5.15s mov  0.1 br   39 bat0.03 sfx=None pal=stimulated(0.26) | stimulated and nourished Evelyn, turning it into a different creature, a
+127 07:14.53-07:18.62  4.08s mov  0.1 br   45 bat0.25 sfx=None pal=a(-0.07) | demon that fed on the suffering of others. When
+128 07:18.62-07:19.03  0.42s mov  0.0 br  151 bat0.13 sfx=None pal=the(0.2) | the Rune
+129 07:19.03-07:25.13  6.10s mov  0.0 br  176 bat0.02 sfx=None pal=Rune(-0.05) | Wars ended, Evelyn was left hungry and desperate for more pain to feast on. It decided
+130 07:25.13-07:30.13  5.00s mov  0.0 br   28 bat-0.06 sfx=bass_drop(+0.07) pal=decided(-0.09) | that it could be the cause of the pain and suffering that it craved. To
+131 07:30.13-07:30.47  0.33s mov  0.0 br  142 bat0.37 sfx=None pal=To(-0.19) | catch
+132 07:30.47-07:34.92  4.45s mov  0.0 br  141 bat0.03 sfx=None pal=catch(-0.03) | its prey, Evelyn would transform into something tangible, something
+133 07:34.92-07:39.67  4.75s mov  0.1 br  107 bat0.09 sfx=None pal=something(-0.04) | that would attract prey, often the shape of a beautiful woman. Despite
+134 07:39.67-07:48.60  8.93s mov  0.2 br   90 bat0.06 sfx=None pal=killing(0.27) | killing dozens, the demon isn't able to completely satiate its hunger and can only hold it
+135 07:48.60-07:51.55  2.95s mov  0.0 br  249 bat0.23 sfx=None pal=it(0.26) | it has never felt a pleasure so great as
+136 07:51.55-07:53.28  1.73s mov  0.0 br  145 bat-0.9 sfx=None pal=as(-0.13) | the Rune Wars,
+137 07:53.28-07:57.40  4.12s mov  0.0 br  237 bat0.06 sfx=None pal=Evelyn(0.04) | Evelyn dreams of a day when it can plunge the world into anarchy
+138 07:57.40-08:01.55  4.15s mov  0.9 br   76 bat0.1 sfx=None pal=anarchy(-0.14) | and feel the same pleasure again.
+139 08:01.55-08:01.92  0.37s mov  0.0 br  144 bat0.67 sfx=None pal=Nocturne.(0.59) | 
+140 08:01.92-08:03.02  1.10s mov  0.0 br  146 bat0.3 sfx=None pal=Nocturne.(0.22) | Nocturne. Nocturne
+141 08:03.02-08:08.02  5.00s mov  0.0 br  139 bat0.15 sfx=None pal=Nocturne(-0.1) | is a demonic entity that is drawn from the nightmares that haunt the mind. It's
+142 08:08.02-08:12.35  4.33s mov  0.0 br  126 bat0.29 sfx=None pal=It's(-0.12) | a faceless shadow that originates from the spiritual dream realm. This
+143 08:12.35-08:15.88  3.53s mov  0.0 br  177 bat0.17 sfx=None pal=is(0.23) | is an imaginary place of memories, hopes, and dreams, but
+144 08:15.88-08:19.25  3.37s mov  0.0 br  172 bat0.03 sfx=None pal=also(0.12) | also fears and darkness. Over
+145 08:19.25-08:23.47  4.22s mov  0.2 br   76 bat0.27 sfx=None pal=Over(-0.21) | countless centuries, filled with wars and personal traumas, the
+146 08:23.47-08:28.08  4.62s mov  0.0 br  186 bat0.03 sfx=None pal=collective(0.11) | collective unconsciousness of people was stained with horror. From
+147 08:28.08-08:32.15  4.07s mov  0.2 br   71 bat0.25 sfx=None pal=From(-0.02) | this horror emerged an essence of dread. It
+148 08:32.15-08:36.33  4.18s mov  0.1 br   66 bat0.29 sfx=bass_drop(-0.01) pal=It(-0.17) | learned to think, to hunger, and to hate. It
+149 08:36.33-08:38.93  2.60s mov  0.0 br   53 bat0.02 sfx=bass_drop(-0.17) pal=became(0.13) | became nocturne. Through
+150 08:38.93-08:47.63  8.70s mov  0.8 br   47 bat0.22 sfx=None pal=Through(-0.05) | cracks in the veil between the dream world and the real world, Nocturne managed to escape 
+151 08:47.63-08:51.75  4.12s mov  0.0 br  166 bat0.31 sfx=None pal=In(-0.29) | ancient times, records from early mage circles spoke of a
+152 08:51.75-08:56.30  4.55s mov  0.2 br   76 bat0.15 sfx=None pal=a(-0.03) | dark phantom striking down sorcerers in their sleep. In
+153 08:56.30-08:58.93  2.63s mov  0.0 br  174 bat0.25 sfx=None pal=the(0.24) | the wars of Demacia and Noxus, soldiers
+154 08:58.93-09:03.53  4.60s mov  0.0 br  194 bat0.04 sfx=None pal=soldiers(-0.09) | spoke of a living nightmare that stalked their camps. In
+155 09:03.53-09:07.68  4.15s mov  0.2 br  112 bat0.45 sfx=None pal=In(-0.33) | Ionia, Nocturne is known as a cautionary tale, a
+156 09:07.68-09:13.32  5.63s mov  0.7 br   48 bat0.18 sfx=None pal=parasite(0.12) | parasite that feeds on the dreams of those who fail to master their fears.
+157 09:13.32-09:13.68  0.37s mov  0.0 br  144 bat0.34 sfx=None pal=Tam(0.04) | Tam
+158 09:13.68-09:14.80  1.12s mov  0.0 br  171 bat-0.02 sfx=None pal=Kench(0.14) | Kench Tam
+159 09:14.80-09:17.25  2.45s mov  0.0 br  144 bat0.19 sfx=None pal=Kench(0.3) | Kench is the River King. Where
+160 09:17.25-09:25.22  7.97s mov  0.1 br   73 bat0.04 sfx=None pal=some(0.13) | some demons embody primal fears, Tam Kench is the incarnation of insatiable greed and hung
+161 09:25.22-09:33.22  8.00s mov  0.0 br  170 bat0.17 sfx=None pal=is(0.18) | is a demon who has walked Runeterra since the early days of civilization, always wearing a
+162 09:33.22-09:38.22  5.00s mov  0.0 br  230 bat0.06 sfx=None pal=true(0.16) | true form is a big amphibious catfish -like creature. This
+163 09:38.22-09:40.83  2.62s mov  0.3 br   84 bat-0.02 sfx=bass_drop(+0.13) pal=could(0.08) | could also be a play on words. He
+164 09:40.83-09:45.82  4.98s mov  0.1 br   43 bat0.08 sfx=bass_drop(+0.03) pal=He(-0.03) | is a catfish both literally and metaphorically. Tom
+165 09:45.82-10:01.48 15.67s mov  0.2 br   33 bat0.15 sfx=None pal=Tom(-0.18) | Kench is always hungry. He craves nothing more than to indulge himself as much as he can. 
+166 10:01.48-10:06.07  4.58s mov  0.4 br   70 bat0.18 sfx=None pal=He's(-0.08) | usually tied to bodies of water, like rivers and swamps, places
+167 10:06.07-10:09.70  3.63s mov  0.1 br   95 bat0.02 sfx=None pal=places(-0.11) | where desperate travelers might cross his path. He
+168 10:09.70-10:15.52  5.82s mov  0.0 br  190 bat0.11 sfx=None pal=He(-0.1) | offers them what they desire the most, fortune, love, freedom, or revenge.
+169 10:15.52-10:23.67  8.15s mov  0.1 br   22 bat-0.04 sfx=None pal=His(0.0) | His price is always hidden, though. Those who accept his bargains find themselves devoured
+170 10:23.67-10:32.80  9.13s mov  0.1 br   77 bat0.24 sfx=None pal=Bilgewater,(0.19) | Bilgewater, sailors whisper of the River King, who can guide their ships to safe harbor, i
+171 10:32.80-10:38.38  5.58s mov  0.1 br   46 bat0.4 sfx=bass_drop(+0.20) pal=Many(-0.1) | who accept are never seen again, dragged beneath the tide.
+--- suaves
+00:32.72-00:33.15 0.43s en173.8 br233.2->240.5 sfx=None bat0.01 pal=Fiddlesticks
+01:48.88-01:49.10 0.22s en56.0 br18.1->22.7 sfx=None bat0.09 pal=Swain,

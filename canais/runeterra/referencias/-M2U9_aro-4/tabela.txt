@@ -1,0 +1,216 @@
+{"n_cortes": 172, "n_suaves": 41, "dur_media_cena": 6.13, "dur_mediana_cena": 5.72, "corte_ate_batida_mediana": 0.12, "acaso_ate_batida_mediana": 0.11, "cortes_<=50ms_da_batida_%": 8.1, "acaso_<=50ms_da_batida_%": 26.2, "cortes_com_sfx_<=150ms_%": 7.0, "acaso_com_sfx_<=150ms_%": 7.1, "cortes_<=150ms_de_inicio_de_frase_%": 74.4, "cortes_<=150ms_de_qualquer_palavra_%": 90.1, "sfx_por_tipo": {"reverso": 4, "vazamento_voz": 316, "bass_drop": 70, "glitch": 58, "beep_ui": 74, "dinheiro": 8, "musica": 18, "pop_clique": 9, "whoosh": 3}, "tempos_bpm": [{"t": 0.0, "bpm": 62.5, "forca": 0.02}, {"t": 30.0, "bpm": 85.7, "forca": 0.07}, {"t": 60.0, "bpm": 113.2, "forca": 0.07}, {"t": 90.0, "bpm": 80.0, "forca": 0.06}, {"t": 120.0, "bpm": 70.6, "forca": 0.08}, {"t": 150.0, "bpm": 117.6, "forca": 0.06}, {"t": 180.0, "bpm": 176.5, "forca": 0.05}, {"t": 210.0, "bpm": 127.7, "forca": 0.07}, {"t": 240.0, "bpm": 136.4, "forca": 0.07}, {"t": 270.0, "bpm": 89.6, "forca": 0.05}, {"t": 300.0, "bpm": 153.8, "forca": 0.06}, {"t": 330.0, "bpm": 133.3, "forca": 0.07}, {"t": 360.0, "bpm": 176.5, "forca": 0.09}, {"t": 390.0, "bpm": 125.0, "forca": 0.05}, {"t": 420.0, "bpm": 63.2, "forca": 0.03}, {"t": 450.0, "bpm": 125.0, "forca": 0.04}, {"t": 480.0, "bpm": 162.2, "forca": 0.07}, {"t": 510.0, "bpm": 80.0, "forca": 0.1}, {"t": 540.0, "bpm": 73.2, "forca": 0.1}, {"t": 570.0, "bpm": 85.7, "forca": 0.09}, {"t": 600.0, "bpm": 150.0, "forca": 0.16}, {"t": 630.0, "bpm": 101.7, "forca": 0.04}, {"t": 660.0, "bpm": 139.5, "forca": 0.07}, {"t": 690.0, "bpm": 136.4, "forca": 0.08}, {"t": 720.0, "bpm": 69.8, "forca": 0.1}, {"t": 750.0, "bpm": 100.0, "forca": 0.08}, {"t": 780.0, "bpm": 117.6, "forca": 0.06}, {"t": 810.0, "bpm": 150.0, "forca": 0.05}, {"t": 840.0, "bpm": 96.8, "forca": 0.09}, {"t": 870.0, "bpm": 142.9, "forca": 0.01}, {"t": 900.0, "bpm": 139.5, "forca": 0.08}, {"t": 930.0, "bpm": 90.9, "forca": 0.05}, {"t": 960.0, "bpm": 69.8, "forca": 0.09}, {"t": 990.0, "bpm": 87.0, "forca": 0.1}, {"t": 1020.0, "bpm": 157.9, "forca": 0.09}, {"t": 1050.0, "bpm": 171.4, "forca": 0.15}]}
+  1 00:00.00-00:01.62  1.62s mov 19.3 br  165 bat0.44 sfx=None pal=None(1.39) | This
+  2 00:01.62-00:04.75  3.13s mov  0.0 br  236 bat0.17 sfx=None pal=This(-0.23) | is Lux and Galio in -game, and
+  3 00:04.75-00:07.57  2.82s mov  0.1 br  155 bat0.08 sfx=None pal=and(-0.02) | this is them in the lore. Galio
+  4 00:07.57-00:11.73  4.17s mov  0.1 br   86 bat0.11 sfx=None pal=Galio(-0.02) | is one of the biggest characters in Runeterra. He's a giant
+  5 00:11.73-00:17.88  6.15s mov  0.0 br  139 bat-0.1 sfx=None pal=golem(0.14) | golem made out of petricide, and he is estimated to be 25 meters tall, but he
+  6 00:17.88-00:20.62  2.73s mov  0.0 br  118 bat-0.77 sfx=None pal=could(0.01) | could be even larger based on this image. He
+  7 00:20.62-00:25.07  4.45s mov  0.0 br  121 bat0.08 sfx=None pal=He(-0.05) | is basically nearly twice the size of a fully -grown Brachiosaurus. As
+  8 00:25.07-00:25.33  0.27s mov 19.1 br  133 bat-0.09 sfx=bass_drop(+0.30) pal=a(0.04) | a golem,
+  9 00:25.33-00:32.17  6.83s mov  0.0 br  142 bat-0.01 sfx=bass_drop(+0.04) pal=golem,(-0.08) | Galio is an artificial construct, so how exactly was such a huge living gargoyle created?
+ 10 00:32.17-00:39.60  7.43s mov  0.1 br  173 bat0.07 sfx=None pal=Between(0.02) | Between the years 25 and 3BN, the most devastating and destructive war in Runeterra's hist
+ 11 00:39.60-00:45.18  5.58s mov  0.1 br   37 bat0.14 sfx=None pal=This(-0.01) | period is known as the Rune Wars and it erased most of civilization's recorded history.
+ 12 00:45.18-00:56.93 11.75s mov  0.0 br  116 bat0.11 sfx=None pal=Some(0.03) | Some of the survivors of the war created a settlement in the west of the Valorant continen
+ 13 00:56.93-01:09.15 12.22s mov  0.1 br  123 bat0.09 sfx=glitch(+0.19) pal=In(-0.06) | its early days, its people were protected by the twin sisters Kale and Morgana. However, a
+ 14 01:09.15-01:16.98  7.83s mov  0.1 br  129 bat0.23 sfx=None pal=Its(0.02) | Its small and elite army was able to fend off against barbarians and other armies, however
+ 15 01:16.98-01:26.17  9.18s mov  0.1 br   88 bat0.1 sfx=None pal=So,(-0.17) | Demacia's leaders appointed Octorus J. Durand, Demacia's greatest architect, to create a n
+ 16 01:26.17-01:42.08 15.92s mov  0.2 br  167 bat0.07 sfx=glitch(+0.17) pal=In(-0.02) | just two years, Durand revealed the Colossus Galio, who resembled a giant gargoyle. He was
+ 17 01:42.08-01:49.72  7.63s mov  0.1 br  105 bat0.13 sfx=None pal=Galio(0.03) | Galio is made almost entirely out of petricite, a magical material that has the power to a
+ 18 01:49.72-01:56.25  6.53s mov  0.1 br   81 bat0.15 sfx=None pal=It's(-0.01) | only found in Demacia's petricite forest and serves as the perfect counter to magical inva
+ 19 01:56.25-02:09.87 13.62s mov  0.1 br  142 bat0.09 sfx=pop_clique(+0.20) pal=According(-0.02) | to the historical logs, Galio was created somewhere between 292 and 349 AN. He sits dorman
+ 20 02:09.87-02:17.65  7.78s mov  0.1 br  160 bat0.23 sfx=None pal=Through(0.04) | Through the years, he became a new symbol of Demacia's protection and serves a pivotal rol
+ 21 02:17.65-02:19.27  1.62s mov 18.4 br  164 bat0.44 sfx=reverso(+0.39) pal=day.(-0.78) | Cho
+ 22 02:19.27-02:25.12  5.85s mov  0.1 br   64 bat0.12 sfx=None pal='gath(0.22) | 'gath is the Terror of the Void. One of the most terrifying things about him is that he is
+ 23 02:25.12-02:33.10  7.98s mov  0.0 br   76 bat0.29 sfx=None pal=is(-0.07) | simply massive. He was created by the Watchers and he is the embodiment of the Void's hung
+ 24 02:33.10-02:37.93  4.83s mov  0.0 br  219 bat0.09 sfx=None pal=The(-0.01) | way that Cho 'gath works is that the more he consumes, the larger he becomes.
+ 25 02:37.93-02:38.85  0.92s mov  0.0 br  105 bat-0.13 sfx=None pal=becomes.(-0.08) | He
+ 26 02:38.85-02:46.60  7.75s mov  0.1 br   35 bat0.2 sfx=None pal=He(-0.04) | is also one of the champions that barely has any lore, so disclaimer, we're entering the r
+ 27 02:46.60-02:50.80  4.20s mov  0.1 br   41 bat0.09 sfx=None pal=In(0.01) | In theory, there's no limit to how big Chogat can become. As
+ 28 02:50.80-02:55.58  4.78s mov  0.5 br  191 bat0.08 sfx=None pal=As(-0.03) | long as he keeps consuming biological matter, he can grow infinitely.
+ 29 02:55.58-03:05.73 10.15s mov  0.1 br   69 bat0.09 sfx=None pal=Even(0.01) | Even in game, Chogat can grow to insane sizes, so it's hard to quantify how big he is. It 
+ 30 03:05.73-03:12.78  7.05s mov  0.0 br   70 bat0.1 sfx=None pal=For(-0.08) | example, he can be as big as Galio, and he can also potentially become an incomprehensible
+ 31 03:12.78-03:17.67  4.88s mov  0.1 br   50 bat0.08 sfx=None pal=In(0.01) | In the Dark Star alternate universe, Cho 'Gath is bigger than a planet. He
+ 32 03:17.67-03:29.67 12.00s mov  0.1 br   57 bat0.12 sfx=None pal=He(-0.02) | was born out of the remains of a dying solar system, and has endless hunger. He even has t
+ 33 03:29.67-03:31.28  1.62s mov 22.4 br  149 bat-0.42 sfx=whoosh(+0.39) pal=body.(-0.8) | Excluding
+ 34 03:31.28-03:34.08  2.80s mov  1.2 br  154 bat0.19 sfx=None pal=Excluding(-0.07) | all the cosmic entities and Cholgath,
+ 35 03:34.08-03:37.37  3.28s mov  2.9 br  228 bat0.1 sfx=bass_drop(+0.12) pal=Malphite(0.11) | Malphite is the biggest creature that roams Runeterra.
+ 36 03:37.37-03:43.15  5.78s mov  0.0 br  130 bat0.13 sfx=None pal=Judging(0.02) | Judging by these Legends of Runeterra artworks, we could basically say that he is as big a
+ 37 03:43.15-04:00.35 17.20s mov  0.0 br  145 bat0.1 sfx=None pal=During(-0.04) | the Void War, an ascended Ishtali mage forged a giant floating fortress called the Monolit
+ 38 04:00.35-04:06.68  6.33s mov  0.1 br   88 bat0.16 sfx=None pal=After(0.06) | After weeks of intense battle, the Void actually managed to destroy the Monolith, and most
+ 39 04:06.68-04:13.97  7.28s mov  0.1 br   43 bat-0.42 sfx=None pal=Only(-0.01) | a single shard of the fortress remains to this day, and it's now known as Malphite. If you
+ 40 04:13.97-04:23.57  9.60s mov  0.0 br   19 bat0.14 sfx=None pal=Legends(0.04) | Legends universe page, you can actually see that Malphite's alias is the shard of the Mono
+ 41 04:23.57-04:39.83 16.27s mov  0.1 br  107 bat0.11 sfx=None pal=In(-0.16) | current times, his mission is still to protect Runeterra from the Void. This is actually t
+ 42 04:39.83-04:45.13  5.30s mov  0.1 br   98 bat0.07 sfx=None pal=Even(-0.04) | though he is technically a golem, there is no other creature like him on Runeterra. Still,
+ 43 04:45.13-04:51.02  5.88s mov  0.1 br  130 bat0.07 sfx=None pal=Still,(-0.24) | as a giant walking mountain, Malphite is friendly to most forms of life.
+ 44 04:51.02-04:54.93  3.92s mov  0.0 br  134 bat0.09 sfx=None pal=In(0.01) | In Legends of Runeterra, Talia seems to be very fond of him. He
+ 45 04:54.93-05:02.65  7.72s mov  0.0 br  229 bat0.08 sfx=None pal=He(-0.0) | calls her the Rock Mover, the Mini Mage, and the Surf, even though she keeps reminding him
+ 46 05:02.65-05:04.28  1.63s mov  1.4 br  241 bat0.1 sfx=None pal=In(0.0) | In game, Malphite also grows
+ 47 05:04.28-05:05.50  1.22s mov  2.9 br  230 bat0.11 sfx=None pal=grows(-0.05) | larger the more
+ 48 05:05.50-05:06.62  1.12s mov  4.5 br  216 bat-0.15 sfx=glitch(-0.35) pal=more(-0.09) | armor he has,
+ 49 05:06.62-05:09.73  3.12s mov  6.8 br  182 bat-0.04 sfx=None pal=however,(0.11) | however, he cannot grow to his true mountain size.
+ 50 05:09.73-05:11.08  1.35s mov  0.0 br  183 bat0.1 sfx=None pal=Something(0.1) | Something that can help you
+ 51 05:11.08-05:11.82  0.73s mov  0.0 br  250 bat0.17 sfx=bass_drop(+0.20) pal=you(-0.03) | reach your
+ 52 05:11.82-05:15.37  3.55s mov  0.0 br  170 bat-0.09 sfx=None pal=your(-0.07) | true potential is making sure you're getting good sleep. This
+ 53 05:15.37-05:18.87  3.50s mov  0.0 br  242 bat0.12 sfx=None pal=This(-0.02) | is where today's video sponsor MantaSleep comes in.
+ 54 05:18.87-05:19.93  1.07s mov  0.1 br   19 bat0.09 sfx=None pal=MantaSleep(0.04) | MantaSleep makes the
+ 55 05:19.93-05:21.77  1.83s mov  0.1 br   16 bat-0.01 sfx=None pal=the(-0.02) | most advanced blackout sleeping
+ 56 05:21.77-05:23.43  1.67s mov  0.2 br   22 bat0.0 sfx=None pal=masks(0.14) | masks on the market. They
+ 57 05:23.43-05:25.13  1.70s mov  0.0 br   89 bat0.11 sfx=None pal=They(-0.02) | are designed to block out 100
+ 58 05:25.13-05:26.75  1.62s mov  0.0 br   82 bat-0.23 sfx=beep_ui(+0.22) pal=100(-0.02) | % of the light so
+ 59 05:26.75-05:28.13  1.38s mov  0.0 br   97 bat0.02 sfx=None pal=so(-0.08) | that you can get good sleep
+ 60 05:28.13-05:29.00  0.87s mov  0.0 br  108 bat0.2 sfx=None pal=anywhere(0.06) | anywhere and
+ 61 05:29.00-05:30.50  1.50s mov  0.0 br  121 bat0.61 sfx=None pal=at(0.11) | at any time. They
+ 62 05:30.50-05:33.03  2.53s mov  0.0 br   10 bat0.1 sfx=None pal=They(-0.01) | actually sent me the MantaSleep Mask Pro and
+ 63 05:33.03-05:35.15  2.12s mov  0.3 br   82 bat0.09 sfx=None pal=it(0.1) | it does block out all light. What
+ 64 05:35.15-05:39.22  4.07s mov  0.4 br  106 bat0.15 sfx=None pal=What(-0.02) | surprised me the most is how light and comfortable it actually is.
+ 65 05:39.22-05:40.13  0.92s mov  1.6 br   16 bat0.14 sfx=None pal=The(0.01) | The masks are also made out
+ 66 05:40.13-05:44.33  4.20s mov  0.1 br   32 bat0.02 sfx=None pal=out(-0.0) | of breathable material so that it doesn't make your face melt in the summer, and
+ 67 05:44.33-05:44.73  0.40s mov  0.1 br   37 bat0.12 sfx=beep_ui(+0.37) pal=if(0.14) | if you need
+ 68 05:44.73-05:47.92  3.18s mov  0.8 br   60 bat0.19 sfx=beep_ui(-0.03) pal=an(0.08) | an extra boost, they even have cooling eye cups. A
+ 69 05:47.92-05:55.78  7.87s mov  0.0 br  164 bat0.06 sfx=None pal=A(-0.05) | couple of weeks ago, I actually traveled to Barcelona and I wish I had my mask back then, 
+ 70 05:55.78-06:00.97  5.18s mov  0.0 br  214 bat0.13 sfx=None pal=But(-0.09) | even at home, I enjoy using the mask and I wake up way less often during the night when it
+ 71 06:00.97-06:01.32  0.35s mov  3.1 br   78 bat0.11 sfx=None pal=So(-0.04) | if you
+ 72 06:01.32-06:01.98  0.67s mov  0.0 br  105 bat-0.04 sfx=None pal=you(-0.05) | want to upgrade
+ 73 06:01.98-06:10.90  8.92s mov  0.0 br   18 bat-0.02 sfx=None pal=your(0.09) | your For sleeping game, go to mantasleep .com and use the code NAVI for a 10 % discount. T
+ 74 06:10.90-06:12.52  1.62s mov 15.4 br  159 bat0.44 sfx=reverso(+0.39) pal=video.(-0.75) | Ornn
+ 75 06:12.52-06:18.60  6.08s mov  0.1 br  114 bat0.6 sfx=bass_drop(+0.27) pal=Ornn(-0.11) | is a primordial being and he has been on Runeterra for almost 10 ,000 years. Ornn's
+ 76 06:18.60-06:22.43  3.83s mov  0.0 br   62 bat-0.25 sfx=None pal=Ornn's(-0.01) | size is depicted in different ways in various artworks. In
+ 77 06:22.43-06:42.43 20.00s mov  0.0 br   60 bat0.13 sfx=None pal=In(-0.02) | this one for example, he is standing in front of Ash. Judging by her height, Ornn is proba
+ 78 06:42.43-06:43.62  1.18s mov  0.0 br  177 bat0.05 sfx=None pal=They(-0.02) | grow in power and proportion
+ 79 06:43.62-06:45.72  2.10s mov  0.0 br  114 bat-0.66 sfx=None pal=proportion(-0.15) | to people's belief in them.
+ 80 06:45.72-06:53.15  7.43s mov  0.1 br   53 bat0.07 sfx=beep_ui(+0.29) pal=Back(0.01) | Back in the early days of Runeterra, he was named Raumhark, and there are myths about him 
+ 81 06:53.15-07:01.43  8.28s mov  0.1 br   59 bat0.05 sfx=None pal=It's(-0.02) | said that for his second home, he shaped an entire mountain out of ore. This means that at
+ 82 07:01.43-07:11.82 10.38s mov  0.0 br   51 bat0.2 sfx=None pal=What's(-0.02) | even more impressive is that Ornn's humanoid form is just his physical appearance. He is i
+ 83 07:11.82-07:15.67  3.85s mov  0.0 br  100 bat-0.22 sfx=beep_ui(+0.28) pal=Ornn's(0.03) | Ornn's younger brother Volabear is also incredibly huge. This
+ 84 07:15.67-07:23.57  7.90s mov  0.2 br   85 bat0.08 sfx=pop_clique(+0.13) pal=This(-0.04) | artwork depicts the legendary fight between them in the early days of Runeterra, which sho
+ 85 07:23.57-07:40.22 16.65s mov  0.0 br   80 bat0.18 sfx=None pal=Just(0.06) | Just like for Ornn, there are tales of how Volibear carved out the five great fjords with 
+ 86 07:40.22-07:47.42  7.20s mov  0.1 br  103 bat0.14 sfx=dinheiro(+0.22) pal=Nowadays,(0.07) | Nowadays, however, with the rise of civilizations, people's belief in them is dwindling an
+ 87 07:47.42-07:54.43  7.02s mov  0.1 br   80 bat0.2 sfx=None pal=More(-0.05) | recent sightings of Ornn and Volibear still show how huge they are, but definitely not as 
+ 88 07:54.43-07:56.05  1.62s mov 35.5 br  162 bat0.68 sfx=None pal=were.(-0.9) | 
+ 89 07:56.05-08:10.82 14.77s mov  0.1 br  129 bat0.09 sfx=None pal=Nautilus(0.12) | Nautilus may not be as huge as some of the characters we have talked about so far, but he 
+ 90 08:10.82-08:20.78  9.97s mov  0.0 br   68 bat0.1 sfx=bass_drop(+0.19) pal=The(-0.03) | story goes that Nautilus was once a scavenger who dove into the depths of the seas. And he
+ 91 08:20.78-08:27.70  6.92s mov  0.1 br   80 bat0.07 sfx=None pal=Because(-0.01) | of his reputation, he was hired by a foreign captain to dive and retrieve a mysterious tre
+ 92 08:27.70-08:40.65 12.95s mov  0.0 br   55 bat-0.03 sfx=None pal=Nautilus(0.07) | Nautilus was one of the best divers in the world, he rarely asked for any special payments
+ 93 08:40.65-08:50.45  9.80s mov  0.1 br  105 bat0.1 sfx=pop_clique(+0.11) pal=When(-0.02) | the day for the dive came, Nautilus jumped into the ocean to retrieve the treasure. Howeve
+ 94 08:50.45-08:55.47  5.02s mov  0.1 br   54 bat0.13 sfx=None pal=They(0.0) | They instead decided to sacrifice him and sank Nautilus to the bottom of the ocean. As
+ 95 08:55.47-09:02.35  6.88s mov  0.1 br   43 bat0.09 sfx=whoosh(+0.06) pal=As(-0.04) | he was going down, something else actually started to bow him, something old and ancient. 
+ 96 09:02.35-09:07.97  5.62s mov  0.1 br   27 bat0.09 sfx=None pal=everything(0.14) | everything went black. This is the story of how Nautilus became what we know him as today.
+ 97 09:07.97-09:20.55 12.58s mov  0.1 br   73 bat0.09 sfx=glitch(+0.13) pal=He(0.02) | He died that night in the ocean, but was revived by a mysterious his magical power, which 
+ 98 09:20.55-09:22.17  1.62s mov 17.3 br  166 bat0.44 sfx=None pal=ocean.(-0.7) | Anivia
+ 99 09:22.17-09:32.75 10.58s mov  0.0 br  182 bat0.18 sfx=None pal=Anivia(-0.16) | is the sister of Ornn and Volibear, and just like them, she is a gigantic Freljordian spir
+100 09:32.75-09:39.87  7.12s mov  0.0 br  245 bat0.03 sfx=None pal=According(-0.02) | to some sources online, her wingspan is around 137 meters. Just to put it into perspective
+101 09:39.87-09:47.37  7.50s mov  0.0 br  209 bat0.22 sfx=None pal=the(0.02) | the length of most football fields is around 120 meters. This means that she is even large
+102 09:47.37-09:53.53  6.17s mov  0.1 br   87 bat0.13 sfx=bass_drop(+0.12) pal=Just(0.0) | Just imagine a gigantic bird the size of a football field made entirely out of ice flying 
+103 09:53.53-09:56.07  2.53s mov  0.0 br   82 bat0.06 sfx=None pal=In(-0.0) | this artwork from Legends of Runeterra,
+104 09:56.07-10:01.62  5.55s mov  0.0 br   91 bat0.03 sfx=None pal=she(0.04) | she is standing on top of a tower next to a mountain, which looks tiny in comparison to he
+105 10:01.62-10:02.72  1.10s mov  0.0 br   83 bat0.08 sfx=None pal=And(0.01) | And in this artwork,
+106 10:02.72-10:11.17  8.45s mov  0.0 br   60 bat0.12 sfx=None pal=you(0.01) | you can see how tiny the Draclorn are next to her. Anivia is said to be able to create ent
+107 10:11.17-10:26.05 14.88s mov  0.1 br   86 bat-0.15 sfx=None pal=She(0.02) | She is also most likely the creator of true ice, and it's said that in the primordial time
+108 10:26.05-10:31.92  5.87s mov  0.1 br  106 bat0.08 sfx=None pal=So(0.0) | So not only is she gigantic in size, but her influence on Runeterra is also huge.
+109 10:31.92-10:35.95  4.03s mov  0.1 br   77 bat0.09 sfx=None pal=It's(0.01) | It's said that as long as the Freljord exists, so will she.
+110 10:35.95-10:40.93  4.98s mov  0.0 br   96 bat0.07 sfx=None pal=Nevertheless,(0.02) | Nevertheless, just like her siblings, her powers are directly tied to people's belief in h
+111 10:40.93-10:55.10 14.17s mov  0.0 br  141 bat0.12 sfx=None pal=Even(0.02) | Even to this day, however, she is still revered in the Freljord and there are countless le
+112 10:55.10-10:56.72  1.62s mov 20.6 br  168 bat0.44 sfx=reverso(+0.39) pal=Freljord.(-0.91) | Vel
+113 10:56.72-11:07.78 11.07s mov  0.0 br  104 bat0.15 sfx=None pal=Vel(-0.21) | 'Koz is a gigantic floating entity with tentacles. He is more than 8000 years old and is m
+114 11:07.78-11:13.82  6.03s mov  0.1 br   88 bat0.09 sfx=bass_drop(+0.15) pal=In(-0.03) | the cover art for the short story A Different Hunger, we can see just how massive Vel 'Koz
+115 11:13.82-11:20.50  6.68s mov  0.0 br   65 bat0.07 sfx=pop_clique(+0.23) pal=In(-0.01) | the bottom left corner of the image, there is a man running away from him, who is seemingl
+116 11:20.50-11:26.58  6.08s mov  0.0 br   87 bat-0.19 sfx=None pal=Sadly,(0.09) | Sadly, there's nothing else in the image, so it's actually hard to tell how far away they 
+117 11:26.58-11:31.78  5.20s mov  0.1 br   90 bat0.08 sfx=None pal=Even(0.01) | Even if we assume that they are very close, this would still make Vel 'Koz insanely huge. 
+118 11:31.78-11:36.95  5.17s mov  0.2 br  121 bat0.09 sfx=None pal=There's(-0.03) | also this artwork which was made for the League of Legends theme orchestra for Riot Korea.
+119 11:36.95-11:41.10  4.15s mov  0.0 br  113 bat0.1 sfx=dinheiro(+0.18) pal=It's(-0.04) | a bit zoomed in, but you can still tell how huge Vel 'Koz is.
+120 11:41.10-11:47.43  6.33s mov  0.0 br   86 bat0.2 sfx=None pal=Apart(0.05) | Apart from this, there isn't a lot of official art from which we can make a more accurate 
+121 11:47.43-11:57.00  9.57s mov  0.1 br  130 bat0.16 sfx=beep_ui(+0.16) pal=There's(-0.0) | the Vel 'Koz cinematic from when he was first released 12 years ago, however his lore has 
+122 11:57.00-12:03.52  6.52s mov  0.0 br   91 bat0.1 sfx=None pal=In(0.01) | In some of his skins, such as the Black Frost one, you can see how huge he is in compariso
+123 12:03.52-12:13.95 10.43s mov  0.0 br   79 bat0.09 sfx=None pal=The(-0.01) | Black Frost skins depict an alternate universe where most of the characters are corrupted 
+124 12:13.95-12:21.38  7.43s mov  0.1 br   75 bat0.15 sfx=bass_drop(+0.21) pal=And(-0.12) | in the Inferno universe, Vel 'Koz is the size of a whole mountain range and can be seen ho
+125 12:21.38-12:29.68  8.30s mov  0.1 br   62 bat0.07 sfx=beep_ui(+0.18) pal=In(0.03) | In this universe, the world is transformed into ashes by the great ashen lord who seeks to
+126 12:29.68-12:31.30  1.62s mov 15.7 br  173 bat0.45 sfx=None pal=image.(-0.83) | The
+127 12:31.30-12:41.17  9.87s mov  0.1 br   72 bat0.19 sfx=None pal=League(0.25) | League of Legends universe wiki describes Skarner as a kaiju -sized scorpion creature, and
+128 12:41.17-12:59.87 18.70s mov  0.1 br   91 bat-0.5 sfx=None pal=He(0.02) | He is towering over forests and rivers, and in the background behind him we can see the gr
+129 12:59.87-13:06.78  6.92s mov  0.1 br   42 bat0.12 sfx=bass_drop(+0.24) pal=Skarner(0.1) | Skarner also has the ability to create entire earthquakes, which just goes to show how big
+130 13:06.78-13:14.02  7.23s mov  3.5 br   48 bat-0.19 sfx=None pal=When(0.01) | When he's below ground, he can actually sense the vibrations of the surface above, which a
+131 13:14.02-13:21.03  7.02s mov  0.1 br  128 bat0.11 sfx=bass_drop(+0.13) pal=He's(-0.01) | also able to use earth elemental magic, and he used it to help the early Ishtali settlers 
+132 13:21.03-13:27.13  6.10s mov  0.0 br  145 bat0.2 sfx=None pal=The(0.02) | The city itself is a system of arcologies, which are massive, self -sufficient, megastruct
+133 13:27.13-13:36.08  8.95s mov  0.1 br   78 bat0.1 sfx=None pal=After(0.06) | After Skarner helped the Ishtali build Shao Kahn, he became one of the founding members of
+134 13:36.08-13:37.97  1.88s mov  7.2 br  220 bat-0.57 sfx=whoosh(+0.38) pal=day.(-0.71) | Aurelion
+135 13:37.97-13:41.78  3.82s mov  0.2 br   78 bat0.07 sfx=None pal=Aurelion(-0.14) | Sol is the biggest being in the entire verse.
+136 13:41.78-13:47.18  5.40s mov  0.4 br   40 bat-0.18 sfx=None pal=He(0.01) | He is a cosmic entity and he can forge entire stars and galaxies. His
+137 13:47.18-13:53.63  6.45s mov  0.0 br   62 bat-0.18 sfx=None pal=His(-0.01) | size is incomprehensible to normal beings, which is also why I didn't add him in the main 
+138 13:53.63-14:02.48  8.85s mov  0.0 br   94 bat0.14 sfx=None pal=As(0.02) | As someone who can hold entire stars in the palm of his hand, I thought it's a bit too obv
+139 14:02.48-14:07.00  4.52s mov  0.0 br  184 bat0.14 sfx=None pal=Similarly(0.05) | Similarly to the spirit gods, it's also likely that he can change his size. When
+140 14:07.00-14:21.10 14.10s mov  0.1 br   79 bat-0.15 sfx=None pal=When(-0.01) | he came to Runeterra for the first time, he had to become way smaller, because the planet 
+141 14:21.10-14:24.83  3.73s mov  0.2 br   88 bat0.06 sfx=None pal=Another(0.05) | Another celestial entity whose size is hard to judge is Bard.
+142 14:24.83-14:30.38  5.55s mov  0.1 br   72 bat0.12 sfx=None pal=Just(0.02) | Just like Aurelian Saul, Bard has existed for eons before Runeterra was even created.
+143 14:30.38-14:34.55  4.17s mov  0.2 br  130 bat0.15 sfx=None pal=He(0.01) | He basically travels around the universe and seeks to maintain the cosmic balance.
+144 14:34.55-14:41.83  7.28s mov  0.1 br   52 bat-0.17 sfx=bass_drop(+0.38) pal=It's(0.0) | It's hinted that the creation of the stars emitted an ethereal symphony, which is what dro
+145 14:41.83-14:50.38  8.55s mov  0.1 br   73 bat-0.16 sfx=None pal=He(-0.02) | seems to be deeply tied to sound itself, and it's said that he communicates in a melody th
+146 14:50.38-14:54.78  4.40s mov  0.0 br  220 bat0.41 sfx=None pal=When(-0.01) | he manifests on Runeterra, however, Bart is slightly taller than the average human. We
+147 14:54.78-15:00.58  5.80s mov  0.1 br  176 bat0.07 sfx=None pal=We(-0.03) | could also speculate that when he is bound by the laws of the physical realm, he is not ve
+148 15:00.58-15:04.93  4.35s mov  0.0 br  155 bat-0.31 sfx=None pal=Or(0.09) | Or maybe he just chooses to appear this way like Aurelian Sol. Another
+149 15:04.93-15:07.65  2.72s mov  0.0 br  164 bat0.16 sfx=bass_drop(-0.11) pal=character(0.06) | character who I could not fail to mention is
+150 15:07.65-15:08.95  1.30s mov  0.0 br  161 bat0.51 sfx=None pal=is(-0.2) | Aatrox. As
+151 15:08.95-15:14.07  5.12s mov  0.1 br   36 bat0.12 sfx=glitch(+0.18) pal=As(-0.04) | an ex -ascended god warrior, Aatrox is naturally incredibly huge.
+152 15:14.07-15:19.20  5.13s mov  0.1 br  191 bat0.28 sfx=glitch(+0.19) pal=Most(0.04) | Most sources estimated that he was around 7 or 8 meters tall in his ascended form.
+153 15:19.20-15:28.47  9.27s mov  0.1 br   56 bat0.17 sfx=None pal=However,(0.05) | However, as a Darkin, Aatrox has the ability to manipulate his size with blood magic. The 
+154 15:28.47-15:38.38  9.92s mov  0.0 br   89 bat-0.26 sfx=None pal=In(-0.02) | this Legends of Runeterra artwork, you can see how huge he is in comparison to Rise and Ka
+155 15:38.38-15:44.27  5.88s mov  0.1 br   88 bat0.09 sfx=None pal=Something(0.01) | Something that is for sure canon though, is the giant slash he made on Zulani's statue and
+156 15:44.27-15:53.97  9.70s mov  0.1 br   83 bat0.17 sfx=None pal=He(0.0) | He himself is not shown in this scene, however, judging by the size of the statue and the 
+157 15:53.97-15:56.73  2.77s mov  0.0 br   89 bat0.11 sfx=bass_drop(+0.34) pal=Someone(-0.1) | else who can also be seen in this scene is
+158 15:56.73-15:58.05  1.32s mov  0.0 br  116 bat-0.39 sfx=None pal=is(-0.06) | Rek'Sai.
+159 15:58.05-16:03.77  5.72s mov  0.1 br  100 bat0.13 sfx=None pal=In(0.02) | In Shurima, there are legends about monsters that lurk beneath the sands of the Great Sai.
+160 16:03.77-16:08.87  5.10s mov  0.1 br   60 bat0.19 sfx=None pal=These(0.0) | These monsters are a subspecies of Voidborn who are known as the Xersai. Most
+161 16:08.87-16:14.10  5.23s mov  0.1 br  120 bat0.2 sfx=bass_drop(+0.12) pal=Most(-0.08) | of them are relatively small, however, some can grow to insane sizes.
+162 16:14.10-16:19.05  4.95s mov  0.1 br  105 bat0.12 sfx=None pal=Rek'Sai(0.07) | Rek'Sai is their queen, and she is the largest and most vicious of her kind. In
+163 16:19.05-16:30.08 11.03s mov  0.0 br  130 bat0.06 sfx=None pal=In(-0.02) | this artwork, you can see how huge she is as she emerges from the sands. And in the call c
+164 16:30.08-16:36.93  6.85s mov  0.0 br  237 bat0.1 sfx=None pal=Kaisa(0.03) | Kaisa is 169 cm tall, which we could round up to 170 to make the math easier. In
+165 16:36.93-16:57.28 20.35s mov  0.0 br  125 bat0.24 sfx=None pal=In(-0.0) | this image, she is not standing straight, so if we adjust her a little bit, she is probabl
+166 16:57.28-16:59.08  1.80s mov  0.0 br  223 bat0.19 sfx=beep_ui(+0.34) pal=which(0.11) | which makes 11 in total.
+167 16:59.08-17:02.48  3.40s mov  0.0 br  251 bat0.09 sfx=None pal=11(0.07) | 11 times 1 .7 is 18 .7,
+168 17:02.48-17:10.38  7.90s mov  0.0 br  232 bat0.09 sfx=None pal=so(0.11) | so Rek'Sai is roughly 19 meters long. Of course, don't trust my raw estimations, I mostly 
+169 17:10.38-17:12.45  2.07s mov  0.0 br  145 bat0.17 sfx=None pal=This(0.03) | This is the end of the video.
+170 17:12.45-17:17.45  5.00s mov  0.0 br  224 bat0.12 sfx=None pal=Needless(0.02) | Needless to say, the list was not in order from smallest to largest or the other way aroun
+171 17:17.45-17:23.63  6.18s mov  0.0 br  222 bat0.22 sfx=None pal=Let(-0.04) | me know however if you'd be interested in seeing a video where I do all the characters fro
+172 17:23.63-17:33.92 10.28s mov  0.0 br  156 bat0.13 sfx=None pal=This(-0.0) | actually has already been done by a few other creators like Nekrit a few years ago, howeve
+173 17:33.92-17:40.23  6.32s mov  0.0 br  186 bat0.02 sfx=None pal=That's(-0.03) | all for now from my side and I'll see you in the next one. Take care.
+--- suaves
+00:00.27-00:01.25 0.98s en1467.4 br143.7->181.6 sfx=reverso(+0.16) bat0.17 pal=This
+00:35.17-00:35.52 0.35s en120.3 br230.4->114.5 sfx=None bat-0.41 pal=the
+00:51.20-00:51.47 0.27s en52.3 br120.9->151.9 sfx=None bat-0.07 pal=Demacia
+01:38.60-01:38.85 0.25s en154.0 br172.4->155.2 sfx=None bat0.44 pal=he
+02:17.92-02:18.90 0.98s en1207.7 br180.6->149.9 sfx=reverso(+0.12) bat0.17 pal=Cho
+02:37.03-02:37.30 0.27s en119.5 br216.0->189.1 sfx=bass_drop(-0.05) bat0.05 pal=larger
+02:37.57-02:37.82 0.25s en247.2 br185.4->138.2 sfx=bass_drop(-0.26) bat-0.14 pal=he
+02:52.37-02:52.62 0.25s en66.9 br227.2->215.2 sfx=None bat-0.02 pal=biological
+02:52.78-02:53.00 0.22s en78.6 br214.2->196.8 sfx=None bat0.41 pal=matter,
+02:54.17-02:54.37 0.2s en122.1 br155.7->136.7 sfx=None bat-0.22 pal=infinitely.
+03:29.93-03:30.92 0.98s en1335.0 br149.6->144.8 sfx=whoosh(+0.13) bat0.18 pal=body.
+03:34.65-03:34.98 0.33s en145.3 br232.2->232.5 sfx=None bat-0.24 pal=is
+03:36.35-03:36.58 0.23s en67.3 br230.2->233.3 sfx=None bat-0.34 pal=Runeterra.
+03:36.93-03:37.27 0.33s en146.7 br233.4->232.2 sfx=None bat-0.09 pal=Judging
+03:54.97-03:55.23 0.27s en179.5 br151.2->107.5 sfx=None bat-0.01 pal=deployed
+04:17.22-04:17.50 0.28s en89.7 br16.0->18.3 sfx=None bat0.09 pal=is
+05:03.63-05:04.05 0.42s en97.6 br237.6->240.3 sfx=None bat0.23 pal=Malphite
+05:04.77-05:05.25 0.48s en118.6 br228.1->233.5 sfx=glitch(+0.22) bat-0.15 pal=larger
+05:05.58-05:05.80 0.22s en70.8 br219.2->219.0 sfx=None bat-0.23 pal=armor
+05:05.82-05:06.37 0.55s en212.1 br218.3->217.5 sfx=None bat0.45 pal=he
+05:07.27-05:07.52 0.25s en106.7 br185.7->198.3 sfx=None bat-0.69 pal=he
+05:07.58-05:07.78 0.2s en84.5 br195.3->197.6 sfx=None bat0.93 pal=grow
+05:07.82-05:08.05 0.23s en82.7 br194.7->198.7 sfx=None bat0.69 pal=grow
+05:08.12-05:08.37 0.25s en124.8 br195.2->176.3 sfx=None bat0.39 pal=to
+05:08.62-05:09.42 0.8s en583.9 br176.7->196.1 sfx=None bat-0.11 pal=true
+05:13.47-05:13.77 0.3s en94.5 br202.7->115.3 sfx=None bat-0.02 pal=making
+05:45.97-05:46.22 0.25s en68.9 br17.2->74.8 sfx=None bat-0.28 pal=have
+06:11.17-06:12.15 0.98s en1055.5 br144.8->175.9 sfx=reverso(+0.12) bat0.17 pal=video.
+06:34.95-06:35.23 0.28s en188.3 br50.5->45.9 sfx=glitch(+0.19) bat0.13 pal=Rather
+07:54.70-07:55.68 0.98s en2408.6 br172.2->177.8 sfx=pop_clique(+0.16) bat0.41 pal=were.
+08:00.48-08:00.85 0.37s en154.7 br222.8->78.5 sfx=None bat0.65 pal=he
+09:20.82-09:21.80 0.98s en1125.9 br176.7->161.9 sfx=beep_ui(+0.26) bat0.17 pal=ocean.
+09:59.30-09:59.67 0.37s en311.3 br95.0->84.8 sfx=None bat-0.16 pal=looks
+10:55.37-10:56.35 0.98s en1245.0 br162.4->165.4 sfx=reverso(+0.12) bat0.17 pal=Vel
+12:29.95-12:30.93 0.98s en1040.0 br165.0->183.6 sfx=pop_clique(+0.17) bat0.18 pal=The
+12:44.20-12:44.58 0.38s en297.1 br61.6->130.6 sfx=None bat0.11 pal=and
+13:36.35-13:37.50 1.15s en834.8 br184.7->247.3 sfx=whoosh(+0.11) bat0.41 pal=day.
+14:15.43-14:15.63 0.2s en76.9 br77.8->71.4 sfx=None bat0.11 pal=so,
+16:46.25-16:46.53 0.28s en179.8 br134.7->99.8 sfx=bass_drop(+0.07) bat-0.02 pal=Unfortunately,
+16:53.12-16:53.38 0.27s en192.4 br100.8->121.2 sfx=None bat0.02 pal=I
+17:06.02-17:06.22 0.2s en85.1 br229.3->232.0 sfx=None bat0.01 pal=Of

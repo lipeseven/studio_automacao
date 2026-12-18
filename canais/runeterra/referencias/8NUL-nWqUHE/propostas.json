@@ -1,0 +1,182 @@
+[
+  {
+    "secao": "Som",
+    "titulo": "Fala original do jogo como prova",
+    "texto": "Quando a frase diz \"é isto que ele diz\" ou \"vamos ouvir\", a narração para e a fala original do personagem toca como prova: a página escurece de branco até cerca de 20% em cerca de 0,35 s com o recorte ainda nela (0:59.87-1:00.20), corta seco para uma arte escura em tela cheia com só o trecho-chave da fala escrito em serifada itálica embaixo, e a narração volta explicando o que se ouviu (7,3 s em 1:00.25; 4 s em 1:45.07; 33,8 s, com a música da própria fala, em 2:11.90). Adaptar: no máximo duas ou três por vídeo, cortada no trecho que prova a frase, e a citação sem a faixa escura que a referência usa embaixo (reforça o Conflito 1 de ExPa35wsIHA).",
+    "momentos": [
+      { "inicio": 59.5, "fim": 66.5 },
+      { "inicio": 101.8, "fim": 108.0 },
+      { "inicio": 131.5, "fim": 138.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Definição pela negação",
+    "texto": "O item é definido pelo que ele não é (\"nem vilão nem salvador, mas o inevitável\"; \"não é um espírito nem um fantasma, é o próprio medo\"; \"não é guerreiro nem conquistador\"), e a tela acompanha: os termos negados entram lado a lado com legenda, saem juntos pela borda em cerca de 0,2 s na palavra \"mas\", a página fica branca por cerca de 0,15 s e o termo verdadeiro entra na própria palavra (6:53.80-6:55.97; também 0:04.47 e 6:19.22).",
+    "momentos": [
+      { "inicio": 413.5, "fim": 419.5 },
+      { "inicio": 378.8, "fim": 384.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Pergunta adiada com palavra de retomada",
+    "texto": "No meio do vídeo, um fato abre uma pergunta grande que o vídeo não responde (\"então quem criou este mundo?\", com a pergunta escrita ao lado de uma reação, 10:25.07); a resposta é adiada para outro vídeo com pedido de comentário (10:27-10:32), e a volta ao assunto é marcada por uma palavra só, gigante e sozinha na página (\"anyway\", cerca de 10% da altura, 0,6 s, 10:32.58). Adaptar: uma vez por vídeo, com a palavra de retomada em português.",
+    "momentos": [
+      { "inicio": 625.5, "fim": 633.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fecho do item em aforismo",
+    "texto": "A última frase de cada item resume o poder numa sentença curta e geral (\"às vezes o maior poder é escolher curar\", 9:43.28; \"o Cosmos raramente perde\", 11:21.25; \"a dança dele é a única constante\", 8:11.78), dita sobre uma arte em tela cheia sem texto, que segura até a virada para o próximo item. Difere de \"Fecho do item em ironia\": aqui o fecho exalta em vez de condenar.",
+    "momentos": [
+      { "inicio": 583.0, "fim": 588.5 },
+      { "inicio": 680.5, "fim": 685.0 },
+      { "inicio": 491.5, "fim": 496.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de retrato por essência",
+    "texto": "Grade com todos os itens no primeiro quadro e o nome dito sozinho na virada; cada item tem epíteto, definição pela negação, idade ou origem cósmica, como os povos o veem (\"para uns..., para outros...\"), o que faz em tríade de verbos, uma prova (fala original, carta, quadro do jogo), a pergunta \"e o poder?\" com resposta logo em seguida, os poderes em tríade, o \"verdadeiro poder\" que reinterpreta o item e um aforismo de fecho; elos cruzados a cada dois ou três itens e uma pergunta adiada no meio. Na referência são 8 itens de 72 a 174 s, sem introdução e sem fecho; difere da \"Fórmula de lista de poder com medida e ressalva\" por trocar a medida pela essência."
+  },
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "A fila é a própria grade da capa aproximada: no primeiro quadro a grade 4x2 fica parada 0,27 s e a câmera aproxima cerca de 1,8 vezes em cerca de 0,25 s até a primeira fileira (0:00.27-0:00.53); em cada virada, a fila anda uma largura de círculo para a esquerda em cerca de 0,25 s enquanto o nome é dito sozinho (2:54.62-2:54.85) e corta seco para o recorte com epíteto. Da quinta virada em diante a câmera está na segunda fileira, com os nomes da primeira cortados no alto (11:24.15).",
+    "momentos": [
+      { "inicio": 0.0, "fim": 4.0 },
+      { "inicio": 174.0, "fim": 178.5 },
+      { "inicio": 683.8, "fim": 688.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Fileira montada nome a nome",
+    "texto": "É a mecânica mais repetida do vídeo: cerca de 11 tríades em que a página se limpa e cada termo entra seco, sem animação, na palavra que o diz, da esquerda para a direita, com cerca de 30% da largura e a legenda embaixo (\"war\", \"magic\", \"chaos\" em 8:09.80-8:10.58; \"dying\", \"desperate\", \"wicked\" em 8:38.55-8:42.75). A fileira não se desmonta: o corte seguinte a troca inteira.",
+    "momentos": [
+      { "inicio": 488.4, "fim": 492.5 },
+      { "inicio": 518.3, "fim": 524.0 },
+      { "inicio": 841.5, "fim": 847.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Sobreposição literal do verbo",
+    "texto": "Grades de cela cinza entram pela esquerda por cima do cartão, da legenda e do cabeçalho, e se espalham até cobrir a tela em cerca de 0,35 s, logo depois da palavra \"prisão\" ou \"jaula\" (3:49.72, 10:55.12, 13:53.27, sempre com o mesmo tempo); na traição, o sinal de proibido vermelho cobre o documento já visto em corte seco (3:56.35).",
+    "momentos": [
+      { "inicio": 228.8, "fim": 233.5 },
+      { "inicio": 654.5, "fim": 659.0 },
+      { "inicio": 832.5, "fim": 837.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Elo cruzado entre itens da lista",
+    "texto": "Na frase \"se o primeiro é o medo, este é o equilíbrio\" (6:33.78), o recorte do primeiro item volta igual ao do começo, com a legenda \"Fear\"; na segunda metade da frase ele encolhe para cerca de 65% e desliza um quarto da largura para a esquerda em cerca de 0,25 s, e o novo termo entra seco à direita (6:36.07-6:36.30). Outros elos: o item prometido em 1:49 abre o capítulo em 6:48, e o ferreiro pedido em 3:45 volta com painel próprio em 13:20.",
+    "momentos": [
+      { "inicio": 393.3, "fim": 398.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Texto que se acumula",
+    "texto": "Uma equação se monta com a fala: o nome misterioso sozinho no centro da página (1:53.00), depois \"= Death\" à direita e \"|| Kindred\" embaixo, cada termo na palavra que o diz, até 1:58.83. A mesma forma volta como legenda de regra de poder (\"more belief = stronger\", 14:09.78).",
+    "momentos": [
+      { "inicio": 112.7, "fim": 119.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Frase-chave sozinha na página preta",
+    "texto": "Única página preta do vídeo: corte seco para preto na palavra \"being\", que aparece em branco no centro, e troca para \"Alone\" na palavra seguinte, cerca de 2,3 s no total (2:02.38-2:04.65), na revelação do que a morte teme. CONFLITO: continua dependendo do item adotado \"A cor do fundo dos slots fica a decidir pelo Felipe\".",
+    "momentos": [
+      { "inicio": 121.8, "fim": 125.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Ilustração de fora para a palavra abstrata",
+    "texto": "Conceitos sem forma ganham uma imagem de fora do universo em cartão na página: carta de tarô da Morte em \"o inevitável\" (6:55.97), carta de tarô \"natural order\" (7:32.38) e um uróboro em \"o ciclo da vida\" (7:35.38).",
+    "momentos": [
+      { "inicio": 415.5, "fim": 419.5 },
+      { "inicio": 451.8, "fim": 456.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Recorte com epíteto na abertura do item",
+    "texto": "Os oito itens abrem igual: corte seco da fila de círculos para o recorte ou a arte do ser com o epíteto da frase como legenda (\"The Demon of Fear\" em 0:01.35, \"The Ice Witch\" em 2:55.62, \"The Wandering Caretaker\" em 5:08.20, \"The Star Forger\" em 9:48.58); às vezes o epíteto fica à esquerda e a arte à direita (11:25.57).",
+    "momentos": [
+      { "inicio": 0.5, "fim": 5.0 },
+      { "inicio": 306.5, "fim": 311.0 },
+      { "inicio": 755.8, "fim": 760.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Slot vazio preenchido na palavra",
+    "texto": "Mosaico em \"L\" preenchido em três palavras de uma enumeração: a primeira imagem ocupa a metade esquerda inteira em \"gods\" (9:38.20), a segunda sobe pela borda de baixo no quarto inferior direito em cerca de 0,15 s em \"monsters\" (9:39.13), e a terceira preenche o quarto superior direito.",
+    "momentos": [
+      { "inicio": 577.8, "fim": 582.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Pergunta curta com resposta imediata",
+    "texto": "\"Então, quais são os poderes dela? Bem,\" com a pergunta escrita ao lado de uma reação (4:12.42) e a resposta no corte seguinte, com o primeiro poder já escrito (4:14.97).",
+    "momentos": [
+      { "inicio": 252.0, "fim": 257.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diálogo resumido em texto de tela",
+    "texto": "Dois diálogos seguidos com os mesmos recortes nos dois lados da página e falas de uma linha escritas entre eles (convite e resposta curta em 10:33.17; o nome dado e a reação em 10:42.50), enquanto a narração conta o fato em tom sério.",
+    "momentos": [
+      { "inicio": 632.8, "fim": 638.3 },
+      { "inicio": 642.0, "fim": 646.2 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Ícone recorrente",
+    "texto": "O mesmo documento, com o mesmo recorte e a mesma legenda, volta três vezes no capítulo (3:20.82; 3:56.35, agora com o sinal de proibido; 4:44.72), e a mesma arte de um ser aparece em três capítulos diferentes (9:56.12, 11:21.25, 12:10.13).",
+    "momentos": [
+      { "inicio": 200.5, "fim": 205.0 },
+      { "inicio": 235.8, "fim": 240.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Termo e imagem lado a lado",
+    "texto": "O termo fica à esquerda e a imagem à direita, na página: \"10 primordial demons\" com o selo (0:19.05); o lugar citado entra pela esteira e o nome dele fica à esquerda da arte (3:22.38).",
+    "momentos": [
+      { "inicio": 18.6, "fim": 23.0 },
+      { "inicio": 201.8, "fim": 207.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Analogia de fora com imagem ao lado",
+    "texto": "Na frase \"assim como no mundo real\", um cartão de definição (11:45.78), um quadro de filme com a mesma palavra (11:47.25) e um diagrama didático com rótulos (horizonte, crepúsculo, aurora) em 11:47.88 explicam o conceito antes de voltar ao universo.",
+    "momentos": [
+      { "inicio": 705.3, "fim": 711.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Beat de reação com mascote",
+    "texto": "Cerca de 40 das 308 cenas (cerca de 13%, uma a cada 21 s) são reações: emoji, meme ou foto com uma frase curta embaixo, quase sempre logo depois de uma decisão ou de um absurdo da história (3:54.00, 13:29.03). Adaptar: mascote e reações próprias, nunca meme ou foto de terceiro. CONFLITO: reforça o Conflito 3 de Fp9rWZhfSRc; frequência e tom ficam para o Felipe.",
+    "momentos": [
+      { "inicio": 233.6, "fim": 238.0 },
+      { "inicio": 808.6, "fim": 814.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Promessa de cobrança adiante",
+    "texto": "Ao citar um item que tem capítulo próprio mais adiante, a narração promete (\"vamos falar dele separadamente mais adiante\", 1:49.13) e paga no capítulo dele (6:48), retomando a mesma ideia (a morte e a solidão)."
+  }
+]

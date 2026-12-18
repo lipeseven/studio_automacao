@@ -65,3 +65,13 @@ _apagar_apos_teste/
 
 # Acervo dos canais (mídia; só na máquina)
 canais/*/acervo/
+
+# Referências de estilo: só texto e dados são versionados
+canais/**/referencias/**/*.mp4
+canais/**/referencias/**/*.mov
+canais/**/referencias/**/*.mkv
+canais/**/referencias/**/*.webm
+canais/**/referencias/**/som/
+canais/**/referencias/**/quadros/
+canais/**/referencias/**/seq/
+canais/**/referencias/**/folhas/

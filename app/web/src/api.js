@@ -5,6 +5,18 @@ async function pedir(url, opcoes) {
   return corpo
 }
 
+const referencias = (canal, formato, ref = '') => `/api/canais/${canal}/referencias/${formato}${ref && `/${ref}`}`
+const comJson = (method, dados) => ({ method, headers: { 'content-type': 'application/json' }, body: dados && JSON.stringify(dados) })
+
+export const estadoDaFila = () => pedir('/api/fila')
+export const listarReferencias = (canal, formato) => pedir(referencias(canal, formato))
+export const verReferencia = (canal, formato, ref) => pedir(referencias(canal, formato, ref))
+export const adicionarReferencia = (canal, formato, dados) => pedir(referencias(canal, formato), comJson('POST', dados))
+export const refazerReferencia = (canal, formato, ref) => pedir(referencias(canal, formato, ref), comJson('POST'))
+export const excluirReferencia = (canal, formato, ref) => pedir(referencias(canal, formato, ref), comJson('DELETE'))
+
+export const lerMaquina = () => pedir('/api/maquina')
+
 export const listarCanais = () => pedir('/api/canais')
 
 export const criarCanal = (dados) =>
@@ -33,3 +45,74 @@ const mudarRegra = (metodo) => (canal, formato, dados) =>
 export const adicionarRegra = mudarRegra('POST')
 export const editarRegra = mudarRegra('PUT')
 export const removerRegra = mudarRegra('DELETE')
+
+export const listarVideos = (canal, formato) => pedir(`/api/canais/${canal}/videos/${formato}`)
+
+export const criarVideo = (canal, formato, titulo) =>
+  pedir(`/api/canais/${canal}/videos/${formato}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ titulo }),
+  })
+
+const umVideo = (canal, formato, video) => `/api/canais/${canal}/videos/${formato}/${video}`
+const mudarVideo = (metodo, canal, formato, video, dados) =>
+  pedir(umVideo(canal, formato, video), {
+    method: metodo,
+    headers: { 'content-type': 'application/json' },
+    body: dados && JSON.stringify(dados),
+  })
+
+export const verVideo = (canal, formato, video) => pedir(umVideo(canal, formato, video))
+export const moverVideo = (canal, formato, video, coluna) => mudarVideo('PATCH', canal, formato, video, { coluna })
+export const travarVideo = (canal, formato, video, travado) => mudarVideo('PATCH', canal, formato, video, { travado })
+export const excluirVideo = (canal, formato, video) => mudarVideo('DELETE', canal, formato, video)
+
+export const listarPropostas = (canal, formato) => pedir(`/api/canais/${canal}/propostas/${formato}`)
+export const anotarProposta = (canal, formato, id, nota) => pedir(`/api/canais/${canal}/propostas/${formato}/${id}`, comJson('POST', { nota }))
+export const decidirProposta =(canal, formato, id, estado) => pedir(`/api/canais/${canal}/propostas/${formato}/${id}`, comJson('POST', { estado }))
+
+const acervo = (canal) => `/api/canais/${canal}/acervo`
+export const buscarAcervo = (canal, filtros) => {
+  const q = new URLSearchParams()
+  for (const [chave, valor] of Object.entries(filtros)) {
+    if (chave === 'etiquetas') valor.forEach((t) => q.append('etiqueta', t))
+    else if (chave === 'qualquer') valor && q.set('qualquer', '1')
+    else if (valor !== '' && valor != null) q.set(chave, valor)
+  }
+  return pedir(`${acervo(canal)}?${q}`)
+}
+export const estadoDoAcervo = (canal) => pedir(`${acervo(canal)}/estado`)
+export const etiquetasDoAcervo = (canal) => pedir(`${acervo(canal)}/etiquetas`)
+export const baixarLinkDoAcervo = (canal, link) => pedir(`${acervo(canal)}/link`, comJson('POST', { link }))
+// XMLHttpRequest porque o fetch não informa o andamento do envio.
+export const enviarArquivoAoAcervo = (canal, arquivo, aoProgredir) =>
+  new Promise((ok, falhou) => {
+    const req = new XMLHttpRequest()
+    req.open('POST', `${acervo(canal)}/arquivos?nome=${encodeURIComponent(arquivo.name)}`)
+    req.setRequestHeader('content-type', 'application/octet-stream')
+    req.upload.onprogress = (e) => e.lengthComputable && aoProgredir?.(Math.round((e.loaded / e.total) * 100))
+    req.onerror = () => falhou(new Error('Não consegui falar com a Oficina. O servidor está ligado?'))
+    req.onload = () => {
+      let corpo = {}
+      try {
+        corpo = JSON.parse(req.responseText)
+      } catch {
+        /* resposta sem JSON */
+      }
+      if (req.status >= 200 && req.status < 300) ok(corpo)
+      else falhou(new Error(corpo.erro ?? `Servidor respondeu ${req.status}.`))
+    }
+    req.send(arquivo)
+  })
+export const editarItemDoAcervo = (canal, item, dados) => pedir(`${acervo(canal)}/item/${item}`, comJson('PATCH', dados))
+export const excluirItemDoAcervo = (canal, item) => pedir(`${acervo(canal)}/item/${item}`, comJson('DELETE'))
+export const miniaturaDoItem = (canal, item) => `${acervo(canal)}/miniatura/${item}`
+export const arquivoDoItem = (canal, item) => `${acervo(canal)}/arquivo/${item}`
+
+const roteiro = (canal, formato, video, resto = '') => `/api/canais/${canal}/roteiro/${formato}/${video}${resto}`
+export const verRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video))
+export const enviarRoteiro = (canal, formato, video, texto) => pedir(roteiro(canal, formato, video), comJson('POST', { texto }))
+export const decidirAchado = (canal, formato, video, numero, decisao) => pedir(roteiro(canal, formato, video, `/achados/${numero}`), comJson('POST', { decisao }))
+export const aprovarRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/aprovar'), comJson('POST', {}))
+export const conferirRoteiroDeNovo = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/conferir'), comJson('POST', {}))

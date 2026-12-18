@@ -1,0 +1,185 @@
+{"n_cortes": 164, "n_suaves": 18, "dur_media_cena": 4.05, "dur_mediana_cena": 3.73, "corte_ate_batida_mediana": 0.11, "acaso_ate_batida_mediana": 0.11, "cortes_<=50ms_da_batida_%": 21.3, "acaso_<=50ms_da_batida_%": 27.8, "cortes_com_sfx_<=150ms_%": 6.1, "acaso_com_sfx_<=150ms_%": 4.0, "cortes_<=150ms_de_inicio_de_frase_%": 51.2, "cortes_<=150ms_de_qualquer_palavra_%": 79.3, "sfx_por_tipo": {"bass_drop": 21, "beep_ui": 39, "glitch": 33, "vazamento_voz": 121, "musica": 3, "dinheiro": 1, "whoosh": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 66.7, "forca": 0.11}, {"t": 30.0, "bpm": 80.0, "forca": 0.11}, {"t": 60.0, "bpm": 60.0, "forca": 0.07}, {"t": 90.0, "bpm": 87.0, "forca": 0.03}, {"t": 120.0, "bpm": 90.9, "forca": 0.07}, {"t": 150.0, "bpm": 69.0, "forca": 0.05}, {"t": 180.0, "bpm": 130.4, "forca": 0.09}, {"t": 210.0, "bpm": 89.6, "forca": 0.06}, {"t": 240.0, "bpm": 120.0, "forca": 0.04}, {"t": 270.0, "bpm": 98.4, "forca": 0.05}, {"t": 300.0, "bpm": 96.8, "forca": 0.08}, {"t": 330.0, "bpm": 82.2, "forca": 0.08}, {"t": 360.0, "bpm": 130.4, "forca": 0.04}, {"t": 390.0, "bpm": 90.9, "forca": 0.09}, {"t": 420.0, "bpm": 111.1, "forca": 0.06}, {"t": 450.0, "bpm": 142.9, "forca": 0.05}, {"t": 480.0, "bpm": 92.3, "forca": 0.02}, {"t": 510.0, "bpm": 111.1, "forca": 0.14}, {"t": 540.0, "bpm": 98.4, "forca": 0.05}, {"t": 570.0, "bpm": 162.2, "forca": 0.04}, {"t": 600.0, "bpm": 171.4, "forca": 0.03}, {"t": 630.0, "bpm": 72.3, "forca": 0.07}]}
+  1 00:00.00-00:04.52  4.52s mov  0.1 br  105 bat0.01 sfx=None pal=Ionia(0.21) | Ionia has one of the richest histories in Runeterra. In
+  2 00:04.52-00:04.80  0.28s mov 18.9 br  131 bat0.02 sfx=None pal=In(-0.09) | Vastaian,
+  3 00:04.80-00:07.72  2.92s mov  0.0 br  172 bat0.0 sfx=None pal=Vastaian,(-0.13) | Ionia means the First Lands. It
+  4 00:07.72-00:08.05  0.33s mov 17.8 br  205 bat-0.18 sfx=None pal=It(-0.01) | is the
+  5 00:08.05-00:11.52  3.47s mov  0.0 br   84 bat0.09 sfx=None pal=the(-0.02) | home of unspoiled beauty and natural magic.
+  6 00:11.52-00:15.13  3.62s mov  0.1 br   48 bat0.1 sfx=None pal=Ionia(0.11) | Ionia is self -sufficient and isolated. It's
+  7 00:15.13-00:18.17  3.03s mov  0.0 br   59 bat-0.04 sfx=None pal=mostly(0.04) | mostly neutral to all the wars that have ravaged Runeterra
+  8 00:18.17-00:24.05  5.88s mov  0.0 br  101 bat-0.09 sfx=None pal=over(0.3) | over time. There is one case, though, where war came to Ionia. If
+  9 00:24.05-00:26.72  2.67s mov  0.0 br  175 bat0.15 sfx=bass_drop(+0.17) pal=Ionia(0.16) | Ionia believes in spiritualism and peace,
+ 10 00:26.72-00:29.92  3.20s mov  0.0 br   80 bat0.11 sfx=None pal=Noxus(0.05) | Noxus believes in power and conquest. It
+ 11 00:29.92-00:30.22  0.30s mov 17.4 br  180 bat-0.22 sfx=None pal=It(-0.31) | 
+ 12 00:30.22-00:32.78  2.57s mov  0.0 br   75 bat0.04 sfx=None pal=is(0.03) | is a brutal expansionist empire that values
+ 13 00:32.78-00:35.02  2.23s mov  0.0 br   88 bat0.03 sfx=None pal=values(-0.05) | strength above all. But
+ 14 00:35.02-00:39.22  4.20s mov  0.0 br  161 bat0.02 sfx=bass_drop(+0.18) pal=But(-0.09) | beyond all of this, Noxus is a nation of survivors. It was
+ 15 00:39.22-00:45.30  6.08s mov  0.0 br   78 bat0.07 sfx=None pal=was(-0.03) | founded by a handful of Noxi tribes that took shelter in the Immortal Bastion during the R
+ 16 00:45.30-00:50.08  4.78s mov  0.0 br  108 bat0.06 sfx=bass_drop(+0.10) pal=They(-0.07) | survived the destruction that befell the world and banded it together. Every
+ 17 00:50.08-00:57.43  7.35s mov  0.1 br   59 bat0.07 sfx=None pal=Every(-0.01) | person in Noxus was given an equal chance on the battlefield, regardless of their backgrou
+ 18 00:57.43-01:05.27  7.83s mov  0.1 br   62 bat0.11 sfx=None pal=lead(0.18) | lead them, the Noxians elected a Grand General, and their goal was to unite all nations un
+ 19 01:05.27-01:13.05  7.78s mov  0.0 br  111 bat0.23 sfx=None pal=The(0.0) | The Noxians set their eyes on Ionia, whose residents preferred to pursue personal enlighte
+ 20 01:13.05-01:16.43  3.38s mov  0.0 br   98 bat0.14 sfx=None pal=Noxus(0.06) | Noxus saw this as a weakness, and it wasn't long before
+ 21 01:16.43-01:21.42  4.98s mov  0.0 br  110 bat0.16 sfx=glitch(+0.18) pal=before(-0.02) | Boram Darkwill ordered a large -scale occupation of Ionia. Boram
+ 22 01:21.42-01:21.72  0.30s mov 19.9 br  192 bat0.17 sfx=None pal=Boram(-0.21) | 
+ 23 01:21.72-01:26.42  4.70s mov  0.0 br  177 bat-0.13 sfx=None pal=Darkwill(0.17) | Darkwill was the Grand Noxian General during the Ionian invasion. Darkwill
+ 24 01:26.42-01:30.22  3.80s mov  0.0 br  106 bat0.05 sfx=bass_drop(+0.15) pal=Darkwill(-0.35) | was determined to bring glory to Noxus. He
+ 25 01:30.22-01:35.05  4.83s mov  0.1 br   64 bat0.06 sfx=None pal=He(-0.13) | had a natural talent for navigating the complex web of Noxian politics. Darkwill
+ 26 01:35.05-01:36.88  1.83s mov  0.0 br  178 bat0.17 sfx=None pal=Darkwill(-0.04) | also had a secret relationship
+ 27 01:36.88-01:37.33  0.45s mov  0.0 br  212 bat-0.06 sfx=None pal=with(0.37) | with
+ 28 01:37.33-01:37.60  0.27s mov  0.0 br  168 bat-0.08 sfx=None pal=with(-0.08) | 
+ 29 01:37.60-01:39.13  1.53s mov  0.0 br  119 bat-0.13 sfx=None pal=the(0.07) | the Black Rose. When
+ 30 01:39.13-01:44.75  5.62s mov  0.1 br   44 bat0.07 sfx=None pal=When(-0.04) | he was coming to power, they aided him to gain a favorable position in the Empire. This,
+ 31 01:44.75-01:47.28  2.53s mov  0.0 br  250 bat0.15 sfx=None pal=however,(0.32) | however, came at a price. As
+ 32 01:47.28-01:52.55  5.27s mov  0.0 br  152 bat0.05 sfx=None pal=As(-0.07) | the years went on, Boram Darkwill became paranoid and fearful of death. He
+ 33 01:52.55-02:08.47 15.92s mov  0.0 br  135 bat0.23 sfx=None pal=He(-0.14) | developed an obsession with finding immortality. The Blanc was also secretly getting close
+ 34 02:08.47-02:12.47  4.00s mov  0.1 br  122 bat-0.03 sfx=None pal=hoping(-0.16) | to uncover ancient relics that could prolong his life. And
+ 35 02:12.47-02:19.07  6.60s mov  0.1 br   94 bat0.19 sfx=bass_drop(+0.23) pal=And(-0.1) | this is why he set his eyes on Ionia, the unexplored lands of natural magic. The
+ 36 02:19.07-02:19.33  0.27s mov 24.0 br  153 bat0.1 sfx=bass_drop(+0.11) pal=invasion(0.18) | invasion
+ 37 02:19.33-02:21.37  2.03s mov  0.0 br  170 bat0.09 sfx=beep_ui(+0.14) pal=invasion(-0.08) | began in Navori,
+ 38 02:21.37-02:24.05  2.68s mov  0.0 br   93 bat0.17 sfx=None pal=which(0.04) | which is in the western part of the Isles. It's
+ 39 02:24.05-02:28.22  4.17s mov  0.0 br  126 bat0.08 sfx=None pal=It's(-0.08) | home to various villages, schools, magical gardens, and the
+ 40 02:28.22-02:30.32  2.10s mov  0.0 br  117 bat-0.12 sfx=None pal=the(-0.03) | Placidium of Navori. The
+ 41 02:30.32-02:33.62  3.30s mov  0.0 br  173 bat0.12 sfx=None pal=The(-0.01) | Placidium of Navori is a sacred site. Over
+ 42 02:33.62-02:39.18  5.57s mov  0.2 br  110 bat0.1 sfx=None pal=Over(-0.01) | centuries, Ionians gathered there to study, meditate, and connect with the spirit realm. W
+ 43 02:39.18-02:44.87  5.68s mov  0.1 br   81 bat0.3 sfx=None pal=When(-0.11) | the Noxians attacked, many of the villages fell and thousands of Ionians died. This
+ 44 02:44.87-02:48.72  3.85s mov  0.0 br  184 bat0.13 sfx=None pal=This(-0.04) | aggression forced Karma to join the battle and fight back. Karma
+ 45 02:48.72-02:54.55  5.83s mov  0.0 br   93 bat0.06 sfx=bass_drop(+0.18) pal=Karma(-0.05) | is the living embodiment of an ancient soul that has been reincarnated countless times. Sh
+ 46 02:54.55-03:01.45  6.90s mov  0.0 br  116 bat0.18 sfx=None pal=She(-0.02) | exemplifies peace and harmony, but is now forced to abandon her ways to protect her home. 
+ 47 03:01.45-03:03.97  2.52s mov  0.0 br   92 bat0.06 sfx=None pal=In(-0.18) | the northern part of Ionia, the
+ 48 03:03.97-03:09.55  5.58s mov  0.0 br   92 bat0.02 sfx=None pal=two(0.0) | two hunters Kai and Valmar fought against the Noxian invaders at the Temple of Palas. They
+ 49 03:09.55-03:12.63  3.08s mov  0.2 br  106 bat0.1 sfx=None pal=They(-0.04) | managed to drive off the attackers, but in the process, Kai
+ 50 03:12.63-03:14.55  1.92s mov  0.0 br   67 bat-0.33 sfx=None pal=Kai(-0.06) | got mortally wounded.
+ 51 03:14.55-03:19.63  5.08s mov  0.0 br   78 bat0.14 sfx=None pal=The(0.0) | The Temple of Palas hosted a magical well that was said to possess dark sorcery. Maybe
+ 52 03:19.63-03:22.17  2.53s mov  0.0 br  106 bat-0.13 sfx=None pal=this(0.06) | this is what the Noxians were after.
+ 53 03:22.17-03:28.35  6.18s mov  0.2 br   42 bat0.1 sfx=None pal=So(0.0) | So to save Kai, Valmar brought him inside of the temple, hoping that the well's forbidden 
+ 54 03:28.35-03:30.55  2.20s mov  0.0 br   86 bat0.11 sfx=None pal=Kai(-0.02) | and Valmar were lovers, and
+ 55 03:30.55-03:30.85  0.30s mov 20.2 br  114 bat0.06 sfx=None pal=and(-0.06) | even though
+ 56 03:30.85-03:36.40  5.55s mov  0.0 br   98 bat0.04 sfx=None pal=though(-0.04) | Valmar knew about the stories about the well, he was willing to do anything for Kai. When
+ 57 03:36.40-03:40.13  3.73s mov  0.0 br  116 bat0.08 sfx=bass_drop(+0.14) pal=the(0.15) | the two entered the well, it was already too late. Both
+ 58 03:40.13-03:40.75  0.62s mov  0.0 br  212 bat0.05 sfx=bass_drop(+0.07) pal=Both(-0.06) | of the hunters
+ 59 03:40.75-03:41.88  1.13s mov  0.0 br  167 bat-0.02 sfx=None pal=were(0.06) | were consumed and
+ 60 03:41.88-03:44.60  2.72s mov  0.0 br  130 bat0.08 sfx=None pal=their(0.15) | their bodies became infused together. This
+ 61 03:44.60-03:49.72  5.12s mov  0.1 br   58 bat0.04 sfx=None pal=This(-0.09) | is how, after thousands of years, the darkened Varus was reborn.
+ 62 03:49.72-03:54.72  5.00s mov  0.1 br   61 bat0.27 sfx=None pal=As(0.15) | As time passed, Noxus began occupying more Ionian provinces. Tensions
+ 63 03:54.72-03:59.17  4.45s mov  0.0 br   57 bat-0.12 sfx=None pal=Tensions(-0.21) | grew, and it seemed like Ionia was slowly losing the battle. This
+ 64 03:59.17-04:04.22  5.05s mov  0.0 br  176 bat0.16 sfx=None pal=This(-0.04) | prompted Zed to ask the Kinku Order to take action and fight back. The
+ 65 04:04.22-04:07.02  2.80s mov  0.0 br   72 bat0.02 sfx=None pal=Kinku(0.09) | Kinku Order is an ancient society dedicated
+ 66 04:07.02-04:07.30  0.28s mov 12.1 br  112 bat0.08 sfx=None pal=dedicated(-0.23) | to
+ 67 04:07.30-04:12.05  4.75s mov  0.0 br   76 bat0.04 sfx=None pal=to(-0.01) | preserving the balance between the physical and the spiritual realm. The
+ 68 04:12.05-04:15.30  3.25s mov  0.0 br   56 bat-0.03 sfx=None pal=leader(0.04) | leader of the Kinku Order at the time was Master Kusho. He
+ 69 04:15.30-04:20.13  4.83s mov  0.0 br   82 bat0.1 sfx=None pal=He(-0.01) | served as a mentor to Shen and Zed, who were also a part of the Order.
+ 70 04:20.13-04:22.35  2.22s mov  0.0 br  181 bat0.2 sfx=None pal=During(0.06) | During that time, Zed discovered a
+ 71 04:22.35-04:26.47  4.12s mov  0.0 br  142 bat-0.25 sfx=None pal=black(0.06) | black box hidden deep within the catacombs of the Temple. The
+ 72 04:26.47-04:29.38  2.92s mov  0.0 br  216 bat0.08 sfx=None pal=box(0.14) | box contained dark and ancient magic,
+ 73 04:29.38-04:33.90  4.52s mov  0.0 br  152 bat-0.02 sfx=None pal=so(0.05) | so when Zed opened it, shadows enveloped and corrupted his mind.
+ 74 04:33.90-04:40.17  6.27s mov  0.2 br   66 bat0.15 sfx=None pal=He(0.01) | He then left the box and demanded the Kinku Order to strike back at the Noxian invaders wi
+ 75 04:40.17-04:40.55  0.38s mov 26.1 br  176 bat0.3 sfx=None pal=When(0.16) | When
+ 76 04:40.55-04:44.02  3.47s mov  0.0 br   92 bat-0.08 sfx=beep_ui(+0.13) pal=Kusho(0.06) | Kusho refused, Zed left the Kinku Order. He
+ 77 04:44.02-04:44.30  0.28s mov 23.6 br  193 bat-0.32 sfx=None pal=He(-0.27) | 
+ 78 04:44.30-04:50.88  6.58s mov  0.2 br  120 bat0.08 sfx=None pal=then(0.03) | then joined the growing resistance at Navori and raised a following of warriors to resist 
+ 79 04:50.88-04:57.50  6.62s mov  0.0 br  123 bat-0.01 sfx=None pal=Any(-0.15) | soul who threatened his homeland or stood idle in its defense was marked for death without
+ 80 04:57.50-05:04.80  7.30s mov  0.5 br  156 bat0.07 sfx=None pal=Zed,(0.05) | Zed, however, slowly realized that without the powers of the black box, they stood no matc
+ 81 05:04.80-05:09.67  4.87s mov  0.1 br  106 bat0.11 sfx=None pal=So(-0.09) | Zed gathered all of his acolytes and returned to the Kinku Temple to take it. A
+ 82 05:09.67-05:09.93  0.27s mov 29.9 br  120 bat0.24 sfx=None pal=A(-0.08) | 
+ 83 05:09.93-05:12.13  2.20s mov  0.0 br  131 bat-0.02 sfx=None pal=bloody(0.04) | bloody coup ensued. The Kinku
+ 84 05:12.13-05:17.05  4.92s mov  0.0 br  129 bat0.18 sfx=glitch(+0.29) pal=Order(0.02) | Order was slaughtered, and Zed and his acolytes seized the Temple, establishing
+ 85 05:17.05-05:20.57  3.52s mov  0.0 br   54 bat0.03 sfx=glitch(+0.25) pal=establishing(-0.12) | themselves as the Order of Shadows. In
+ 86 05:20.57-05:25.67  5.10s mov  0.0 br   90 bat0.06 sfx=None pal=In(-0.06) | reality, Zed secretly convinced Master Kusho to fake his death, so
+ 87 05:25.67-05:28.58  2.92s mov  0.0 br   77 bat0.06 sfx=None pal=so(-0.14) | that the Kinku's mission could remain pure. They
+ 88 05:28.58-05:35.22  6.63s mov  0.2 br  143 bat0.12 sfx=None pal=They(-0.03) | believed a new order had to be born to stop Noxus, one that the Kinku had to despise. With
+ 89 05:35.22-05:38.80  3.58s mov  0.0 br  165 bat0.07 sfx=None pal=Kusho's(0.17) | Kusho's supposed death, he was able to take control of
+ 90 05:38.80-05:44.12  5.32s mov  0.0 br   71 bat-0.18 sfx=beep_ui(-0.18) pal=the(0.07) | the Navori Brotherhood and guide their nation to safety from behind the scenes. In
+ 91 05:44.12-05:45.63  1.52s mov  0.0 br   25 bat0.14 sfx=dinheiro(+0.36) pal=In(-0.01) | a different part of Ionia,
+ 92 05:45.63-05:52.10  6.47s mov  0.0 br   56 bat-0.14 sfx=None pal=the(0.1) | the Noxians laid a siege to capture a mysterious magical artifact that was kept in a mount
+ 93 05:52.10-05:53.80  1.70s mov  0.0 br   21 bat0.14 sfx=None pal=During(0.01) | During the battle, an elder sage
+ 94 05:53.80-06:05.85 12.05s mov  0.0 br   50 bat-0.1 sfx=None pal=sage(-0.15) | from the village took the artifact and attempted to bring it to the celestial shrine at th
+ 95 06:05.85-06:10.02  4.17s mov  0.0 br   60 bat0.14 sfx=None pal=the(0.08) | the sage decided to use the artifact to protect himself. In doing so,
+ 96 06:10.02-06:10.30  0.28s mov  0.0 br   90 bat0.11 sfx=beep_ui(-0.09) pal=so,(-0.05) | 
+ 97 06:10.30-06:10.58  0.28s mov  0.0 br  154 bat-0.17 sfx=beep_ui(-0.37) pal=he(0.25) | he
+ 98 06:10.58-06:10.92  0.33s mov  0.0 br  111 bat-0.0 sfx=None pal=he(-0.03) | released
+ 99 06:10.92-06:11.25  0.33s mov  0.1 br  171 bat0.21 sfx=None pal=a(0.21) | a
+100 06:11.25-06:11.58  0.33s mov  0.0 br  117 bat0.02 sfx=None pal=a(-0.12) | giant
+101 06:11.58-06:11.88  0.30s mov  0.0 br  140 bat-0.1 sfx=None pal=beam(0.15) | beam
+102 06:11.88-06:12.22  0.33s mov  0.0 br   96 bat0.04 sfx=None pal=beam(-0.15) | and
+103 06:12.22-06:17.85  5.63s mov  0.0 br   62 bat0.28 sfx=None pal=and(-0.09) | sliced a nearby mountain in half. The misuse of the orb drew the attention of
+104 06:17.85-06:19.15  1.30s mov  0.0 br   49 bat-0.33 sfx=None pal=Bard.(0.16) | Bard. Bard
+105 06:19.15-06:27.25  8.10s mov  0.1 br   74 bat0.08 sfx=None pal=is(0.3) | is a powerful celestial entity that aims to preserve balance and only intervenes if the co
+106 06:27.25-06:27.93  0.68s mov  0.0 br  154 bat-0.01 sfx=None pal=Bard(-0.06) | took the
+107 06:27.93-06:29.05  1.12s mov  0.0 br  173 bat0.05 sfx=None pal=the(-0.04) | artifact and brought
+108 06:29.05-06:32.30  3.25s mov  0.0 br   83 bat-0.57 sfx=None pal=brought(-0.1) | it to the celestial shrine at the top of the mountain. He
+109 06:32.30-06:32.82  0.52s mov  0.0 br   54 bat0.16 sfx=None pal=then(0.13) | then played
+110 06:32.82-06:38.58  5.77s mov  0.0 br   49 bat-0.12 sfx=None pal=his(0.03) | his flute, which made the orb and two neighboring mountains shoot up giant blue beams into
+111 06:38.58-06:39.57  0.98s mov  0.0 br  218 bat0.08 sfx=None pal=Afterwards,(0.03) | Afterwards, Bard,
+112 06:39.57-06:40.80  1.23s mov  0.0 br  206 bat-0.06 sfx=None pal=Bard,(-0.08) | the shrine and the
+113 06:40.80-06:42.13  1.33s mov  0.0 br  175 bat0.03 sfx=glitch(+0.02) pal=the(-0.01) | magical artifact disappeared.
+114 06:42.13-06:43.50  1.37s mov  0.0 br    4 bat0.27 sfx=None pal=disappeared.(-0.28) | Could
+115 06:43.50-06:49.28  5.78s mov  0.0 br  169 bat0.06 sfx=None pal=Could(-0.03) | this have been some sort of portal to the city of gold and silver in the celestial realm? 
+116 06:49.28-06:51.60  2.32s mov  0.0 br  234 bat0.55 sfx=None pal=Let(-0.11) | me know what you think in the comments. Back
+117 06:51.60-06:52.80  1.20s mov  0.0 br  156 bat0.07 sfx=None pal=in(0.21) | in the West, an
+118 06:52.80-06:58.48  5.68s mov  0.0 br   81 bat-0.47 sfx=None pal=army(0.03) | army led by Swain captured the Placidium of Navori and took its defenders hostage. One
+119 06:58.48-07:01.72  3.23s mov  0.5 br   63 bat0.28 sfx=None pal=One(-0.03) | of the captives was a 14 -year -old Irelia. Irelia
+120 07:01.72-07:02.97  1.25s mov  0.0 br   73 bat0.05 sfx=None pal=Irelia(-0.05) | was born in
+121 07:02.97-07:09.55  6.58s mov  0.0 br   91 bat-0.5 sfx=None pal=Navori.(0.1) | Navori. When she was younger, she developed a fascination for the grace and beauty of huma
+122 07:09.55-07:13.93  4.38s mov  0.2 br   98 bat0.14 sfx=None pal=So(-0.12) | her grandmother taught her the traditional silk dances of their homeland.
+123 07:13.93-07:14.20  0.27s mov 34.8 br  138 bat0.52 sfx=None pal=The(0.1) | The blade
+124 07:14.20-07:17.77  3.57s mov  0.0 br  181 bat0.25 sfx=None pal=blade(-0.03) | silk dance is more than an artistic expression though. It
+125 07:17.77-07:23.08  5.32s mov  0.0 br  141 bat-0.08 sfx=None pal=connects(0.02) | connects the dancer to the spirit realm, allowing its power to flow through them. Before
+126 07:23.08-07:33.85 10.77s mov  0.0 br   98 bat0.03 sfx=None pal=Before(-0.07) | the invasion, Irelia lived a happy and peaceful life. She had a big family with four broth
+127 07:33.85-07:38.45  4.60s mov  0.1 br   54 bat0.09 sfx=glitch(+0.09) pal=the(0.18) | the Noxians invaded, they killed Irelia's entire family.
+128 07:38.45-07:49.95 11.50s mov  0.0 br   78 bat-0.82 sfx=None pal=None(-1.06) | So
+129 07:49.95-07:54.73  4.78s mov  0.1 br   40 bat0.12 sfx=None pal=after(0.16) | after getting captured, she rose and stood against her oppressors. She
+130 07:54.73-08:02.15  7.42s mov  0.1 br   90 bat0.2 sfx=None pal=She(-0.1) | unleashed the full power of Ionia's ancient dances, and through it, the power of Ionia its
+131 08:02.15-08:10.52  8.37s mov  0.0 br  120 bat0.12 sfx=None pal=Irelia(0.28) | Irelia is the feminine version of the Latin name Irelius, a diminutive of the word era, wh
+132 08:10.52-08:19.85  9.33s mov  0.1 br   89 bat0.2 sfx=None pal=So(0.07) | So in that moment, Irelia was the manifestation of Ionia's wrath, a peaceful land that was
+133 08:19.85-08:24.17  4.32s mov  0.2 br  102 bat0.34 sfx=None pal=Irelia(0.14) | Irelia struck down the surrounding guards and the other captives joined her.
+134 08:24.17-08:27.88  3.72s mov  0.1 br   90 bat-0.3 sfx=None pal=She(0.1) | She then faced off against the leader of the war host,
+135 08:27.88-08:28.82  0.93s mov  0.0 br   81 bat-0.01 sfx=None pal=Swain.(0.01) | Swain. Irelia
+136 08:28.82-08:33.88  5.07s mov  0.1 br   52 bat0.21 sfx=None pal=Irelia(-0.47) | defeated him and severed his arm, leaving Swain to die. She
+137 08:33.88-08:40.52  6.63s mov  0.2 br  138 bat0.13 sfx=None pal=She(-0.09) | then took the severed arm and raised it over her head in an act of defiance against Noxus.
+138 08:40.52-08:47.13  6.62s mov  0.0 br   60 bat0.11 sfx=None pal=This(-0.03) | was a pivotal moment in the rebellion, and also a turning point for the entire war itself.
+139 08:47.13-08:58.20 11.07s mov  0.0 br   59 bat0.08 sfx=None pal=After(-0.0) | the battle was over though, Swain famously survived after getting approached by a nominous
+140 08:58.20-09:01.63  3.43s mov  0.2 br   82 bat0.09 sfx=None pal=Swain(0.13) | Swain was dishonorably discharged from the war and returned
+141 09:01.63-09:05.25  3.62s mov  0.0 br   58 bat0.06 sfx=None pal=to(0.12) | to Noxus. He then sought out the raven that approached him
+142 09:05.25-09:14.63  9.38s mov  0.1 br   81 bat-0.2 sfx=beep_ui(-0.17) pal=in(0.0) | in the immortal bastion. There he found an ancient entity that preyed on the dying and the
+143 09:14.63-09:24.78 10.15s mov  0.1 br   30 bat0.16 sfx=None pal=demon(0.12) | demon tried to take advantage of Swain, who was now a weak cripple. However, Swain managed
+144 09:24.78-09:29.97  5.18s mov  0.1 br   54 bat0.04 sfx=None pal=With(-0.03) | his newfound power, Swain started a new chapter in the history of Noxus.
+145 09:29.97-09:33.57  3.60s mov  0.0 br  109 bat-0.18 sfx=None pal=He(0.08) | He enacted a coup and took down Borum Darkwill. Swain
+146 09:33.57-09:37.13  3.57s mov  0.1 br   48 bat0.19 sfx=None pal=Swain(-0.12) | would later become the Grand General of Noxus and
+147 09:37.13-09:40.72  3.58s mov  0.0 br  109 bat0.12 sfx=None pal=established(0.06) | established a new governing body called the Trypharix. Back
+148 09:40.72-09:42.05  1.33s mov  0.0 br  132 bat0.11 sfx=None pal=in(0.25) | in Ionia, Irelia
+149 09:42.05-09:46.80  4.75s mov  0.0 br   70 bat0.04 sfx=None pal=Irelia(-0.08) | formed a resistance that defended the lands for more than three years. Noxus,
+150 09:46.80-09:49.35  2.55s mov  0.0 br  104 bat0.02 sfx=None pal=Noxus,(-0.03) | however, doubled down on their war efforts
+151 09:49.35-09:53.13  3.78s mov  0.0 br   84 bat0.14 sfx=None pal=and(0.1) | and even used chemical weapons against the Ionians. One
+152 09:53.13-09:57.63  4.50s mov  0.1 br   94 bat0.08 sfx=whoosh(-0.39) pal=One(-0.02) | of the most notable sites of where the chemicals were used was the Wuju village.
+153 09:57.63-10:05.08  7.45s mov  0.2 br   88 bat0.27 sfx=None pal=The(0.2) | The Noxians heard rumors of a mysterious one -man army who sliced through the invaders wit
+154 10:05.08-10:10.38  5.30s mov  0.0 br  103 bat0.15 sfx=None pal=So(-0.01) | to take care of this threat, they used the mass of their chemicals on the village. In a si
+155 10:10.38-10:15.88  5.50s mov  0.0 br   82 bat-0.06 sfx=None pal=single(-0.03) | night, the entire village was destroyed and all of its people were obliterated.
+156 10:15.88-10:21.60  5.72s mov  0.1 br  113 bat-0.21 sfx=None pal=Even(0.35) | Even now, years after the end of the war, nothing can grow on this land. Master
+157 10:21.60-10:29.83  8.23s mov  0.0 br  144 bat0.13 sfx=None pal=Master(-0.07) | Yi, however, survived. At the time of the attack, he was fighting with the rest of the res
+158 10:29.83-10:35.80  5.97s mov  0.3 br   74 bat0.06 sfx=None pal=After(-0.02) | years of fighting and countless lives lost, Irelia's forces triumphed over the invaders. E
+159 10:35.80-10:36.08  0.28s mov 23.7 br   94 bat0.0 sfx=None pal=Even(-0.19) | 
+160 10:36.08-10:38.63  2.55s mov  0.1 br  125 bat-0.0 sfx=None pal=though(0.15) | though some lands still remained occupied, the war
+161 10:38.63-10:40.45  1.82s mov  0.0 br   82 bat-0.11 sfx=None pal=war(-0.02) | was over.
+162 10:40.45-10:48.13  7.68s mov  0.1 br  118 bat0.58 sfx=None pal=During(0.02) | During the Noxian invasion, not a single spirit blossom bloomed through the entire occupat
+163 10:48.13-10:51.63  3.50s mov  0.2 br  155 bat0.37 sfx=None pal=the(0.26) | the whole of Ionia bloomed once more. This
+164 10:51.63-11:02.90 11.27s mov  0.0 br  243 bat0.31 sfx=None pal=is(0.34) | is the end of the video. Thank you so much for watching and a special thank you to the two
+165 11:02.90-11:07.95  5.05s mov  0.0 br  236 bat0.37 sfx=None pal=Let(-0.09) | me know what else you would like me to make a video on and I'll see you in the next one. L
+--- suaves
+01:48.55-01:48.82 0.27s en121.9 br175.1->143.3 sfx=None bat0.09 pal=Boram
+01:55.75-01:56.02 0.27s en138.7 br126.3->119.2 sfx=None bat0.45 pal=The
+03:02.05-03:02.37 0.32s en81.9 br92.9->93.1 sfx=glitch(+0.08) bat0.04 pal=northern
+05:14.05-05:14.30 0.25s en104.5 br118.1->129.8 sfx=None bat0.28 pal=and
+05:56.12-05:56.32 0.2s en51.8 br57.0->56.5 sfx=None bat-0.03 pal=attempted
+06:00.33-06:00.57 0.23s en133.1 br56.8->41.2 sfx=bass_drop(+0.25) bat-0.07 pal=On
+06:09.63-06:09.90 0.27s en120.0 br60.0->47.9 sfx=beep_ui(+0.30) bat0.01 pal=In
+06:15.37-06:15.68 0.32s en97.5 br60.9->62.8 sfx=None bat0.24 pal=The
+07:03.87-07:04.28 0.42s en233.3 br91.8->88.3 sfx=None bat0.66 pal=When
+08:15.72-08:15.95 0.23s en76.7 br83.8->84.8 sfx=None bat-0.06 pal=peaceful
+08:50.97-08:51.20 0.23s en75.7 br53.4->54.5 sfx=None bat-0.15 pal=getting
+09:03.05-09:03.35 0.3s en162.1 br64.8->51.5 sfx=None bat-0.13 pal=He
+09:06.93-09:07.35 0.42s en150.4 br81.1->68.6 sfx=None bat0.23 pal=There
+09:12.03-09:12.23 0.2s en84.0 br71.0->114.7 sfx=None bat-0.26 pal=This
+09:19.00-09:19.37 0.37s en181.5 br18.4->39.6 sfx=None bat0.06 pal=However,
+10:06.87-10:07.15 0.28s en118.1 br137.2->74.0 sfx=None bat-0.06 pal=used
+10:24.17-10:24.37 0.2s en110.5 br161.0->134.2 sfx=None bat-0.06 pal=the
+10:55.30-10:55.57 0.27s en97.0 br244.8->241.5 sfx=None bat-0.05 pal=a

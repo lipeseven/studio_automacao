@@ -1,10 +1,17 @@
 // Servidor único do Studio: API e painel já montado.
+import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcervo, excluirItem, listarAcervo, receberArquivo, retomarAcervos } from '@studio/acervo'
 import { acharLogo, criar, ErroDeCanal, listar } from '@studio/canais'
+import { estado } from '@studio/maquina'
+import { estadoDaFila } from '@studio/fila'
+import { aprovarRoteiro, conferirDeNovo, decidirAchado, enviarRoteiro, retomarRoteiros, verRoteiro } from '@studio/roteiro'
+import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
+import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo, verVideo } from '@studio/videos'
 
 const WEB = fileURLToPath(new URL('../web/', import.meta.url))
 const DIST = resolve(WEB, 'dist')
@@ -59,24 +66,63 @@ function arquivo(res, caminho) {
   createReadStream(alvo).pipe(res)
 }
 
+// Serve um arquivo local com suporte a faixa (Range), para o vídeo poder pular e a imagem carregar inteira.
+function servirComFaixa(req, res, arquivo, tipo, cache = 'no-store') {
+  const { size } = statSync(arquivo)
+  const faixa = req.headers.range?.match(/^bytes=(\d*)-(\d*)$/)
+  const inicio = faixa?.[1] ? Number(faixa[1]) : 0
+  const fim = faixa?.[2] ? Math.min(Number(faixa[2]), size - 1) : size - 1
+  if (faixa && (inicio > fim || inicio >= size)) {
+    res.writeHead(416, { 'content-range': `bytes */${size}` })
+    return res.end()
+  }
+  res.writeHead(faixa ? 206 : 200, {
+    'content-type': tipo,
+    'accept-ranges': 'bytes',
+    'content-length': fim - inicio + 1,
+    'cache-control': cache,
+    ...(faixa && { 'content-range': `bytes ${inicio}-${fim}/${size}` }),
+    'content-security-policy': "sandbox; default-src 'none'",
+  })
+  return createReadStream(arquivo, { start: inicio, end: fim }).pipe(res)
+}
+
+// Filtros da busca do acervo, vindos da URL; tudo opcional.
+const filtrosDoAcervo = (q) => ({
+  texto: (q.get('texto') ?? '').slice(0, 200),
+  etiquetas: q.getAll('etiqueta').slice(0, 20),
+  qualquer: q.get('qualquer') === '1',
+  tipo: q.get('tipo') ?? '',
+  larguraMin: q.get('larguraMin'),
+  duracaoMin: q.get('duracaoMin') ?? '',
+  duracaoMax: q.get('duracaoMax') ?? '',
+  ordem: q.get('ordem') ?? '',
+  limite: q.get('limite'),
+  pular: q.get('pular'),
+})
+
 // Canais com a contagem de regras esperando aprovação, por formato.
 async function canaisComPendentes() {
   return Promise.all(
     (await listar()).map(async (canal) => {
       const pendentes = {}
+      const propostas = {}
       for (const formato of canal.erro ? [] : canal.formatos) {
         // Arquivo estragado não derruba a tela inicial.
         const regras = await listarRegras(canal.id, formato).catch((e) => console.error(e))
         pendentes[formato] = regras?.pendentes.length ?? 0
+        propostas[formato] = (await contarPropostasDoCanal(canal.id, formato).catch((e) => console.error(e))) ?? 0
       }
-      return { ...canal, pendentes }
+      return { ...canal, pendentes, propostas }
     }),
   )
 }
 
 async function atender(req, res) {
   if (!local(req.headers.host)) return json(res, 403, { erro: 'Só endereço local.' })
-  const caminho = new URL(req.url, 'http://localhost').pathname
+  const url = new URL(req.url, 'http://localhost')
+  const caminho = url.pathname
+  if (caminho === '/api/maquina' && req.method === 'GET') return json(res, 200, await estado())
   if (caminho === '/api/canais') {
     if (req.method === 'GET') return json(res, 200, await canaisComPendentes())
     if (req.method === 'POST') return json(res, 201, await criar(await corpoJson(req)))
@@ -119,6 +165,100 @@ async function atender(req, res) {
       return json(res, 200, {})
     }
   }
+  const roteiro = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/roteiro\/([a-z]+)\/([a-z0-9-]+)(?:\/(achados|aprovar|conferir)(?:\/(\d{1,3}))?)?$/)
+  if (roteiro) {
+    const [, id, formato, video, acao, numero] = roteiro
+    if (req.method === 'GET' && !acao) return json(res, 200, await verRoteiro(id, formato, video))
+    if (req.method === 'POST') {
+      const corpo = await corpoJson(req)
+      if (!acao) return json(res, 200, await enviarRoteiro(id, formato, video, corpo.texto))
+      if (acao === 'achados' && numero !== undefined) return json(res, 200, await decidirAchado(id, formato, video, Number(numero), corpo.decisao))
+      if (acao === 'aprovar') return json(res, 200, await aprovarRoteiro(id, formato, video))
+      if (acao === 'conferir') return json(res, 200, await conferirDeNovo(id, formato, video))
+    }
+  }
+  const videos = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/videos\/([a-z]+)(?:\/([a-z0-9-]+))?$/)
+  if (videos) {
+    const [, id, formato, video] = videos
+    if (req.method === 'GET' && !video) return json(res, 200, await listarVideos(id, formato))
+    if (req.method === 'POST' && !video) return json(res, 201, await criarVideo(id, formato, (await corpoJson(req)).titulo))
+    if (req.method === 'GET' && video) return json(res, 200, await verVideo(id, formato, video))
+    if (req.method === 'PATCH' && video) {
+      const { coluna, travado } = await corpoJson(req)
+      if (typeof travado === 'boolean') return json(res, 200, await travarVideo(id, formato, video, travado))
+      return json(res, 200, await moverVideo(id, formato, video, coluna))
+    }
+    // Exigir o cabeçalho de JSON obriga o navegador a barrar pedido vindo de outra página.
+    if (req.method === 'DELETE' && video && req.headers['content-type'] === 'application/json') {
+      await excluirVideo(id, formato, video)
+      return json(res, 200, {})
+    }
+  }
+  const clipe = req.method === 'GET' && caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/clipes\/([a-z]+)\/([\w-]{11})\/([0-9a-f]{10}_\d+\.mp4)$/)
+  if (clipe) {
+    const arquivo = await caminhoDoClipe(...clipe.slice(1))
+    if (!arquivo) return json(res, 404, { erro: 'Esse clipe já foi apagado.' })
+    return servirComFaixa(req, res, arquivo, 'video/mp4')
+  }
+  const acervo = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/acervo(?:\/(estado|etiquetas|arquivos|link))?$/)
+  if (acervo) {
+    const [, id, parte] = acervo
+    if (req.method === 'GET' && !parte) return json(res, 200, await listarAcervo(id, filtrosDoAcervo(url.searchParams)))
+    if (req.method === 'GET' && parte === 'estado') return json(res, 200, await estadoDoAcervo(id))
+    if (req.method === 'GET' && parte === 'etiquetas') return json(res, 200, await etiquetasDoAcervo(id))
+    if (req.method === 'POST' && parte === 'link') return json(res, 202, await baixarLink(id, (await corpoJson(req)).link))
+    // Exigir o tipo binário obriga o navegador a barrar envio vindo de outra página.
+    if (req.method === 'POST' && parte === 'arquivos' && req.headers['content-type'] === 'application/octet-stream') {
+      return json(res, 201, await receberArquivo(id, url.searchParams.get('nome'), req))
+    }
+  }
+  const itemDoAcervo = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/acervo\/(item|arquivo|miniatura)\/([0-9a-f]{12})$/)
+  if (itemDoAcervo) {
+    const [, id, parte, item] = itemDoAcervo
+    if (req.method === 'GET' && parte !== 'item') {
+      const achado = await caminhoDoItem(id, item, parte)
+      if (!achado || !existsSync(achado.caminho)) return json(res, 404, { erro: 'Esse item não está mais no acervo.' })
+      return servirComFaixa(req, res, achado.caminho, achado.tipo, parte === 'miniatura' ? 'max-age=31536000, immutable' : 'no-cache')
+    }
+    if (req.method === 'PATCH' && parte === 'item') return json(res, 200, await editarItem(id, item, await corpoJson(req)))
+    if (req.method === 'DELETE' && parte === 'item' && req.headers['content-type'] === 'application/json') {
+      await excluirItem(id, item)
+      return json(res, 200, {})
+    }
+  }
+  const props = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/propostas\/([a-z]+)(?:\/([0-9a-f]{10}))?$/)
+  if (props) {
+    const [, id, formato, proposta] = props
+    if (req.method === 'GET' && !proposta) return json(res, 200, await listarPropostasDoCanal(id, formato))
+    if (req.method === 'POST' && proposta) {
+      const corpo = await corpoJson(req)
+      if (typeof corpo.nota === 'string') await anotarPropostaDoCanal(id, formato, proposta, corpo.nota)
+      else await decidirPropostaDoCanal(id, formato, proposta, corpo.estado)
+      return json(res, 200, {})
+    }
+  }
+  if (req.method === 'GET' && caminho === '/api/fila') {
+    const [fila, canais] = await Promise.all([estadoDaFila(), listar()])
+    const nomes = Object.fromEntries(canais.map((c) => [c.id, c.nome]))
+    const nomeado = (x) => ({ ...x, canalNome: nomes[x.canal] ?? x.canal })
+    return json(res, 200, { ...fila, rodando: fila.rodando.map(nomeado), esperando: fila.esperando.map(nomeado), terminadas: fila.terminadas.map(nomeado) })
+  }
+  const refs = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/referencias\/([a-z]+)(?:\/([\w-]{11}))?$/)
+  if (refs) {
+    const [, id, formato, ref] = refs
+    if (req.method === 'GET') return json(res, 200, await (ref ? verReferencia(id, formato, ref) : listarReferencias(id, formato)))
+    if (req.method === 'POST' && !ref) {
+      const { link, foco } = await corpoJson(req)
+      await adicionarReferencia(id, formato, link, foco)
+      return json(res, 201, {})
+    }
+    if (ref && req.headers['content-type'] === 'application/json') {
+      if (req.method === 'POST') await refazerReferencia(id, formato, ref)
+      else if (req.method === 'DELETE') await excluirReferencia(id, formato, ref)
+      else return json(res, 404, { erro: 'Não encontrado.' })
+      return json(res, 200, {})
+    }
+  }
   if (caminho.startsWith('/api/')) return json(res, 404, { erro: 'Não encontrado.' })
   arquivo(res, caminho)
 }
@@ -136,11 +276,27 @@ const servidor = createServer((req, res) => {
   })
 })
 
+// Com --abrir (o .bat), mostra o painel; ligar de novo só reabre o que já está no ar.
+const abrir = () => {
+  if (process.argv.includes('--abrir')) spawn('explorer', [`http://localhost:${porta}`], { detached: true }).unref()
+}
+const jaNoAr = () =>
+  fetch(`http://127.0.0.1:${porta}/api/canais`, { signal: AbortSignal.timeout(2000) })
+    .then(async (r) => r.ok && Array.isArray(await r.json()))
+    .catch(() => false)
+
 let porta = PORTA
-servidor.on('error', (e) => {
+servidor.on('error', async (e) => {
   if (e.code !== 'EADDRINUSE' || porta >= PORTA + 10) throw e
+  if (process.argv.includes('--abrir') && (await jaNoAr())) return abrir()
   console.log(`Porta ${porta} ocupada, tentando ${porta + 1}.`)
   servidor.listen(++porta, '127.0.0.1')
 })
-servidor.on('listening', () => console.log(`Studio em http://localhost:${porta}`))
+servidor.on('listening', () => {
+  retomarReferencias().catch((e) => console.error(e))
+  retomarAcervos().catch((e) => console.error(e))
+  retomarRoteiros().catch((e) => console.error(e))
+  console.log(`Oficina em http://localhost:${porta}`)
+  abrir()
+})
 servidor.listen(porta, '127.0.0.1')

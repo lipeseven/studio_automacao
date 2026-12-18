@@ -109,3 +109,10 @@ export async function criar({ nome, formato }, pasta = PASTA_CANAIS) {
   }
   return ler(id, pasta)
 }
+
+// Para quem recebe canal e formato de fora (URL): só um canal válido que tenha esse formato.
+export async function exigirCanal(id, formato, pasta = PASTA_CANAIS) {
+  const canal = /^[a-z0-9-]+$/.test(id) ? await ler(id, pasta) : null
+  if (!canal || canal.erro || !canal.formatos.includes(formato)) throw new ErroDeCanal('Canal ou formato desconhecido.')
+  return canal
+}

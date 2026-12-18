@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=BNsLO0pgnx4",
+  "foco": "",
+  "etapa": "pronto",
+  "criado": "2026-12-16T04:37:48.118Z",
+  "tempos": {
+    "baixar": 26.4,
+    "transcrever": 0,
+    "separar": 0,
+    "sons": 0,
+    "batida": 0,
+    "diferencas": 0,
+    "alinhar": 0.5,
+    "quadros": 62.4,
+    "ocr": 0,
+    "folhas": 24.3,
+    "analisar": 564.8
+  },
+  "atualizado": "2026-12-16T22:28:44.715Z",
+  "passo": null,
+  "titulo": "Every Couple in League of Legends Lore Explained in 33 Minutes",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Navi",
+    "duracao_s": 2020,
+    "fps": 60,
+    "resolucao": "1920x1040",
+    "publicado": "20260301",
+    "views": 673484,
+    "inscritos": 34800,
+    "lido_em": "2026-12-16T05:11:16.933Z"
+  },
+  "lufs": -18.8,
+  "erro": ""
+}

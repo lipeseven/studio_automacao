@@ -1,0 +1,259 @@
+[
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Rótulos e setas sobre o quadro de vídeo",
+    "texto": "A cinemática roda sem congelar e cada detalhe citado ganha a sua sobreposição (rótulo, seta curva branca ou círculo vermelho à mão) que entra por fade de cerca de 0,1 s quando o detalhe está no quadro e sai por fade de cerca de 0,3 s quando a câmera da própria cena vai embora (3:58.52-3:58.82, 4:09.02-4:09.25). Em plano parado, os rótulos entram um por frase e ficam até o corte (12:59-13:08). O intervalo de vida de cada sobreposição é campo editável.",
+    "momentos": [
+      { "inicio": 236.5, "fim": 241.5 },
+      { "inicio": 245.5, "fim": 250.5 },
+      { "inicio": 779.1, "fim": 787.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Insígnia oficial sobre o detalhe",
+    "texto": "Quando a fala aponta um letreiro ou emblema borrado dentro da cinemática, a versão limpa e oficial dele entra ao lado ou por cima, com o nome manuscrito embaixo, enquanto a cena continua rodando (brasão com a personagem em recorte em 3:31.38; logotipo em 3:52.88; a palavra escrita no quadro trocada pelo logotipo do que ela anunciava em cerca de 4:32).",
+    "momentos": [
+      { "inicio": 210.8, "fim": 216.5 },
+      { "inicio": 232.8, "fim": 238.6 },
+      { "inicio": 269.0, "fim": 276.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Texto do quadro reescrito no lugar",
+    "texto": "O texto pequeno do cenário é reescrito grande, na mesma posição, por fade de cerca de 0,2 s, de 0,13 a 0,25 s depois da palavra que o cita (5:39.68 contra 5:39.55; 6:18.28). Se a fala reinterpreta o texto, o rótulo muda no lugar (\"102709\" vira \"10.27.09\" e ganha o cartão da data em 3:44.77-3:52.88; uma letra troca na dúvida da narração em 6:24).",
+    "momentos": [
+      { "inicio": 224.7, "fim": 231.5 },
+      { "inicio": 339.3, "fim": 345.0 },
+      { "inicio": 378.0, "fim": 385.5 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Objeto real ligado por seta",
+    "texto": "A arte fica de fundo e, a cada objeto nomeado, um cartão branco com a foto real do objeto (e nome curto) entra num lado e uma seta curva branca vai até o mesmo objeto na arte; um cartão por oração (1:19.15, 1:21.30, 1:22.88). Adaptar: para armas, relíquias e equipamentos com equivalente real ou de colaboração, nunca para enfeitar.",
+    "momentos": [
+      { "inicio": 79.0, "fim": 84.3 },
+      { "inicio": 759.1, "fim": 766.5 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Pessoa real ao lado do personagem",
+    "texto": "Quando a fala cita quem dá voz, desenhou ou escreveu o personagem, o recorte ou a arte dele fica num lado e a foto da pessoa real no outro, com o nome manuscrito embaixo da foto, na frase que diz o nome (8:32.08, 10:40.82, 13:08.68). Adaptar: só para quem fez a obra, e com foto de uso permitido.",
+    "momentos": [
+      { "inicio": 512.1, "fim": 516.9 },
+      { "inicio": 640.8, "fim": 646.5 },
+      { "inicio": 788.7, "fim": 792.0 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Print da plataforma como prova do número",
+    "texto": "Todo número de alcance dito (views, posição em parada, ouvintes, seguidores) aparece no print da própria plataforma, entrando na frase do número, às vezes com a linha do número destacada (6:54.55, 6:58.97, 7:28.28, 13:26.90). O número da tela tem de ser o mesmo da fala (na referência há um caso em que não é, em 6:29).",
+    "momentos": [
+      { "inicio": 414.5, "fim": 422.5 },
+      { "inicio": 448.3, "fim": 456.0 },
+      { "inicio": 806.9, "fim": 812.8 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Fanart que encena a frase",
+    "texto": "A fanart entra quando a frase conta uma anedota ou um traço pessoal que nenhuma arte oficial mostra, e precisa encenar literalmente a frase: \"namorados que desapareceram\" vira um quadro de investigação com fotos e notas (10:34.43); \"descoberta numa batalha de rap\" vira a batalha com plateia (9:28-9:37); \"ele a ajudou\" vira a personagem ao celular com rótulo e seta para a tela (2:25). Na referência, cerca de 1 em cada 5 cenas é fanart, quase todas nesse papel.",
+    "momentos": [
+      { "inicio": 634.4, "fim": 640.7 },
+      { "inicio": 568.5, "fim": 576.5 },
+      { "inicio": 145.3, "fim": 152.9 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Crédito discreto da fonte na tela",
+    "texto": "A assinatura do artista da fanart fica visível (não é recortada) e o trecho de vídeo de terceiros leva o crédito escrito pequeno no canto inferior direito, durante toda a cena (\"video: ...\" em 16:53.95; assinatura em 0:16.78). O texto do crédito sai da origem guardada no acervo.",
+    "momentos": [
+      { "inicio": 1013.9, "fim": 1018.3 },
+      { "inicio": 16.8, "fim": 22.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Cinemática citada pelo nome",
+    "texto": "Quando a fala nomeia a cinemática que vai ser explorada, o card de vídeo dela (miniatura, título e duração, e as views quando o número importa) aparece sozinho na página branca, na própria frase, e o corte seguinte já entra na cinemática (3:25.05, 6:54.55, 11:40.40).",
+    "momentos": [
+      { "inicio": 204.8, "fim": 211.0 },
+      { "inicio": 700.2, "fim": 706.0 }
+    ]
+  },
+  {
+    "secao": "Vídeo e cinemática",
+    "titulo": "Cinemática minerada plano a plano",
+    "texto": "Uma cinemática pode virar um bloco inteiro de caça aos detalhes: ela roda na ordem dela por cerca de 3 minutos (3:29-6:26) e a narração guia o olho pela posição na tela (\"no canto inferior direito\", \"à esquerda\", \"um pouco mais atrás\", \"na extrema esquerda\"), um detalhe por frase. O diretor escolhe os planos pelos detalhes que o roteiro cita, não pela ordem bruta da cena.",
+    "momentos": [
+      { "inicio": 280.2, "fim": 287.0 },
+      { "inicio": 725.9, "fim": 733.0 }
+    ]
+  },
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "A grade de círculos abre o vídeo e a câmera entra no primeiro círculo, crescendo cerca de 2x em cerca de 1,1 s, até o corte seco para o primeiro assunto (0:00.27-0:01.60). Nas viradas, a grade corre da direita para a esquerda em cerca de 1,1 s até o próximo círculo (6:40.62-6:41.70); são cinco viradas no vídeo.",
+    "momentos": [
+      { "inicio": 0.0, "fim": 6.0 },
+      { "inicio": 400.3, "fim": 406.0 },
+      { "inicio": 1036.8, "fim": 1042.5 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Assobio reverso na virada de capítulo",
+    "texto": "As cinco viradas da grade levam o mesmo som de 0,82 a 0,86 s, a cerca de -18 dB da voz (0:00.47, 6:40.81, 13:33.33, 16:24.74, 17:17.66); fora isso, o único som de desenho confirmado é um whoosh curto no primeiro corte do vídeo (0:01.70).",
+    "momentos": [
+      { "inicio": 399.8, "fim": 404.0 },
+      { "inicio": 812.5, "fim": 817.0 },
+      { "inicio": 984.0, "fim": 988.0 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Fileira montada nome a nome",
+    "texto": "Na lista dos integrantes, a página limpa e uma tira vertical com o rosto de cada um (cerca de 19% da largura) entra por corte no nome, encostada à anterior, da esquerda para a direita (13:50.68-13:53.85). Quem entrou depois no grupo entra numa segunda linha, embaixo, na frase que conta isso (17:51.05).",
+    "momentos": [
+      { "inicio": 829.5, "fim": 836.0 },
+      { "inicio": 1065.0, "fim": 1072.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra-chave em vermelho na citação",
+    "texto": "O vermelho marca exatamente as palavras da citação que a narração repete em voz, para o ouvido e o olho se encontrarem (0:11.23, 10:54.03, cerca de 14:35). Vale também para pergunta de entrevista escrita na página branca.",
+    "momentos": [
+      { "inicio": 11.2, "fim": 16.7 },
+      { "inicio": 654.0, "fim": 661.0 },
+      { "inicio": 874.5, "fim": 882.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Texto que se acumula",
+    "texto": "Três falas de três pessoas sobre o mesmo personagem entram uma por frase, empilhadas sobre o mesmo fundo escuro, cada uma com o nome de quem disse, e ficam até o corte (9:13.05-9:28.28).",
+    "momentos": [
+      { "inicio": 553.0, "fim": 561.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diálogo resumido em texto de tela",
+    "texto": "Entrevista contada em texto: a pergunta entra com o nome de quem pergunta em uma cor e a resposta entra depois, na frase dela, com o nome de quem responde em outra cor (10:02.38 e 10:08.7); ou pergunta e resposta em páginas alternadas, com o recorte de quem fala ao lado (14:28-14:52).",
+    "momentos": [
+      { "inicio": 603.0, "fim": 611.0 },
+      { "inicio": 881.0, "fim": 889.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Troca de estado no mesmo quadro",
+    "texto": "O mesmo plano da cinemática aparece aceso e depois apagado, por corte, e a versão apagada vira o fundo do texto que vem (9:13.02-9:13.05); um rótulo já na tela troca uma letra quando a narração duvida da leitura (6:24).",
+    "momentos": [
+      { "inicio": 550.5, "fim": 556.5 },
+      { "inicio": 381.0, "fim": 387.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Detalhe em janela no canto",
+    "texto": "Sobre a arte ou o quadro da cinemática, uma janela num canto mostra o que a frase cita e não está na cena: o vilão citado no canto superior esquerdo (cerca de 2:10), a máscara de outra cinemática (6:01.22), e uma cena já vista com o rótulo dela no canto inferior direito (16:25.85).",
+    "momentos": [
+      { "inicio": 127.0, "fim": 132.0 },
+      { "inicio": 361.2, "fim": 366.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Elo cruzado entre itens da lista",
+    "texto": "Um detalhe visto de passagem na cinemática de um item (um pôster no fundo, 11:48) abre o capítulo de outro item muito depois (\"de quem vimos referências\", 16:25), e a tela mostra de novo aquele quadro numa janela com o nome da cena.",
+    "momentos": [
+      { "inicio": 707.9, "fim": 712.7 },
+      { "inicio": 985.8, "fim": 991.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Promessa de cobrança adiante",
+    "texto": "No meio de um capítulo, um personagem de outro capítulo é citado como influência e a voz promete \"vamos falar dele depois\" enquanto o retrato dele aparece com o nome ao lado do personagem atual (10:19-10:27); o capítulo dele chega cerca de 7,5 minutos depois (17:55).",
+    "momentos": [
+      { "inicio": 619.1, "fim": 626.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Objeção antecipada do público",
+    "texto": "A voz diz o que o público deve estar pensando e derruba logo depois: \"você pode achar que..., mas na verdade...\" (18:06) e \"à primeira vista parece só um jeito de dizer..., porém pode ser literal\" (19:52), este último abrindo o clímax."
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Resumo montado com painéis já vistos",
+    "texto": "Na frase que generaliza (\"todos os outros também...\"), as artes já vistas dos outros itens entram juntas pela esquerda em cerca de 0,3 s e empurram a arte atual para um canto, formando um mosaico (19:47.07-19:47.30).",
+    "momentos": [
+      { "inicio": 1186.5, "fim": 1192.7 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Página que fica transparente",
+    "texto": "Variante: o recorte do personagem e o nome ficam parados na página branca; o branco perde opacidade em cerca de 0,45 s e a arte do mesmo assunto surge por trás, enquanto o nome some junto com o branco (0:45.32-0:45.77).",
+    "momentos": [
+      { "inicio": 43.0, "fim": 48.5 }
+    ]
+  },
+  {
+    "secao": "Página e texto",
+    "titulo": "Termo e imagem lado a lado",
+    "texto": "O apelido, o título ou a organização citada fica escrito à esquerda na página branca e a imagem à direita, na frase que diz o termo (2:11.87, 18:56.62, 19:37.57).",
+    "momentos": [
+      { "inicio": 131.9, "fim": 137.5 },
+      { "inicio": 1177.6, "fim": 1182.6 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Página contínua com pan lateral",
+    "texto": "A página branca inteira corre para a esquerda em cerca de 0,25 s e a prova seguinte (print de site) entra pela direita, sem corte, quando o assunto continua (1:35.02-1:35.28).",
+    "momentos": [
+      { "inicio": 93.0, "fim": 99.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Beat de reação com mascote",
+    "texto": "Na dúvida ou no pedido da narração, um desenho simples reage na tela em três estados seguidos (gota de suor, exclamação, rosto corado), cada um num corte, por cerca de 14 s (6:24-6:40). CONFLITO: a referência usa desenho de terceiros e reforça o Conflito 3 de Fp9rWZhfSRc (memes e tom); entra só com mascote próprio e se o Felipe decidir.",
+    "momentos": [
+      { "inicio": 384.0, "fim": 391.0 },
+      { "inicio": 394.0, "fim": 400.3 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Pendente (Conflito 1 de PM4DC7FWjzI)",
+    "texto": "Mais um vídeo sem música: as 126 janelas de leito ficam de 38 a 45 dB abaixo da voz, e o único som de desenho confirmado é o da virada de capítulo (cinco vezes, cerca de -18 dB). Fica para o Felipe decidir junto com o conflito original."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de universo paralelo por grupos e membros",
+    "texto": "Premissa em uma frase e a lista completa na grade; por grupo, identidade e números provados; por membro, papel, passado, traço com anedota, curiosidade provada e a pessoa real por trás (cerca de 20 fichas de 20 a 60 s); no meio de um grupo, um bloco de caça aos detalhes numa cinemática; o último grupo puxa o exagero recorrente para uma revelação; fecho com a fonte oficial e a pergunta sobre o próximo tema. O diretor varia a ordem das batidas entre fichas."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Caça aos detalhes como troca de modo",
+    "texto": "Depois de várias fichas parecidas, o roteiro anuncia que uma cinemática esconde detalhes e muda de modo: frases curtas de posição e descoberta (\"no canto...\", \"um pouco atrás...\") em vez de biografia, por 1,5 a 3 minutos (3:25-6:26 e 11:39-13:08). Fecha voltando à ficha do próximo membro ou capítulo."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Mistério final que reinterpreta o vídeo",
+    "texto": "Um exagero repetido ao longo do capítulo (poderes de cada integrante) é tratado no fim como pista: \"pode parecer só um jeito criativo de dizer..., porém pode ser literal\" (19:52), e uma fonte oficial citada pelo nome revela a mitologia escondida (20:00-20:31); a tela passa a arte do grupo para preto e branco na frase da dúvida (19:52.75).",
+    "momentos": [
+      { "inicio": 1192.7, "fim": 1200.3 }
+    ]
+  }
+]

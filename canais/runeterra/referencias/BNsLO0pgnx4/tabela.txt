@@ -1,0 +1,493 @@
+{"n_cortes": 439, "n_suaves": 51, "dur_media_cena": 4.59, "dur_mediana_cena": 3.92, "corte_ate_batida_mediana": 0.11, "acaso_ate_batida_mediana": 0.11, "cortes_<=50ms_da_batida_%": 23.5, "acaso_<=50ms_da_batida_%": 27.3, "cortes_com_sfx_<=150ms_%": 7.1, "acaso_com_sfx_<=150ms_%": 6.9, "cortes_<=150ms_de_inicio_de_frase_%": 51.3, "cortes_<=150ms_de_qualquer_palavra_%": 77.2, "sfx_por_tipo": {"beep_ui": 140, "bass_drop": 136, "vazamento_voz": 502, "glitch": 148, "pop_clique": 7, "whoosh": 2, "dinheiro": 18, "musica": 15}, "tempos_bpm": [{"t": 0.0, "bpm": 117.6, "forca": 0.05}, {"t": 30.0, "bpm": 127.7, "forca": 0.15}, {"t": 60.0, "bpm": 142.9, "forca": 0.06}, {"t": 90.0, "bpm": 139.5, "forca": 0.07}, {"t": 120.0, "bpm": 76.9, "forca": 0.05}, {"t": 150.0, "bpm": 63.8, "forca": 0.06}, {"t": 180.0, "bpm": 70.6, "forca": 0.03}, {"t": 210.0, "bpm": 133.3, "forca": 0.07}, {"t": 240.0, "bpm": 176.5, "forca": 0.06}, {"t": 270.0, "bpm": 93.8, "forca": 0.02}, {"t": 300.0, "bpm": 105.3, "forca": 0.03}, {"t": 330.0, "bpm": 101.7, "forca": 0.07}, {"t": 360.0, "bpm": 105.3, "forca": 0.04}, {"t": 390.0, "bpm": 101.7, "forca": 0.06}, {"t": 420.0, "bpm": 133.3, "forca": 0.29}, {"t": 450.0, "bpm": 146.3, "forca": 0.14}, {"t": 480.0, "bpm": 84.5, "forca": 0.06}, {"t": 510.0, "bpm": 73.2, "forca": 0.07}, {"t": 540.0, "bpm": 75.9, "forca": 0.03}, {"t": 570.0, "bpm": 101.7, "forca": 0.11}, {"t": 600.0, "bpm": 90.9, "forca": 0.09}, {"t": 630.0, "bpm": 93.8, "forca": 0.04}, {"t": 660.0, "bpm": 69.0, "forca": 0.08}, {"t": 690.0, "bpm": 63.8, "forca": 0.09}, {"t": 720.0, "bpm": 65.9, "forca": 0.06}, {"t": 750.0, "bpm": 69.8, "forca": 0.23}, {"t": 780.0, "bpm": 166.7, "forca": 0.07}, {"t": 810.0, "bpm": 66.7, "forca": 0.08}, {"t": 840.0, "bpm": 60.0, "forca": 0.05}, {"t": 870.0, "bpm": 83.3, "forca": 0.05}, {"t": 900.0, "bpm": 117.6, "forca": 0.05}, {"t": 930.0, "bpm": 117.6, "forca": 0.06}, {"t": 960.0, "bpm": 60.0, "forca": 0.04}, {"t": 990.0, "bpm": 83.3, "forca": 0.07}, {"t": 1020.0, "bpm": 60.6, "forca": 0.07}, {"t": 1050.0, "bpm": 60.6, "forca": 0.06}, {"t": 1080.0, "bpm": 142.9, "forca": 0.03}, {"t": 1110.0, "bpm": 75.9, "forca": 0.06}, {"t": 1140.0, "bpm": 113.2, "forca": 0.13}, {"t": 1170.0, "bpm": 107.1, "forca": 0.07}, {"t": 1200.0, "bpm": 115.4, "forca": 0.09}, {"t": 1230.0, "bpm": 95.2, "forca": 0.16}, {"t": 1260.0, "bpm": 68.2, "forca": 0.11}, {"t": 1290.0, "bpm": 125.0, "forca": 0.07}, {"t": 1320.0, "bpm": 73.2, "forca": 0.1}, {"t": 1350.0, "bpm": 71.4, "forca": 0.06}, {"t": 1380.0, "bpm": 68.2, "forca": 0.03}, {"t": 1410.0, "bpm": 77.9, "forca": 0.03}, {"t": 1440.0, "bpm": 136.4, "forca": 0.1}, {"t": 1470.0, "bpm": 162.2, "forca": 0.07}, {"t": 1500.0, "bpm": 63.2, "forca": 0.03}, {"t": 1530.0, "bpm": 120.0, "forca": 0.05}, {"t": 1560.0, "bpm": 176.5, "forca": 0.07}, {"t": 1590.0, "bpm": 176.5, "forca": 0.03}, {"t": 1620.0, "bpm": 87.0, "forca": 0.06}, {"t": 1650.0, "bpm": 90.9, "forca": 0.06}, {"t": 1680.0, "bpm": 90.9, "forca": 0.08}, {"t": 1710.0, "bpm": 130.4, "forca": 0.11}, {"t": 1740.0, "bpm": 120.0, "forca": 0.08}, {"t": 1770.0, "bpm": 75.0, "forca": 0.04}, {"t": 1800.0, "bpm": 115.4, "forca": 0.05}, {"t": 1830.0, "bpm": 74.1, "forca": 0.06}, {"t": 1860.0, "bpm": 75.0, "forca": 0.06}, {"t": 1890.0, "bpm": 71.4, "forca": 0.03}, {"t": 1920.0, "bpm": 120.0, "forca": 0.08}, {"t": 1950.0, "bpm": 75.0, "forca": 0.04}, {"t": 1980.0, "bpm": 84.5, "forca": 0.1}, {"t": 2010.0, "bpm": 142.9, "forca": 0.06}]}
+  1 00:00.00-00:00.55  0.55s mov  0.0 br  161 bat0.01 sfx=None pal=Garen(0.4) | Garen
+  2 00:00.55-00:02.45  1.90s mov  0.0 br  191 bat0.32 sfx=None pal=Garen(-0.15) | and Katarina Garen
+  3 00:02.45-00:07.60  5.15s mov  0.0 br   62 bat0.22 sfx=None pal=and(0.43) | and Katarina have one of the most romantic relationships in Runeterra. It's
+  4 00:07.60-00:12.88  5.28s mov  0.0 br   73 bat0.09 sfx=None pal=the(0.16) | the classical story of forbidden love between two people from opposing factions.
+  5 00:12.88-00:13.17  0.28s mov  0.0 br   40 bat0.19 sfx=None pal=Katarina(0.04) | Katarina
+  6 00:13.17-00:13.58  0.42s mov  0.0 br   46 bat0.04 sfx=None pal=Katarina(-0.25) | comes
+  7 00:13.58-00:22.55  8.97s mov  0.0 br   51 bat0.04 sfx=None pal=comes(-0.16) | from Noxus, and her family is one of the most influential and respected houses in the Empi
+  8 00:22.55-00:27.13  4.58s mov  0.0 br   59 bat0.25 sfx=None pal=the(0.03) | the leader of the Guild of Assassins and the head of House Ducato. This
+  9 00:27.13-00:31.27  4.13s mov  0.0 br   51 bat0.1 sfx=None pal=is(0.15) | is why Katarina is a skilled and deadly assassin.
+ 10 00:31.27-00:33.20  1.93s mov  0.0 br  248 bat0.17 sfx=None pal=Speaking(0.09) | Speaking of assassinations,
+ 11 00:33.20-00:35.22  2.02s mov  1.3 br  102 bat-0.17 sfx=None pal=one(0.02) | one of Katerina's most notable kills was
+ 12 00:35.22-00:37.57  2.35s mov  0.0 br   88 bat-0.25 sfx=None pal=the(0.14) | the King of Demacia. She
+ 13 00:37.57-00:41.72  4.15s mov  0.2 br   84 bat0.23 sfx=None pal=She(-0.07) | assassinated him right under the nose of the Royal Kingsguard, who
+ 14 00:41.72-00:45.38  3.67s mov  0.0 br   74 bat0.27 sfx=None pal=who(-0.02) | are said to be some of the finest soldiers in the world. She
+ 15 00:45.38-00:50.95  5.57s mov  0.4 br  100 bat0.17 sfx=bass_drop(+0.24) pal=She(-0.02) | then killed all six of the Kingsguard that were guarding Jarvan and made her escape. This
+ 16 00:50.95-00:55.22  4.27s mov  0.0 br   91 bat0.08 sfx=None pal=This(-0.07) | is actually the story of how Katerina met with Garen. If
+ 17 00:55.22-00:55.53  0.32s mov 11.2 br  182 bat0.11 sfx=None pal=If(-0.08) | there is
+ 18 00:55.53-00:55.88  0.35s mov  1.3 br  149 bat-0.2 sfx=None pal=one(0.03) | one champion
+ 19 00:55.88-00:56.15  0.27s mov  3.1 br  154 bat-0.04 sfx=None pal=champion(-0.16) | that
+ 20 00:56.15-00:56.88  0.73s mov  4.4 br  154 bat-0.09 sfx=None pal=that(-0.05) | people immediately
+ 21 00:56.88-00:57.17  0.28s mov  8.9 br  144 bat-0.41 sfx=glitch(-0.07) pal=associate(0.04) | associate
+ 22 00:57.17-00:57.52  0.35s mov  1.5 br  142 bat0.31 sfx=glitch(-0.05) pal=associate(-0.25) | 
+ 23 00:57.52-00:57.87  0.35s mov  7.4 br  142 bat-0.04 sfx=None pal=with(0.0) | with Demacia,
+ 24 00:57.87-00:58.22  0.35s mov  0.7 br  140 bat-0.09 sfx=None pal=Demacia,(-0.01) | 
+ 25 00:58.22-01:00.23  2.02s mov  0.0 br  107 bat0.01 sfx=None pal=Demacia,(-0.36) | it's Garen.
+ 26 01:00.23-01:01.65  1.42s mov  0.0 br   71 bat0.08 sfx=None pal=Garen.(-0.91) | He
+ 27 01:01.65-01:11.13  9.48s mov  0.0 br   94 bat0.13 sfx=None pal=also(0.25) | also comes from one of the biggest houses in the country, the Crown Guards, the family tha
+ 28 01:11.13-01:17.72  6.58s mov  0.0 br  115 bat0.26 sfx=None pal=Garen's(0.15) | Garen's best friend is also Prince Jarvan IV, the future king of Demacia. So
+ 29 01:17.72-01:33.40 15.68s mov  0.0 br   84 bat0.21 sfx=bass_drop(+0.30) pal=So(-0.06) | you can see how Katerina killing the dad of Garen's best friend and the king of Demacia, a
+ 30 01:33.40-01:35.98  2.58s mov  0.6 br  114 bat0.21 sfx=None pal=She(-0.08) | was just heading towards the main gates through the roof when
+ 31 01:35.98-01:38.23  2.25s mov  0.0 br  112 bat0.31 sfx=None pal=when(-0.08) | Garen intercepted her.
+ 32 01:38.23-01:42.55  4.32s mov  0.4 br  120 bat0.19 sfx=None pal=Katerina(0.07) | Katerina immediately recognized the crownsguard crest on his armor and
+ 33 01:42.55-01:45.32  2.77s mov  0.0 br   91 bat0.63 sfx=None pal=concluded(0.13) | concluded that this must be Garen. Garen,
+ 34 01:45.32-01:48.77  3.45s mov  0.0 br   91 bat0.19 sfx=None pal=Garen,(-0.12) | on the other hand, had no idea who Katerina was,
+ 35 01:48.77-01:51.80  3.03s mov  0.0 br  108 bat-0.05 sfx=None pal=nor(0.07) | nor that she had just assassinated the king. He thought
+ 36 01:51.80-01:55.05  3.25s mov  0.0 br  138 bat0.04 sfx=None pal=thought(-0.04) | she was a mage that helped free Silas. This whole
+ 37 01:55.05-01:59.88  4.83s mov  0.0 br  145 bat-0.08 sfx=None pal=whole(-0.03) | interaction is actually happening at the same time when Silas manipulated Lux to free
+ 38 01:59.88-02:03.55  3.67s mov  0.0 br  130 bat0.1 sfx=None pal=himself(0.02) | himself from prison and started the Mage Rebellion.
+ 39 02:03.55-02:07.38  3.83s mov  0.0 br  130 bat0.13 sfx=bass_drop(+0.21) pal=So(0.07) | So Garen tries to stop Katarina from escaping. She
+ 40 02:07.38-02:15.02  7.63s mov  0.0 br  108 bat-0.04 sfx=None pal=denies(0.06) | denies being a mage and reveals to Garen that she knows Garen's sister, and that it's actu
+ 41 02:15.02-02:17.13  2.12s mov  0.0 br  226 bat0.09 sfx=None pal=This(0.02) | This rage -baited Garen and he
+ 42 02:17.13-02:18.73  1.60s mov  0.0 br  176 bat0.04 sfx=None pal=attacked(0.09) | attacked Katerina.
+ 43 02:18.73-02:22.88  4.15s mov  0.2 br   99 bat0.17 sfx=None pal=The(0.03) | The two of them then got in a fight where they were more or less equally matched and admir
+ 44 02:22.88-02:25.63  2.75s mov  0.1 br   91 bat0.14 sfx=None pal=admired(-0.12) | each other's skills as they fought. Their
+ 45 02:25.63-02:28.87  3.23s mov  0.4 br  140 bat0.05 sfx=None pal=Their(-0.03) | fight was however interrupted by an explosion caused
+ 46 02:28.87-02:30.05  1.18s mov  0.2 br  181 bat-0.54 sfx=None pal=by(0.09) | by Silas. The
+ 47 02:30.05-02:33.08  3.03s mov  0.0 br  108 bat0.13 sfx=None pal=The(-0.01) | two of them then quickly agreed to stop the fight.
+ 48 02:33.08-02:36.58  3.50s mov  0.0 br  144 bat0.03 sfx=None pal=Katerina(0.02) | Katerina prompted Garen to go and save his sister. They
+ 49 02:36.58-02:41.83  5.25s mov  0.3 br  114 bat0.17 sfx=bass_drop(+0.22) pal=They(-0.16) | then had a brief moment of connection over their shared grievances with their younger sibl
+ 50 02:41.83-02:46.38  4.55s mov  0.0 br   99 bat0.09 sfx=None pal=Katerina's(-0.03) | adopted brother, Talon, was hired by her father to kill her.
+ 51 02:46.38-02:51.57  5.18s mov  0.0 br   78 bat0.11 sfx=None pal=And(0.06) | And her sister is Cassiopeia, the one who freed Xerath from the Tomb of Emperors.
+ 52 02:51.57-02:54.38  2.82s mov  0.0 br  111 bat0.33 sfx=None pal=Garin,(0.29) | Garin, on the other hand, also just learned that his young
+ 53 02:54.38-02:56.30  1.92s mov  0.0 br  110 bat-0.13 sfx=None pal=sister(0.02) | sister is a mage. As
+ 54 02:56.30-03:05.18  8.88s mov  0.0 br   92 bat0.07 sfx=None pal=As(-0.04) | a sworn protector of Demacia, Garin stands against magic, so learning that his sister is a
+ 55 03:05.18-03:07.80  2.62s mov  0.1 br  112 bat0.06 sfx=None pal=So(-0.02) | Garin and Katarina go their separate ways,
+ 56 03:07.80-03:10.53  2.73s mov  0.0 br  109 bat-0.22 sfx=None pal=both(0.06) | both captivated by their encounter. A
+ 57 03:10.53-03:16.55  6.02s mov  0.1 br   71 bat0.14 sfx=None pal=couple(0.11) | couple of weeks later, Katarina took part in a hemomancy ritual to empower her blades. One
+ 58 03:16.55-03:20.47  3.92s mov  0.0 br  106 bat0.0 sfx=None pal=of(0.01) | of her daggers actually broke when she was making her escape from Demacia. As
+ 59 03:20.47-03:24.55  4.08s mov  0.1 br  130 bat0.08 sfx=None pal=As(-0.01) | a part of the ritual, Katarina had to put her mind at ease. She
+ 60 03:24.55-03:31.05  6.50s mov  0.0 br  117 bat0.17 sfx=None pal=She(-0.07) | needed to focus on a moment where she felt truly connected to something. And what did she 
+ 61 03:31.05-03:36.80  5.75s mov  0.0 br  120 bat0.2 sfx=None pal=Yes,(-0.19) | she thought of her duo with Garen in the brief moment of connection that they had. So
+ 62 03:36.80-03:40.13  3.33s mov  0.0 br  124 bat0.07 sfx=None pal=So(-0.04) | this confirms that Katarina has feelings for him.
+ 63 03:40.13-03:45.53  5.40s mov  0.0 br  188 bat0.16 sfx=None pal=So(0.05) | So now you may be thinking, wait, so they are not actually a couple? Well,
+ 64 03:45.53-03:48.13  2.60s mov  0.0 br  233 bat0.13 sfx=None pal=Well,(-0.05) | yes and no. In
+ 65 03:48.13-03:54.22  6.08s mov  0.1 br  139 bat0.17 sfx=bass_drop(+0.34) pal=In(-0.03) | League, many champions have voice lines that allude to Katarina and Garen's secret romance
+ 66 03:54.22-04:06.38 12.17s mov  0.0 br  141 bat0.23 sfx=None pal=Like(0.08) | Like for example, Ilaoi, who possesses the power of the Nagakaboros, an ancient spirit god
+ 67 04:06.38-04:11.55  5.17s mov  0.0 br   45 bat0.15 sfx=None pal=Jyn(0.04) | Jyn has a voiced line to Garen where he alludes to their impossible romance.
+ 68 04:11.55-04:18.63  7.08s mov  0.0 br   97 bat0.25 sfx=None pal=Pantheon(0.21) | Pantheon also has a secret voiced line that only appears if he interacts with either Garen
+ 69 04:18.63-04:23.20  4.57s mov  0.0 br   48 bat0.04 sfx=None pal=Tam(0.03) | Tam Kench, the demon of greed who offers people what they desire the most, tells
+ 70 04:23.20-04:27.60  4.40s mov  0.0 br   72 bat0.06 sfx=None pal=both(0.06) | both Garen and Katarina that he can get them to be together. In
+ 71 04:27.60-04:43.63 16.03s mov  0.0 br   78 bat0.08 sfx=None pal=In(-0.08) | Legends of Runeterra, there are also many direct interactions between Garen and Katarina, 
+ 72 04:43.63-04:48.77  5.13s mov  0.5 br  126 bat0.19 sfx=None pal=So(0.01) | So even though it's not directly stated that Katarina and Garen are a couple,
+ 73 04:48.77-04:53.05  4.28s mov  0.5 br  124 bat0.18 sfx=None pal=it's(0.09) | it's strongly implied that they have a secret relationship, similar
+ 74 04:53.05-04:59.10  6.05s mov  0.0 br   91 bat0.07 sfx=None pal=similar(-0.11) | to Romeo and Juliet, a romance between two people from feuding nations.
+ 75 04:59.10-04:59.67  0.57s mov  0.0 br  192 bat-0.7 sfx=None pal=Ash(0.56) | Ash
+ 76 04:59.67-05:01.53  1.87s mov  0.0 br  186 bat0.28 sfx=pop_clique(+0.31) pal=Ash(-0.01) | and Tryndamere Ash
+ 77 05:01.53-05:05.05  3.52s mov  0.2 br   78 bat0.04 sfx=None pal=and(0.21) | and Tryndamere are the first married couple on this list. Both
+ 78 05:05.05-05:07.05  2.00s mov  0.0 br  107 bat-0.1 sfx=glitch(-0.06) pal=of(0.05) | of them come from the Freljord.
+ 79 05:07.05-05:16.55  9.50s mov  0.0 br  116 bat0.25 sfx=None pal=The(0.05) | The Freljord is a harsh and unforgiving land. It consists of many different tribes, barbar
+ 80 05:16.55-05:19.55  3.00s mov  0.0 br  135 bat0.2 sfx=None pal=three(-0.11) | tribes stand out as the most powerful. The Winter's
+ 81 05:19.55-05:33.40 13.85s mov  0.0 br  104 bat0.07 sfx=None pal=Winter's(-0.03) | Claw, who believe in traditions and strength, the Frostguard, who worship Lysandra, and th
+ 82 05:33.40-05:36.88  3.48s mov  0.0 br  124 bat0.28 sfx=None pal=Ash(0.08) | Ash is the leader of the Avarossan tribe. She's
+ 83 05:36.88-05:41.80  4.92s mov  0.1 br   86 bat0.17 sfx=None pal=She's(-0.02) | stoic, intelligent and wields the bow of Avarossa. The
+ 84 05:41.80-05:44.22  2.42s mov  0.0 br  109 bat0.01 sfx=bass_drop(+0.32) pal=The(-0.08) | bow is made of true ice.
+ 85 05:44.22-05:53.55  9.33s mov  0.0 br   97 bat-0.19 sfx=None pal=As(0.06) | As seen in the bite mark cinematic, when normal people touch true ice, it can kill them or
+ 86 05:53.55-05:58.57  5.02s mov  0.0 br  127 bat0.09 sfx=bass_drop(+0.14) pal=Ash(-0.01) | is not just able to touch the bow, but it also resonates and empowers her. Her
+ 87 05:58.57-06:05.38  6.82s mov  0.1 br  119 bat0.12 sfx=None pal=Her(-0.03) | people believe that she is a mythological hero, the reincarnation of Avarosa herself. Tryn
+ 88 06:05.38-06:09.22  3.83s mov  0.0 br   80 bat-0.08 sfx=None pal=Tryndamere,(-0.14) | on the other hand, is a part of a nameless barbarian tribe.
+ 89 06:09.22-06:25.72 16.50s mov  0.0 br   52 bat0.3 sfx=None pal=One(0.14) | One night, Tryndamere's tribe encountered a strange ice storm, which was followed by the a
+ 90 06:25.72-06:33.93  8.22s mov  0.0 br   43 bat-0.11 sfx=None pal=this,(0.04) | this, Tryndamere launched himself at Aatrox to fight back, but was no match for the Darkin
+ 91 06:33.93-06:42.38  8.45s mov  0.0 br   69 bat0.22 sfx=None pal=left(0.09) | left him to die. But unknowingly, Tryndamere's blood mixed with bits of Aatrox's flesh, wh
+ 92 06:42.38-06:43.22  0.83s mov  0.5 br   77 bat0.18 sfx=beep_ui(+0.18) pal=So(-0.14) | as Tryndamere
+ 93 06:43.22-06:45.45  2.23s mov  5.1 br  105 bat-0.22 sfx=bass_drop(-0.11) pal=laid(0.12) | laid on the verge of death, he was revived
+ 94 06:45.45-06:50.52  5.07s mov  0.0 br   89 bat0.14 sfx=None pal=revived(-0.11) | by a rage that he had never felt before and got healed completely.
+ 95 06:50.52-06:53.38  2.87s mov  0.0 br   92 bat0.14 sfx=None pal=Most(0.12) | Most of his tribe though was dead, so
+ 96 06:53.38-07:04.53 11.15s mov  0.0 br  115 bat-0.02 sfx=dinheiro(+0.33) pal=so(-0.02) | Tryndamere and the remaining survivors set off to find the Avarosan tribe. They heard rumo
+ 97 07:04.53-07:10.72  6.18s mov  0.1 br   95 bat0.09 sfx=bass_drop(+0.12) pal=Once(-0.05) | they found them, Tryndamere started challenging anyone in his way to gain respect among th
+ 98 07:10.72-07:11.05  0.33s mov 29.5 br  117 bat0.34 sfx=None pal=Many(0.16) | Many
+ 99 07:11.05-07:17.95  6.90s mov  0.1 br  132 bat0.01 sfx=None pal=of(0.15) | of the Avarosans started fearing him because of his savagery and the way his wounds would 
+100 07:17.95-07:21.63  3.68s mov  0.0 br  102 bat0.05 sfx=None pal=around(0.17) | around the same time, there was a lot of tension within the tribe. Ash
+101 07:21.63-07:24.55  2.92s mov  0.0 br  108 bat-0.16 sfx=None pal=had(0.05) | had found herself at the center of a political feud.
+102 07:24.55-07:34.58 10.03s mov  0.0 br   93 bat0.17 sfx=None pal=As(0.05) | As the war mother of the tribe, she was expected to take a husband. Ash was impressed by T
+103 07:34.58-07:42.23  7.65s mov  0.0 br  100 bat0.14 sfx=None pal=A(-0.0) | Bloodsworn pledge is a powerful marital bond between the war mother and the most capable w
+104 07:42.23-07:47.63  5.40s mov  0.1 br  103 bat0.05 sfx=None pal=It(-0.05) | is a sacred Freljordian tradition, whose purpose is the survival of the next generation.
+105 07:47.63-07:50.35  2.72s mov  0.0 br  137 bat-0.35 sfx=bass_drop(+0.32) pal=War(0.19) | War Mothers usually pick multiple Bloodsworn,
+106 07:50.35-07:52.30  1.95s mov  0.0 br  164 bat0.29 sfx=None pal=but(0.05) | but Ash wanted to avoid that,
+107 07:52.30-07:57.80  5.50s mov  0.0 br  121 bat-0.28 sfx=None pal=so(0.3) | so Tryndamere was the perfect choice because he was more than capable of protecting her al
+108 07:57.80-08:07.47  9.67s mov  0.1 br   67 bat0.11 sfx=None pal=As(-0.04) | time passed though, Tryndamere and Ash started developing real feelings for each other, an
+109 08:07.47-08:11.73  4.27s mov  0.0 br   76 bat0.08 sfx=None pal=Outside(-0.13) | of the lore, Tryndamere and Ash are also a reference to Riot's
+110 08:11.73-08:16.12  4.38s mov  0.0 br  105 bat0.12 sfx=None pal=Riot's(-0.21) | co -founder, Mark Tryndamere Mero, and his wife, Ashley.
+111 08:16.12-08:17.73  1.62s mov  0.0 br   69 bat0.26 sfx=glitch(+0.22) pal=Moreover(0.1) | Moreover in the lore,
+112 08:17.73-08:27.28  9.55s mov  0.0 br   60 bat0.29 sfx=None pal=Blitzcrank(0.23) | Blitzcrank used to run a dating service called Blitzcrank's Fleshling Compatible Services,
+113 08:27.28-08:31.13  3.85s mov  0.1 br   74 bat0.05 sfx=bass_drop(+0.25) pal=Maybe(-0.08) | one day they will reunite the Freljord together.
+114 08:31.13-08:31.72  0.58s mov  0.0 br  186 bat-0.62 sfx=None pal=Viego(0.33) | Viego
+115 08:31.72-08:33.55  1.83s mov  0.0 br  176 bat0.09 sfx=beep_ui(+0.38) pal=Viego(-0.26) | and Isolde
+116 08:33.55-08:43.22  9.67s mov  0.0 br   82 bat0.29 sfx=None pal=Viego(0.01) | Viego and Isolde have one of the most tragic love stories in Runeterra. Their relationship
+117 08:43.22-08:47.13  3.92s mov  0.1 br  114 bat0.1 sfx=None pal=Camavor(0.02) | Camavor was once one of the greatest kingdoms in Runeterra, but currently
+118 08:47.13-08:54.43  7.30s mov  0.0 br   70 bat-0.01 sfx=glitch(+0.16) pal=currently(-0.11) | it's not even shown on modern maps. One of the main reasons for its downfall is Viego's de
+119 08:54.43-09:10.65 16.22s mov  0.0 br   61 bat0.15 sfx=None pal=After(0.13) | After becoming king, Viego fell in love with a peasant seamstress named Isolde. She came f
+120 09:10.65-09:17.13  6.48s mov  0.0 br   83 bat0.23 sfx=None pal=Isolde(0.01) | Isolde was also magnificently beautiful, so when Viego saw her, he fell in love at first g
+121 09:17.13-09:21.88  4.75s mov  0.1 br   83 bat-0.14 sfx=None pal=So(0.21) | So the two of them got married, and Isolde became the queen of Camovore.
+122 09:21.88-09:28.73  6.85s mov  0.1 br  119 bat0.07 sfx=None pal=Their(0.02) | Their romance developed quickly. Viego wanted to be the perfect husband for Isolde and dev
+123 09:28.73-09:36.43  7.70s mov  0.0 br  196 bat0.22 sfx=None pal=This(-0.11) | caused him to neglect most of his duties as king, and because of this, the enemies of the 
+124 09:36.43-09:38.22  1.78s mov  0.0 br   59 bat0.1 sfx=None pal=It(-0.01) | wasn't long before an assassination attempt
+125 09:38.22-09:38.52  0.30s mov  0.0 br   38 bat0.04 sfx=None pal=was(0.18) | was
+126 09:38.52-09:38.83  0.32s mov  0.0 br   34 bat0.02 sfx=None pal=was(-0.12) | made
+127 09:38.83-09:39.17  0.33s mov  0.0 br   35 bat-0.01 sfx=None pal=on(0.15) | on
+128 09:39.17-09:40.37  1.20s mov  0.0 br   40 bat0.11 sfx=None pal=the(0.03) | the king's life.
+129 09:40.37-09:48.10  7.73s mov  0.0 br   63 bat0.2 sfx=bass_drop(+0.34) pal=Thankfully,(0.09) | Thankfully, Viego's niece and most trusted general, Calista, was at the right place at the
+130 09:48.10-09:48.37  0.27s mov  0.1 br   30 bat0.16 sfx=None pal=She(-0.02) | deflected
+131 09:48.37-09:48.68  0.32s mov  0.0 br   35 bat-0.11 sfx=None pal=deflected(-0.01) | 
+132 09:48.68-09:48.97  0.28s mov  0.1 br   28 bat0.11 sfx=None pal=deflected(-0.32) | 
+133 09:48.97-09:49.35  0.38s mov  0.0 br   33 bat-0.01 sfx=beep_ui(+0.31) pal=the(0.11) | the poisonous
+134 09:49.35-09:49.68  0.33s mov  0.0 br   36 bat0.03 sfx=beep_ui(-0.07) pal=poisonous(-0.13) | arrow
+135 09:49.68-09:49.97  0.28s mov  0.0 br   29 bat-0.02 sfx=None pal=arrow(-0.08) | 
+136 09:49.97-09:52.30  2.33s mov  0.0 br   59 bat0.21 sfx=None pal=that(0.07) | that was about to hit Viego, but it instead
+137 09:52.30-09:52.60  0.30s mov  0.0 br   61 bat0.02 sfx=None pal=pierced(0.2) | pierced
+138 09:52.60-09:54.37  1.77s mov  0.0 br   62 bat-0.11 sfx=None pal=pierced(-0.1) | Isolde. Viego
+139 09:54.37-10:01.03  6.67s mov  0.1 br  114 bat0.11 sfx=None pal=Viego(-0.19) | called upon the finest scholars and medics in the kingdom, but none of them were able to c
+140 10:01.03-10:07.22  6.18s mov  0.0 br  129 bat0.11 sfx=bass_drop(+0.13) pal=Viego(0.05) | Viego eventually wrote a passage about the Blessed Isles, which was rumored to host the Wa
+141 10:07.22-10:10.30  3.08s mov  0.0 br   80 bat0.03 sfx=None pal=enchanted(0.06) | enchanted water that could cure any ailment. So
+142 10:10.30-10:13.35  3.05s mov  0.0 br  107 bat-0.01 sfx=None pal=he(0.04) | he sent Callista on a mission to find the Waters of Life
+143 10:13.35-10:15.88  2.53s mov  0.0 br  141 bat0.02 sfx=None pal=Life(-0.07) | so that he can save Isolde. By
+144 10:15.88-10:19.88  4.00s mov  0.1 br   60 bat0.09 sfx=dinheiro(+0.38) pal=By(-0.0) | the time Callista returned, however, it was already too late.
+145 10:19.88-10:21.88  2.00s mov  0.0 br  133 bat-0.41 sfx=None pal=Isolde(0.24) | Isolde had passed away and Viego
+146 10:21.88-10:24.08  2.20s mov  0.0 br   74 bat-0.02 sfx=bass_drop(+0.24) pal=had(0.2) | had descended into madness. One
+147 10:24.08-10:28.70  4.62s mov  0.2 br  111 bat0.11 sfx=None pal=One(-0.0) | of the cures that he tried on her was a spell that preserved her body from rotting,
+148 10:28.70-10:33.47  4.77s mov  0.1 br  110 bat0.1 sfx=None pal=so(0.02) | so for months, Viego had locked himself in a tower with Isolde's corpse. Viego
+149 10:33.47-10:37.02  3.55s mov  0.0 br  134 bat0.22 sfx=None pal=Viego(-0.13) | would eventually manage to get his hands on the Waters of Life and
+150 10:37.02-10:40.55  3.53s mov  0.0 br   94 bat-0.33 sfx=None pal=revive(0.14) | revive Isolde, thanks to Calista's expedition. Isolde,
+151 10:40.55-10:45.72  5.17s mov  0.0 br   80 bat0.12 sfx=None pal=Isolde,(-0.05) | however, would be revived as a wraith filled with agony and confusion. In
+152 10:45.72-10:46.17  0.45s mov  0.0 br   71 bat-0.02 sfx=None pal=her(0.0) | her anger,
+153 10:46.17-10:49.88  3.72s mov  0.0 br   74 bat-0.02 sfx=None pal=anger,(-0.21) | she stabbed Viego with his own sword.
+154 10:49.88-10:56.23  6.35s mov  0.1 br  148 bat0.08 sfx=None pal=Viego's(0.02) | Viego's sword was the legendary camover and weapon, sanctity that was passed down from kin
+155 10:56.23-11:03.78  7.55s mov  0.0 br   73 bat0.15 sfx=None pal=When(0.03) | When the sword took up a new owner, it would absorb a piece of their soul so that they cou
+156 11:03.78-11:04.22  0.43s mov  0.0 br   52 bat0.09 sfx=dinheiro(+0.17) pal=So(-0.12) | when Isolde
+157 11:04.22-11:05.93  1.72s mov  0.0 br   56 bat0.03 sfx=dinheiro(-0.27) pal=Isolde(-0.06) | stabbed Viego, the
+158 11:05.93-11:13.65  7.72s mov  0.0 br   74 bat0.07 sfx=None pal=sword's(0.03) | sword's magic tried to revive him, but it instead reacted with a world rune that was hidde
+159 11:13.65-11:13.98  0.33s mov  0.1 br  112 bat0.3 sfx=None pal=The(0.19) | The
+160 11:13.98-11:18.30  4.32s mov  0.0 br   91 bat-0.03 sfx=None pal=rune(0.06) | rune grew wildly unstable and led to the Ruination.
+161 11:18.30-11:20.72  2.42s mov  0.1 br  192 bat0.17 sfx=bass_drop(+0.23) pal=So(0.1) | So Viego's obsessive love for Isolde led
+162 11:20.72-11:21.05  0.33s mov 17.7 br  170 bat0.1 sfx=None pal=led(-0.08) | to
+163 11:21.05-11:24.65  3.60s mov  0.0 br  129 bat-0.05 sfx=None pal=to(-0.07) | one of the most destructive events in Runeterra's history. It
+164 11:24.65-11:27.22  2.57s mov  0.1 br   53 bat0.06 sfx=None pal=It(-0.01) | destroyed the Blessed Isles, which was one
+165 11:27.22-11:30.63  3.42s mov  0.1 br   50 bat-0.13 sfx=None pal=one(-0.02) | of the main reasons for the start of the Rune Wars.
+166 11:30.63-11:33.90  3.27s mov  0.0 br  170 bat-0.15 sfx=None pal=The(0.01) | The Kingdom of Camovor also fell into ruin, and a lot of
+167 11:33.90-11:36.63  2.73s mov  0.0 br   88 bat0.22 sfx=None pal=of(-0.02) | people were turned into wraiths. So
+168 11:36.63-11:44.10  7.47s mov  0.0 br  113 bat0.15 sfx=None pal=So(-0.19) | this shows us that Viego was willing to sacrifice the entire world for love, or for his ob
+169 11:44.10-11:49.52  5.42s mov  0.1 br   60 bat0.21 sfx=None pal=which(-0.08) | might not be very sensible, but is undeniably very romantic.
+170 11:49.52-11:50.08  0.57s mov  0.0 br  176 bat-0.69 sfx=None pal=Leona(0.54) | Leona
+171 11:50.08-11:51.95  1.87s mov  0.0 br  188 bat0.2 sfx=None pal=Leona(-0.02) | and Diana A
+172 11:51.95-12:04.13 12.18s mov  0.0 br   54 bat0.8 sfx=None pal=long(0.23) | long time ago, two beings descended from the heavens. Both of them were formed in celestia
+173 12:04.13-12:07.13  3.00s mov  0.0 br  155 bat-0.0 sfx=None pal=are(-0.01) | the aspects of the sun and the moon. Thousands
+174 12:07.13-12:11.77  4.63s mov  0.1 br   88 bat-0.01 sfx=None pal=Thousands(-0.11) | of years later, Leona and Diana would become their hosts. One
+175 12:11.77-12:19.30  7.53s mov  0.0 br  137 bat0.06 sfx=None pal=night,(0.19) | night, a group of Solari hunters found two dead travelers that were taken by the cold wint
+176 12:19.30-12:23.88  4.58s mov  0.1 br  114 bat0.09 sfx=None pal=Between(-0.06) | them, however, they noticed that there was a baby that was still alive. They took
+177 12:23.88-12:29.88  6.00s mov  0.0 br  163 bat-0.06 sfx=None pal=the(0.06) | the baby and raised it as a member of the Rakor, which is the main tribal faction in Mount
+178 12:29.88-12:35.88  6.00s mov  0.0 br  139 bat0.27 sfx=None pal=This(0.12) | This baby was Diana. As she grew up, she was raised in the religious ways of the Solari. T
+179 12:35.88-12:41.22  5.33s mov  0.0 br  127 bat0.03 sfx=None pal=Solari(0.08) | Solari are an ancient religious organization that worships the sun. Diana was
+180 12:41.22-12:48.03  6.82s mov  0.1 br  128 bat-0.16 sfx=None pal=determined(0.16) | determined to learn and understand the ways of the Solari, so she would spend countless ni
+181 12:48.03-12:52.97  4.93s mov  0.1 br  107 bat0.23 sfx=None pal=Diana(0.07) | Diana began questioning the teachings, for which she was harshly punished. On
+182 12:52.97-13:07.88 14.92s mov  0.0 br  151 bat0.05 sfx=bass_drop(+0.17) pal=On(-0.05) | one occasion, Diana would even be sentenced to stand in the light of the sun for three day
+183 13:07.88-13:11.80  3.92s mov  0.0 br  140 bat0.35 sfx=None pal=the(0.22) | the same time, Diana would also meet with Leona. Leona
+184 13:11.80-13:20.60  8.80s mov  0.0 br  121 bat0.14 sfx=beep_ui(+0.12) pal=Leona(-0.12) | was devoted to the Solari, but also had a warm personality and was one of the only people 
+185 13:20.60-13:27.55  6.95s mov  0.1 br  113 bat0.09 sfx=None pal=At(0.0) | At one point, Leona invited Diana to the festival of the Nightless Eve. However, Diana dec
+186 13:27.55-13:27.83  0.28s mov 18.7 br  133 bat0.29 sfx=None pal=She(0.11) | She
+187 13:27.83-13:35.20  7.37s mov  0.0 br  148 bat0.01 sfx=glitch(+0.32) pal=was(0.07) | was resentful because of the punishments she had endured and thought that Leona was only t
+188 13:35.20-13:47.05 11.85s mov  0.0 br  100 bat0.11 sfx=None pal=Leona,(-0.02) | on the other hand, admired Diana for who she was. She saw how alone she was and wanted the
+189 13:47.05-13:56.63  9.58s mov  0.0 br   84 bat0.2 sfx=None pal=A(0.09) | A couple of days later though, Diana would finally come to the realization that Leona wasn
+190 13:56.63-14:04.72  8.08s mov  0.1 br   49 bat0.1 sfx=None pal=On(-0.05) | the night of the festival, Diana invited Leona to join her on the top of a nearby peak abo
+191 14:04.72-14:08.95  4.23s mov  0.0 br  180 bat0.1 sfx=None pal=The(-0.08) | two of them stayed together and enjoyed each other's company for hours.
+192 14:08.95-14:12.97  4.02s mov  0.1 br  112 bat0.11 sfx=bass_drop(+0.14) pal=Eventually,(0.01) | Eventually, knowing how important the festival was to Leona, Diana offered
+193 14:12.97-14:16.63  3.67s mov  0.0 br   78 bat-0.09 sfx=None pal=offered(-0.01) | her to go to the festival and dance together. Leona
+194 14:16.63-14:22.35  5.72s mov  0.0 br   81 bat-0.02 sfx=None pal=looked(0.25) | looked at Diana as if she was about to say no, but instead said not yet and leaned
+195 14:22.35-14:24.27  1.92s mov  0.1 br  140 bat0.11 sfx=None pal=leaned(-0.03) | in to kiss her. For
+196 14:24.27-14:28.30  4.03s mov  0.1 br   42 bat0.05 sfx=None pal=For(-0.07) | years after, the two of them remained close friends and lovers, until the
+197 14:28.30-14:31.87  3.57s mov  0.0 br   66 bat-0.14 sfx=None pal=the(-0.08) | day they became hosts of the aspects of the sun and moon. If
+198 14:31.87-14:39.22  7.35s mov  0.2 br  155 bat0.16 sfx=None pal=If(-0.05) | you'd like me to explore the full story of their fallout and how they became the aspects o
+199 14:39.22-14:39.80  0.58s mov  0.0 br  186 bat-0.44 sfx=None pal=Ilaoi(0.86) | 
+200 14:39.80-14:41.93  2.13s mov  0.0 br  180 bat0.22 sfx=None pal=Ilaoi(0.28) | Ilaoi and Gangplank Before
+201 14:41.93-14:50.53  8.60s mov  0.0 br   57 bat0.08 sfx=None pal=Gangplank(0.37) | Gangplank became one of the most cruel and fear pirates in Runeterra, and before Ilaoi bec
+202 14:50.53-14:53.68  3.15s mov  0.1 br   97 bat0.03 sfx=None pal=the(0.01) | the two of them were in a romantic relationship. In
+203 14:53.68-15:03.25  9.57s mov  0.6 br  102 bat0.07 sfx=None pal=In(-0.0) | fact, Ilaoi was Gangplank's first love. They had a long romance, which came to an end when
+204 15:03.25-15:05.13  1.88s mov  0.1 br   66 bat0.15 sfx=None pal=In(-0.03) | the following years, Gangplank would sail
+205 15:05.13-15:06.43  1.30s mov  0.1 br   75 bat0.07 sfx=None pal=sail(-0.01) | the seas, becoming a
+206 15:06.43-15:08.33  1.90s mov  0.1 br   71 bat0.27 sfx=None pal=feared(0.13) | feared and brutal pirate. At
+207 15:08.33-15:15.85  7.52s mov  0.1 br   67 bat0.04 sfx=None pal=At(-0.01) | one point, he would task the famous weapons manufacturer, Abigail Fortune, to craft two po
+208 15:15.85-15:21.47  5.62s mov  0.0 br   40 bat0.04 sfx=None pal=Once(-0.03) | she was done, Gangplank stole them and killed Abigail, along with her entire family, setti
+209 15:21.47-15:23.55  2.08s mov  0.0 br   74 bat-0.22 sfx=None pal=their(-0.07) | workshop on fire. It turned
+210 15:23.55-15:30.73  7.18s mov  0.0 br   79 bat-0.12 sfx=None pal=out(0.05) | out that Abigail's daughter Sarah had survived the fire, and vowed to take revenge for the
+211 15:30.73-15:39.98  9.25s mov  0.1 br   96 bat0.26 sfx=bass_drop(+0.26) pal=She(-0.07) | would grow up to become Miss Fortune. Ultimately, she was able to avenge her parents and k
+212 15:39.98-15:51.13 11.15s mov  0.1 br   88 bat0.07 sfx=None pal=Unknowingly(0.04) | Unknowingly to Miss Fortune, Gangplank was saved by Ilawi, who still had feelings for him.
+213 15:51.13-15:51.43  0.30s mov 19.6 br   86 bat0.14 sfx=None pal=This(-0.03) | is one
+214 15:51.43-15:59.88  8.45s mov  0.0 br   88 bat-0.16 sfx=None pal=one(-0.05) | of the powers of the Nagakaboros. She can divinely test anyone's soul, and if she deems th
+215 15:59.88-16:04.70  4.82s mov  0.0 br   80 bat0.06 sfx=None pal=Gangplank,(-0.26) | however, passed the test, and this ultimately saved his life.
+216 16:04.70-16:05.30  0.60s mov  0.0 br  180 bat-0.68 sfx=None pal=Yasuo(0.78) | 
+217 16:05.30-16:07.10  1.80s mov  0.0 br  173 bat0.16 sfx=None pal=Yasuo(0.18) | Yasuo and Ahri Yasuo
+218 16:07.10-16:11.55  4.45s mov  0.0 br  107 bat0.11 sfx=None pal=Yasuo(-0.34) | and Ahri met after the events of the Kin of the Stained Blades in Ematic. Ahri
+219 16:11.55-16:16.22  4.67s mov  0.0 br   72 bat-0.03 sfx=None pal=Ahri(-0.09) | hired Yasuo to accompany her in Bilgewater as her bodyguard. Ahri
+220 16:16.22-16:24.13  7.92s mov  0.0 br   93 bat-0.03 sfx=None pal=is(0.08) | is a Vastaya, but she has no knowledge of her true origins, and is in search of finding an
+221 16:24.13-16:27.88  3.75s mov  0.0 br  155 bat-0.03 sfx=None pal=Vastaians(0.03) | Vastaians are descendants of the Vastaia Sharae, an ancient
+222 16:27.88-16:33.65  5.77s mov  0.0 br  122 bat-0.12 sfx=None pal=ancient(-0.08) | extinct species of enlightened Ionians that lived thousands of years ago.
+223 16:33.65-16:33.92  0.27s mov 29.1 br  112 bat0.14 sfx=None pal=Ahri's(0.07) | Ahri's
+224 16:33.92-16:39.80  5.88s mov  0.0 br  158 bat-0.13 sfx=None pal=Ahri's(-0.2) | only clue about her origins are the two twin sunstones that she has carried her whole life
+225 16:39.80-16:50.88 11.08s mov  0.0 br   99 bat-0.18 sfx=None pal=encountering(0.02) | encountering a fortune teller, she discovers that the sunstones were made by a craftsman n
+226 16:50.88-16:54.22  3.33s mov  0.0 br   62 bat-0.09 sfx=None pal=Ari(-0.02) | and Yasuo set sail together to Bilgewater. During
+227 16:54.22-17:03.22  9.00s mov  0.1 br   65 bat0.05 sfx=None pal=During(-0.06) | their travels, the two of them grew closer. However, Ari did not reveal to Yasuo what the 
+228 17:03.22-17:06.70  3.48s mov  0.1 br   29 bat0.09 sfx=None pal=One(-0.06) | night, the two of them stayed the night at a local tavern, which is when
+229 17:06.70-17:10.63  3.93s mov  0.0 br   58 bat0.15 sfx=glitch(-0.32) pal=Yasuo(0.06) | Yasuo was able to finally deduce Ari's Vastean nature. That
+230 17:10.63-17:14.72  4.08s mov  0.0 br   60 bat0.09 sfx=None pal=That(-0.01) | same night, Ari had a nightmare about her former lover. A
+231 17:14.72-17:18.38  3.67s mov  0.0 br   91 bat0.33 sfx=None pal=long(0.0) | long time ago, Ari was in love with an artist. As
+232 17:18.38-17:27.85  9.47s mov  0.1 br   72 bat0.06 sfx=None pal=a(0.16) | a Vastean, Ahri is able to channel the spirit realm through her abilities and is able to f
+233 17:27.85-17:33.58  5.73s mov  0.0 br   89 bat0.22 sfx=beep_ui(+0.24) pal=Her(-0.19) | lover was willing to give his own spiritual essence to Ahri in exchange for her love.
+234 17:33.58-17:40.97  7.38s mov  0.0 br   82 bat0.11 sfx=beep_ui(+0.15) pal=One(0.02) | One day though, Ahri lost control of her instincts and fully drained her lover, which led 
+235 17:40.97-17:44.80  3.83s mov  0.1 br   56 bat0.04 sfx=None pal=Ahri(-0.21) | was left in despair and mourned the loss of her lover, who was
+236 17:44.80-17:47.63  2.83s mov  0.0 br  115 bat-0.67 sfx=None pal=was(-0.1) | also the only person she ever truly loved.
+237 17:47.63-17:47.90  0.27s mov 24.7 br  129 bat0.05 sfx=None pal=Yasuo(0.03) | Yasuo
+238 17:47.90-17:55.47  7.57s mov  0.0 br  122 bat0.08 sfx=None pal=reminded(0.2) | reminded Ari of her dead paramour. She states that he made her laugh the same way that the
+239 17:55.47-18:00.68  5.22s mov  0.0 br   97 bat-0.01 sfx=None pal=after(0.05) | after having this nightmare, Ari was afraid that she might do the same thing to Yasuo.
+240 18:00.68-18:14.88 14.20s mov  0.1 br  108 bat0.38 sfx=None pal=Because(0.16) | Because of this, she decided to run away and continue her pursuit on her own, seeing it on
+241 18:14.88-18:18.55  3.67s mov  0.0 br   69 bat0.22 sfx=bass_drop(+0.32) pal=The(0.06) | The two of them would eventually reunite in the Shadow Isles. Ahri
+242 18:18.55-18:23.25  4.70s mov  0.0 br   87 bat-0.07 sfx=None pal=Ahri(-0.07) | would then reveal to Yasuo why she left, regretting that she left him in the first place.
+243 18:23.25-18:23.55  0.30s mov 26.1 br   70 bat0.07 sfx=None pal=As(0.33) | 
+244 18:23.55-18:30.05  6.50s mov  0.2 br   60 bat0.11 sfx=None pal=As(0.03) | As a result, their connection grew stronger, and they bonded over their past trauma and Io
+245 18:30.05-18:32.83  2.78s mov  0.0 br   73 bat-0.11 sfx=None pal=Yasuo's(-0.17) | story is actually quite similar to Ahri's.
+246 18:32.83-18:34.08  1.25s mov  0.0 br   70 bat0.09 sfx=None pal=Yasuo(0.01) | Yasuo was forced to
+247 18:34.08-18:38.98  4.90s mov  0.0 br   82 bat-0.06 sfx=None pal=kill(0.04) | kill his own brother, who he deeply loved, something that's still haunting him. After
+248 18:38.98-18:48.05  9.07s mov  0.0 br   91 bat0.06 sfx=None pal=After(-0.04) | being falsely framed for the murder of his master, he also got exiled from his home villag
+249 18:48.05-18:51.10  3.05s mov  0.0 br   86 bat0.08 sfx=None pal=So(0.01) | So Ari and Yasuo share a lot in common.
+250 18:51.10-18:57.05  5.95s mov  0.1 br   70 bat0.18 sfx=None pal=Even(0.06) | Even though the two of them are not a couple, there does seem to be a romantic connection 
+251 18:57.05-19:10.85 13.80s mov  0.0 br   84 bat0.04 sfx=None pal=Yasuo(-0.09) | reminds Ari of her former lover, and Yasuo cares a lot about Ari, so much so that he dedic
+252 19:10.85-19:14.85  4.00s mov  0.0 br  102 bat0.1 sfx=dinheiro(+0.15) pal=Hopefully(0.03) | Hopefully their relationship can be further developed in the future.
+253 19:14.85-19:15.43  0.58s mov  0.0 br  173 bat-0.7 sfx=None pal=Graves(0.63) | 
+254 19:15.43-19:17.55  2.12s mov  0.0 br  172 bat0.2 sfx=None pal=Graves(0.05) | Graves and Twisted Fate Graves
+255 19:17.55-19:26.37  8.82s mov  0.0 br   43 bat0.22 sfx=None pal=and(0.43) | and Twisted Fate met at a high -stakes illegal card game. The two of them immediately reco
+256 19:26.37-19:28.97  2.60s mov  0.1 br   58 bat0.19 sfx=None pal=Soon(0.03) | Soon after, they became partners. With Graves'
+257 19:28.97-19:35.05  6.08s mov  0.0 br   52 bat-0.01 sfx=None pal=Graves'(-0.11) | raw strength and Twisted Fate's brain, the two of them made an effective team that stole f
+258 19:35.05-19:39.30  4.25s mov  0.0 br   86 bat0.01 sfx=None pal=the(0.13) | the foolish, and sold out any rival for the right price. The
+259 19:39.30-19:45.97  6.67s mov  0.1 br   75 bat0.02 sfx=dinheiro(+0.07) pal=two(0.0) | two of them went on a generational run, and even set two renowned Noxian houses against ea
+260 19:45.97-19:53.97  8.00s mov  0.1 br   99 bat0.05 sfx=None pal=In(-0.15) | the Boys and Bambolini short story, however, the two of them worked a job where they had t
+261 19:53.97-19:59.05  5.08s mov  0.1 br   33 bat0.18 sfx=None pal=This(0.03) | This was the first time where Graves looked at Twisted Fate in a different light. Bambolin
+262 19:59.05-19:59.33  0.28s mov 18.2 br   58 bat0.06 sfx=None pal=Bambolini(-0.05) | 
+263 19:59.33-20:09.47 10.13s mov  0.0 br   86 bat0.01 sfx=None pal=was(0.23) | was a tall, muscular, hammer shark head guy, and the unofficial third member of the Graves
+264 20:09.47-20:19.02  9.55s mov  0.0 br   66 bat-0.06 sfx=None pal=said(0.01) | said that Twisted Fate was the worst man he ever met, to which Graves replied that he does
+265 20:19.02-20:28.47  9.45s mov  0.0 br   62 bat0.07 sfx=bass_drop(+0.10) pal=Twisted(-0.04) | Fate and Graves were just playing a role and pretending, but the story hints at a hidden r
+266 20:28.47-20:33.05  4.58s mov  0.0 br  108 bat0.09 sfx=None pal=Riot(-0.09) | has actually confirmed that Graves and Twisted Fate are a couple. At
+267 20:33.05-20:40.72  7.67s mov  0.0 br   56 bat0.17 sfx=None pal=At(-0.07) | one point there were also rumors of live -action Bilgewater TV show, so maybe their relati
+268 20:40.72-20:41.30  0.58s mov  0.0 br  172 bat-0.71 sfx=None pal=Vi(0.34) | Vi
+269 20:41.30-20:42.98  1.68s mov  0.0 br  178 bat0.23 sfx=beep_ui(+0.34) pal=Vi(-0.24) | and Caitlyn Vi
+270 20:42.98-20:47.85  4.87s mov  0.1 br   69 bat0.26 sfx=None pal=and(0.36) | and Caitlyn are a classic example of how opposites can attract.
+271 20:47.85-20:51.28  3.43s mov  0.0 br  221 bat-0.16 sfx=None pal=Spoilers(0.13) | Spoilers warning for Arcane Seasons 1 and 2 ahead. Caitlyn
+272 20:51.28-21:01.13  9.85s mov  0.0 br  103 bat0.05 sfx=dinheiro(+0.18) pal=Caitlyn(-0.08) | is a part of the Kyraman family of Piltover. The Kyramans are an influential noble family 
+273 21:01.13-21:04.97  3.83s mov  0.0 br   64 bat0.02 sfx=glitch(+0.02) pal=Caitlyn(-0.17) | is intelligent, compassionate, and posh. From a
+274 21:04.97-21:10.67  5.70s mov  0.0 br   58 bat0.04 sfx=None pal=a(-0.01) | young age, her family has pampered and sheltered her from the dangers of the world, so
+275 21:10.67-21:21.60 10.93s mov  0.0 br   73 bat0.04 sfx=None pal=she(0.03) | she also has a developed sense of wanting to prove herself and break free from her family'
+276 21:21.60-21:21.88  0.28s mov 24.5 br   66 bat0.29 sfx=None pal=Vi,(0.26) | Vi,
+277 21:21.88-21:25.05  3.17s mov  0.0 br   36 bat0.01 sfx=None pal=Vi,(-0.02) | on the other hand, was born in the slums of Zaun. Her
+278 21:25.05-21:27.40  2.35s mov  0.0 br  118 bat0.09 sfx=None pal=parents(0.07) | parents were minors, so Vi and
+279 21:27.40-21:35.57  8.17s mov  0.0 br   90 bat0.03 sfx=None pal=her(0.06) | her little sister Powder grew up in poverty. In later years, Vi's parents were both killed
+280 21:35.57-21:45.58 10.02s mov  0.0 br   40 bat0.16 sfx=None pal=Vi(0.13) | Vi grew up with grit and resolve. She did what she had to do so that she and her younger s
+281 21:45.58-22:00.37 14.78s mov  0.0 br   33 bat0.17 sfx=bass_drop(+0.18) pal=Vi(-0.14) | and Caitlyn met in the Stillwater prison, when Caitlyn freed Vi in order to get more infor
+282 22:00.37-22:07.65  7.28s mov  0.1 br   60 bat0.09 sfx=None pal=At(0.01) | At the same time, Caitlyn's warm and caring personality earned Vi's trust and she gave her
+283 22:07.65-22:13.63  5.98s mov  0.1 br   68 bat0.1 sfx=None pal=After(-0.05) | exploring Zone for information, the two of them developed a connection and grew protective
+284 22:13.63-22:18.55  4.92s mov  0.0 br   31 bat-0.01 sfx=None pal=Their(-0.11) | relationship, however, would get complicated because of Vi's sister, Jinx. This
+285 22:18.55-22:19.32  0.77s mov  0.0 br   51 bat0.04 sfx=None pal=This(-0.03) | dynamic would culminate
+286 22:19.32-22:20.13  0.82s mov  0.0 br   25 bat0.05 sfx=None pal=culminate(-0.04) | when Caitlyn
+287 22:20.13-22:20.63  0.50s mov  0.0 br   27 bat-0.02 sfx=None pal=Caitlyn(-0.15) | hesitated
+288 22:20.63-22:20.93  0.30s mov  0.0 br   28 bat-0.01 sfx=None pal=hesitated(-0.19) | 
+289 22:20.93-22:22.63  1.70s mov  0.0 br   31 bat-0.08 sfx=None pal=to(0.15) | to kill Jinx after
+290 22:22.63-22:24.97  2.33s mov  0.0 br   45 bat0.06 sfx=None pal=she(0.07) | she kidnapped her and Vi, and this
+291 22:24.97-22:29.00  4.03s mov  0.0 br   69 bat0.15 sfx=None pal=this(-0.03) | also ultimately led to Jinx killing Caitlyn's mother. After
+292 22:29.00-22:31.88  2.88s mov  0.1 br   78 bat0.22 sfx=None pal=After(-0.16) | this, Caitlyn was determined to bring justice and put
+293 22:31.88-22:36.22  4.33s mov  0.0 br   76 bat0.03 sfx=glitch(+0.30) pal=put(-0.02) | an end to Jinx, which also led to her and Vi breaking up. The
+294 22:36.22-22:40.80  4.58s mov  0.1 br   66 bat-0.32 sfx=None pal=The(-0.18) | two of them would eventually reunite though and rekindle their relationship after
+295 22:40.80-22:46.13  5.33s mov  0.0 br   46 bat0.1 sfx=None pal=Caitlyn(0.0) | Caitlyn discovered Ambessa's secret plans and that Warwick was actually Vandor. Afterwards
+296 22:46.13-22:56.22 10.08s mov  0.0 br   90 bat-0.02 sfx=None pal=Afterwards(-0.09) | everything would spiral out of control, with Ambessa threatening to take over Piltover and
+297 22:56.22-23:02.60  6.38s mov  0.0 br  123 bat0.07 sfx=None pal=I(-0.06) | won't go into any more detail as to what happened here, but I'd recommend you giving the s
+298 23:02.60-23:09.60  7.00s mov  0.0 br   38 bat0.12 sfx=None pal=in(-0.08) | the end though vi and caitlin would end up together living as a couple in caitlin's mansio
+299 23:09.60-23:14.55  4.95s mov  0.0 br  143 bat0.05 sfx=None pal=the(0.12) | the end of the series caitlin would ask vi if she was still in this fight to which vi
+300 23:14.55-23:18.10  3.55s mov  0.0 br   52 bat0.02 sfx=None pal=vi(-0.11) | would reply that she would stay with her no matter what
+301 23:18.10-23:18.65  0.55s mov  0.0 br  178 bat0.79 sfx=None pal=jinx(0.68) | 
+302 23:18.65-23:20.22  1.57s mov  0.0 br  192 bat0.24 sfx=glitch(+0.36) pal=jinx(0.13) | jinx and echo jinx
+303 23:20.22-23:26.97  6.75s mov  0.1 br   48 bat0.15 sfx=None pal=and(0.36) | and echo are one of the other couples that were explored in arcane spoiler warning again i
+304 23:26.97-23:29.97  3.00s mov  0.1 br   49 bat0.12 sfx=None pal=jinx(-0.27) | and echo were childhood best friends this would
+305 23:29.97-23:45.58 15.62s mov  0.0 br   39 bat-0.06 sfx=bass_drop(-0.03) pal=It(0.07) | It all changed though after the Monkey Bomb incident, when Powder tried to help rescue Van
+306 23:45.58-23:50.63  5.05s mov  0.0 br   92 bat0.26 sfx=glitch(+0.31) pal=In(0.04) | In the aftermath of the explosion, Vi lashed out at Powder because of the incident. After
+307 23:50.63-23:59.97  9.33s mov  0.0 br   65 bat0.03 sfx=None pal=After(-0.05) | walking away and calming down, Vi realized that she had gone too far, and just as she was 
+308 23:59.97-24:03.55  3.58s mov  0.0 br   91 bat0.05 sfx=None pal=So(-0.05) | Powder believed that Vi had truly abandoned her. This is
+309 24:03.55-24:08.97  5.42s mov  0.0 br   35 bat-0.07 sfx=glitch(+0.24) pal=is(-0.01) | how she ultimately became Jinx, thinking that she is broken and no good.
+310 24:08.97-24:18.80  9.83s mov  0.0 br   58 bat0.26 sfx=None pal=Echo(0.23) | Echo on the other hand would grow up to become the leader of the Firelights, a rebel organ
+311 24:18.80-24:25.38  6.58s mov  0.0 br  149 bat0.06 sfx=None pal=This(-0.1) | would all change after Echo interacted with the Hex Corps, which sent him in an alternate 
+312 24:25.38-24:27.78  2.40s mov  0.0 br   63 bat0.14 sfx=beep_ui(+0.20) pal=the(-0.06) | Monkey Bomb incident never happened.
+313 24:27.78-24:30.13  2.35s mov  0.0 br   23 bat0.05 sfx=glitch(+0.18) pal=Jinx(0.1) | Jinx never came into existence, and
+314 24:30.13-24:32.22  2.08s mov  0.0 br   46 bat-0.27 sfx=None pal=she(0.05) | she and Echo were a couple. Even
+315 24:32.22-24:38.30  6.08s mov  0.0 br   59 bat0.07 sfx=glitch(+0.13) pal=Even(-0.04) | though Echo was initially untrustworthy of her, his childhood love for Powder was rekindle
+316 24:38.30-24:43.97  5.67s mov  0.0 br   68 bat0.16 sfx=None pal=the(0.02) | the two of them shared arguably some of the most romantic moments that have ever been anim
+317 24:43.97-24:46.80  2.83s mov  0.2 br  188 bat0.02 sfx=bass_drop(+0.12) pal=After(-0.19) | Echo returned to the timeline he came from, he
+318 24:46.80-24:53.18  6.38s mov  0.0 br   97 bat0.12 sfx=None pal=he(-0.02) | saved Jinx, and the two of them helped put an end to Mbeza's hostile takeover of Piltover.
+319 24:53.18-24:53.47  0.28s mov 26.6 br   85 bat0.01 sfx=None pal=Echo(-0.06) | would
+320 24:53.47-25:00.47  7.00s mov  0.1 br   46 bat0.04 sfx=None pal=would(-0.09) | then also stop Victor, saving the world. Echo really is the MVP of Arcane. This
+321 25:00.47-25:04.88  4.42s mov  0.0 br   51 bat0.05 sfx=None pal=was(0.05) | was a very summed down version of their relationship. There is a lot of symbolism
+322 25:04.88-25:14.95 10.07s mov  0.0 br   56 bat-0.03 sfx=bass_drop(-0.18) pal=and(0.26) | and easter eggs in the animation that gives a lot more depth into their relationship. If y
+323 25:14.95-25:15.55  0.60s mov  0.0 br  194 bat-0.41 sfx=None pal=Mel(0.47) | Mel
+324 25:15.55-25:17.08  1.53s mov  0.0 br  183 bat0.24 sfx=beep_ui(+0.36) pal=Mel(-0.13) | and Jace Mel
+325 25:17.08-25:20.38  3.30s mov  0.1 br  147 bat0.18 sfx=None pal=and(0.24) | and Jace are another couple that's explored in Arcane. Mel
+326 25:20.38-25:31.63 11.25s mov  0.0 br   57 bat0.06 sfx=None pal=Mel(-0.06) | was an early supporter of Jace's Hextech research, first volunteering to prevent his banis
+327 25:31.63-25:39.67  8.03s mov  0.0 br   32 bat0.09 sfx=bass_drop(+0.12) pal=Eventually,(-0.09) | Jace and Victor's experiment was a success, and Mel declared it was the beginning of the e
+328 25:39.67-25:44.38  4.72s mov  0.0 br  150 bat0.13 sfx=None pal=Years(-0.03) | later, Jace popularized the use of Hextech in Piltover, and gained
+329 25:44.38-25:56.43 12.05s mov  0.0 br  116 bat0.03 sfx=bass_drop(+0.05) pal=gained(-0.08) | a lot of influence in society. This all came with the help of Mel's guidance. She aided Ja
+330 25:56.43-26:01.47  5.03s mov  0.0 br   69 bat0.13 sfx=None pal=she(0.09) | she even convinced the Piltover Council to elevate Jace to a counselor himself. Mel
+331 26:01.47-26:07.58  6.12s mov  0.1 br   63 bat0.15 sfx=None pal=Mel(-0.15) | became Jace's confidant, and their connection developed into a romantic relationship. Jace
+332 26:07.58-26:26.07 18.48s mov  0.0 br   55 bat0.23 sfx=None pal=Jace(-0.02) | held Mel in high regard and felt nothing was impossible with Mel by his side. Mel, on the 
+333 26:26.07-26:28.80  2.73s mov  0.1 br   86 bat0.14 sfx=None pal=After(0.05) | After Jace's experience in the alternate universe,
+334 26:28.80-26:32.32  3.52s mov  0.0 br   75 bat0.02 sfx=bass_drop(+0.19) pal=he(0.16) | he confronted Mel over her past manipulations over him.
+335 26:32.32-26:34.20  1.88s mov  0.0 br   86 bat0.22 sfx=None pal=Although(0.02) | Although this led to an argument, the two
+336 26:34.20-26:38.58  4.38s mov  0.1 br   85 bat-0.09 sfx=None pal=of(0.06) | of them reconciled after saving each other from one of Victor's puppets. The
+337 26:38.58-26:49.60 11.02s mov  0.1 br   96 bat0.07 sfx=None pal=The(-0.14) | two of them later planned and fought at the defense of the Hexgate to protect Piltover tog
+338 26:49.60-26:50.17  0.57s mov  0.0 br  183 bat0.69 sfx=None pal=Jarvan(0.64) | 
+339 26:50.17-26:51.72  1.55s mov  0.0 br  170 bat0.12 sfx=bass_drop(+0.15) pal=Jarvan(0.07) | Jarvan and Shyvana After
+340 26:51.72-26:54.05  2.33s mov  0.0 br  167 bat0.12 sfx=None pal=the(0.3) | the Gates of Mourning had been taken over by
+341 26:54.05-26:58.55  4.50s mov  0.0 br  122 bat-0.11 sfx=None pal=Noxus,(0.01) | Noxus, Jarvan took his forces to fight back the invaders. This
+342 26:58.55-27:00.55  2.00s mov  0.0 br  148 bat-0.08 sfx=None pal=This(-0.05) | was a huge mistake though,
+343 27:00.55-27:00.88  0.33s mov 33.8 br   96 bat0.18 sfx=None pal=because(0.21) | because
+344 27:00.88-27:06.67  5.78s mov  0.1 br   56 bat-0.02 sfx=None pal=his(0.06) | his group was crushed and Jarvan was forced to flee into the forest after getting hit with
+345 27:06.67-27:10.00  3.33s mov  0.0 br   96 bat0.11 sfx=None pal=Luckily(-0.03) | for him though, Shyvana caught the scent of his blood and
+346 27:10.00-27:12.22  2.22s mov  0.0 br   80 bat-0.29 sfx=glitch(-0.23) pal=and(-0.12) | saved him from dying. This
+347 27:12.22-27:15.05  2.83s mov  0.1 br   86 bat0.04 sfx=beep_ui(+0.06) pal=was(0.08) | was the first time that they met, actually. At that
+348 27:15.05-27:17.18  2.13s mov  0.2 br   95 bat-0.03 sfx=None pal=that(-0.07) | time, Shyvana had no idea that
+349 27:17.18-27:19.88  2.70s mov  0.0 br   77 bat0.14 sfx=None pal=this(0.04) | this was actually the Prince of Demacia. She was
+350 27:19.88-27:22.40  2.52s mov  0.0 br   72 bat-0.04 sfx=glitch(+0.30) pal=living(0.06) | living her life on the move after getting hunted down
+351 27:22.40-27:24.08  1.68s mov  0.0 br   78 bat-0.05 sfx=None pal=by(0.12) | by her mother Eva.
+352 27:24.08-27:25.70  1.62s mov  0.0 br  120 bat0.29 sfx=None pal=To(0.02) | To thank Shyvana, Jarvan
+353 27:25.70-27:26.30  0.60s mov  0.0 br   93 bat0.24 sfx=None pal=made(0.08) | made her a
+354 27:26.30-27:28.42  2.12s mov  0.0 br   97 bat0.1 sfx=glitch(+0.00) pal=a(-0.08) | part of the Demacian elite guard. The
+355 27:28.42-27:33.47  5.05s mov  0.3 br  109 bat0.01 sfx=None pal=The(-0.04) | two of them then developed a secret romance, which went against the Demacian beliefs. Shyv
+356 27:33.47-27:36.83  3.37s mov  0.0 br  102 bat0.02 sfx=bass_drop(+0.07) pal=is(0.17) | is a half -dragon, a magical being, while
+357 27:36.83-27:39.97  3.13s mov  0.0 br   93 bat-0.04 sfx=None pal=Demacia(0.03) | Demacia has very strong feelings against magic.
+358 27:39.97-27:44.72  4.75s mov  0.3 br  119 bat0.09 sfx=None pal=In(0.01) | In the Lux comics, after Jarvan got captured by Silas in the Mage Rebellion,
+359 27:44.72-27:48.73  4.02s mov  0.2 br   71 bat0.23 sfx=None pal=he(0.0) | he revealed that he loved someone that was no different than the mages. In
+360 27:48.73-27:55.72  6.98s mov  0.0 br  156 bat0.2 sfx=None pal=In(-0.03) | an earlier segment of the comics, Garen asked Jarvan if he was going to marry someone soon
+361 27:55.72-28:01.38  5.67s mov  0.2 br  159 bat0.15 sfx=None pal=To(-0.1) | which Jarvan replied that even though there are many candidates, none of them are her. Her
+362 28:01.38-28:03.08  1.70s mov  0.1 br   84 bat0.04 sfx=None pal=is(0.08) | is in Shyvana. In
+363 28:03.08-28:09.80  6.72s mov  0.1 br   70 bat0.06 sfx=beep_ui(+0.09) pal=In(-0.02) | the events of the Mage Seeker, Jarvan and Shyvana clash with Silas, where their love for e
+364 28:09.80-28:14.63  4.83s mov  0.2 br  118 bat0.09 sfx=None pal=Silas(-0.04) | sees this as the ultimate hypocrisy and vows to kill both of them. Jarvan,
+365 28:14.63-28:22.83  8.20s mov  0.0 br  130 bat0.04 sfx=None pal=Jarvan,(-0.05) | on the other hand, wishes to honor his late father's wish and to make Demacia more inclusi
+366 28:22.83-28:23.38  0.55s mov  0.0 br  170 bat-0.37 sfx=None pal=Zayah(0.51) | Zayah
+367 28:23.38-28:24.97  1.58s mov  0.0 br  180 bat0.16 sfx=glitch(+0.25) pal=Zayah(-0.04) | and Rakan Zayah
+368 28:24.97-28:28.65  3.68s mov  0.1 br   67 bat0.11 sfx=None pal=Zayah(-0.43) | and Rakan are the first official couple in League of Legends. They
+369 28:28.65-28:34.85  6.20s mov  0.0 br   63 bat-0.04 sfx=bass_drop(+0.02) pal=were(0.03) | were also some of the first champions to have special interactions together in -game, such
+370 28:34.85-28:39.72  4.87s mov  0.4 br   75 bat0.28 sfx=None pal=The(-0.05) | cast range of Rakan's E ability is also increased if the target is Xayah. They are
+371 28:39.72-28:43.97  4.25s mov  0.1 br   87 bat-0.11 sfx=None pal=are(-0.04) | also together in almost all of their skins, with a few exceptions.
+372 28:43.97-28:48.07  4.10s mov  0.0 br   70 bat0.06 sfx=None pal=In(0.01) | In the lore, Xayah and Rakan are both Vastaya from Ionia. Before
+373 28:48.07-28:57.80  9.73s mov  0.1 br   73 bat0.05 sfx=None pal=Before(-0.05) | meeting each other, both of them were revolutionaries who were fighting to reclaim their t
+374 28:57.80-29:07.80 10.00s mov  0.0 br   99 bat0.09 sfx=None pal=They(-0.02) | also have very opposite personalities. Rakan is optimistic and easygoing. He was a perform
+375 29:07.80-29:17.30  9.50s mov  0.0 br   65 bat0.29 sfx=None pal=Xayah,(0.26) | Xayah, by contrast, is fierce and uncompromising. She is committed to a rebellion to resto
+376 29:17.30-29:20.05  2.75s mov  0.0 br  117 bat0.2 sfx=None pal=The(0.18) | The two of them met in Valongo, where Xayah
+377 29:20.05-29:23.07  3.02s mov  0.0 br  108 bat0.41 sfx=None pal=Xayah(-0.01) | observed one of Rakan's performances. She
+378 29:23.07-29:29.80  6.73s mov  0.1 br  122 bat-0.23 sfx=bass_drop(+0.19) pal=She(-0.05) | initially dismissed him as a foolish sympathizer. However, when she revealed that her trib
+379 29:29.80-29:32.17  2.37s mov  0.0 br   88 bat0.06 sfx=None pal=Rakan's(0.04) | Rakan's genuine rage and desire to fight
+380 29:32.17-29:36.93  4.77s mov  0.0 br   82 bat0.24 sfx=None pal=fight(-0.05) | impressed her, and then she allowed him to join her cause. Their
+381 29:36.93-29:40.63  3.70s mov  0.1 br   55 bat0.37 sfx=None pal=Their(-0.05) | partnership quickly proved to be formidable. In battle,
+382 29:40.63-29:46.28  5.65s mov  0.0 br   81 bat0.03 sfx=None pal=battle,(-0.03) | Rakan's acrobatics and charisma would create openings for Zaya's precise lethal strikes. O
+383 29:46.28-29:50.30  4.02s mov  0.1 br   71 bat0.14 sfx=beep_ui(+0.32) pal=Over(-0.04) | time, their mutual respect for one another turned into love.
+384 29:50.30-29:55.30  5.00s mov  0.0 br  204 bat0.1 sfx=None pal=Although(0.04) | Although they would sometimes clash over Rakan's belief that some humans are redeemable, t
+385 29:55.30-29:59.13  3.83s mov  0.1 br  138 bat0.04 sfx=bass_drop(-0.07) pal=devotion(-0.16) | to each other and to their people remains unwavering. Through
+386 29:59.13-30:06.63  7.50s mov  0.1 br  160 bat0.12 sfx=None pal=Through(-0.05) | Zaya, Rakan finds his purpose, and through Rakan, Xayah finds warmth and emotional connect
+387 30:06.63-30:06.97  0.33s mov  0.0 br  174 bat-0.49 sfx=None pal=Calista(0.37) | 
+388 30:06.97-30:08.93  1.97s mov  0.0 br  169 bat0.18 sfx=None pal=Calista(0.03) | Calista and Ledross Before
+389 30:08.93-30:09.45  0.52s mov  0.0 br   11 bat0.12 sfx=None pal=becoming(0.27) | becoming
+390 30:09.45-30:11.97  2.52s mov  0.0 br   51 bat0.0 sfx=None pal=a(0.17) | a wraith in the events of the Ruination,
+391 30:11.97-30:16.57  4.60s mov  0.0 br   67 bat0.46 sfx=None pal=Calista(0.19) | Calista was a noble general in the ancient Lost Kingdom of Kamavor. She
+392 30:16.57-30:30.57 14.00s mov  0.1 br   86 bat0.15 sfx=None pal=She(-0.09) | was also Viego's niece, and the two of them had a close relationship with Calista, often a
+393 30:30.57-30:32.77  2.20s mov  0.0 br   82 bat0.06 sfx=None pal=Kalista(0.03) | Kalista and Ledross fell in love, although
+394 30:32.77-30:44.73 11.97s mov  0.0 br   61 bat0.35 sfx=None pal=initially(0.03) | initially Kalista was hesitant due to their positions within the royal court. She even ref
+395 30:44.73-30:55.72 10.98s mov  0.0 br   56 bat0.14 sfx=whoosh(+0.14) pal=Ledross(-0.09) | understood where Kalista was coming from. He was a kind, helpful, and honorable soldier. H
+396 30:55.72-30:58.80  3.08s mov  0.0 br  160 bat0.42 sfx=None pal=When(0.18) | When Viego was on his quest to revive Isolde,
+397 30:58.80-31:05.55  6.75s mov  0.0 br   76 bat0.08 sfx=None pal=he(0.08) | he ordered Callista to slay anyone on the Blessed Isles who would hide the location of the
+398 31:05.55-31:07.97  2.42s mov  0.0 br   73 bat0.06 sfx=beep_ui(+0.08) pal=Callista(-0.21) | refused Viego's order, so
+399 31:07.97-31:10.80  2.83s mov  0.0 br   74 bat0.0 sfx=None pal=he(0.09) | he told his general Hecarim to kill her.
+400 31:10.80-31:16.05  5.25s mov  0.0 br   89 bat-0.23 sfx=None pal=Ledros(0.28) | Ledros then stepped up to defend Callista and engaged in a duo with Hecarim.
+401 31:16.05-31:17.72  1.67s mov  0.1 br   86 bat0.11 sfx=None pal=Ledros(0.05) | Ledros managed to beat him but also
+402 31:17.72-31:20.55  2.83s mov  0.0 br   76 bat-0.19 sfx=None pal=also(-0.06) | sustained a fatal wound to the chest.
+403 31:20.55-31:21.55  1.00s mov  0.0 br   58 bat0.09 sfx=None pal=Distracted(0.03) | Distracted by this,
+404 31:21.55-31:22.55  1.00s mov  0.0 br   71 bat-0.11 sfx=None pal=Callista(0.09) | Callista got stabbed
+405 31:22.55-31:24.47  1.92s mov  0.0 br   52 bat-0.17 sfx=None pal=by(0.03) | by Hecarim in the back. So Callista
+406 31:24.47-31:30.72  6.25s mov  0.1 br   61 bat0.07 sfx=glitch(+0.08) pal=Callista(-0.05) | and Ledross died together, sacrificing themselves to save the people of Helia.
+407 31:30.72-31:31.05  0.33s mov  0.0 br  169 bat0.55 sfx=None pal=Senna(0.5) | 
+408 31:31.05-31:32.57  1.52s mov  0.0 br  161 bat0.22 sfx=beep_ui(+0.29) pal=Senna(0.17) | Senna and Lucian Senna
+409 31:32.57-31:35.80  3.23s mov  0.2 br   63 bat0.15 sfx=None pal=Senna(-0.25) | and Lucian are another couple on this list that's married.
+410 31:35.80-31:38.83  3.03s mov  0.1 br   53 bat0.11 sfx=None pal=Lucian's(0.12) | Lucian's father saved Senna when she was a child and later
+411 31:38.83-31:40.88  2.05s mov  0.1 br   70 bat0.48 sfx=None pal=helped(0.05) | helped her become a sentinel. Senna
+412 31:40.88-31:44.62  3.73s mov  0.2 br   59 bat-0.09 sfx=None pal=Senna(-0.12) | first met Lucian to deliver the news of his father's death.
+413 31:44.62-31:48.47  3.85s mov  0.2 br  187 bat0.21 sfx=None pal=The(0.06) | The two of them grew closer over time and love developed between them. Soon
+414 31:48.47-31:51.05  2.58s mov  0.0 br  126 bat0.06 sfx=None pal=Soon(-0.05) | after, they became husband and wife.
+415 31:51.05-31:53.80  2.75s mov  0.1 br   84 bat0.07 sfx=None pal=Senna(0.01) | Senna also trained Lucian to become a sentinel. In
+416 31:53.80-31:56.80  3.00s mov  0.0 br   37 bat0.09 sfx=None pal=later(0.18) | later years, Senna got killed by Thresh when
+417 31:56.80-31:58.85  2.05s mov  0.0 br   79 bat0.19 sfx=None pal=she(0.14) | she tried to save Lucian. This
+418 31:58.85-32:02.72  3.87s mov  0.1 br   82 bat0.19 sfx=None pal=This(-0.19) | event fueled Lucian's hatred for Thresh and the Shadow Isles.
+419 32:02.72-32:07.03  4.32s mov  0.1 br   50 bat0.26 sfx=bass_drop(+0.18) pal=Lucian(0.04) | Lucian traveled to Bilgewater in pursuit of the Harrowing to locate Thresh. It
+420 32:07.03-32:11.85  4.82s mov  0.0 br   62 bat0.16 sfx=None pal=It(-0.05) | was then when he found out that Senna's soul was trapped inside of Thresh's lantern. Lucia
+421 32:11.85-32:19.37  7.52s mov  0.0 br   36 bat0.12 sfx=None pal=Lucian(-0.03) | continued to pursue the mist to free her and finally succeeded, though he did not expect h
+422 32:19.37-32:25.27  5.90s mov  0.2 br   72 bat0.05 sfx=beep_ui(+0.22) pal=Although(-0.23) | Senna has been freed, Lucian remains obsessed with exacting his vengeance on Thresh.
+423 32:25.27-32:25.60  0.33s mov  0.0 br  162 bat0.54 sfx=None pal=Kai(0.15) | Kai
+424 32:25.60-32:27.30  1.70s mov  0.0 br  180 bat0.21 sfx=None pal=Kai(-0.18) | and Volmar Kai
+425 32:27.30-32:30.22  2.92s mov  0.3 br  129 bat0.08 sfx=None pal=and(0.2) | and Volmar are hunters from Ionia, who
+426 32:30.22-32:36.38  6.17s mov  0.0 br  108 bat0.44 sfx=None pal=who(-0.06) | are also members of the Hirana Order, an ancient organization that protects the peace in I
+427 32:36.38-32:43.05  6.67s mov  0.0 br  108 bat0.33 sfx=None pal=The(0.08) | The two of them are mostly associated with the resurrection of the Dark in Varys and becom
+428 32:43.05-32:53.38 10.33s mov  0.0 br  212 bat0.23 sfx=None pal=I've(-0.07) | explored the events of how Kai and Volmar became the host of Varys in two of my other vide
+429 32:53.38-32:53.72  0.33s mov  0.0 br  180 bat-0.5 sfx=None pal=Lux(0.3) | Lux
+430 32:53.72-32:55.40  1.68s mov  0.0 br  192 bat0.26 sfx=None pal=Lux(-0.04) | and Ezreal Lux
+431 32:55.40-32:57.88  2.48s mov  0.0 br  224 bat0.33 sfx=None pal=and(0.26) | and Ezreal are another couple who are not
+432 32:57.88-32:59.98  2.10s mov  0.0 br  222 bat0.14 sfx=glitch(-0.35) pal=not(-0.08) | actually a couple, but
+433 32:59.98-33:04.52  4.53s mov  0.0 br  231 bat0.28 sfx=None pal=but(-0.1) | I decided to include them because they are one of the most popular ships in the fandom. In
+434 33:04.52-33:10.38  5.87s mov  0.0 br  134 bat0.03 sfx=glitch(+0.06) pal=In(-0.06) | the lore, Ezreal actually does have a crush on Lux, but the two of them have never met and
+435 33:10.38-33:12.67  2.28s mov  0.0 br  140 bat-0.06 sfx=None pal=has(0.1) | has no idea who Ezreal is. There
+436 33:12.67-33:23.22 10.55s mov  0.4 br  219 bat0.33 sfx=None pal=There(-0.05) | is also this really cool graph I found on the League of Legends lore subreddit by user Kuk
+437 33:23.22-33:25.80  2.58s mov  0.0 br  224 bat0.24 sfx=None pal=In(-0.08) | some of them, they do know each other, and actually
+438 33:25.80-33:28.50  2.70s mov  0.0 br  226 bat-0.79 sfx=None pal=actually(-0.1) | in one of them, they are dating.
+439 33:28.50-33:32.15  3.65s mov  0.0 br  213 bat0.29 sfx=beep_ui(+0.21) pal=So(0.0) | So who knows, maybe there is actually something going on there.
+440 33:32.15-33:40.35  8.20s mov  0.0 br  239 bat0.2 sfx=None pal=Thanks(0.09) | Thanks for watching, and a special thank you to all channel members and everyone who's sub
+--- suaves
+00:15.05-00:15.27 0.22s en147.8 br46.4->47.3 sfx=None bat-0.13 pal=and
+00:20.30-00:20.72 0.42s en270.1 br47.6->64.9 sfx=None bat0.04 pal=Her
+01:05.42-01:05.83 0.42s en266.6 br101.0->87.4 sfx=None bat0.33 pal=the
+04:39.77-04:40.53 0.77s en295.3 br76.5->86.9 sfx=None bat0.18 pal=reference
+04:40.55-04:40.78 0.23s en67.8 br87.9->83.0 sfx=None bat-0.14 pal=Garen's
+05:22.93-05:23.22 0.28s en103.8 br116.7->101.0 sfx=None bat0.32 pal=the
+05:25.67-05:25.90 0.23s en137.4 br96.6->96.4 sfx=None bat0.14 pal=the
+06:21.48-06:21.70 0.22s en103.9 br63.8->36.6 sfx=None bat0.22 pal=In
+06:31.68-06:32.20 0.52s en244.9 br40.2->71.1 sfx=None bat0.19 pal=Aatrox
+06:35.32-06:35.63 0.32s en187.2 br59.5->71.7 sfx=None bat0.2 pal=But
+06:43.45-06:43.75 0.3s en115.5 br75.5->96.3 sfx=bass_drop(-0.34) bat0.11 pal=laid
+07:28.48-07:28.85 0.37s en257.3 br112.3->76.4 sfx=None bat-0.2 pal=Ash
+08:37.88-08:38.10 0.22s en132.0 br78.6->85.1 sfx=None bat-0.0 pal=Their
+08:51.97-08:52.17 0.2s en84.8 br68.5->61.6 sfx=glitch(+0.33) bat-0.14 pal=Viego's
+08:59.72-08:59.93 0.22s en123.0 br59.1->54.1 sfx=None bat0.16 pal=came
+09:02.95-09:03.37 0.42s en235.8 br54.6->65.7 sfx=None bat0.32 pal=When
+09:13.48-09:13.68 0.2s en147.9 br81.6->81.0 sfx=bass_drop(+0.13) bat0.07 pal=when
+11:33.40-11:33.67 0.27s en147.1 br177.7->58.2 sfx=None bat0.72 pal=and
+11:42.38-11:42.58 0.2s en86.9 br112.8->97.0 sfx=None bat-0.58 pal=or
+13:00.88-13:01.08 0.2s en96.4 br149.0->153.9 sfx=None bat0.03 pal=As
+13:38.95-13:39.20 0.25s en121.4 br98.3->97.6 sfx=None bat0.06 pal=She
+13:52.85-13:53.20 0.35s en170.3 br81.9->89.2 sfx=None bat0.04 pal=and
+14:46.63-14:46.90 0.27s en133.9 br56.8->64.2 sfx=None bat0.03 pal=and
+14:59.55-14:59.80 0.25s en142.0 br113.6->106.3 sfx=None bat0.01 pal=when
+15:12.88-15:13.08 0.2s en80.4 br67.6->63.8 sfx=None bat-0.09 pal=to
+15:27.10-15:27.40 0.3s en160.6 br90.5->65.5 sfx=None bat0.27 pal=vowed
+15:38.72-15:38.95 0.23s en99.2 br74.4->45.5 sfx=None bat-0.07 pal=Or
+16:46.13-16:46.33 0.2s en107.6 br111.7->69.7 sfx=None bat0.06 pal=is
+17:37.12-17:37.37 0.25s en160.3 br110.1->48.5 sfx=None bat-0.18 pal=fully
+18:09.72-18:10.07 0.35s en160.8 br114.5->90.5 sfx=None bat0.21 pal=After
+18:45.05-18:45.25 0.2s en134.0 br90.4->90.3 sfx=None bat-0.02 pal=believes
+18:53.63-18:53.88 0.25s en117.2 br69.0->73.9 sfx=None bat0.03 pal=there
+19:21.38-19:21.70 0.32s en104.0 br55.2->30.1 sfx=None bat0.18 pal=The
+21:38.43-21:38.68 0.25s en134.8 br28.1->47.8 sfx=bass_drop(+0.20) bat0.11 pal=She
+21:57.72-21:57.97 0.25s en115.6 br34.9->45.3 sfx=None bat-0.58 pal=and
+22:51.80-22:52.02 0.22s en91.4 br85.7->89.6 sfx=None bat0.13 pal=Victor
+23:32.72-23:32.98 0.27s en81.8 br36.0->28.7 sfx=None bat0.4 pal=when
+23:40.63-23:40.88 0.25s en109.0 br57.1->44.3 sfx=None bat0.08 pal=Clagor
+23:41.38-23:41.65 0.27s en107.0 br45.5->41.2 sfx=None bat0.19 pal=Milo
+25:52.98-25:53.40 0.42s en164.0 br121.2->93.1 sfx=None bat0.26 pal=and
+26:18.70-26:18.95 0.25s en150.4 br51.1->47.5 sfx=bass_drop(+0.26) bat0.23 pal=She
+26:21.75-26:22.03 0.28s en144.8 br46.7->42.6 sfx=None bat0.39 pal=even
+26:44.38-26:44.63 0.25s en139.3 br96.5->86.7 sfx=None bat0.08 pal=Mel
+28:04.97-28:05.17 0.2s en94.6 br83.5->65.3 sfx=None bat-0.05 pal=and
+29:00.80-29:01.05 0.25s en161.0 br118.2->101.4 sfx=None bat-0.18 pal=Rakan
+29:03.47-29:03.75 0.28s en91.9 br93.4->91.6 sfx=None bat0.1 pal=performer
+29:11.57-29:11.80 0.23s en129.1 br52.7->74.6 sfx=None bat-0.22 pal=She
+30:27.38-30:27.60 0.22s en104.0 br81.4->71.9 sfx=None bat-0.01 pal=was
+30:37.05-30:37.35 0.3s en188.7 br68.2->46.0 sfx=None bat0.01 pal=She
+32:16.15-32:16.37 0.22s en119.1 br35.4->30.4 sfx=None bat0.08 pal=though
+33:33.55-33:33.82 0.27s en87.0 br246.6->237.3 sfx=None bat0.07 pal=and

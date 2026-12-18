@@ -2,3 +2,11 @@ nome = ""
 formatos = [ "horizontal" ]
 fps = 60
 motor_preferido = ""
+
+# Vocabulário de etiquetas do acervo (grupo com lista vazia é aberto e aceita nomes próprios).
+[etiquetas]
+
+# Roteiro: assunto do canal e fontes para a conferência de fatos.
+[roteiro]
+assunto = ""
+fontes = []

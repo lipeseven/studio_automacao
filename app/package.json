@@ -2,8 +2,14 @@
   "name": "@studio/app",
   "private": true,
   "type": "module",
-  "dependencies": { "@studio/canais": "*",
-    "@studio/regras": "*" },
+  "dependencies": { "@studio/acervo": "*",
+    "@studio/canais": "*",
+    "@studio/fila": "*",
+    "@studio/maquina": "*",
+    "@studio/referencias": "*",
+    "@studio/regras": "*",
+    "@studio/roteiro": "*",
+    "@studio/videos": "*" },
   "devDependencies": {
     "@vitejs/plugin-react": "6.3.1",
     "vite": "8.4.3"

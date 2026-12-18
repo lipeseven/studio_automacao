@@ -1,0 +1,254 @@
+[
+  {
+    "secao": "Escala e medida",
+    "titulo": "Medida escrita com seta de cota",
+    "texto": "Quando a fala diz uma medida, ela aparece sobre o próprio ser: seta vertical dupla branca com contorno e o número ao lado (\"↕25m\", cerca de 20% da altura, no slot dele, a partir da palavra \"25\" em 0:15.39), linha horizontal com o número em cima para envergadura (o contorno entra sozinho em 9:32.75 e a cota \"137 meters\" só na palavra \"137\", 9:36.19) ou texto grande ao lado do recorte na página (\"~7 - 8 meters tall\" em 15:14, \"170 cm\" em 16:30). A medida continua na tela enquanto a montagem muda em volta (a faixa do topo desce em 0:17.87 e a seta segue visível); posição, direção e texto da cota são campos editáveis.",
+    "momentos": [
+      { "inicio": 14.8, "fim": 20.5 },
+      { "inicio": 574.5, "fim": 580.5 },
+      { "inicio": 913.8, "fim": 919.2 }
+    ]
+  },
+  {
+    "secao": "Escala e medida",
+    "titulo": "Contorno sobreposto ao objeto real",
+    "texto": "Para dizer \"maior que isso\", o contorno cinza do ser (só o traço, sem cor) aparece sozinho com a medida, depois o objeto real com a medida dele (campo de futebol com \"120 m\", 9:39.87) e por fim os dois juntos na mesma escala, o contorno por cima e maior que o objeto (cerca de 9:44-9:47), um corte por frase e sem animação. A escala de cada imagem (metros por pixel) é campo editável, para a sobreposição ser honesta.",
+    "momentos": [
+      { "inicio": 572.5, "fim": 578.5 },
+      { "inicio": 582.0, "fim": 588.0 }
+    ]
+  },
+  {
+    "secao": "Escala e medida",
+    "titulo": "Personagem conhecido como unidade de medida",
+    "texto": "No item que pede uma conta, um personagem de altura conhecida vira régua: recorte dele com a altura escrita na página (\"170 cm\", 16:30), cópias pequenas dele empilhadas ao longo do corpo do ser no próprio quadro, na palavra \"stack\" (16:42.93), mais duas na correção (16:53.69), e a conta um passo por corte, cada passo na palavra que ele escreve (\"1 Rek'Sai = ~11 Kai'Sa\" em 16:57.28, \"11 x 1.7 =\" em 16:59.08, \"~19 meters\" em 17:02.48). Adaptar: uma vez por vídeo; número de cópias e caminho delas no quadro são campos editáveis.",
+    "momentos": [
+      { "inicio": 996.5, "fim": 1003.5 },
+      { "inicio": 1012.5, "fim": 1018.5 },
+      { "inicio": 1017.0, "fim": 1024.0 }
+    ]
+  },
+  {
+    "secao": "Escala e medida",
+    "titulo": "Recorte que cresce em degraus",
+    "texto": "Na frase de crescimento, o recorte sem fundo do ser na página cresce por cortes secos, um degrau por palavra, com o pé sempre perto da base: cerca de 30% da altura em 5:02.65, 45% em \"grows\" (5:04.28), 90% em \"armor\" (5:05.50) e maior que a tela em 5:06.62 e 5:09.73. Na versão curta é um degrau só, de cerca de 2,5 vezes, entre o fim de \"larger\" e \"becomes\" (2:37.4-2:37.9), seguido de um avanço lento contínuo até o fim da cena; é diferente de \"Aproximação seca\" por serem vários degraus presos às palavras de crescimento.",
+    "momentos": [
+      { "inicio": 302.5, "fim": 310.5 },
+      { "inicio": 152.8, "fim": 158.8 }
+    ]
+  },
+  {
+    "secao": "Escala e medida",
+    "titulo": "Figura pequena marcada como régua",
+    "texto": "Quando a escala do ser depende de uma figura minúscula na arte, ela ganha o nome e uma marca: elipse vermelha à mão com o nome branco ao lado (\"Kayle\" e \"Ryze\" no Aatrox, Kai'Sa e Taliyah no quadro da cinemática) ou rótulo branco com seta curva (\"Atreus\" em 6:22, \"Lissandra\" em 11:57, que acompanha o movimento da câmera). A arte entra limpa no corte e a marca entra depois, na fala do nome (arte em 15:28.47, elipses com \"Ryze\" e \"Kayle\" em 15:33.1-15:33.7; quadro em 16:19.05, elipses com \"Kai'Sa\" e \"Taliyah\" em 16:27.9-16:28.4). A posição da marca vem do ponto de interesse editável, porque a figura não é detectada.",
+    "momentos": [
+      { "inicio": 929.0, "fim": 935.5 },
+      { "inicio": 985.0, "fim": 991.0 },
+      { "inicio": 716.8, "fim": 722.5 }
+    ]
+  },
+  {
+    "secao": "Escala e medida",
+    "titulo": "Pan rápido até a figura pequena",
+    "texto": "Numa arte larga em que o ser domina o alto, a câmera desce em cerca de 0,25 s, com desfoque de movimento, até as figuras pequenas no chão, na palavra que as anuncia (\"you\" de \"você pode ver como os dragões são pequenos\", 10:02.72). É o contrário de \"Pan que revela a ameaça\": rápido, e serve à escala, não ao suspense.",
+    "momentos": [
+      { "inicio": 601.4, "fim": 606.5 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Prova oficial com a frase marcada",
+    "texto": "Quando a fala diz \"se você for à página oficial...\", o print da página entra com a frase exata marcada (título sublinhado em vermelho à mão em 4:13.97; frase da wiki com fundo azul em 12:31.30) e o dado que a fala tira dela é escrito por cima (\"3000 years old\", perto de 4:20.65). Adaptar: o print entra como cartão e não como faixa atravessando a arte, com o trecho em tamanho legível no celular; a origem fica guardada no acervo.",
+    "momentos": [
+      { "inicio": 253.8, "fim": 261.0 },
+      { "inicio": 751.0, "fim": 757.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Gancho de contraste entre duas versões",
+    "texto": "Logo depois da grade, duas frases paralelas (\"isto é X no jogo, e isto é X na história\") com dois cortes: os modelos pequenos lado a lado na página branca e, em corte seco no segundo \"isto\", a arte em que a diferença salta aos olhos (0:01.62 e 0:04.75). A tese do vídeo fica dita pela tela antes de qualquer número.",
+    "momentos": [
+      { "inicio": 1.4, "fim": 8.0 }
+    ]
+  },
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Menções honrosas fora da grade",
+    "texto": "Os itens que ficaram de fora de propósito (grandes demais ou de outra categoria) ganham um bloco depois da lista: a grade de capítulos desliza para a esquerda e o título do bloco aparece no branco (13:36.08). Quando a fala explica a exclusão, um cartão com a grade dos itens principais aparece sobre a arte (perto de 13:51), pagando o plantio \"excluindo...\" dito no meio do vídeo (3:31).",
+    "momentos": [
+      { "inicio": 815.5, "fim": 821.5 },
+      { "inicio": 829.0, "fim": 835.0 }
+    ]
+  },
+  {
+    "secao": "Mosaico",
+    "titulo": "Mosaico de versões para a contradição",
+    "texto": "Na frase \"é retratado de formas diferentes\", quatro artes do mesmo ser em 2x2 mostram a divergência de uma vez (6:18.60), e na frase seguinte o painel citado cresce até a tela cheia em cerca de 0,25 s, empurrando os outros pelas bordas (6:22.43). A prova da contradição vem antes da explicação.",
+    "momentos": [
+      { "inicio": 378.3, "fim": 384.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Ressalva sobre a fonte da medida",
+    "texto": "Cada prova de tamanho vem com o peso dela dito numa frase curta: especulação (\"aviso, entramos na especulação\", 2:38), fonte antiga (\"a cinemática é de 12 anos atrás, não sei se ainda vale\", 11:49), hipotética (\"é um cenário hipotético, não sei se conta\", 15:32) ou firme (\"isto, sim, é canônico\", 15:38). A conta própria termina com \"não confiem nas minhas estimativas\" (17:05)."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de lista por tamanho com medição",
+    "texto": "Grade com todos os itens no primeiro quadro e gancho de contraste entre duas versões; cada item tem a afirmação de tamanho, a medida com prova oficial, uma comparação com algo conhecido (objeto real ou item anterior), uma pergunta que abre a origem, o mini-conto de por que ele é tão grande, o jogo contra a história, uma ressalva sobre a fonte e um fato final de presente ou emoção. Os excluídos de propósito viram bloco de menções honrosas, o último item é uma medição feita na tela, passo a passo, e o fecho admite o critério e pede o próximo tema (na referência, 8 itens de 67 a 137 s e 4 menções de 44 a 76 s, um puxão a cada cerca de 28 s)."
+  },
+  {
+    "secao": "Estrutura e capítulos",
+    "titulo": "Fila de capítulos em círculos",
+    "texto": "Nas 9 viradas a grade aproximada aparece por cerca de 1,6 s com o capítulo anterior e o próximo, em corte seco a partir da arte (2:17.65, 9:20.55); na virada para as menções honrosas, ela desliza para a esquerda e cede lugar ao título do bloco (13:36.08).",
+    "momentos": [
+      { "inicio": 136.5, "fim": 141.0 },
+      { "inicio": 559.5, "fim": 564.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Assobio reverso na virada de capítulo",
+    "texto": "As 9 viradas da grade têm um evento de 0,98 s no início da transição (0:00.43, 2:17.92, 3:29.93, 6:11.17, 7:54.70, 9:20.82, 10:55.37, 12:29.95, 13:36.35), o primeiro a -17,5 dB; fora disso não há música nem SFX que coincida com corte (7,0% contra 7,1% do acaso).",
+    "momentos": [
+      { "inicio": 369.8, "fim": 374.0 },
+      { "inicio": 654.3, "fim": 658.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Analogia de fora com imagem ao lado",
+    "texto": "A medida ganha um objeto do mundo real com a medida dele escrita: cartão do braquiossauro com \"8-14 m tall\" sobre a montagem, na palavra que o nomeia (0:20.62), e campo de futebol com \"120 m\" sozinho na página (9:39.87).",
+    "momentos": [
+      { "inicio": 20.4, "fim": 25.4 },
+      { "inicio": 578.8, "fim": 584.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Elo cruzado entre itens da lista",
+    "texto": "O item já explicado vira a unidade do seguinte, com os dois na tela: Galio e Cho'Gath em 1/2 + 1/2 em \"tão grande quanto Galio\" (3:05.73); os três irmãos recortados juntos em \"irmã de Ornn e Volibear\" (9:22.17); os deuses espíritos ao lado do ser cósmico em \"como os deuses espíritos\" (14:02.48).",
+    "momentos": [
+      { "inicio": 184.5, "fim": 191.0 },
+      { "inicio": 561.5, "fim": 567.5 },
+      { "inicio": 841.5, "fim": 847.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Contradição de fontes com prova e duas hipóteses",
+    "texto": "Artes oficiais com tamanhos diferentes são mostradas juntas e explicadas por uma regra do universo (\"em vez de inconsistência, eles mudam de tamanho\", 6:18-6:45); quando não há regra, a voz oferece duas hipóteses sem escolher (\"podemos especular que... ou talvez ele escolha aparecer assim\", 14:54-15:04).",
+    "momentos": [
+      { "inicio": 894.5, "fim": 901.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Pergunta curta com resposta imediata",
+    "texto": "Depois do número, \"então como foi criado algo tão grande?\" abre o mini-conto de origem, com a pergunta escrita (\"how?\") ao lado de uma reação no slot esquerdo, enquanto o rótulo do ser continua no direito (0:25.33).",
+    "momentos": [
+      { "inicio": 25.2, "fim": 31.5 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Objeção antecipada do público",
+    "texto": "A objeção aparece como prints de comentários reais (\"quarto vídeo do mesmo personagem\") espalhados na página, com o mascote do canal no meio, enquanto a voz diz que não podia deixar de citar o personagem (15:07.65).",
+    "momentos": [
+      { "inicio": 906.5, "fim": 912.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Beat de reação com mascote",
+    "texto": "O mascote próprio reage por cima do material quando a fala admite uma dificuldade (confuso sobre o print da partida em \"é difícil medir\", 2:55.58) ou no fecho (\"THE END\" com um clipe de grito, 17:10.38); são 6 cenas com o mascote em 17 min. Quando o resultado de uma conta já está na página, o mascote sobe pela borda de baixo e abraça o recorte em cerca de 0,25 s, sem overshoot e sem tirar o número da tela (17:06.0).",
+    "momentos": [
+      { "inicio": 175.5, "fim": 181.5 },
+      { "inicio": 1024.0, "fim": 1030.2 },
+      { "inicio": 1029.8, "fim": 1035.5 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Diálogo de interação em dois círculos",
+    "texto": "O 1/2 + 1/2 dos dois personagens vira, em corte seco, dois círculos de cerca de 47% da altura com os mesmos recortes, e as falas citadas entram embaixo uma por vez, com o nome em vermelho na resposta (4:54.95 e 5:00.55).",
+    "momentos": [
+      { "inicio": 294.5, "fim": 302.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Círculo citado sobre a arte",
+    "texto": "O ofício do personagem vira um círculo com o ícone e o rótulo (\"scavenger\") sobre a paisagem do lugar, sem trocar a arte (8:10.82); na frase seguinte, a silhueta preta dele aparece por cima do círculo.",
+    "momentos": [
+      { "inicio": 490.5, "fim": 496.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Painel viajante",
+    "texto": "No mosaico 2x2, o painel que a fala passa a citar cresce até a tela cheia em cerca de 0,25 s e empurra os outros três pelas bordas (6:22.43).",
+    "momentos": [
+      { "inicio": 381.0, "fim": 386.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Contração com entrada lateral",
+    "texto": "A arte cheia se contrai para cerca de 47% da largura e o painel com o rótulo entra pela direita, assentando em cerca de 0,15 s, sem overshoot (0:11.58-0:11.75).",
+    "momentos": [
+      { "inicio": 10.6, "fim": 15.6 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Faixa do topo",
+    "texto": "Uma faixa de outra arte desce do topo e ocupa cerca de 2/3 da altura em cerca de 0,23 s; o par de baixo desce e perde a parte de cima, mas a medida escrita nele continua visível (0:17.87-0:18.10).",
+    "momentos": [
+      { "inicio": 16.0, "fim": 21.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Página contínua com pan lateral",
+    "texto": "Na página branca, o grupo de recortes da frase \"excluindo...\" sai pela esquerda em cerca de 0,35 s (213,93-214,30 s) e o recorte com o nome do item entra pela direita, na palavra do nome (3:34.19).",
+    "momentos": [
+      { "inicio": 210.8, "fim": 217.0 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Detalhe em janela no canto",
+    "texto": "Uma arte já vista volta numa janela grande no canto inferior direito, sobre o quadro da cinemática, quando a fala compara a cena com ela (\"tão grande quanto nesta arte\", perto de 15:51).",
+    "momentos": [
+      { "inicio": 948.5, "fim": 954.0 }
+    ]
+  },
+  {
+    "secao": "Material visual",
+    "titulo": "Crédito discreto da fonte na tela",
+    "texto": "O print de partida tirado de uma postagem leva a origem escrita pequena no alto à direita durante a cena toda (2:55.58), e a ilustração de terceiros leva \"art by ...\" pequeno embaixo (5:55.78).",
+    "momentos": [
+      { "inicio": 175.4, "fim": 181.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Aproximação seca",
+    "texto": "Corte do plano aberto para um recorte mais fechado do mesmo quadro, de cerca de 1,6 vezes, parado, quando a fala passa do lugar para o detalhe (a estátua em 15:44.27). Variante: depois do salto (cerca de 2,5 vezes, entre \"larger\" e \"becomes\", 2:37.4-2:37.9), a câmera segue avançando devagar até o fim da cena, cerca de 10% em 0,4 s.",
+    "momentos": [
+      { "inicio": 941.5, "fim": 947.5 },
+      { "inicio": 155.5, "fim": 160.5 }
+    ]
+  },
+  {
+    "secao": "Sobreposições",
+    "titulo": "Troca dentro da janela",
+    "texto": "O par de comparação aparece numa janela com borda branca sobre três faixas de arte e, na frase seguinte, o conteúdo da janela troca para a próxima imagem sem mexer na moldura nem no fundo (Galio e Cho'Gath trocando para o planeta, 3:05.7-3:12.8).",
+    "momentos": [
+      { "inicio": 186.0, "fim": 192.7 }
+    ]
+  }
+]

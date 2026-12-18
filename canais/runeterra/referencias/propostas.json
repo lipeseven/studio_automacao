@@ -1,0 +1,4533 @@
+{
+  "itens": [
+    {
+      "id": "55945ab373",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Página de slots",
+      "texto": "A tela é dividida em slots (1/2 + 1/2, cerca de 55/45, \"L\" com um alto e dois empilhados, faixa larga em cima com dois embaixo, 2x2, retrato centralizado com cerca de 45% da largura). A mudança troca um slot, não a tela inteira.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "yTE1U3MzFkY"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.865Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 65,
+          "fim": 72.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 139.2,
+          "fim": 146
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 182.5,
+          "fim": 189
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 226.3,
+          "fim": 232
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1178.3,
+          "fim": 1186.5
+        }
+      ]
+    },
+    {
+      "id": "7e12798bdb",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Âncora",
+      "texto": "Um painel fica parado (pessoa ou lugar da frase) enquanto o slot ao lado avança de duas a quatro vezes com a fala; a informação se acumula sem resetar a tela.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.865Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 112.4,
+          "fim": 120.4
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 244,
+          "fim": 252
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 320.5,
+          "fim": 328.5
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 214.9,
+          "fim": 219
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 87,
+          "fim": 91.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1140,
+          "fim": 1148.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 226,
+          "fim": 233.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 881.5,
+          "fim": 887.5
+        }
+      ]
+    },
+    {
+      "id": "90f610069a",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Sem tarja e sem imagem reduzida",
+      "texto": "A arte é recortada para caber no slot. O espaço que sobra vira slot de texto ou recebe outro painel. Painéis encostados, sem calha.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 34.8,
+          "fim": 40.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 164.7,
+          "fim": 170.5
+        }
+      ]
+    },
+    {
+      "id": "dc52b75bea",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Foco do recorte",
+      "texto": "Cada arte precisa de um ponto de interesse para ser recortada em quadrado, alto ou largo sem cortar o rosto (campo editável; padrão no centro).",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z"
+    },
+    {
+      "id": "a69ca86c26",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Ícone recorrente",
+      "texto": "O mesmo painel, com o mesmo recorte e o mesmo rótulo, volta sempre que o lugar ou a pessoa volta.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY",
+        "dPl10unTdSU",
+        "8NUL-nWqUHE"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 76.2,
+          "fim": 81.8
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 569.8,
+          "fim": 575.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 421.5,
+          "fim": 427
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1172,
+          "fim": 1179.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 165.9,
+          "fim": 170.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 375.5,
+          "fim": 381
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1229.5,
+          "fim": 1235
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 75,
+          "fim": 78
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 376.5,
+          "fim": 380.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 200.5,
+          "fim": 205
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 235.8,
+          "fim": 240
+        }
+      ]
+    },
+    {
+      "id": "da3237f714",
+      "secao": "Layout e uso do espaço",
+      "titulo": "A cor do fundo dos slots fica a decidir pelo Felipe",
+      "texto": "(a referência usa branco puro, que é a identidade dela).",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z"
+    },
+    {
+      "id": "186c375a3f",
+      "secao": "Transições",
+      "titulo": "Contração com entrada lateral",
+      "texto": "a arte cheia é recortada pela borda até 1/2 ou 2/3 da largura (o conteúdo anda cerca de 5%), e o texto ou o painel entra pela borda que se abriu. Cerca de 0,25 s.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "VE07xZXDxkg",
+        "-M2U9_aro-4",
+        "BNsLO0pgnx4"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 2.5,
+          "fim": 8
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 619.5,
+          "fim": 625
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 575.5,
+          "fim": 580.5
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 717,
+          "fim": 722
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1073,
+          "fim": 1078.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 762.5,
+          "fim": 767.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 764.5,
+          "fim": 770
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 10.6,
+          "fim": 15.6
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1123,
+          "fim": 1129
+        }
+      ]
+    },
+    {
+      "id": "248333838a",
+      "secao": "Transições",
+      "titulo": "Esteira",
+      "texto": "a fila inteira anda uma largura de painel, nos dois sentidos; o painel sai de um lado e o novo entra pelo outro. 0,2-0,3 s.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 110.5,
+          "fim": 116
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 136.8,
+          "fim": 142
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 278,
+          "fim": 283
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 888.5,
+          "fim": 894
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 199,
+          "fim": 204
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 208.5,
+          "fim": 213.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 277.9,
+          "fim": 282
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 676,
+          "fim": 680.5
+        }
+      ]
+    },
+    {
+      "id": "247296d4b2",
+      "secao": "Transições",
+      "titulo": "Empurrão vertical",
+      "texto": "o painel novo entra por baixo ou por cima e empurra o anterior para fora, na tela toda ou só num slot. 0,1-0,3 s.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "ExPa35wsIHA",
+        "VE07xZXDxkg",
+        "BNsLO0pgnx4"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 27.5,
+          "fim": 33
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 37,
+          "fim": 42.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 435.5,
+          "fim": 441
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 588.5,
+          "fim": 593
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 398.5,
+          "fim": 403.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 221.5,
+          "fim": 226.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 442.5,
+          "fim": 447.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 1028.5,
+          "fim": 1033
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 19,
+          "fim": 24
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1420,
+          "fim": 1424.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 536,
+          "fim": 541.5
+        }
+      ]
+    },
+    {
+      "id": "75d3022803",
+      "secao": "Transições",
+      "titulo": "Faixa do topo",
+      "texto": "uma faixa panorâmica desce e ocupa a metade de cima; o que estava embaixo desce e perde a parte de cima por recorte. Cerca de 0,1 s.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "-M2U9_aro-4"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 197,
+          "fim": 202.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 16,
+          "fim": 21
+        }
+      ]
+    },
+    {
+      "id": "8ce694582c",
+      "secao": "Transições",
+      "titulo": "Troca de slot",
+      "texto": "o slot sai pela borda mais próxima e o novo entra pela mesma borda (0,1 + 0,1 s), ou sai de trás da âncora; a âncora não se mexe.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 74,
+          "fim": 79.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 245,
+          "fim": 250.5
+        }
+      ]
+    },
+    {
+      "id": "fd6fe32482",
+      "secao": "Transições",
+      "titulo": "Painel viajante",
+      "texto": "quando o layout muda, o painel que continua viaja até a posição nova e cresce cerca de 5%, em vez de ser cortado. Cerca de 0,25 s.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg",
+        "-M2U9_aro-4"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 79.5,
+          "fim": 85
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 710.5,
+          "fim": 716
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 519.5,
+          "fim": 525
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 798.5,
+          "fim": 803
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 12,
+          "fim": 16
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 39.5,
+          "fim": 44.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 897.5,
+          "fim": 902.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 381,
+          "fim": 386.5
+        }
+      ]
+    },
+    {
+      "id": "15f2b02d5c",
+      "secao": "Transições",
+      "titulo": "Recentralizar",
+      "texto": "quando um slot sai, o painel que sobra desliza até o centro. Cerca de 0,25 s.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 148,
+          "fim": 153.5
+        }
+      ]
+    },
+    {
+      "id": "528cda1f79",
+      "secao": "Transições",
+      "titulo": "Rolagem de quadrinho",
+      "texto": "a página do quadrinho rola como leitura (o quadro de cima sai, o de baixo entra) e depois faz um zoom lento.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 307.5,
+          "fim": 313.5
+        }
+      ]
+    },
+    {
+      "id": "f69ba58b20",
+      "secao": "Transições",
+      "titulo": "Troca dentro da janela",
+      "texto": "a moldura fica e o conteúdo troca em corte seco.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 218.5,
+          "fim": 224.5
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1325.5,
+          "fim": 1331
+        }
+      ]
+    },
+    {
+      "id": "c39d0b1880",
+      "secao": "Transições",
+      "titulo": "Corte seco",
+      "texto": "para cinemática, revelação e mudança de capítulo. A transição de página nunca cruza a fronteira de um bloco.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 341.5,
+          "fim": 347
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 409,
+          "fim": 414.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 92.5,
+          "fim": 98
+        }
+      ]
+    },
+    {
+      "id": "3ca0775519",
+      "secao": "Transições",
+      "titulo": "Movimento interno lento",
+      "texto": "(zoom ou deriva de poucos por cento) em todo painel parado.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 0,
+          "fim": 4.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 141.4,
+          "fim": 146
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 210.9,
+          "fim": 216.3
+        }
+      ]
+    },
+    {
+      "id": "cc6776dd45",
+      "secao": "Sobreposições",
+      "titulo": "Painel sobre arte cheia,",
+      "texto": "sem escurecer o fundo: cobre cerca de 60% da largura e 2/3 da altura, entrando de baixo com o rótulo.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "VE07xZXDxkg"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 12.5,
+          "fim": 18
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 3,
+          "fim": 8
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 915.5,
+          "fim": 921
+        }
+      ]
+    },
+    {
+      "id": "f0cd8a692e",
+      "secao": "Sobreposições",
+      "titulo": "Quadro emoldurado sobre a tela cheia",
+      "texto": "cerca de 83% da largura, entra pela esquerda e assenta centralizado com margens de cerca de 4%.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "ExPa35wsIHA"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 636,
+          "fim": 641
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 773.5,
+          "fim": 778
+        }
+      ]
+    },
+    {
+      "id": "0245190ae2",
+      "secao": "Sobreposições",
+      "titulo": "Janela de espetáculo (adaptar)",
+      "texto": "janela de cerca de 85% sobre o mosaico anterior escurecido pela metade, com cortes de cerca de 0,3 s, um por palavra, só em momento de impacto. O flash branco de um quadro fica a testar.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 368.5,
+          "fim": 374.5
+        }
+      ]
+    },
+    {
+      "id": "f5a9983c64",
+      "secao": "Sobreposições",
+      "titulo": "Carta que fura a faixa",
+      "texto": "um elemento quadrado mais alto que a faixa central aparece por cima dela e quebra as bordas.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 397.5,
+          "fim": 403
+        }
+      ]
+    },
+    {
+      "id": "54c10eba75",
+      "secao": "Sobreposições",
+      "titulo": "Objeto-símbolo recortado",
+      "texto": "(sem fundo) no meio de um slot vazio, que cai e é empurrado pelo próximo.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 106.5,
+          "fim": 112
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 260,
+          "fim": 265.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 543.5,
+          "fim": 549
+        }
+      ]
+    },
+    {
+      "id": "89d821a759",
+      "secao": "Sobreposições",
+      "titulo": "Fundo desfocado da própria arte",
+      "texto": "no lugar do slot liso nos momentos de luto ou de significado, com texto em serifada itálica. A troca de fundo marca a mudança de tom.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 443,
+          "fim": 449
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 458,
+          "fim": 464
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 967.3,
+          "fim": 972.4
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 436.3,
+          "fim": 441.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 701,
+          "fim": 706
+        }
+      ]
+    },
+    {
+      "id": "f14f3e489e",
+      "secao": "Texto na tela",
+      "titulo": "Três vozes",
+      "texto": "rótulo (nome embaixo do painel, lugar em cima) sobre a arte com contorno; conceito curto no slot liso; citação em serifada itálica com o autor menor embaixo, sobre a parte escura da arte.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 31.5,
+          "fim": 38.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 57.4,
+          "fim": 63
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 45.3,
+          "fim": 50.4
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 862.8,
+          "fim": 869.4
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 756.4,
+          "fim": 760.2
+        }
+      ]
+    },
+    {
+      "id": "8cd4db7161",
+      "secao": "Texto na tela",
+      "titulo": "Texto que se acumula",
+      "texto": "à medida que a fala explica (etimologia: nome, depois raiz, depois significado).",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY",
+        "p9DWAvjDjP4",
+        "8NUL-nWqUHE"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 482,
+          "fim": 489.5
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1598,
+          "fim": 1606
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1628.5,
+          "fim": 1635.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 124.5,
+          "fim": 131
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 64,
+          "fim": 71
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 393.5,
+          "fim": 401
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 944.5,
+          "fim": 951
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 553,
+          "fim": 561
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 112.7,
+          "fim": 119
+        }
+      ]
+    },
+    {
+      "id": "581176c709",
+      "secao": "Texto na tela",
+      "titulo": "Tamanho",
+      "texto": "o texto de slot deve ter pelo menos cerca de 5% da altura da tela (o da referência, de cerca de 2,5%, fica pequeno no celular).",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z"
+    },
+    {
+      "id": "2d7ca8d0fd",
+      "secao": "Texto na tela",
+      "titulo": "Diagrama de relação em círculos",
+      "texto": "(retratos em círculo ligados por linhas), na mesma linguagem da capa em grade.",
+      "refs": [
+        "PM4DC7FWjzI",
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 576.5,
+          "fim": 581.5
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1592,
+          "fim": 1598
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1031,
+          "fim": 1037.5
+        }
+      ]
+    },
+    {
+      "id": "8968487e27",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de guerra ou lore por frentes",
+      "texto": "lugar em paz e a exceção; os dois lados numa frase paralela e a nuance do agressor; o motivo pessoal do líder, com um segredo, e \"é por isso que\"; frentes geográficas, cada uma terminando numa origem de campeão; uma reviravolta \"na verdade...\" na metade; pergunta aberta e pedido de comentário no meio; clímax num personagem (origem, perda, nome, gesto); consequências que fecham os fios plantados; última frente curta com \"porém, sobreviveu\"; coda que espelha a abertura.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z"
+    },
+    {
+      "id": "dcbe5a873f",
+      "secao": "Roteiro",
+      "titulo": "Um puxão a cada 25-30 s",
+      "texto": "(segredo, reviravolta, revelação de origem, especulação).",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z"
+    },
+    {
+      "id": "180d43ec62",
+      "secao": "Roteiro",
+      "titulo": "Plantio só visual",
+      "texto": "um elemento aparece num painel cedo, sem ser citado, e é cobrado minutos depois.",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 17.5,
+          "fim": 23.5
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 527,
+          "fim": 533
+        }
+      ]
+    },
+    {
+      "id": "e0f3793dfd",
+      "secao": "Som",
+      "titulo": "Silêncio com texto (adaptar)",
+      "texto": "uma vez por vídeo, no luto do clímax, a voz para e uma citação fica na tela pelo tempo de leitura (na referência, 11,9 s).",
+      "refs": [
+        "PM4DC7FWjzI"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "momentos": [
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 457.8,
+          "fim": 465.8
+        },
+        {
+          "ref": "PM4DC7FWjzI",
+          "inicio": 464.5,
+          "fim": 471
+        }
+      ]
+    },
+    {
+      "id": "dd586e28f2",
+      "secao": "Som",
+      "titulo": "Pendente (Conflito 1 de PM4DC7FWjzI)",
+      "texto": "se as transições de página levam som e se a música fica sob a voz nos trechos de página. A referência não tem música nem SFX nas transições.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "dPl10unTdSU",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4"
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T14:26:30.866Z",
+      "nota": "o vídeo quase não carrega nenhum sfx, mas nós podemos sofisticar e deixar nosso vídeo cada vez mais imersivo",
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 0,
+          "fim": 6
+        }
+      ]
+    },
+    {
+      "id": "e1e91b8201",
+      "secao": "Estrutura e capítulos",
+      "titulo": "Fila de capítulos em círculos",
+      "texto": "Na virada de capítulo, a fila de círculos da capa em grade aparece com o capítulo anterior e o atual; depois de cerca de 0,15 s parada, desliza um quarto da largura para a esquerda em cerca de 0,2 s, o próximo círculo entra pela borda, segura cerca de 1,3 s enquanto o título é dito e corta seco para a data sozinha na página. Na referência isso se repete nas 12 viradas (1:51, 3:04, 4:57...), e a grade inteira abre o vídeo no primeiro quadro.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY",
+        "dPl10unTdSU",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4",
+        "8NUL-nWqUHE",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 111,
+          "fim": 115
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 184.3,
+          "fim": 188.6
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 296.9,
+          "fim": 301
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 0,
+          "fim": 4
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 617.5,
+          "fim": 622
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 475.5,
+          "fim": 481
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 0,
+          "fim": 4
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 189.8,
+          "fim": 194
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 419.8,
+          "fim": 424
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 99.5,
+          "fim": 104.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 183.5,
+          "fim": 188.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 314.5,
+          "fim": 318.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 562,
+          "fim": 566
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 1001.5,
+          "fim": 1005
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 0,
+          "fim": 6
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 400.3,
+          "fim": 406
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 1036.8,
+          "fim": 1042.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 136.5,
+          "fim": 141
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 559.5,
+          "fim": 564
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 0,
+          "fim": 4
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 174,
+          "fim": 178.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 683.8,
+          "fim": 688
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 298.5,
+          "fim": 303.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 510.5,
+          "fim": 515.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.997Z",
+      "nota": "exato, quero que sobre apenas 10px na parte de cima e na parte debaixo"
+    },
+    {
+      "id": "eac0ea2f8c",
+      "secao": "Estrutura e capítulos",
+      "titulo": "Régua do tempo recorrente",
+      "texto": "Uma linha preta com círculos pequenos dos capítulos em cima e as datas embaixo se monta ao longo da explicação da unidade de tempo (linha, depois círculos, depois a equivalência escrita por cima) e volta resumida, só com o trecho do capítulo, nas viradas. Na referência ela se monta em 1:37-1:51 e volta em 3:06 e 17:39.",
+      "refs": [
+        "Fp9rWZhfSRc"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 97.4,
+          "fim": 104.5
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 105.2,
+          "fim": 111.2
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 186.4,
+          "fim": 191.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.997Z",
+      "nota": "ok, lembrando que deve casar com o roteiro e não usar de qualquer jeito."
+    },
+    {
+      "id": "13e1bfd3d9",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Cartão com legenda na página branca",
+      "texto": "Imagem centralizada com cerca de 65% a 80% da largura, sem moldura nem sombra, e embaixo a legenda com o substantivo da frase (cerca de 5% da altura); a página alterna com arte em tela cheia quase a cada corte (cerca de metade dos quadros em cada). CONFLITO: a imagem reduzida com margem branca contraria o item adotado \"Sem tarja e sem imagem reduzida\"; fica para o Felipe decidir se entra como exceção.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 57.8,
+          "fim": 63.8
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1365.2,
+          "fim": 1373
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1543.7,
+          "fim": 1549
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 296.5,
+          "fim": 302
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 143.8,
+          "fim": 149
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.997Z",
+      "nota": "a regra \"Sem tarja e sem imagem reduzida\" se refere a outro estilo de arte, que nos trechos que aparece esse \"Cartão\" normalmente vem o título do capítulo em cima, são estilos de cenas diferentes"
+    },
+    {
+      "id": "ce7cd91d1b",
+      "secao": "Texto na tela",
+      "titulo": "Cabeçalho corrido do capítulo",
+      "texto": "O nome do capítulo fica no alto, centralizado, em toda página de slots do capítulo, como cabeçalho de livro; muda só na virada. Na referência ele tem cerca de 3% da altura, o que fica pequeno no celular: usar o mínimo do item \"Tamanho\".",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 113.2,
+          "fim": 119.4
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 12.3,
+          "fim": 17.3
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.997Z",
+      "nota": "ok, pode seguir a instrução do \"Tamanho\""
+    },
+    {
+      "id": "70b9c83f5f",
+      "secao": "Transições",
+      "titulo": "Página contínua com pan lateral",
+      "texto": "A página branca é uma tira larga: quando a cena seguinte é continuação, tudo o que está na tela anda junto para um lado em cerca de 0,3 s e o próximo elemento já espera no branco, em vez de cortar. Na referência são três vezes (19:06.92, 20:39.92, 23:17.52), sempre na primeira palavra do assunto novo.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1145,
+          "fim": 1150.5
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1238,
+          "fim": 1243
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1395,
+          "fim": 1400.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 93,
+          "fim": 99
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 210.8,
+          "fim": 217
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "83c703c6d8",
+      "secao": "Mapas",
+      "titulo": "Ficha no mapa com câmera que segue",
+      "texto": "Na frase de viagem, um recorte pequeno do personagem fica parado perto do centro da tela enquanto o mapa corre por baixo dele, da origem ao destino, em cerca de 0,6 s; no fim a câmera pode passar da borda do mapa e mostrar a página (19:40.53).",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1178.5,
+          "fim": 1183.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 512.6,
+          "fim": 518
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "8a40ed4029",
+      "secao": "Mapas",
+      "titulo": "Mapa com território pintado e rótulo",
+      "texto": "Mapa em tela cheia com as regiões citadas em cor chapada translúcida e contorno claro, e o nome do lugar sublinhado na mesma fonte das legendas; quando a frase nega o lugar, um X entra sobre ele (7:04, 25:28; X em 5:29).",
+      "refs": [
+        "Fp9rWZhfSRc"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 424,
+          "fim": 429
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 329.5,
+          "fim": 334
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1528.5,
+          "fim": 1533
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "no acervo terão vários tipos de mapas, coloridos, sem cores, com regiões destacadas, crus... só escolher o melhor"
+    },
+    {
+      "id": "92a0d5940c",
+      "secao": "Sobreposições",
+      "titulo": "Sobreposição literal do verbo",
+      "texto": "Um desenho por cima da imagem diz o verbo da frase: grades de cela entram da esquerda em cerca de 0,35 s em \"aprisionado\" (4:46.48) e um X vermelho grosso cobre a imagem logo depois da palavra negada (7:21, 15:06), com um segundo X na frase seguinte quando a negação se estende (15:09). Adaptar: desenho próprio e uma vez por ideia.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 285.5,
+          "fim": 290
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 441.5,
+          "fim": 446
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 906,
+          "fim": 911.4
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 414.5,
+          "fim": 419.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 50.5,
+          "fim": 55.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1222.5,
+          "fim": 1228
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 257.5,
+          "fim": 262
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 239.8,
+          "fim": 245
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 503,
+          "fim": 508
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 228.8,
+          "fim": 233.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 654.5,
+          "fim": 659
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 832.5,
+          "fim": 837
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "d6829eabad",
+      "secao": "Sobreposições",
+      "titulo": "Troca de estado no mesmo quadro",
+      "texto": "O cartão fica igual e só um detalhe muda para mostrar a consequência: as figuras ganham olhos de X quando morrem (16:00.58), um retrato já visto volta 47 s depois com um selo sobre o rosto de quem traiu (3:14 e 4:01), o mascote ganha óculos (5:24).",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 960,
+          "fim": 967
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 241,
+          "fim": 245.3
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 324.4,
+          "fim": 329.8
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 463.5,
+          "fim": 469.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 519.3,
+          "fim": 526.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 1054.5,
+          "fim": 1059.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 550.5,
+          "fim": 556.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 381,
+          "fim": 387
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "dfcdbb5aab",
+      "secao": "Sobreposições",
+      "titulo": "Pilha que se sobrepõe",
+      "texto": "Em trecho de muitas pistas sem resposta, os elementos caem uns sobre os outros na página sem respeitar slot; o último desliza do alto à esquerda e cobre cerca de 40% da pilha em cerca de 0,26 s, sem giro nem sombra (18:54-19:04). Adaptar: só nesse tipo de trecho.",
+      "refs": [
+        "Fp9rWZhfSRc"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1138,
+          "fim": 1145.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "cdb4ffcdd0",
+      "secao": "Texto na tela",
+      "titulo": "Diálogo resumido em texto de tela",
+      "texto": "Dois lados recortados na página, cada um com uma fala curta escrita acima da cabeça, resumem o conflito enquanto a narração conta o fato em tom sério; a mesma figura volta em várias cenas seguidas do diálogo (4:08, 7:52, 17:59, 19:20-19:42). Adaptar: falas próprias em português, de no máximo uma linha.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 248.5,
+          "fim": 254.4
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 472.3,
+          "fim": 480.3
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1079.9,
+          "fim": 1084.2
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 359,
+          "fim": 365.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1089,
+          "fim": 1095
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 281.7,
+          "fim": 288
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 1045.5,
+          "fim": 1052
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 603,
+          "fim": 611
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 881,
+          "fim": 889
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 632.8,
+          "fim": 638.3
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 642,
+          "fim": 646.2
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "isso é legal de ser feito"
+    },
+    {
+      "id": "2826a06ff3",
+      "secao": "Texto na tela",
+      "titulo": "Beat de reação com mascote",
+      "texto": "Depois de uma frase irônica ou de um absurdo da história, uma reação sozinha na página (na referência, um emoji de ombros 9 vezes e memes, cerca de 9% das cenas, uma a cada 36 s). Adaptar: mascote e reações próprias, nunca meme de terceiro; frequência a decidir pelo Felipe.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1186.1,
+          "fim": 1192.6
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 89.2,
+          "fim": 95
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1614.5,
+          "fim": 1620.9
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 632,
+          "fim": 638
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 364,
+          "fim": 369.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1103.5,
+          "fim": 1108.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 104,
+          "fim": 108.8
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 384,
+          "fim": 391
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 394,
+          "fim": 400.3
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 175.5,
+          "fim": 181.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 1029.8,
+          "fim": 1035.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 233.6,
+          "fim": 238
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 808.6,
+          "fim": 814
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "memes de terceiros serão utilizados sim."
+    },
+    {
+      "id": "eac75d938b",
+      "secao": "Transições",
+      "titulo": "Rajada de cinemática em tela cheia",
+      "texto": "Cortes de 0,27 a 0,5 s, um por palavra, entre quadros de cinemática em tela cheia, só na volta do vilão e no clímax (15:42-15:44, cinco cortes; 21:44-21:51, oito cortes).",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 941.5,
+          "fim": 947.6
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1304,
+          "fim": 1311.6
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 72,
+          "fim": 76.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1337.5,
+          "fim": 1345
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "temos bastante espaço para explorar cinemáticas, o universo de LoL é rico nesse material"
+    },
+    {
+      "id": "93b53ad118",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Tela dividida de cinemática",
+      "texto": "Duas cenas de vídeo lado a lado, metade e metade, por corte, quando causa e efeito acontecem juntos; a da esquerda continua andando (21:45.97, 22:03.97).",
+      "refs": [
+        "Fp9rWZhfSRc"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1305,
+          "fim": 1309
+        },
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1323,
+          "fim": 1327
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "7b25912e1b",
+      "secao": "Transições",
+      "titulo": "Dissolve semântico",
+      "texto": "A única fusão do vídeo (cerca de 0,25 s) fica na palavra que significa aparecer ou materializar; no resto é corte ou movimento (4:18.53).",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "ExPa35wsIHA"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 256.5,
+          "fim": 261.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 1139.5,
+          "fim": 1144.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "isso é legal, boa imersão"
+    },
+    {
+      "id": "067491227d",
+      "secao": "Roteiro",
+      "titulo": "Ponte para o nome conhecido",
+      "texto": "Quando um lugar ou alguém antigo vira algo que o público conhece, dizer \"se o nome soa familiar, é porque...\" e mostrar a troca na tela: emblema antigo, nome antigo, depois a imagem atual (7:08-7:15; também 7:27 e 26:46).",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 428.7,
+          "fim": 436
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 965,
+          "fim": 970.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "usar com moderação para não perder a mão nesse quesito"
+    },
+    {
+      "id": "f1e2779ae9",
+      "secao": "Roteiro",
+      "titulo": "Contradição de fontes com prova e duas hipóteses",
+      "texto": "Quando duas fontes oficiais se contradizem, mostrar a prova na tela (um recorte da data ao lado do personagem) e oferecer duas explicações sem escolher uma (23:38-24:01).",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1427.2,
+          "fim": 1433
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 894.5,
+          "fim": 901
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "legal, da pra criar bastante material visual com isso"
+    },
+    {
+      "id": "c37135219f",
+      "secao": "Roteiro",
+      "titulo": "Pergunta curta com resposta imediata",
+      "texto": "Uma pergunta direta de uma linha (\"então como...?\") seguida da resposta na frase seguinte, com a pergunta escrita na tela ao lado de uma reação (0:21, 2:12).",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "yTE1U3MzFkY",
+        "-M2U9_aro-4",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 132.4,
+          "fim": 137
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 421.5,
+          "fim": 427.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 25.2,
+          "fim": 31.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 252,
+          "fim": 257
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "legal, técnica de roteiro"
+    },
+    {
+      "id": "b341c2258d",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de linha do tempo por eras",
+      "texto": "Capa em grade inteira no primeiro quadro; mito curto com um mistério resolvido em menos de 10 s; apresentar e montar a régua do tempo; uma era por capítulo, em ordem, cada uma com data, lugar, quem, conflito, reviravolta e ponte para o presente (\"até hoje...\"); o clímax é a era mais longa e a única com espetáculo; fecho admite o resumo, nomeia o que ficou de fora e pede o próximo tema nos comentários.",
+      "refs": [
+        "Fp9rWZhfSRc"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "47b3b3282b",
+      "secao": "Roteiro",
+      "titulo": "Promessa de cobrança adiante",
+      "texto": "Plantar um fato e dizer em voz que ele volta num capítulo nomeado (\"vamos ver isso quando chegarmos a...\"), e cobrar lá e de novo perto do fim; na referência o continente esquecido é plantado em 5:56 e pago em 17:37 e 24:09.",
+      "refs": [
+        "Fp9rWZhfSRc",
+        "p9DWAvjDjP4",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 619.1,
+          "fim": 626
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T17:24:17.998Z",
+      "nota": "legal também"
+    },
+    {
+      "id": "352ab676de",
+      "secao": "Roteiro",
+      "titulo": "Fecho com recompensa",
+      "texto": "Depois do pedido de comentário, um cartão final não falado agradece quem chegou ao fim com um presente simbólico do universo do vídeo, segurando cerca de 6 s (27:15).",
+      "refs": [
+        "Fp9rWZhfSRc"
+      ],
+      "momentos": [
+        {
+          "ref": "Fp9rWZhfSRc",
+          "inicio": 1635.7,
+          "fim": 1642
+        }
+      ],
+      "estado": "descartada",
+      "criado": "2026-12-15T17:24:17.998Z"
+    },
+    {
+      "id": "fa18cebcc2",
+      "secao": "Transições",
+      "titulo": "Fusão do círculo para a arte",
+      "texto": "Na virada de capítulo, a grade aproximada desliza uma largura de círculo em cerca de 0,9 s até o próximo círculo ficar no centro e faz uma fusão de cerca de 0,45 s para a arte cheia de onde o círculo foi recortado, com olhos e boca no mesmo lugar (2:55.8-2:57.4). CONFLITO: o item adotado \"Dissolve semântico\" pede uma fusão só, na palavra de aparecer; esta seria uma segunda fusão, reservada à virada de capítulo, e fica para o Felipe decidir.",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 174.5,
+          "fim": 179.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z",
+      "nota": "pode utilizar essa aqui também"
+    },
+    {
+      "id": "c90f46e40d",
+      "secao": "Transições",
+      "titulo": "Janela que cresce até a tela cheia",
+      "texto": "Um vídeo ou documento aparece como cartão de cerca de 50% da largura sobre o próprio quadro desfocado e, na palavra que o descreve, cresce até cobrir a tela em 0,35 a 0,5 s, desacelerando no fim; o rótulo some em fusão durante o crescimento (0:31.17-0:31.67 e 17:38.68-17:39.05).",
+      "refs": [
+        "ExPa35wsIHA",
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 29.5,
+          "fim": 34.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 1056.5,
+          "fim": 1061.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 15.5,
+          "fim": 20.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "39ac4f0a5a",
+      "secao": "Transições",
+      "titulo": "Página que fica transparente",
+      "texto": "A página branca com texto perde opacidade e a arte do próximo assunto aparece por trás; no corte seguinte a arte ocupa a metade de cima e o mesmo texto continua embaixo, no branco (16:43.7-16:51). Liga a prova escrita à cena sem corte seco.",
+      "refs": [
+        "ExPa35wsIHA",
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 1007,
+          "fim": 1013
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 43,
+          "fim": 48.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "015f9defea",
+      "secao": "Transições",
+      "titulo": "Aproximação seca",
+      "texto": "Na frase-piada ou na ênfase, corte seco para a mesma imagem cerca de 2 vezes mais próxima, às vezes com um detalhe desenhado novo, como uma lágrima (10:45.43 e 13:26.63). Uma vez por ideia.",
+      "refs": [
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 804.5,
+          "fim": 809.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 642.5,
+          "fim": 648
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 455,
+          "fim": 460.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "16d36d8c7d",
+      "secao": "Sobreposições",
+      "titulo": "Círculo citado sobre a arte",
+      "texto": "Quando a fala cita outro personagem, lugar ou conceito, um círculo sem contorno de 25% a 35% da altura, com rótulo embaixo, pousa sobre a arte atual sem trocá-la; com dois citados, um fica de cada lado do rosto do sujeito, que fica livre (8:55.9, 6:06, 9:27). Na referência são cerca de 10 vezes em 20 min.",
+      "refs": [
+        "ExPa35wsIHA",
+        "VE07xZXDxkg",
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 853,
+          "fim": 859
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 563,
+          "fim": 569
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 353.3,
+          "fim": 359
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 586.9,
+          "fim": 592.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 603.4,
+          "fim": 609.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 490.5,
+          "fim": 496.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "1b115833cf",
+      "secao": "Sobreposições",
+      "titulo": "Círculo na costura",
+      "texto": "Quando a frase une duas coisas que estão em painéis vizinhos, um círculo grande (cerca de 55% da altura) pousa exatamente na divisa entre eles e quebra a grade (3:28). Adaptar: ele pode cobrir texto já lido, nunca o que a fala ainda está explicando.",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 206,
+          "fim": 213
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "f6c9372e78",
+      "secao": "Sobreposições",
+      "titulo": "Painel que cai sobre a página",
+      "texto": "Depois que a fala da página foi lida, um painel alto (cerca de 45% da largura e a altura toda) cai no centro e cobre o texto e parte dos círculos; a página vira fundo da cena nova (4:47). Adaptar: só sobre conteúdo já lido e no máximo uma vez por capítulo.",
+      "refs": [
+        "ExPa35wsIHA",
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 284,
+          "fim": 290
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 260.5,
+          "fim": 265
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 1057.5,
+          "fim": 1062.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "9b52147a1f",
+      "secao": "Sobreposições",
+      "titulo": "Recorte que cruza a borda",
+      "texto": "Recorte de corpo inteiro na página ao lado de um painel ou mosaico, com a mão ou a arma passando por cima da borda do painel (0:49); a ordem inversa, com o painel cobrindo o braço, também aparece (0:08). Usar o ponto de interesse para que o rosto nunca fique coberto.",
+      "refs": [
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 49,
+          "fim": 55
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 7.5,
+          "fim": 12
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1076.5,
+          "fim": 1081.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "d9dff2d6b1",
+      "secao": "Sobreposições",
+      "titulo": "Os anteriores em pilha",
+      "texto": "Quando a fala compara o item atual com os já vistos, os recortes deles sobem do canto inferior esquerdo em cerca de 0,2 s, um sobre o outro, e o recorte atual anda cerca de 15% da largura para dar espaço (10:23.30-10:23.50).",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 622.5,
+          "fim": 627.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "e4d71be87f",
+      "secao": "Sobreposições",
+      "titulo": "Mascote fixo com fundo que troca",
+      "texto": "O mascote grande (cerca de 45% da largura, saindo pela borda de baixo) fica parado na frente enquanto os painéis de trás deslizam e trocam em cerca de 0,3 s; ele só muda de expressão a cada frase (5:48.18-5:48.45, 5:59). Adaptar: depende do mascote próprio, ainda a decidir pelo Felipe.",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 347,
+          "fim": 352
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 357.5,
+          "fim": 362
+        }
+      ],
+      "estado": "descartada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "c32421ada1",
+      "secao": "Texto na tela",
+      "titulo": "Palavra-chave em vermelho na citação",
+      "texto": "Na citação, só 1 a 3 palavras ficam em vermelho (0:19.55; 3:39.83); quando a narração parafraseia outra parte da mesma fala, o vermelho passa para essa parte (4:16.92 e depois cerca de 4:22). Adaptar: sem a faixa escura que a referência usa embaixo da citação, porque ela contraria \"Sem tarja e sem imagem reduzida\".",
+      "refs": [
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 256.5,
+          "fim": 263.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 19.5,
+          "fim": 25.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 883.2,
+          "fim": 888.1
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 138,
+          "fim": 145
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 11.2,
+          "fim": 16.7
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 654,
+          "fim": 661
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 874.5,
+          "fim": 882
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 262.8,
+          "fim": 268.8
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 711.5,
+          "fim": 718
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z",
+      "nota": "para citação, pode usar uma tarja para dar destaque à escrita."
+    },
+    {
+      "id": "7fff8b2f2e",
+      "secao": "Texto na tela",
+      "titulo": "Diálogo de interação em dois círculos",
+      "texto": "Página branca com quem fala à esquerda e quem ouve à direita, em círculos de cerca de 40% da altura, e a fala citada centralizada embaixo, com cerca de 4,5% da altura; usado como prova de um padrão, três vezes seguidas com o mesmo falante (4:16, 4:29, 4:42).",
+      "refs": [
+        "ExPa35wsIHA",
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 256.5,
+          "fim": 262.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 269,
+          "fim": 275
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 294.5,
+          "fim": 302.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "88e364c72e",
+      "secao": "Texto na tela",
+      "titulo": "Contagem sobre a imagem",
+      "texto": "Na enumeração, números brancos com contorno preto surgem sobre as figuras ou palavras da própria imagem, um por item (2:44.78-2:49.80, números 1 a 4 sobre figuras; 18:37, números 1 a 9 sobre um documento).",
+      "refs": [
+        "ExPa35wsIHA",
+        "yTE1U3MzFkY",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 164.5,
+          "fim": 169.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 1116.5,
+          "fim": 1121.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 36.5,
+          "fim": 41
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 315.5,
+          "fim": 321.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 321.5,
+          "fim": 327
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "769bade3dc",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Documento percorrido pela câmera",
+      "texto": "Um documento em alta é lido pela câmera: ela entra nele e desce trecho por trecho, cerca de 0,7 s por movimento, na ordem em que a fala cita as palavras, e recortes aparecem ao lado da palavra citada (17:38-18:47). Posição de cada palavra é campo editável.",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 1061,
+          "fim": 1066
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 1083.5,
+          "fim": 1088
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "06119077b0",
+      "secao": "Som",
+      "titulo": "Assobio reverso na virada de capítulo",
+      "texto": "O único som de desenho do vídeo é um whoosh reverso de cerca de 0,8 s, a cerca de -17,5 dB, em cada virada da grade de capítulos (0:00.47, 2:55.87, 10:19.12, 11:18.30, 12:38.20, 16:17.80). Adaptar com som próprio.",
+      "refs": [
+        "ExPa35wsIHA",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 616.5,
+          "fim": 621.5
+        },
+        {
+          "ref": "ExPa35wsIHA",
+          "inicio": 756.5,
+          "fim": 761
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 207,
+          "fim": 211
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 674.8,
+          "fim": 678.8
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 399.8,
+          "fim": 404
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 812.5,
+          "fim": 817
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 984,
+          "fim": 988
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 369.8,
+          "fim": 374
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 654.3,
+          "fim": 658.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.472Z"
+    },
+    {
+      "id": "ca5e934b60",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de lista por adjetivo",
+      "texto": "Grade com todos os itens no primeiro quadro; cada item abre com o adjetivo e uma ressalva que gera curiosidade, diz o que ele é numa frase, conta um mini-conto oficial, dá três provas do mesmo padrão, mostra origem ou transformação, um fato que o liga a outro item e uma opinião curta, e passa ao próximo por uma ponte verbal; ordem crescente de escala, com um desvio assumido antes do último, e fecho que deixa sobra para outro vídeo.",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.473Z"
+    },
+    {
+      "id": "f2b0e9563a",
+      "secao": "Roteiro",
+      "titulo": "Mini-conto da vítima",
+      "texto": "A prova principal do item é uma história oficial curta recontada do ponto de vista de quem sofreu (na referência, 3:11-4:10 e 8:11-8:46, de 35 a 60 s), com uma frase de cumplicidade no fim (\"como você deve ter adivinhado\").",
+      "refs": [
+        "ExPa35wsIHA",
+        "VE07xZXDxkg"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.473Z"
+    },
+    {
+      "id": "735a0ed49f",
+      "secao": "Roteiro",
+      "titulo": "Três falas como prova",
+      "texto": "Para provar um padrão de comportamento, três falas citadas em sequência, cada uma com quem ouve, o que essa pessoa mais quer e o que é oferecido; a terceira fecha com a mais grave (4:16-4:50). A revelação de uma palavra (\"Ela, no caso...\") ganha corte próprio de cerca de 1,4 s (4:34.13).",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.473Z"
+    },
+    {
+      "id": "60747cae28",
+      "secao": "Roteiro",
+      "titulo": "Ponte entre itens",
+      "texto": "A passagem para o próximo item reaproveita a última palavra ou o último lugar do item anterior (\"Falando em assustador...\" em 7:57; \"Já que ainda estamos em...\" em 14:20), em vez de um anúncio seco do próximo nome.",
+      "refs": [
+        "ExPa35wsIHA"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-15T19:20:18.473Z",
+      "nota": "isso é legal, porém deve ser usado aleatoriamente e não a todo momento, se não vira padrão, pode deixar aleatório as pontes"
+    },
+    {
+      "id": "c7efe77774",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Cinemática citada pelo nome",
+      "texto": "Quando a fala cita uma cinemática, o quadro dela entra na própria palavra com o nome escrito (numa faixa branca embaixo ou no espaço escuro do quadro), e os cortes seguintes usam só os planos que cada frase descreve (0:26.68 \"Call to Power\", depois Ryze pondo a runa em 0:28.72 e o close da runa em 0:30.05; 5:27.02 \"All That Will Ever Be\", depois o rosto falando em 5:32.25).",
+      "refs": [
+        "yTE1U3MzFkY",
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 26.4,
+          "fim": 32.4
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 326.8,
+          "fim": 333
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 204.8,
+          "fim": 211
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 700.2,
+          "fim": 706
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z",
+      "nota": "note que o exemplo tem a mania de pausar as cinematicas, nós não iremos pausar, ela continuará"
+    },
+    {
+      "id": "abf39db609",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Cinemática minerada plano a plano",
+      "texto": "Uma cinemática rende vários planos ao longo do capítulo, cada um ligado a uma frase diferente, e um plano só volta quando a frase volta ao mesmo assunto; na referência \"Call to Power\" dá cerca de 12 cenas entre 0:26 e 2:54 (pilares, plano anterior, petricita, Ryze triste, punho, citação).",
+      "refs": [
+        "yTE1U3MzFkY",
+        "dPl10unTdSU",
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 136.5,
+          "fim": 143
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 160.5,
+          "fim": 166
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 168.5,
+          "fim": 174.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 300.2,
+          "fim": 307.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 315,
+          "fim": 322
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 251.5,
+          "fim": 258.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 280.2,
+          "fim": 287
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 725.9,
+          "fim": 733
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z",
+      "nota": "sim, temos de aproveitar o máximo da cinemática"
+    },
+    {
+      "id": "97c18b8746",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Rótulos e setas sobre o quadro de vídeo",
+      "texto": "O quadro da cinemática vira prova: o nome de cada objeto é escrito sobre ele (0:32.47), setas vermelhas finas apontam o detalhe que a fala comenta (0:40.98-0:46.55) e uma palavra com seta curva identifica o material (1:18.30). A posição de cada rótulo e seta é campo editável.",
+      "refs": [
+        "yTE1U3MzFkY",
+        "dPl10unTdSU",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 32.3,
+          "fim": 38.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 41,
+          "fim": 46.5
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 77.8,
+          "fim": 83
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 106,
+          "fim": 111.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 93,
+          "fim": 98
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 295.3,
+          "fim": 298.4
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 236.5,
+          "fim": 241.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 245.5,
+          "fim": 250.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 779.1,
+          "fim": 787
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "69eb911645",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Plano geral e detalhe lado a lado",
+      "texto": "No substantivo do detalhe, o quadro é cortado ao meio: uma metade continua mostrando o contexto e a outra vira o close do objeto com o nome escrito (0:30.05, o pilar e a runa; 1:15.55, a espada e a runa na água; 5:42.48, o olho com cerca de 60% da largura e a palavra ao lado).",
+      "refs": [
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 29.6,
+          "fim": 33
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 74.5,
+          "fim": 79
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 342.3,
+          "fim": 348
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "0bd32bdfc5",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Golpe da cinemática no verbo",
+      "texto": "No verbo de ação forte entram de 0,5 a 1,5 s do movimento da cinemática, em tela cheia e com o borrão do próprio clipe, logo depois de uma reação (6:09.50-6:11.05, 0,67 + 0,88 s em \"smacking\"). Adaptar: uma vez por ideia; o som do clipe depende da decisão sobre SFX.",
+      "refs": [
+        "yTE1U3MzFkY",
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 366.8,
+          "fim": 372
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 255.8,
+          "fim": 259.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "3729a7af01",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Slot vazio preenchido na palavra",
+      "texto": "O primeiro painel entra ocupando uma parte e deixa o resto vazio de propósito; o painel seguinte preenche o vazio no instante em que o substantivo dele é dito, de 0,8 a 2,8 s depois (4:27.10→4:28.38 \"remake\"; 4:01.47→4:04.30 \"Shurima\"; 9:53.80-9:54.80, um nome por coluna). O vazio nunca fica parado sem ser preenchido.",
+      "refs": [
+        "yTE1U3MzFkY",
+        "dPl10unTdSU",
+        "VE07xZXDxkg",
+        "8NUL-nWqUHE",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 266.9,
+          "fim": 271
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 240.9,
+          "fim": 246
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 593.5,
+          "fim": 599
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 159.5,
+          "fim": 164.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 268.2,
+          "fim": 272.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 422,
+          "fim": 428
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 577.8,
+          "fim": 582
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 883,
+          "fim": 889
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 690.5,
+          "fim": 696
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z",
+      "nota": "sim, e o preenchimento dessa parte vazia pode vir de qualquer lugar (cima, baixo, esquerda direita, fade, zoom, girando, tanto faz)"
+    },
+    {
+      "id": "e45b90a29f",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Fileira montada nome a nome",
+      "texto": "Na enumeração, a página se limpa e cada item entra na fileira no momento em que é nomeado, da esquerda para a direita, com o nome embaixo (0:17.45-0:22.60, cinco cartões); em lista de atributos, cada linha entra com a caixa marcada (10:43.10-10:53.68).",
+      "refs": [
+        "yTE1U3MzFkY",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 17.2,
+          "fim": 23
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 642.8,
+          "fim": 650
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 253,
+          "fim": 261
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 41.5,
+          "fim": 46
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 829.5,
+          "fim": 836
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 1065,
+          "fim": 1072.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 488.4,
+          "fim": 492.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 518.3,
+          "fim": 524
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 841.5,
+          "fim": 847.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "8e659109fd",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Resumo montado com painéis já vistos",
+      "texto": "Na frase que resume o capítulo, um 2x2 se monta só com painéis que já apareceram, uma peça por frase; o primeiro entra em diagonal pelo canto e assenta no quadrante em cerca de 0,27 s enquanto o plano anterior sai pela diagonal oposta (2:24.88-2:35.48).",
+      "refs": [
+        "yTE1U3MzFkY",
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 144.5,
+          "fim": 151.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 1186.5,
+          "fim": 1192.7
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "37a927ce0f",
+      "secao": "Transições",
+      "titulo": "Arte que encolhe para o canto",
+      "texto": "A arte cheia encolhe para um quadrante (cerca de 55% da largura e 50% da altura) em cerca de 0,3 s, levando o rótulo junto, e revela por baixo a arte nova em tela cheia (16:16.13); em diagonal, com a arte nova entrando pelo canto oposto, em 5:02.97.",
+      "refs": [
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 975.8,
+          "fim": 981
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 302.6,
+          "fim": 308
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "6babdc6244",
+      "secao": "Sobreposições",
+      "titulo": "Recorte posto dentro da arte",
+      "texto": "Uma arte cheia recebe um rótulo sob cada sujeito e, quando a frase acrescenta alguém à mesma cena, o recorte dele é posto dentro da arte, entre os outros, como parte dela (13:58.03-14:05.47). Adaptar: usar o ponto de interesse para não cobrir rostos; posição editável.",
+      "refs": [
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 837.8,
+          "fim": 845
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "53d18b6713",
+      "secao": "Texto na tela",
+      "titulo": "Soma de figuras com sinal",
+      "texto": "Fusão, absorção ou equivalência viram dois recortes com um \"+\" grande entre eles e o nome sob cada um (2:57.53); na equivalência de nome, o \"=\" faz o mesmo em texto (15:45.02).",
+      "refs": [
+        "yTE1U3MzFkY",
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 177.3,
+          "fim": 182.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 30,
+          "fim": 35.9
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "3e156109f1",
+      "secao": "Layout e uso do espaço",
+      "titulo": "Página escura para o nada",
+      "texto": "Quando a fala trata do nada, do vazio ou do espaço, a página troca de cor para preto, com texto branco e uma palavra destacada em cor (3:24.03 \"It was nothing\"; 9:05.67-9:21.05, o Sol e o sistema solar). CONFLITO: depende do item adotado \"A cor do fundo dos slots fica a decidir pelo Felipe\".",
+      "refs": [
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 203.5,
+          "fim": 209
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 545.5,
+          "fim": 552.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z",
+      "nota": "por decisão artística, pode-se trocar a cor do fundo numa parte específica, no mais, sempre será branco"
+    },
+    {
+      "id": "9f098021d2",
+      "secao": "Roteiro",
+      "titulo": "Analogia de fora com imagem ao lado",
+      "texto": "Para pôr um poder ou um lugar em perspectiva, a fala compara com algo de fora do universo e a imagem disso entra ao lado da arte do universo (4:10.38, o mundo invertido de uma série; 9:05.67, o que aconteceria sem o Sol; 17:41.97, a manopla de outro universo). Adaptar: uma ou duas vezes por vídeo.",
+      "refs": [
+        "yTE1U3MzFkY",
+        "-M2U9_aro-4",
+        "8NUL-nWqUHE",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 247.5,
+          "fim": 253
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 553.5,
+          "fim": 560
+        },
+        {
+          "ref": "yTE1U3MzFkY",
+          "inicio": 1061.5,
+          "fim": 1067
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 20.4,
+          "fim": 25.4
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 578.8,
+          "fim": 584
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 705.3,
+          "fim": 711
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 6.5,
+          "fim": 12.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 291.5,
+          "fim": 297.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z",
+      "nota": "o roteiro pode dar o ritmo de como isso será usado, os assets (imagem ou vídeo) devem ser a representação visual do que o roteiro está falando."
+    },
+    {
+      "id": "9d69b782d4",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de lista de poder com medida e ressalva",
+      "texto": "Grade com todos os itens no primeiro quadro e o nome dito sozinho na virada; cada item tem epíteto em uma frase, uma pergunta curta respondida logo, a origem com uma virada, o grande feito com o material oficial como prova, a medida do poder comparada a algo já conhecido, uma ressalva honesta, um veredito ou potencial e elos com outros itens; na referência são 8 itens de 1:16 a 3:50, sem introdução e sem fecho.",
+      "refs": [
+        "yTE1U3MzFkY"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "780360ebc3",
+      "secao": "Roteiro",
+      "titulo": "Veredito com ressalva",
+      "texto": "Depois de afirmar o poder, uma frase curta o limita (\"isso se ele decidir usá-las\" em 2:35.5; \"não há prova de que seja a imperatriz\" em 6:11.1; \"isso se as estrelas forem reais\" em 9:24.2; \"teve derrotas questionáveis\" em 9:34.1).",
+      "refs": [
+        "yTE1U3MzFkY",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "f57f67f2b6",
+      "secao": "Roteiro",
+      "titulo": "Elo cruzado entre itens da lista",
+      "texto": "Um fato plantado num item é cobrado em outro sem anúncio: \"e Aatrox também estava lá\" (3:07.8) abre o capítulo dele em 7:00; o gelo verdadeiro no copo (18:49.8) volta como criação de Anivia (20:17.3); os Vigias do capítulo 2 medem o poder dela (20:24).",
+      "refs": [
+        "yTE1U3MzFkY",
+        "dPl10unTdSU",
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4",
+        "8NUL-nWqUHE",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 193,
+          "fim": 198.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 350.5,
+          "fim": 356
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 707.9,
+          "fim": 712.7
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 985.8,
+          "fim": 991.8
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 184.5,
+          "fim": 191
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 561.5,
+          "fim": 567.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 841.5,
+          "fim": 847.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 393.3,
+          "fim": 398.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-15T20:17:54.821Z"
+    },
+    {
+      "id": "435663e620",
+      "secao": "Sincronia",
+      "titulo": "Imagem no começo do sintagma",
+      "texto": "A imagem de um substantivo entra no artigo ou adjetivo que abre o grupo dele, cerca de 0,2 s antes da palavra (mediana medida de 0,23 s em 12 casos: corte em 51.88 para \"farm\" em 52.16; 400.50 para \"life\" em 400.86; 405.78 para \"joy\" em 405.96), com a legenda no mesmo quadro. Quando a novidade é o nome próprio, o rótulo vem logo depois do nome (0,15 a 0,3 s, \"Tibbers\" em 4:30.45 e \"Swain\" em 1:48.97).",
+      "refs": [
+        "dPl10unTdSU",
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 51.5,
+          "fim": 56.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 400.3,
+          "fim": 406.8
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 93.5,
+          "fim": 96.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 99.5,
+          "fim": 103
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 525.5,
+          "fim": 529
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "277b1e713f",
+      "secao": "Material visual",
+      "titulo": "Ilustração de fora para a palavra abstrata",
+      "texto": "Conceito que o universo não tem em imagem ganha uma ilustração do mundo real na página, com a palavra como legenda: diagrama da roda das emoções em \"fundamental emotions\" (0:11.97), pinturas clássicas em \"farm boy\" e \"bad harvest\" (0:51.88), gravura antiga em \"real demonology\" (1:59.38), mandala em \"collective unconscious\" (8:23.47). Adaptar: só material de domínio público ou livre, buscado e conferido como qualquer asset.",
+      "refs": [
+        "dPl10unTdSU",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 11.5,
+          "fim": 17
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 499,
+          "fim": 507
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 114.8,
+          "fim": 122.7
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 415.5,
+          "fim": 419.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 451.8,
+          "fim": 456.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "a24a74b494",
+      "secao": "Material visual",
+      "titulo": "Trocadilho visual da palavra",
+      "texto": "Uma palavra comum vira imagem literal e engraçada, um corte por verbo: \"myth\" com um programa sobre mitos (1:05.80), \"voice\", \"memories\" e \"craft illusions\" em três cortes seguidos (2:48.32-2:52.82), \"except for joy\" com um emoji sob o sinal de proibido (6:45.78). Adaptar: imagem própria ou livre, nunca meme ou vídeo viral de terceiro. CONFLITO: reforça o Conflito 3 de Fp9rWZhfSRc (memes e tom); frequência e tom ficam para o Felipe.",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 65,
+          "fim": 70
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 167.8,
+          "fim": 173
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 405.3,
+          "fim": 410
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "2309615913",
+      "secao": "Material visual",
+      "titulo": "Ícones de linha para conceitos",
+      "texto": "Dois conceitos em par viram ícones pretos de traço fino, lado a lado na página, cada um com a palavra embaixo e entrando na própria palavra (\"tales\" e \"stories\" em 1:00.72; \"Memories\" e \"Emotions\" em 2:40.20). Quando a frase diz de quem são, o recorte do sujeito cai por cima dos dois ícones (1:05.6).",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 60.5,
+          "fim": 66
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 159.5,
+          "fim": 165.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "7786c6ee7d",
+      "secao": "Página e texto",
+      "titulo": "Termo e imagem lado a lado",
+      "texto": "Para definir um grupo ou um título, a palavra fica à esquerda e a imagem à direita, na página (\"Primordial\" e o manuscrito em 0:04.35; \"10 Kings\" e o selo em 0:08.38). O termo pode nascer grande e centralizado e, no corte seguinte, ficar menor à esquerda para a imagem entrar à direita (5:55.75 e 5:57.03).",
+      "refs": [
+        "dPl10unTdSU",
+        "p9DWAvjDjP4",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 4,
+          "fim": 10.2
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 355.5,
+          "fim": 360.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 131.9,
+          "fim": 137.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 1177.6,
+          "fim": 1182.6
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 18.6,
+          "fim": 23
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 201.8,
+          "fim": 207
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "b4b7f1791a",
+      "secao": "Capítulos",
+      "titulo": "Recorte com epíteto na abertura do item",
+      "texto": "Logo depois da grade, o primeiro cartão do item é o próprio ser (recorte sem fundo ou arte) com o epíteto da frase como legenda: \"demon of secrets\" (1:42.30), \"Bringer of Ruin\" (3:06.87), \"The Demon of Agony\" (6:52.07), \"The River King\" (9:14.80).",
+      "refs": [
+        "dPl10unTdSU",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 101,
+          "fim": 106
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 409.5,
+          "fim": 415
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 552.5,
+          "fim": 558
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 0.5,
+          "fim": 5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 306.5,
+          "fim": 311
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 755.8,
+          "fim": 760
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "6444869759",
+      "secao": "Material visual",
+      "titulo": "Várias formas para o que não tem forma",
+      "texto": "Quando a fala diz que o ser não tem forma fixa, a tela mostra muitas versões dele ou nenhuma: folha de estudos com versões numeradas percorrida pela câmera para a direita por 6,65 s em \"had no true form\" (3:30.83), partículas abstratas em tela cheia em \"she, or it\" (6:54.62), livro com \"different face & name\" (9:25.22).",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 210.5,
+          "fim": 217.5
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 414.4,
+          "fim": 419
+        }
+      ],
+      "estado": "descartada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "44b6460c7e",
+      "secao": "Movimento",
+      "titulo": "Pan que revela a ameaça",
+      "texto": "Numa arte larga, a câmera anda devagar (de 8 a 9 s) e só no fim mostra o perigo que a frase anuncia: a árvore com lanterna que se revela cheia de olhos vermelhos (0:16.97-0:25.42) e a sombra que aparece ao lado da moça dormindo em \"manifest itself in reality\" (8:38.93-8:47.63). O enquadramento final é campo editável.",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 17,
+          "fim": 25
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 518.9,
+          "fim": 526.9
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "b4587db8a3",
+      "secao": "Material visual",
+      "titulo": "Par de imagens opostas",
+      "texto": "Frase com contraste vira dois cortes seguidos com o contraste na própria imagem: pintura muito colorida em \"memories, hopes and dreams\" e ilustração em preto e branco em \"but also fears and darkness\" (8:12.35 e 8:15.88); a forma sedutora e depois a forma real do mesmo ser (7:34.92 e 7:39.67).",
+      "refs": [
+        "dPl10unTdSU",
+        "VE07xZXDxkg",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 491.5,
+          "fim": 499
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 454.5,
+          "fim": 462
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 70.8,
+          "fim": 76
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 545.5,
+          "fim": 551
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1737.5,
+          "fim": 1743.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1747,
+          "fim": 1753
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "fc7616f461",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Quadrinho quadro a quadro na janela",
+      "texto": "Um quadrinho oficial conta o episódio na janela da página, um quadro por frase, com as onomatopeias do próprio quadrinho, e a legenda do vídeo entra só no verbo decisivo (\"Bind it to Khatash-Li's helmet\" em 3:54.97; \"Enslaved Atakhan\" em 4:01.53); trecho de 3:37 a 4:07.",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 217.4,
+          "fim": 224
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 234.9,
+          "fim": 241.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "21d250bee0",
+      "secao": "Roteiro",
+      "titulo": "Origem real do nome",
+      "texto": "Uma frase curta liga o nome ou a forma do ser a algo do mundo real, com a prova na página: o nome vem da demonologia real e uma gravura antiga aparece (1:54.82-2:02.72); a forma de peixe vira jogo de palavras \"literal e metafórico\" com o modelo do ser e a legenda (9:33.22-9:45.82).",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 114.8,
+          "fim": 122.7
+        },
+        {
+          "ref": "dPl10unTdSU",
+          "inicio": 573.2,
+          "fim": 580.8
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "288c8634e6",
+      "secao": "Roteiro",
+      "titulo": "Do mito à aparição",
+      "texto": "A origem lendária é contada em versões (\"uma história diz... outra diz...\"), depois vem o fato que tira o ser do mito (\"até que começaram os desaparecimentos\"), a prova escrita (um poema ou registro) e uma especulação atribuída (\"muitos acreditam que...\"); na referência, 0:36-1:40, e em versão curta com três registros de três lugares em 8:47-9:13.",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "dd804d78cb",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de bestiário por emoção",
+      "texto": "Grade com todos os itens no primeiro quadro e nenhuma introdução; cada item tem nome sozinho, epíteto com a emoção ou o papel, elo com o grupo ou outro item, origem com uma virada (\"até que\", \"originalmente\"), aparência quando houver, um episódio com um campeão conhecido e o material oficial dele, e uma frase final de ameaça presente; na referência são 8 itens de 62 a 101 s, um puxão a cada cerca de 25 s e o fecho na imagem da última frase.",
+      "refs": [
+        "dPl10unTdSU"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T03:42:09.585Z"
+    },
+    {
+      "id": "6c5efbb11a",
+      "secao": "Mosaico",
+      "titulo": "Slot que se divide em dois",
+      "texto": "Em vez de trocar um slot, ele vira dois: a peça nova sobe da borda de baixo e ocupa cerca de 60% da altura do slot, e a que estava sobe e fica com o resto, em cerca de 0,25 s, sem mexer no outro lado da tela (3:50.73-3:50.97). Assim um 1/2 + 1/2 vira L enquanto a fala acrescenta um elemento (também 7:16.45, 8:00 e 10:15).",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 229,
+          "fim": 234.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 434,
+          "fim": 439.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "6edab3bc2c",
+      "secao": "Sobreposições",
+      "titulo": "Mosaico flutuante sobre a arte",
+      "texto": "Duas ou mais janelas com legenda flutuam juntas sobre a arte cheia, cada uma com cerca de 48% da largura e 70% da altura, deixando a arte aparecer nas margens, para enumerar o que a frase lista sem trocar o lugar (fim do #99, perto de 9:46; dois cartões com legenda sob o título do lugar em 17:00.93). A arte de fundo não é escurecida nem desfocada.",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 583,
+          "fim": 587.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 1020.9,
+          "fim": 1027
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "9fe4d381ba",
+      "secao": "Sobreposições",
+      "titulo": "Círculo parado sobre fundo que anda",
+      "texto": "O círculo citado fica no mesmo ponto enquanto a câmera atravessa uma panorâmica do lugar por cerca de 2 s (6:59.47-7:01.53), em vez de trocar a arte. É diferente do descartado \"Mascote fixo com fundo que troca\": a peça fixa é um círculo citado e o fundo é uma só arte em movimento contínuo.",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 417.2,
+          "fim": 422.3
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "9c478cb695",
+      "secao": "Sobreposições",
+      "titulo": "Círculos que brotam de trás",
+      "texto": "Quando a frase diz que muitos surgem atrás de alguém, círculos iguais se abrem para fora por trás do círculo do sujeito, em cerca de 0,25 s, sem cobrir o rosto dele; na referência são seis, na palavra \"several\", 0,44 s antes de \"cloaked\" (13:33.67-13:33.93).",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 810.2,
+          "fim": 816.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "13405f9abe",
+      "secao": "Mosaico",
+      "titulo": "Coroa de círculos para um grupo",
+      "texto": "Para um grupo de muitos membros, um círculo grande no centro e 12 pequenos em volta, sobre fundo escuro, ocupando cerca de 57% da largura, com a frase do grupo ao lado (8:32.77). Adaptar: cada círculo pequeno com pelo menos cerca de 9% da altura, como na referência, para ser lido no celular.",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 512.5,
+          "fim": 517.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "cfa1c31727",
+      "secao": "Sobreposições",
+      "titulo": "Detalhe em janela no canto",
+      "texto": "Uma janela pequena, de 25% a 35% da largura, aparece num canto sobre a arte cheia com o detalhe que a fala cita, sem moldura nem sombra: o olho vermelho no canto superior direito (1:21), o mapa com rótulo no canto inferior esquerdo (12:30), o frasco no centro (16:53). A arte de fundo continua inteira.",
+      "refs": [
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 81.4,
+          "fim": 88
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 750,
+          "fim": 755.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 1013.5,
+          "fim": 1020.9
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 127,
+          "fim": 132
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 361.2,
+          "fim": 366
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 948.5,
+          "fim": 954
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1503.5,
+          "fim": 1509
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 911.5,
+          "fim": 916.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "4077203768",
+      "secao": "Texto na tela",
+      "titulo": "Coluna de citações que rola",
+      "texto": "Para contar um conto oficial pela voz da vítima, uma coluna escura de cerca de 45% da largura recebe as falas uma por vez, empilhadas, com o crédito pequeno sob cada uma e 1 a 3 palavras em vermelho, ao lado de uma arte que não muda; quando a coluna enche, as antigas sobem e saem (2:08.53-2:30.90; 2:49.03-3:02.88). Serve no lugar da faixa sob a citação, que contraria \"Sem tarja e sem imagem reduzida\".",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 128.3,
+          "fim": 136
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 168.9,
+          "fim": 176.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "21c26ebbb1",
+      "secao": "Texto na tela",
+      "titulo": "Frase-chave sozinha na página preta",
+      "texto": "A frase curta que fecha uma virada fica sozinha, em branco, no centro de uma página preta, por cerca de 1,4 s (\"The Clarity\" em 2:01.38; \"no one will\" em 9:16.63); só duas vezes no vídeo. CONFLITO: depende do item adotado \"A cor do fundo dos slots fica a decidir pelo Felipe\" e do pendente \"Página escura para o nada\".",
+      "refs": [
+        "VE07xZXDxkg",
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 120,
+          "fim": 124.5
+        },
+        {
+          "ref": "VE07xZXDxkg",
+          "inicio": 555,
+          "fim": 559.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 121.8,
+          "fim": 125
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "4068c82d40",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de lista por sofrimento",
+      "texto": "Grade com os itens no primeiro quadro e o nome dito sozinho; antes e depois numa frase; quem causou; a tortura em três itens concretos, um por oração; o corpo e depois a mente; a virada irônica, de preferência de um conto oficial pela voz da vítima; a medida ou uma opinião curta; e uma frase final de ironia ou condenação eterna. Na referência são 8 itens de 96 a 218 s, sem introdução e com fecho seco (18:42).",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "0f1c59df54",
+      "secao": "Roteiro",
+      "titulo": "Objeção antecipada do público",
+      "texto": "Quando o item pode parecer repetido ou fraco, a voz admite a objeção numa frase (\"sei que é o quarto vídeo em que cito este, mas me escutem\", 7:47.7) e responde mudando a medida (o sofrimento dele é existencial, não físico, 7:56.4).",
+      "refs": [
+        "VE07xZXDxkg",
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 906.5,
+          "fim": 912.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 219.5,
+          "fim": 227.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z"
+    },
+    {
+      "id": "05aeb9dbdc",
+      "secao": "Roteiro",
+      "titulo": "Fecho do item em ironia",
+      "texto": "A última frase do item vira o sofrimento em ironia ou condenação eterna (\"há um mundo inteiro lá fora para ser tratado\", 5:08.8; \"se ele não pode ter, ninguém terá\", 9:13; a morte em batalha negada para sempre, 3:23), e a frase seguinte já é a virada da grade.",
+      "refs": [
+        "VE07xZXDxkg"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:21:17.473Z",
+      "nota": "com ressalvas, não usar toda hora pra não virar padrão fácil de ser pego pelo espectador"
+    },
+    {
+      "id": "d6578bab20",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Insígnia oficial sobre o detalhe",
+      "texto": "Quando a fala aponta um letreiro ou emblema borrado dentro da cinemática, a versão limpa e oficial dele entra ao lado ou por cima, com o nome manuscrito embaixo, enquanto a cena continua rodando (brasão com a personagem em recorte em 3:31.38; logotipo em 3:52.88; a palavra escrita no quadro trocada pelo logotipo do que ela anunciava em cerca de 4:32).",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 210.8,
+          "fim": 216.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 232.8,
+          "fim": 238.6
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 269,
+          "fim": 276
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "f746e3612f",
+      "secao": "Vídeo e cinemática",
+      "titulo": "Texto do quadro reescrito no lugar",
+      "texto": "O texto pequeno do cenário é reescrito grande, na mesma posição, por fade de cerca de 0,2 s, de 0,13 a 0,25 s depois da palavra que o cita (5:39.68 contra 5:39.55; 6:18.28). Se a fala reinterpreta o texto, o rótulo muda no lugar (\"102709\" vira \"10.27.09\" e ganha o cartão da data em 3:44.77-3:52.88; uma letra troca na dúvida da narração em 6:24).",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 224.7,
+          "fim": 231.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 339.3,
+          "fim": 345
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 378,
+          "fim": 385.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "113db02d10",
+      "secao": "Material visual",
+      "titulo": "Objeto real ligado por seta",
+      "texto": "A arte fica de fundo e, a cada objeto nomeado, um cartão branco com a foto real do objeto (e nome curto) entra num lado e uma seta curva branca vai até o mesmo objeto na arte; um cartão por oração (1:19.15, 1:21.30, 1:22.88). Adaptar: para armas, relíquias e equipamentos com equivalente real ou de colaboração, nunca para enfeitar.",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 79,
+          "fim": 84.3
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 759.1,
+          "fim": 766.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "fd09c2e70d",
+      "secao": "Material visual",
+      "titulo": "Pessoa real ao lado do personagem",
+      "texto": "Quando a fala cita quem dá voz, desenhou ou escreveu o personagem, o recorte ou a arte dele fica num lado e a foto da pessoa real no outro, com o nome manuscrito embaixo da foto, na frase que diz o nome (8:32.08, 10:40.82, 13:08.68). Adaptar: só para quem fez a obra, e com foto de uso permitido.",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 512.1,
+          "fim": 516.9
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 640.8,
+          "fim": 646.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 788.7,
+          "fim": 792
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "3b164e3e13",
+      "secao": "Material visual",
+      "titulo": "Print da plataforma como prova do número",
+      "texto": "Todo número de alcance dito (views, posição em parada, ouvintes, seguidores) aparece no print da própria plataforma, entrando na frase do número, às vezes com a linha do número destacada (6:54.55, 6:58.97, 7:28.28, 13:26.90). O número da tela tem de ser o mesmo da fala (na referência há um caso em que não é, em 6:29).",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 414.5,
+          "fim": 422.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 448.3,
+          "fim": 456
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 806.9,
+          "fim": 812.8
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "7bb9871fca",
+      "secao": "Material visual",
+      "titulo": "Fanart que encena a frase",
+      "texto": "A fanart entra quando a frase conta uma anedota ou um traço pessoal que nenhuma arte oficial mostra, e precisa encenar literalmente a frase: \"namorados que desapareceram\" vira um quadro de investigação com fotos e notas (10:34.43); \"descoberta numa batalha de rap\" vira a batalha com plateia (9:28-9:37); \"ele a ajudou\" vira a personagem ao celular com rótulo e seta para a tela (2:25). Na referência, cerca de 1 em cada 5 cenas é fanart, quase todas nesse papel.",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 634.4,
+          "fim": 640.7
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 568.5,
+          "fim": 576.5
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 145.3,
+          "fim": 152.9
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "de629dd166",
+      "secao": "Material visual",
+      "titulo": "Crédito discreto da fonte na tela",
+      "texto": "A assinatura do artista da fanart fica visível (não é recortada) e o trecho de vídeo de terceiros leva o crédito escrito pequeno no canto inferior direito, durante toda a cena (\"video: ...\" em 16:53.95; assinatura em 0:16.78). O texto do crédito sai da origem guardada no acervo.",
+      "refs": [
+        "p9DWAvjDjP4",
+        "-M2U9_aro-4",
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 1013.9,
+          "fim": 1018.3
+        },
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 16.8,
+          "fim": 22
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 175.4,
+          "fim": 181.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1991.5,
+          "fim": 1998
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "b61ea19ed1",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de universo paralelo por grupos e membros",
+      "texto": "Premissa em uma frase e a lista completa na grade; por grupo, identidade e números provados; por membro, papel, passado, traço com anedota, curiosidade provada e a pessoa real por trás (cerca de 20 fichas de 20 a 60 s); no meio de um grupo, um bloco de caça aos detalhes numa cinemática; o último grupo puxa o exagero recorrente para uma revelação; fecho com a fonte oficial e a pergunta sobre o próximo tema. O diretor varia a ordem das batidas entre fichas.",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "f72b763e9f",
+      "secao": "Roteiro",
+      "titulo": "Caça aos detalhes como troca de modo",
+      "texto": "Depois de várias fichas parecidas, o roteiro anuncia que uma cinemática esconde detalhes e muda de modo: frases curtas de posição e descoberta (\"no canto...\", \"um pouco atrás...\") em vez de biografia, por 1,5 a 3 minutos (3:25-6:26 e 11:39-13:08). Fecha voltando à ficha do próximo membro ou capítulo.",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "577fdaf5c8",
+      "secao": "Roteiro",
+      "titulo": "Mistério final que reinterpreta o vídeo",
+      "texto": "Um exagero repetido ao longo do capítulo (poderes de cada integrante) é tratado no fim como pista: \"pode parecer só um jeito criativo de dizer..., porém pode ser literal\" (19:52), e uma fonte oficial citada pelo nome revela a mitologia escondida (20:00-20:31); a tela passa a arte do grupo para preto e branco na frase da dúvida (19:52.75).",
+      "refs": [
+        "p9DWAvjDjP4"
+      ],
+      "momentos": [
+        {
+          "ref": "p9DWAvjDjP4",
+          "inicio": 1192.7,
+          "fim": 1200.3
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T04:53:20.005Z"
+    },
+    {
+      "id": "48beb70f65",
+      "secao": "Escala e medida",
+      "titulo": "Medida escrita com seta de cota",
+      "texto": "Quando a fala diz uma medida, ela aparece sobre o próprio ser: seta vertical dupla branca com contorno e o número ao lado (\"↕25m\", cerca de 20% da altura, no slot dele, a partir da palavra \"25\" em 0:15.39), linha horizontal com o número em cima para envergadura (\"137 meters\", 9:35) ou texto grande ao lado do recorte na página (\"~7 - 8 meters tall\" em 15:14, \"170 cm\" em 16:30). A medida continua na tela enquanto a montagem muda em volta (a faixa do topo desce em 0:17.87 e a seta segue visível); posição, direção e texto da cota são campos editáveis.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 14.8,
+          "fim": 20.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 574.5,
+          "fim": 580.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 913.8,
+          "fim": 919.2
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "415382ebef",
+      "secao": "Escala e medida",
+      "titulo": "Contorno sobreposto ao objeto real",
+      "texto": "Para dizer \"maior que isso\", o contorno cinza do ser (só o traço, sem cor) aparece sozinho com a medida, depois o objeto real com a medida dele (campo de futebol com \"120 m\", 9:39.87) e por fim os dois juntos na mesma escala, o contorno por cima e maior que o objeto (cerca de 9:44-9:47), um corte por frase e sem animação. A escala de cada imagem (metros por pixel) é campo editável, para a sobreposição ser honesta.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 572.5,
+          "fim": 578.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 582,
+          "fim": 588
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "555d407016",
+      "secao": "Escala e medida",
+      "titulo": "Personagem conhecido como unidade de medida",
+      "texto": "No item que pede uma conta, um personagem de altura conhecida vira régua: recorte dele com a altura escrita na página (\"170 cm\", 16:30), cópias pequenas dele empilhadas ao longo do corpo do ser no próprio quadro, na palavra \"stack\" (16:42.93), mais duas na correção (16:53.69), e a conta um passo por corte, cada passo na palavra que ele escreve (\"1 Rek'Sai = ~11 Kai'Sa\" em 16:57.28, \"11 x 1.7 =\" em 16:59.08, \"~19 meters\" em 17:02.48). Adaptar: uma vez por vídeo; número de cópias e caminho delas no quadro são campos editáveis.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 996.5,
+          "fim": 1003.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 1012.5,
+          "fim": 1018.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 1017,
+          "fim": 1024
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "ae2c2738d6",
+      "secao": "Escala e medida",
+      "titulo": "Recorte que cresce em degraus",
+      "texto": "Na frase de crescimento, o recorte sem fundo do ser na página cresce por cortes secos, um degrau por palavra, com o pé sempre perto da base: cerca de 30% da altura em 5:02.65, 45% em \"grows\" (5:04.28), 90% em \"armor\" (5:05.50) e maior que a tela em 5:06.62 e 5:09.73. Na versão curta é um degrau só, de cerca de 2,5 vezes, na palavra \"larger\" (2:37.93); é diferente de \"Aproximação seca\" por serem vários degraus presos às palavras de crescimento.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 302.5,
+          "fim": 310.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 152.8,
+          "fim": 158.8
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "9d0b4b0a70",
+      "secao": "Escala e medida",
+      "titulo": "Figura pequena marcada como régua",
+      "texto": "Quando a escala do ser depende de uma figura minúscula na arte, ela ganha o nome e uma marca: elipse vermelha à mão com o nome branco ao lado (\"Kayle\" e \"Ryze\" em 15:28.47; Kai'Sa e Taliyah no quadro da cinemática, perto de 16:25) ou rótulo branco com seta curva (\"Atreus\" em 6:22, \"Lissandra\" em 11:57). A posição da marca vem do ponto de interesse editável, porque a figura não é detectada.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 928.3,
+          "fim": 934
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 985,
+          "fim": 991
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 716.8,
+          "fim": 722.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "ea7be6d8c4",
+      "secao": "Escala e medida",
+      "titulo": "Pan rápido até a figura pequena",
+      "texto": "Numa arte larga em que o ser domina o alto, a câmera desce em cerca de 0,25 s, com desfoque de movimento, até as figuras pequenas no chão, na palavra que as anuncia (\"you\" de \"você pode ver como os dragões são pequenos\", 10:02.72). É o contrário de \"Pan que revela a ameaça\": rápido, e serve à escala, não ao suspense.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 601.4,
+          "fim": 606.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "566e19b8d5",
+      "secao": "Material visual",
+      "titulo": "Prova oficial com a frase marcada",
+      "texto": "Quando a fala diz \"se você for à página oficial...\", o print da página entra com a frase exata marcada (título sublinhado em vermelho à mão em 4:13.97; frase da wiki com fundo azul em 12:31.30) e o dado que a fala tira dela é escrito por cima (\"3000 years old\", perto de 4:20.65). Adaptar: o print entra como cartão e não como faixa atravessando a arte, com o trecho em tamanho legível no celular; a origem fica guardada no acervo.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 253.8,
+          "fim": 261
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 751,
+          "fim": 757
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "3def9803fd",
+      "secao": "Roteiro",
+      "titulo": "Gancho de contraste entre duas versões",
+      "texto": "Logo depois da grade, duas frases paralelas (\"isto é X no jogo, e isto é X na história\") com dois cortes: os modelos pequenos lado a lado na página branca e, em corte seco no segundo \"isto\", a arte em que a diferença salta aos olhos (0:01.62 e 0:04.75). A tese do vídeo fica dita pela tela antes de qualquer número.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 1.4,
+          "fim": 8
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z",
+      "nota": "usar com sabedoria esse recurso, não da pra jogar em todos os momentos"
+    },
+    {
+      "id": "cedc92bf3f",
+      "secao": "Estrutura e capítulos",
+      "titulo": "Menções honrosas fora da grade",
+      "texto": "Os itens que ficaram de fora de propósito (grandes demais ou de outra categoria) ganham um bloco depois da lista: a grade de capítulos desliza para a esquerda e o título do bloco aparece no branco (13:36.08). Quando a fala explica a exclusão, um cartão com a grade dos itens principais aparece sobre a arte (perto de 13:51), pagando o plantio \"excluindo...\" dito no meio do vídeo (3:31).",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 815.5,
+          "fim": 821.5
+        },
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 829,
+          "fim": 835
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.032Z"
+    },
+    {
+      "id": "09f653b845",
+      "secao": "Mosaico",
+      "titulo": "Mosaico de versões para a contradição",
+      "texto": "Na frase \"é retratado de formas diferentes\", quatro artes do mesmo ser em 2x2 mostram a divergência de uma vez (6:18.60), e na frase seguinte o painel citado cresce até a tela cheia em cerca de 0,25 s, empurrando os outros pelas bordas (6:22.43). A prova da contradição vem antes da explicação.",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [
+        {
+          "ref": "-M2U9_aro-4",
+          "inicio": 378.3,
+          "fim": 384
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.033Z"
+    },
+    {
+      "id": "72b87f3781",
+      "secao": "Roteiro",
+      "titulo": "Ressalva sobre a fonte da medida",
+      "texto": "Cada prova de tamanho vem com o peso dela dito numa frase curta: especulação (\"aviso, entramos na especulação\", 2:38), fonte antiga (\"a cinemática é de 12 anos atrás, não sei se ainda vale\", 11:49), hipotética (\"é um cenário hipotético, não sei se conta\", 15:32) ou firme (\"isto, sim, é canônico\", 15:38). A conta própria termina com \"não confiem nas minhas estimativas\" (17:05).",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.033Z"
+    },
+    {
+      "id": "6083c7faf4",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de lista por tamanho com medição",
+      "texto": "Grade com todos os itens no primeiro quadro e gancho de contraste entre duas versões; cada item tem a afirmação de tamanho, a medida com prova oficial, uma comparação com algo conhecido (objeto real ou item anterior), uma pergunta que abre a origem, o mini-conto de por que ele é tão grande, o jogo contra a história, uma ressalva sobre a fonte e um fato final de presente ou emoção. Os excluídos de propósito viram bloco de menções honrosas, o último item é uma medição feita na tela, passo a passo, e o fecho admite o critério e pede o próximo tema (na referência, 8 itens de 67 a 137 s e 4 menções de 44 a 76 s, um puxão a cada cerca de 28 s).",
+      "refs": [
+        "-M2U9_aro-4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T05:07:20.033Z"
+    },
+    {
+      "id": "d7ee986525",
+      "secao": "Som",
+      "titulo": "Fala original do jogo como prova",
+      "texto": "Quando a frase diz \"é isto que ele diz\" ou \"vamos ouvir\", a narração para e a fala original do personagem toca como prova: a página escurece de branco até cerca de 20% em cerca de 0,35 s com o recorte ainda nela (0:59.87-1:00.20), corta seco para uma arte escura em tela cheia com só o trecho-chave da fala escrito em serifada itálica embaixo, e a narração volta explicando o que se ouviu (7,3 s em 1:00.25; 4 s em 1:45.07; 33,8 s, com a música da própria fala, em 2:11.90). Adaptar: no máximo duas ou três por vídeo, cortada no trecho que prova a frase, e a citação sem a faixa escura que a referência usa embaixo (reforça o Conflito 1 de ExPa35wsIHA).",
+      "refs": [
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 59.5,
+          "fim": 66.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 101.8,
+          "fim": 108
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 131.5,
+          "fim": 138
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T16:16:23.669Z"
+    },
+    {
+      "id": "6dd860616f",
+      "secao": "Roteiro",
+      "titulo": "Definição pela negação",
+      "texto": "O item é definido pelo que ele não é (\"nem vilão nem salvador, mas o inevitável\"; \"não é um espírito nem um fantasma, é o próprio medo\"; \"não é guerreiro nem conquistador\"), e a tela acompanha: os termos negados entram lado a lado com legenda, saem juntos pela borda em cerca de 0,2 s na palavra \"mas\", a página fica branca por cerca de 0,15 s e o termo verdadeiro entra na própria palavra (6:53.80-6:55.97; também 0:04.47 e 6:19.22).",
+      "refs": [
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 413.5,
+          "fim": 419.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 378.8,
+          "fim": 384
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T16:16:23.670Z"
+    },
+    {
+      "id": "f382a77751",
+      "secao": "Roteiro",
+      "titulo": "Pergunta adiada com palavra de retomada",
+      "texto": "No meio do vídeo, um fato abre uma pergunta grande que o vídeo não responde (\"então quem criou este mundo?\", com a pergunta escrita ao lado de uma reação, 10:25.07); a resposta é adiada para outro vídeo com pedido de comentário (10:27-10:32), e a volta ao assunto é marcada por uma palavra só, gigante e sozinha na página (\"anyway\", cerca de 10% da altura, 0,6 s, 10:32.58). Adaptar: uma vez por vídeo, com a palavra de retomada em português.",
+      "refs": [
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 625.5,
+          "fim": 633.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T16:16:23.670Z"
+    },
+    {
+      "id": "56e7661791",
+      "secao": "Roteiro",
+      "titulo": "Fecho do item em aforismo",
+      "texto": "A última frase de cada item resume o poder numa sentença curta e geral (\"às vezes o maior poder é escolher curar\", 9:43.28; \"o Cosmos raramente perde\", 11:21.25; \"a dança dele é a única constante\", 8:11.78), dita sobre uma arte em tela cheia sem texto, que segura até a virada para o próximo item. Difere de \"Fecho do item em ironia\": aqui o fecho exalta em vez de condenar.",
+      "refs": [
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 583,
+          "fim": 588.5
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 680.5,
+          "fim": 685
+        },
+        {
+          "ref": "8NUL-nWqUHE",
+          "inicio": 491.5,
+          "fim": 496
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T16:16:23.670Z",
+      "nota": "podemos ter ambos os estilos e escolher o que combina mais com o roteiro (ou o que vier de sugestão do próprio roteiro)"
+    },
+    {
+      "id": "ff27c37815",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de retrato por essência",
+      "texto": "Grade com todos os itens no primeiro quadro e o nome dito sozinho na virada; cada item tem epíteto, definição pela negação, idade ou origem cósmica, como os povos o veem (\"para uns..., para outros...\"), o que faz em tríade de verbos, uma prova (fala original, carta, quadro do jogo), a pergunta \"e o poder?\" com resposta logo em seguida, os poderes em tríade, o \"verdadeiro poder\" que reinterpreta o item e um aforismo de fecho; elos cruzados a cada dois ou três itens e uma pergunta adiada no meio. Na referência são 8 itens de 72 a 174 s, sem introdução e sem fecho; difere da \"Fórmula de lista de poder com medida e ressalva\" por trocar a medida pela essência.",
+      "refs": [
+        "8NUL-nWqUHE"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T16:16:23.670Z"
+    },
+    {
+      "id": "9c9f9e4caa",
+      "secao": "Composição",
+      "titulo": "Dupla fixa como âncora do par",
+      "texto": "Quando o item é um par (casal, rivais, mestre e aprendiz), os dois ocupam 2 slots lado a lado com o mesmo recorte e o rótulo de cada um, A à esquerda e B à direita, de preferência olhando para a costura; a dupla volta como \"casa\" sempre que a frase cita os dois (6 vezes entre 7:21 e 8:11). O que liga os dois entra seco e parado em cima da costura: o círculo do juramento (7:34.60) e a foto da pessoa real que inspirou o par (8:11.75).",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 452.5,
+          "fim": 458.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 488,
+          "fim": 494
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 262.5,
+          "fim": 268.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.670Z"
+    },
+    {
+      "id": "2a5d5a90ce",
+      "secao": "Material",
+      "titulo": "Rolagem da lista oficial até o escolhido",
+      "texto": "Em \"se há um personagem que todos associam a X, é ele\", a lista completa de personagens rola para baixo em ordem alfabética em cerca de 3 s, acelerando, e para no escolhido, que vem em tela cheia na palavra do nome (0:55.22-0:58.22). Adaptar: em vez de gravar a tela do site com cursor, rolar uma grade montada com os retratos do acervo, no render direto.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 54.5,
+          "fim": 61
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "d93e14e6b2",
+      "secao": "Composição",
+      "titulo": "Cartão de grupo que sobe",
+      "texto": "Quando a frase nomeia um povo ou uma facção, um cartão branco com o nome no alto e uma fileira de 4 figuras recortadas sobe de fora do quadro até o centro em cerca de 0,27 s, desacelerando, sobre os 2 slots que ficam parados (12:23.73-12:24.00); entra no começo da frase, antes de o nome ser dito, e segura cerca de 6 s.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 742.5,
+          "fim": 748.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "00d1cc0a1c",
+      "secao": "Texto na tela",
+      "titulo": "Troca de falas com o nome de quem fala",
+      "texto": "Um diálogo citado vira texto com o nome antes de cada fala (\"A: ... / B: ... / A: ...\") e só a frase que prova o ponto em vermelho (17:47.90). Na pergunta e resposta, a pergunta fica no painel de quem pergunta com o slot ao lado vazio, e a resposta preenche esse slot na palavra \"respondeu\", 4,95 s depois (23:09.60 e 23:14.55).",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1067.5,
+          "fim": 1074.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1388.5,
+          "fim": 1396
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "41a21700b1",
+      "secao": "Material",
+      "titulo": "Página da fonte quando a obra é citada",
+      "texto": "Quando a frase cita uma obra oficial pelo nome (um conto, um quadrinho), a página dela aparece na mesma frase, com a capa e o título legíveis, e segura cerca de 8 s (19:45.97). Adaptar: print guardado no acervo com a origem, recortado sem a barra de navegação do site.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1184.5,
+          "fim": 1191
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z",
+      "nota": "da pra ter os dois mundos, o print e o acervo"
+    },
+    {
+      "id": "e64476031e",
+      "secao": "Material",
+      "titulo": "Vitrine dos vídeos do canal na menção",
+      "texto": "Quando o narrador diz que já contou aquilo em outros vídeos, as miniaturas desses vídeos aparecem no corte da frase, em página branca, ao lado de uma reação, e seguram cerca de 10 s (32:43.05). Adaptar: só com vídeos que o canal realmente tem, com as miniaturas do acervo do próprio canal.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1961.5,
+          "fim": 1968.5
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "71a55df6ec",
+      "secao": "Texto na tela",
+      "titulo": "Aviso de spoiler com emote oficial",
+      "texto": "Antes de um item tirado de uma série, o aviso de spoiler entra na própria palavra, em letra de mão, ao lado do emote oficial do personagem com a mão espalmada, em página branca, por cerca de 3,4 s (20:47.85); no item seguinte da mesma série, o aviso volta menor, por cima da cena (23:20).",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1246.5,
+          "fim": 1251.5
+        },
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 1400,
+          "fim": 1407
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "cbc877afad",
+      "secao": "Material",
+      "titulo": "Emote oficial como reação",
+      "texto": "No lugar do meme de terceiro, o emote oficial do próprio personagem faz a reação: o emote com o sinal de proibido em \"queria evitar isso\" (7:50.35) e o emote feliz logo depois, ao lado do outro parceiro (7:52.30). Adaptar: emotes do acervo como categoria própria; pode servir de saída para o Conflito 3 de Fp9rWZhfSRc, mas a frequência fica com o Felipe.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 469.5,
+          "fim": 476
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z",
+      "nota": "deve se encaixar ao roteiro"
+    },
+    {
+      "id": "d762493480",
+      "secao": "Material",
+      "titulo": "Tomada longa que segura a frase",
+      "texto": "Na frase do atentado, uma só tomada de cinemática em câmera lenta, com a lâmina cruzando a tela da esquerda para a direita, segura cerca de 12 s; os rótulos do ato e de quem intervém entram sobre ela, e ela entra por um borrão horizontal de cerca de 0,1 s da pintura anterior (9:38.22-9:50). Adaptar: só com câmera lenta que já vem na fonte; desacelerar um trecho de 60 fps fica a confirmar em teste.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 577,
+          "fim": 585
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z",
+      "nota": "segue a sua proposta, o vídeo deve se manter original, não vamos desacelerar por conta própria"
+    },
+    {
+      "id": "59249c8169",
+      "secao": "Ritmo",
+      "titulo": "Respiro preto antes do registro solene",
+      "texto": "Quando o item muda de tom (do leve para um poema ou mito), a fila de capítulos corta seco para preto total por pelo menos 0,23 s antes de a cinemática com a citação solene entrar (11:51.95). Adaptar: no máximo uma vez por vídeo; a duração ideal fica a confirmar.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 709,
+          "fim": 715
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "210ddfd675",
+      "secao": "Roteiro",
+      "titulo": "Categoria do par na primeira frase",
+      "texto": "A primeira frase de cada item diz que tipo de par ele é antes de qualquer história: \"um dos romances mais românticos\" (0:02), \"o primeiro casal casado da lista\" (5:01), \"uma das histórias de amor mais trágicas\" (8:33), \"um exemplo clássico de opostos que se atraem\" (20:43), \"mais um casal que na verdade não é um casal\" (32:55). Dá ao espectador a régua do item logo de saída.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "a9fb5d28f5",
+      "secao": "Roteiro",
+      "titulo": "Dois retratos com a virada \"por outro lado\"",
+      "texto": "Cada item retrata primeiro um dos dois (origem, família, poder) e abre o segundo com \"já ele, por outro lado,\" ou \"já ela, ao contrário,\", o que marca a troca de lado na tela (9 vezes: 1:44, 2:50, 6:05, 13:31, 21:21, 24:07, 26:13, 28:14, 29:07). Adaptar: variar a expressão de ligação em português para não repetir a mesma frase em todos os itens.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z",
+      "nota": "é importante que tudo seja usado com moderação para não perdermos a mão e ficar repetitivo"
+    },
+    {
+      "id": "0857422541",
+      "secao": "Roteiro",
+      "titulo": "Escada de provas",
+      "texto": "Quando a relação não é oficial, as provas sobem da mais fraca para a mais forte: falas do jogo que se referem ao par, falas de terceiros sobre os dois, interações de outro jogo, o apelido do par entre os fãs e, por último, o quadrinho que mostra a cena (3:48-4:56); o veredito vem só depois da escada, com a ressalva (4:46).",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 228,
+          "fim": 236
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    },
+    {
+      "id": "bcb18c3665",
+      "secao": "Roteiro",
+      "titulo": "Pedido de comentário como fecho do item",
+      "texto": "Quando um item toca uma história grande demais para caber nele, o narrador fecha o item oferecendo contá-la inteira se o público pedir nos comentários (14:34; 25:10), em vez de resumir. Adaptar: no máximo duas vezes por vídeo, e só para histórias que o canal de fato pode fazer depois.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z",
+      "nota": "podemos fazer qualquer história, mas manter o máximo de duas vezes me agrada"
+    },
+    {
+      "id": "6abfa63170",
+      "secao": "Roteiro",
+      "titulo": "Último item leve com especulação aberta",
+      "texto": "A lista termina no item mais curto e leve (um par que nem se conhece), que fecha numa especulação aberta sobre um material de fãs (\"então quem sabe, talvez exista mesmo alguma coisa ali\", 33:28), seguida só do agradecimento; o vídeo não volta ao começo.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [
+        {
+          "ref": "BNsLO0pgnx4",
+          "inicio": 2006,
+          "fim": 2013
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z",
+      "nota": "vídeos podem acabar abruptamente também"
+    },
+    {
+      "id": "a1a41ff0cf",
+      "secao": "Roteiro",
+      "titulo": "Fórmula de lista de pares por status",
+      "texto": "1) Grade com todos os pares no primeiro quadro; 2) em cada item, o nome do par dito sozinho sobre a fila e repetido na frase seguinte, com a categoria do par; 3) retrato de A e de B com a virada \"por outro lado\"; 4) o encontro em ordem, com a fonte mostrada; 5) o obstáculo; 6) a escada de provas; 7) o veredito com ressalva; 8) itens encolhendo, do mais contado (299 s) ao mais leve (39 s), que fecha em especulação.",
+      "refs": [
+        "BNsLO0pgnx4"
+      ],
+      "momentos": [],
+      "estado": "adotada",
+      "criado": "2026-12-16T22:28:22.671Z"
+    }
+  ],
+  "importadas": [
+    "Fp9rWZhfSRc",
+    "ExPa35wsIHA",
+    "yTE1U3MzFkY",
+    "dPl10unTdSU",
+    "VE07xZXDxkg",
+    "p9DWAvjDjP4",
+    "-M2U9_aro-4",
+    "8NUL-nWqUHE",
+    "BNsLO0pgnx4"
+  ]
+}

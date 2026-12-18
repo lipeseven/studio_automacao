@@ -2,3 +2,15 @@ faster-whisper==1.2.1
 ctranslate2==4.9.3
 nvidia-cublas-cu12==12.9.2.10
 nvidia-cudnn-cu12==9.29.0.40
+# Análise de referências (nucleo/referencias/medir.py). torch com CUDA vem do índice do PyTorch.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchaudio==2.11.0+cu128
+demucs==4.1.0
+transformers==5.27.1
+opencv-python==5.1.0.95
+rapidocr-onnxruntime==1.4.4
+scipy==1.18.1
+soundfile==0.14.0
+pillow==13.0.0
+yt-dlp==2026.12.12

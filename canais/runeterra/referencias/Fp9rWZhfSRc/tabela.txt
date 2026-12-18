@@ -1,0 +1,519 @@
+{"n_cortes": 511, "n_suaves": 5, "dur_media_cena": 3.21, "dur_mediana_cena": 2.98, "corte_ate_batida_mediana": 0.1, "acaso_ate_batida_mediana": 0.1, "cortes_<=50ms_da_batida_%": 20.4, "acaso_<=50ms_da_batida_%": 29.2, "cortes_com_sfx_<=150ms_%": 2.2, "acaso_com_sfx_<=150ms_%": 3.6, "cortes_<=150ms_de_inicio_de_frase_%": 60.5, "cortes_<=150ms_de_qualquer_palavra_%": 84.7, "sfx_por_tipo": {"vazamento_voz": 162, "bass_drop": 70, "beep_ui": 66, "glitch": 43, "dinheiro": 2, "musica": 1, "pop_clique": 4}, "tempos_bpm": [{"t": 0.0, "bpm": 74.1, "forca": 0.11}, {"t": 30.0, "bpm": 70.6, "forca": 0.03}, {"t": 60.0, "bpm": 162.2, "forca": 0.05}, {"t": 90.0, "bpm": 100.0, "forca": 0.06}, {"t": 120.0, "bpm": 66.7, "forca": 0.08}, {"t": 150.0, "bpm": 122.4, "forca": 0.03}, {"t": 180.0, "bpm": 60.0, "forca": 0.08}, {"t": 210.0, "bpm": 74.1, "forca": 0.09}, {"t": 240.0, "bpm": 142.9, "forca": 0.09}, {"t": 270.0, "bpm": 109.1, "forca": 0.04}, {"t": 300.0, "bpm": 84.5, "forca": 0.05}, {"t": 330.0, "bpm": 81.1, "forca": 0.02}, {"t": 360.0, "bpm": 162.2, "forca": 0.16}, {"t": 390.0, "bpm": 65.2, "forca": 0.09}, {"t": 420.0, "bpm": 75.0, "forca": 0.09}, {"t": 450.0, "bpm": 87.0, "forca": 0.06}, {"t": 480.0, "bpm": 65.2, "forca": 0.09}, {"t": 510.0, "bpm": 120.0, "forca": 0.05}, {"t": 540.0, "bpm": 62.5, "forca": 0.04}, {"t": 570.0, "bpm": 88.2, "forca": 0.11}, {"t": 600.0, "bpm": 90.9, "forca": 0.09}, {"t": 630.0, "bpm": 83.3, "forca": 0.11}, {"t": 660.0, "bpm": 107.1, "forca": 0.04}, {"t": 690.0, "bpm": 81.1, "forca": 0.1}, {"t": 720.0, "bpm": 75.0, "forca": 0.05}, {"t": 750.0, "bpm": 76.9, "forca": 0.03}, {"t": 780.0, "bpm": 75.9, "forca": 0.13}, {"t": 810.0, "bpm": 171.4, "forca": 0.04}, {"t": 840.0, "bpm": 83.3, "forca": 0.06}, {"t": 870.0, "bpm": 136.4, "forca": 0.04}, {"t": 900.0, "bpm": 85.7, "forca": 0.03}, {"t": 930.0, "bpm": 82.2, "forca": 0.12}, {"t": 960.0, "bpm": 82.2, "forca": 0.04}, {"t": 990.0, "bpm": 66.7, "forca": 0.06}, {"t": 1020.0, "bpm": 125.0, "forca": 0.08}, {"t": 1050.0, "bpm": 103.4, "forca": 0.06}, {"t": 1080.0, "bpm": 66.7, "forca": 0.1}, {"t": 1110.0, "bpm": 115.4, "forca": 0.04}, {"t": 1140.0, "bpm": 176.5, "forca": 0.04}, {"t": 1170.0, "bpm": 89.6, "forca": 0.06}, {"t": 1200.0, "bpm": 67.4, "forca": 0.11}, {"t": 1230.0, "bpm": 60.0, "forca": 0.09}, {"t": 1260.0, "bpm": 76.9, "forca": 0.09}, {"t": 1290.0, "bpm": 176.5, "forca": 0.08}, {"t": 1320.0, "bpm": 101.7, "forca": 0.07}, {"t": 1350.0, "bpm": 73.2, "forca": 0.11}, {"t": 1380.0, "bpm": 81.1, "forca": 0.05}, {"t": 1410.0, "bpm": 120.0, "forca": 0.08}, {"t": 1440.0, "bpm": 65.9, "forca": 0.01}, {"t": 1470.0, "bpm": 150.0, "forca": 0.07}, {"t": 1500.0, "bpm": 150.0, "forca": 0.1}, {"t": 1530.0, "bpm": 157.9, "forca": 0.1}, {"t": 1560.0, "bpm": 62.5, "forca": 0.2}, {"t": 1590.0, "bpm": 77.9, "forca": 0.05}, {"t": 1620.0, "bpm": 75.9, "forca": 0.04}]}
+  1 00:00.00-00:00.47  0.47s mov  0.0 br  195 bat0.01 sfx=None pal=The(0.11) | The
+  2 00:00.47-00:02.33  1.87s mov  0.0 br  191 bat0.05 sfx=None pal=creation(0.12) | creation of Runeterra A
+  3 00:02.33-00:03.78  1.45s mov  0.0 br    2 bat0.25 sfx=None pal=A(-0.24) | long time ago,
+  4 00:03.78-00:07.78  4.00s mov  0.0 br  230 bat0.19 sfx=None pal=Aurelian(0.09) | Aurelian Soh was forging galaxies and stars around the universe.
+  5 00:07.78-00:11.92  4.13s mov  0.1 br   87 bat0.1 sfx=None pal=At(0.01) | At one point, he decided to return to one of his earlier creations. He
+  6 00:11.92-00:13.85  1.93s mov  0.0 br  242 bat0.05 sfx=None pal=noticed(0.09) | noticed something strange, however. The
+  7 00:13.85-00:18.70  4.85s mov  0.0 br  177 bat0.08 sfx=None pal=The(-0.02) | star that he had created was being orbited by something that he did not forge. It
+  8 00:18.70-00:20.52  1.82s mov  0.2 br   68 bat0.01 sfx=None pal=It(-0.07) | was a world named Runeterra.
+  9 00:20.52-00:21.72  1.20s mov  0.0 br  192 bat-0.08 sfx=None pal=Runeterra.(-0.23) | So
+ 10 00:21.72-00:24.62  2.90s mov  0.0 br  207 bat0.05 sfx=None pal=So(-0.05) | how did Runeterra come into existence? At
+ 11 00:24.62-00:26.22  1.60s mov  0.0 br  154 bat0.08 sfx=None pal=an(0.09) | an unknown point of time, more
+ 12 00:26.22-00:29.45  3.23s mov  0.0 br  233 bat0.12 sfx=bass_drop(-0.19) pal=more(-0.01) | than 9000 years before the creation of Noxus, a
+ 13 00:29.45-00:31.52  2.07s mov  0.2 br  164 bat0.09 sfx=None pal=group(0.16) | group of unknown entities used the
+ 14 00:31.52-00:34.22  2.70s mov  0.0 br  200 bat0.01 sfx=None pal=the(-0.09) | world runes to create Runeterra.
+ 15 00:34.22-00:37.30  3.08s mov  0.0 br  235 bat0.12 sfx=None pal=Two(0.13) | Two separate realms emerged, the Physical Realm and
+ 16 00:37.30-00:38.43  1.13s mov  0.0 br  197 bat0.23 sfx=None pal=and(-0.13) | the Spirit Realm. The
+ 17 00:38.43-00:42.37  3.93s mov  0.1 br  111 bat0.02 sfx=None pal=The(-0.08) | Physical Realm represents everything material that you can touch and see. It
+ 18 00:42.37-00:45.35  2.98s mov  0.0 br  216 bat0.09 sfx=None pal=It(-0.02) | is also the source of all elemental magic.
+ 19 00:45.35-00:50.42  5.07s mov  0.0 br  108 bat0.06 sfx=None pal=Runeterra(0.04) | Runeterra also means Magic Earth, as explained by Aurelian Sol. The
+ 20 00:50.42-00:52.67  2.25s mov  0.0 br  226 bat0.13 sfx=None pal=The(-0.01) | Spirit Realm, on the other hand, is more of a pocket
+ 21 00:52.67-00:53.65  0.98s mov  0.0 br  248 bat0.06 sfx=bass_drop(+0.22) pal=pocket(-0.08) | dimension,
+ 22 00:53.65-00:57.88  4.23s mov  0.3 br  121 bat0.08 sfx=None pal=and(0.0) | and as its name suggests, it is the source of all spiritual magic. The
+ 23 00:57.88-01:00.18  2.30s mov  0.0 br  229 bat0.06 sfx=None pal=first(0.11) | first life that appeared in Runeterra were the
+ 24 01:00.18-01:02.38  2.20s mov  0.0 br  183 bat-0.01 sfx=None pal=primordial(0.09) | primordial spirit gods, such as the
+ 25 01:02.38-01:03.80  1.42s mov  0.0 br  149 bat0.05 sfx=None pal=the(-0.01) | Nagakaboros.
+ 26 01:03.80-01:08.52  4.72s mov  0.2 br  101 bat-0.23 sfx=None pal=The(0.17) | The Nagakaboros is a spirit god entity worshipped in the Bilgewater region. She
+ 27 01:08.52-01:11.43  2.92s mov  0.0 br  239 bat0.15 sfx=None pal=She(-0.11) | is also known as the Goddess of Motion. In
+ 28 01:11.43-01:14.90  3.47s mov  0.2 br   72 bat0.05 sfx=None pal=In(-0.02) | current times, Ilaoi wields its power.
+ 29 01:14.90-01:17.40  2.50s mov  0.0 br  204 bat0.1 sfx=None pal=Some(0.03) | Some of the other entities that emerged at that time were
+ 30 01:17.40-01:19.68  2.28s mov  0.0 br  172 bat0.06 sfx=beep_ui(+0.06) pal=the(0.13) | the ten primordial demons. Each
+ 31 01:19.68-01:24.13  4.45s mov  0.2 br  204 bat0.05 sfx=None pal=of(0.21) | of them represents a primordial emotion that emerged when life was created. The
+ 32 01:24.13-01:27.03  2.90s mov  0.2 br   37 bat-0.0 sfx=None pal=only(0.08) | only two of the ten that are currently known are Fiddlesticks,
+ 33 01:27.03-01:29.22  2.18s mov  0.0 br  244 bat0.03 sfx=None pal=Fiddlesticks,(-0.16) | who represents fear, and Ashlesh,
+ 34 01:29.22-01:31.50  2.28s mov  0.0 br  208 bat-0.13 sfx=None pal=Ashlesh,(-0.01) | who represents joy. In
+ 35 01:31.50-01:32.50  1.00s mov  0.0 br  241 bat0.06 sfx=None pal=In(-0.09) | order to represent all
+ 36 01:32.50-01:35.05  2.55s mov  6.5 br  162 bat0.04 sfx=None pal=all(-0.15) | other major events from Runeterra's history, we
+ 37 01:35.05-01:37.52  2.47s mov  0.0 br  234 bat0.35 sfx=None pal=we(-0.02) | will use the Noxian calendar to form a
+ 38 01:37.52-01:45.30  7.78s mov  0.0 br  235 bat-0.18 sfx=bass_drop(+0.36) pal=a(-0.11) | timeline. Essentially, everything before the creation of Noxus is represented as before No
+ 39 01:45.30-01:51.22  5.92s mov  0.0 br  230 bat0.0 sfx=None pal=everything(0.09) | everything after Noxus was created is represented as after Noxus, or AN.
+ 40 01:51.22-01:51.63  0.42s mov  0.0 br  192 bat0.71 sfx=None pal=The(0.45) | 
+ 41 01:51.63-01:53.22  1.58s mov  0.0 br  167 bat0.3 sfx=None pal=The(0.04) | The Titan War War.
+ 42 01:53.22-01:56.18  2.97s mov  0.0 br  250 bat0.15 sfx=None pal=Around(0.01) | Around 9000 years before Noxus, a
+ 43 01:56.18-01:59.43  3.25s mov  0.3 br   97 bat0.21 sfx=None pal=a(-0.15) | great war was waged in the lands now known as
+ 44 01:59.43-02:00.60  1.17s mov  0.0 br  171 bat-0.67 sfx=None pal=Ionia.(0.08) | Ionia. A
+ 45 02:00.60-02:05.72  5.12s mov  0.3 br  105 bat0.05 sfx=None pal=group(0.11) | group of mortals battled a race of sky giants that attacked them from the skies. These
+ 46 02:05.72-02:08.13  2.42s mov  0.0 br  177 bat0.08 sfx=None pal=These(-0.03) | sky giants were the Titans, a
+ 47 02:08.13-02:12.47  4.33s mov  0.2 br   85 bat-0.02 sfx=None pal=now(0.06) | now extinct species of colossal beings that towered over mountains.
+ 48 02:12.47-02:15.30  2.83s mov  0.0 br  218 bat0.21 sfx=None pal=So(0.02) | So how did the mortals defeat the Titans? Some
+ 49 02:15.30-02:18.72  3.42s mov  0.1 br   51 bat0.05 sfx=None pal=Some(-0.15) | of the mortals managed to reach a state of enlightenment,
+ 50 02:18.72-02:21.72  3.00s mov  0.1 br   13 bat0.34 sfx=None pal=which(0.05) | which granted them the powers of the spirit realm. These
+ 51 02:21.72-02:23.85  2.13s mov  0.2 br  169 bat0.05 sfx=None pal=enlightened(0.19) | enlightened mortals became known as
+ 52 02:23.85-02:25.52  1.67s mov  0.0 br  200 bat0.07 sfx=None pal=the(0.0) | the Vastaya Sharae. The
+ 53 02:25.52-02:31.55  6.03s mov  0.2 br   92 bat0.1 sfx=None pal=Vastaya(0.15) | Vastaya Sharae are an ancient, presumably extinct species of immensely powerful beings. Th
+ 54 02:31.55-02:37.03  5.48s mov  0.1 br   92 bat0.05 sfx=beep_ui(+0.19) pal=They(-0.02) | were nearly immortal and could use the natural world as a weapon against the Titans.
+ 55 02:37.03-02:43.22  6.18s mov  0.5 br  208 bat0.07 sfx=None pal=The(0.02) | The current Vastayans originate from an individual Vastaya Sharae that had an offspring wi
+ 56 02:43.22-02:48.60  5.38s mov  0.5 br   95 bat0.13 sfx=None pal=The(-0.07) | Vastayans formed different tribes and some of them even migrated to the lands outside of I
+ 57 02:48.60-02:53.22  4.62s mov  0.0 br  141 bat0.13 sfx=glitch(+0.15) pal=Certain(-0.27) | tribes were also able to retain the magical affinity to the spirit realm. I'm
+ 58 02:53.22-02:55.22  2.00s mov  0.0 br  241 bat0.1 sfx=None pal=I'm(-0.03) | only speculating here, but it's possible
+ 59 02:55.22-02:58.50  3.28s mov  0.2 br   64 bat0.04 sfx=None pal=possible(-0.09) | that after spreading to the different parts of the world, the
+ 60 02:58.50-03:04.50  6.00s mov  0.2 br  102 bat0.15 sfx=None pal=Vastaians(0.11) | Vastaians played a big role in introducing magic to the other early inhabitants of Runeter
+ 61 03:04.50-03:04.97  0.47s mov  0.0 br  166 bat0.53 sfx=None pal=War(0.17) | War
+ 62 03:04.97-03:06.52  1.55s mov  0.0 br  174 bat0.06 sfx=None pal=of(0.14) | of the Three Sisters Around
+ 63 03:06.52-03:08.63  2.12s mov  0.0 br  237 bat0.25 sfx=None pal=Around(-0.43) | a thousand years later, a
+ 64 03:08.63-03:12.03  3.40s mov  0.2 br   69 bat0.09 sfx=None pal=feud(0.18) | feud developed between three sisters in Freljord,
+ 65 03:12.03-03:14.80  2.77s mov  0.0 br  230 bat0.49 sfx=None pal=Avarosa,(0.02) | Avarosa, Serylda, and Lysandra. The
+ 66 03:14.80-03:17.97  3.17s mov  0.0 br  135 bat0.06 sfx=None pal=The(-0.09) | three of them were powerful ancient witches. They
+ 67 03:17.97-03:20.77  2.80s mov  0.1 br   80 bat0.09 sfx=None pal=had(0.06) | had managed to defeat some of the old gods of the Norse and
+ 68 03:20.77-03:23.12  2.35s mov  0.0 br  153 bat0.17 sfx=None pal=and(-0.12) | had united the Freljord. The
+ 69 03:23.12-03:28.48  5.37s mov  0.0 br  237 bat0.25 sfx=None pal=way(0.17) | way they managed to accomplish all of this was because Lysandra had made a deal with the W
+ 70 03:28.48-03:32.97  4.48s mov  0.2 br  165 bat-0.16 sfx=None pal=The(0.01) | The Watchers are immensely powerful ancient beings from the Void. They
+ 71 03:32.97-03:34.97  2.00s mov  0.0 br  251 bat0.09 sfx=None pal=They(-0.06) | are the creators of all Voidborns
+ 72 03:34.97-03:36.22  1.25s mov  0.0 br  207 bat-0.03 sfx=None pal=such(0.02) | such as Vel 'Koz and Bel
+ 73 03:36.22-03:37.02  0.80s mov  0.0 br  152 bat0.29 sfx=None pal=Bel(-0.11) | 'Veth. Lysandra
+ 74 03:37.02-03:42.47  5.45s mov  0.1 br   66 bat0.13 sfx=None pal=Lysandra(-0.03) | conspired with the Watchers through her ability to access the spiritual dream realm. In
+ 75 03:42.47-03:45.93  3.47s mov  0.1 br   63 bat0.15 sfx=None pal=In(-0.22) | exchange for granting her and her sisters immense power,
+ 76 03:45.93-03:49.25  3.32s mov  0.0 br  176 bat0.2 sfx=None pal=Lissandra(0.14) | Lissandra would help them invade the material realm.
+ 77 03:49.25-03:53.18  3.93s mov  0.0 br  149 bat0.13 sfx=glitch(+0.14) pal=Even(0.08) | Even though they now had great power and were the rulers of the Freljord,
+ 78 03:53.18-03:58.47  5.28s mov  0.0 br  199 bat0.06 sfx=None pal=Avarosa(0.01) | Avarosa and Sarilda started to become skeptical towards their agreement with the Watchers.
+ 79 03:58.47-04:01.62  3.15s mov  0.2 br   89 bat0.09 sfx=None pal=The(-0.04) | goal of the Watchers was to bring an end to all life, and
+ 80 04:01.62-04:05.32  3.70s mov  0.0 br  136 bat0.09 sfx=None pal=and(-0.01) | even though the sisters would be spared thanks to their servitude,
+ 81 04:05.32-04:08.55  3.23s mov  0.1 br   52 bat0.09 sfx=None pal=they(0.01) | they did not want to be the rulers of nothingness.
+ 82 04:08.55-04:14.38  5.83s mov  0.0 br  214 bat0.18 sfx=None pal=This(0.0) | This disagreement between the three sisters grew into an open conflict and subsequent war.
+ 83 04:14.38-04:20.97  6.58s mov  0.1 br  140 bat0.1 sfx=None pal=Their(-0.05) | armies faced the Howling Abyss, and at the same time, the Watchers began to materialize.
+ 84 04:20.97-04:26.98  6.02s mov  0.1 br   93 bat0.15 sfx=None pal=This(0.0) | This caused chaos to ensue, as these Eldritch horrors began destroying the physical realm.
+ 85 04:26.98-04:30.43  3.45s mov  0.0 br  203 bat0.12 sfx=None pal=This(-0.03) | made Lysandra realize the horrible mistake she had made, and
+ 86 04:30.43-04:34.27  3.83s mov  0.2 br   57 bat0.07 sfx=None pal=and(-0.1) | in a last -age effort, she drained the Yetis of their magic and
+ 87 04:34.27-04:37.80  3.53s mov  0.1 br   75 bat0.13 sfx=None pal=sealed(0.1) | sealed the Watchers in a frost tomb of true ice. In
+ 88 04:37.80-04:43.87  6.07s mov  0.1 br  126 bat0.21 sfx=None pal=doing(0.15) | doing so, Lysandra unleashed a cataclysm that freezed over most of the northern Freljord. 
+ 89 04:43.87-04:46.48  2.62s mov  0.0 br  215 bat0.06 sfx=None pal=To(-0.06) | this day, Lysandra keeps the Watchers imprisoned
+ 90 04:46.48-04:47.25  0.77s mov  0.0 br  198 bat0.08 sfx=bass_drop(+0.10) pal=imprisoned(-0.25) | and
+ 91 04:47.25-04:50.13  2.88s mov  0.0 br  182 bat0.17 sfx=None pal=seeks(0.02) | seeks to find the Heart of Blue, a
+ 92 04:50.13-04:57.07  6.93s mov  0.1 br   76 bat0.04 sfx=None pal=powerful(0.12) | powerful magical artifact that will help her create more true ice and keep the Watchers in
+ 93 04:57.07-04:57.55  0.48s mov  0.0 br  175 bat0.27 sfx=None pal=The(0.02) | The Westward
+ 94 04:57.55-04:59.08  1.53s mov  0.0 br  179 bat-0.05 sfx=None pal=Westward(-0.1) | Migration The
+ 95 04:59.08-05:02.63  3.55s mov  0.1 br  145 bat0.11 sfx=None pal=Westward(0.17) | Westward Migration refers to a period of a thousand years between
+ 96 05:02.63-05:05.72  3.08s mov  0.0 br  193 bat0.07 sfx=None pal=6(0.2) | 6 ,000 BN to 5 ,000 BN, when
+ 97 05:05.72-05:10.47  4.75s mov  0.2 br   64 bat0.05 sfx=None pal=when(-0.15) | large groups of humans migrated from the eastern part of Runeterra to the west. These
+ 98 05:10.47-05:14.88  4.42s mov  0.0 br  134 bat0.17 sfx=None pal=These(-0.04) | humans brought ancient knowledge and wisdom from their lands. Their
+ 99 05:14.88-05:21.33  6.45s mov  0.2 br   95 bat0.07 sfx=None pal=Their(-0.13) | descendants would become the founders and rulers of the greatest civilizations Runeterra h
+100 05:21.33-05:24.43  3.10s mov  0.0 br  155 bat0.15 sfx=None pal=This(-0.18) | is the modern -day map of Runeterra. But
+101 05:24.43-05:29.88  5.45s mov  0.0 br  248 bat0.19 sfx=None pal=But(-0.14) | did you know that this is not the full map? In fact, most of the people that migrated from
+102 05:29.88-05:33.65  3.77s mov  0.0 br   63 bat0.04 sfx=None pal=the(0.11) | the eastern part of Runeterra did not come from Ionia,
+103 05:33.65-05:36.63  2.98s mov  0.0 br  183 bat-0.35 sfx=None pal=but(0.02) | but from the Kamavoran continent. It
+104 05:36.63-05:40.55  3.92s mov  0.4 br  163 bat0.08 sfx=None pal=is(0.16) | is separated from the rest of the world by the Eternal Ocean and
+105 05:40.55-05:43.92  3.37s mov  0.1 br  100 bat0.03 sfx=None pal=is(0.08) | is the home of the ancient kingdom of Kamavor. The
+106 05:43.92-05:45.92  2.00s mov  0.2 br  158 bat0.03 sfx=None pal=The(-0.09) | continent was initially inhabited by
+107 05:45.92-05:49.15  3.23s mov  0.2 br  125 bat-0.3 sfx=None pal=dragons(0.17) | dragons before the first humans settled. Most
+108 05:49.15-05:52.22  3.07s mov  0.1 br  123 bat0.05 sfx=None pal=Most(-0.04) | early records of the kingdom were erased during
+109 05:52.22-05:53.97  1.75s mov  0.0 br  144 bat0.06 sfx=None pal=during(-0.21) | the Rune Wars. The
+110 05:53.97-06:02.80  8.83s mov  0.2 br  220 bat0.05 sfx=None pal=kingdom(0.12) | kingdom itself does not exist in the present timeline. We will cover it later and in more 
+111 06:02.80-06:03.22  0.42s mov  0.0 br  178 bat0.47 sfx=None pal=THE(0.35) | THE
+112 06:03.22-06:05.43  2.22s mov  0.0 br  186 bat0.05 sfx=None pal=THE(-0.07) | RISE OF THE GOD WARRIORS This
+113 06:05.43-06:09.45  4.02s mov  0.2 br  100 bat0.36 sfx=None pal=This(-0.18) | is the period of the Golden Age of the Shuriman Empire. It
+114 06:09.45-06:13.60  4.15s mov  0.0 br  237 bat0.09 sfx=None pal=spanned(0.1) | spanned from 5000 BN to 2500 BN, and
+115 06:13.60-06:19.60  6.00s mov  0.1 br  109 bat0.09 sfx=None pal=and(-0.03) | marks the period of time when the Shuriman Empire was the biggest growing power in Runeter
+116 06:19.60-06:21.80  2.20s mov  0.0 br  134 bat0.05 sfx=None pal=The(-0.07) | divine aspects of Mount Targon guided
+117 06:21.80-06:24.50  2.70s mov  0.4 br  150 bat0.11 sfx=None pal=guided(-0.29) | the ancient Shurimans of Nerimazeth in
+118 06:24.50-06:27.38  2.88s mov  0.0 br  193 bat0.14 sfx=None pal=the(0.11) | the construction of the first sun disc. They
+119 06:27.38-06:31.55  4.17s mov  0.1 br   82 bat0.04 sfx=None pal=They(-0.07) | channeled the celestial powers of Aurelian Sol into the disc, which
+120 06:31.55-06:33.97  2.42s mov  0.0 br  230 bat0.09 sfx=None pal=which(-0.12) | created the first Ascended. They
+121 06:33.97-06:36.17  2.20s mov  0.2 br  113 bat0.08 sfx=None pal=They(-0.08) | were worshipped as living gods,
+122 06:36.17-06:40.82  4.65s mov  0.1 br  120 bat0.04 sfx=None pal=and(0.02) | and had divine powers that made Shurima into a powerful empire. The
+123 06:40.82-06:43.00  2.18s mov  0.4 br  161 bat0.4 sfx=None pal=The(-0.11) | warrior queen of the Ascended,
+124 06:43.00-06:46.30  3.30s mov  0.0 br  164 bat0.09 sfx=None pal=Setaka,(0.13) | Setaka, became one of the very first Ascended. She
+125 06:46.30-06:48.22  1.92s mov  0.0 br  240 bat0.1 sfx=bass_drop(+0.19) pal=She(-0.01) | wielded the Chalakar, a
+126 06:48.22-06:50.37  2.15s mov  0.0 br   80 bat0.06 sfx=None pal=a(-0.07) | weapon from the celestial kingdom, which
+127 06:50.37-06:54.12  3.75s mov  0.1 br  106 bat-0.38 sfx=None pal=later(0.16) | later played a big role in sealing the Darkin.
+128 06:54.12-06:56.70  2.58s mov  0.0 br  164 bat0.14 sfx=dinheiro(+0.17) pal=After(0.01) | After the destruction of the first Sun Disc,
+129 06:56.70-07:00.63  3.93s mov  0.1 br  127 bat0.05 sfx=None pal=the(0.01) | the Shurimans built an even bigger one in the current Shuriman capital. At
+130 07:00.63-07:04.23  3.60s mov  0.1 br   51 bat0.06 sfx=None pal=At(-0.02) | that time, the Shurimans also established their first emperor and
+131 07:04.23-07:08.77  4.53s mov  0.3 br   92 bat0.16 sfx=None pal=began(0.12) | began absorbing a great deal of nations and cities as Vasil states,
+132 07:08.77-07:14.13  5.37s mov  0.0 br  247 bat0.07 sfx=None pal=including(0.06) | including Ixtao and Ashra Vazon. If this name sounds familiar, it's because this
+133 07:14.13-07:15.87  1.73s mov  0.0 br  142 bat0.05 sfx=None pal=this(-0.08) | is modern -day Zon. At
+134 07:15.87-07:21.85  5.98s mov  0.1 br  126 bat0.03 sfx=None pal=At(-0.04) | around this time, Shurima would begin abolishing all worship of deity other than the Ascen
+135 07:21.85-07:24.73  2.88s mov  0.0 br  135 bat-0.04 sfx=None pal=marking(0.0) | marking them as false idols, such as the Jan
+136 07:24.73-07:28.47  3.73s mov  0.0 br  185 bat0.04 sfx=None pal=Ahrem(0.2) | Ahrem from Ashraf Azan, also known as
+137 07:28.47-07:29.67  1.20s mov  0.6 br  133 bat0.29 sfx=None pal=Janna.(0.04) | Janna. The
+138 07:29.67-07:32.60  2.93s mov  0.1 br   95 bat0.04 sfx=None pal=Golden(0.12) | Golden Age of the Shuriman Empire is also when Nassus
+139 07:32.60-07:33.25  0.65s mov  0.0 br  224 bat0.07 sfx=None pal=Nassus(-0.01) | and
+140 07:33.25-07:35.00  1.75s mov  0.0 br  200 bat0.2 sfx=None pal=Renekton(0.02) | Renekton ascended.
+141 07:35.00-07:39.65  4.65s mov  0.1 br  119 bat-0.14 sfx=None pal=To(0.01) | To this day, they are hailed as some of Shurima's most powerful heroes. They
+142 07:39.65-07:44.13  4.48s mov  0.2 br   80 bat0.09 sfx=None pal=are(0.16) | are also notably some of the Ascended that never transitioned into Darkin and
+143 07:44.13-07:46.97  2.83s mov  0.1 br   88 bat-0.32 sfx=None pal=remain(0.16) | remain as Ascended to this day.
+144 07:46.97-07:47.38  0.42s mov  0.0 br  186 bat0.3 sfx=None pal=The(0.02) | The Void
+145 07:47.38-07:48.35  0.97s mov  0.0 br  201 bat-0.11 sfx=None pal=Void(-0.03) | War One
+146 07:48.35-07:50.90  2.55s mov  0.0 br  245 bat0.12 sfx=None pal=of(0.2) | of the other states that Shurima had subjugated was
+147 07:50.90-07:52.37  1.47s mov  0.0 br   80 bat0.21 sfx=None pal=was(-0.19) | Ikathia. The
+148 07:52.37-08:00.88  8.52s mov  0.0 br  240 bat0.03 sfx=None pal=Ikathian(0.08) | Ikathian council submitted countless petitions to the Shuriman emperor, hoping for some of
+149 08:00.88-08:03.52  2.63s mov  0.1 br  195 bat0.16 sfx=None pal=thus(0.11) | thus gaining a say in the empire. Hostilities
+150 08:03.52-08:09.05  5.53s mov  0.3 br   66 bat0.21 sfx=None pal=Hostilities(-0.03) | toward Shurima grew after each submission was denied without explanation. At
+151 08:09.05-08:11.43  2.38s mov  0.3 br   84 bat0.17 sfx=None pal=At(-0.14) | one point, a powerful earthquake in
+152 08:11.43-08:12.78  1.35s mov  0.0 br   63 bat0.05 sfx=None pal=in(-0.12) | Sabera unearthed
+153 08:12.78-08:14.80  2.02s mov  0.0 br  138 bat0.12 sfx=None pal=unearthed(-0.43) | a Voidrift. The
+154 08:14.80-08:19.97  5.17s mov  0.0 br  248 bat0.13 sfx=None pal=Akathian(0.15) | Akathian mages took this as an opportunity to weaponize it against the Shuriman oppressors
+155 08:19.97-08:26.03  6.07s mov  0.0 br  204 bat0.17 sfx=None pal=With(-0.02) | their newfound power, the Akathian council announced Akathia's independence from the Shuri
+156 08:26.03-08:30.97  4.93s mov  0.2 br  120 bat0.06 sfx=None pal=They(-0.02) | crowned their own mage king and began killing anyone who was loyal to Shurima. One
+157 08:30.97-08:33.95  2.98s mov  0.0 br   78 bat0.53 sfx=None pal=One(-0.06) | of the first cities to be liberated was Bai Zek. During
+158 08:33.95-08:36.47  2.52s mov  0.3 br   65 bat0.09 sfx=beep_ui(+0.11) pal=During(-0.04) | the battle, Akathia's strongest champion,
+159 08:36.47-08:40.53  4.07s mov  0.0 br  149 bat0.09 sfx=None pal=Syjax,(0.16) | Syjax, even managed to defeat an ascended god warrior. In
+160 08:40.53-08:46.58  6.05s mov  0.1 br   71 bat0.2 sfx=None pal=celebration(0.14) | celebration of their victory, the fallen Ascendant's head was paraded on the streets of Ba
+161 08:46.58-08:49.88  3.30s mov  0.0 br  141 bat0.14 sfx=None pal=This(-0.01) | did not get unnoticed by the Shuriman Empire, and
+162 08:49.88-08:55.87  5.98s mov  0.2 br  101 bat0.17 sfx=None pal=and(-0.05) | they responded by sending a group of their most powerful Ascendant, led by Setaka herself.
+163 08:55.87-09:00.80  4.93s mov  0.2 br  122 bat0.11 sfx=None pal=The(-0.04) | Ascendant were successfully slaying Ikathia's armies, until in an attempt to stop them,
+164 09:00.80-09:04.35  3.55s mov  0.0 br  178 bat0.05 sfx=None pal=Ikathia's(0.05) | Ikathia's mages accidentally opened a giant Voidrift,
+165 09:04.35-09:07.80  3.45s mov  0.1 br   72 bat0.08 sfx=None pal=causing(0.08) | causing countless Voidborn to seep into the world. Ascendant
+166 09:07.80-09:10.47  2.67s mov  0.0 br  207 bat0.14 sfx=None pal=Ascendant(-0.01) | or Ikathians, it didn't really matter. The
+167 09:10.47-09:12.35  1.88s mov  0.1 br   80 bat0.03 sfx=bass_drop(+0.27) pal=Void(0.12) | Void was attacking everyone.
+168 09:12.35-09:16.17  3.82s mov  0.2 br   86 bat0.2 sfx=None pal=A(0.0) | A massive battle between the Voidborn and the Ascended ensued,
+169 09:16.17-09:20.77  4.60s mov  0.1 br   60 bat0.15 sfx=beep_ui(-0.37) pal=with(0.04) | with many Ascended, such as Aatrox, experiencing unspeakable horrors. Some
+170 09:20.77-09:22.35  1.58s mov  0.0 br  241 bat0.08 sfx=beep_ui(+0.10) pal=Some(-0.04) | of these Ascended, including Sitaka,
+171 09:22.35-09:24.87  2.52s mov  0.0 br  168 bat0.02 sfx=None pal=Sitaka,(-0.08) | would even die in battle.
+172 09:24.87-09:28.12  3.25s mov  0.0 br  122 bat0.1 sfx=None pal=Eventually,(0.02) | Eventually, the Great Rift was sealed with the help of the
+173 09:28.12-09:29.32  1.20s mov  0.0 br  234 bat0.2 sfx=None pal=the(-0.09) | Nether Blade. Even
+174 09:29.32-09:32.30  2.98s mov  0.2 br   83 bat0.11 sfx=None pal=Even(-0.09) | though they had managed to stop the Void's invasion, this
+175 09:32.30-09:36.33  4.03s mov  0.1 br   85 bat0.17 sfx=bass_drop(+0.18) pal=this(-0.03) | was the beginning of the end of the Shuriman Empire.
+176 09:36.33-09:36.77  0.43s mov  0.0 br  202 bat0.67 sfx=None pal=Azir's(0.52) | 
+177 09:36.77-09:38.83  2.07s mov  0.0 br  188 bat0.23 sfx=None pal=Azir's(0.08) | Azir's failed ascension Azir
+178 09:38.83-09:42.28  3.45s mov  0.0 br  232 bat0.21 sfx=None pal=Azir(-0.38) | was the last son of the emperor of Shurima.
+179 09:42.28-09:47.38  5.10s mov  0.2 br  137 bat0.05 sfx=None pal=After(0.03) | After his father passed away, Azir was set to take the throne and become emperor. When
+180 09:47.38-09:51.27  3.88s mov  0.0 br  153 bat0.04 sfx=None pal=When(-0.09) | Azir was young, he met a young slave in Shurima's library. The
+181 09:51.27-09:54.65  3.38s mov  0.0 br  234 bat0.01 sfx=None pal=The(-0.08) | two quickly became friends and Azir named him Zerath, even
+182 09:54.65-09:57.73  3.08s mov  0.3 br  128 bat0.05 sfx=None pal=even(-0.04) | though slaves were not allowed to have names. The
+183 09:57.73-10:01.13  3.40s mov  0.0 br  204 bat0.15 sfx=None pal=The(-0.04) | two of them grew up together and became as close as brothers. Zerath,
+184 10:01.13-10:04.32  3.18s mov  0.2 br  176 bat0.13 sfx=None pal=Zerath,(-0.02) | however, secretly had other aspirations. He
+185 10:04.32-10:08.32  4.00s mov  0.0 br  227 bat0.09 sfx=None pal=wanted(0.15) | wanted to end all slavery by any means necessary, and
+186 10:08.32-10:12.05  3.73s mov  0.3 br  109 bat0.19 sfx=None pal=even(0.19) | even though Azir had promised to help him once he became emperor,
+187 10:12.05-10:14.47  2.42s mov  0.5 br  125 bat0.3 sfx=None pal=Zerath(0.3) | Zerath had other plans. After
+188 10:14.47-10:18.65  4.18s mov  0.0 br  205 bat0.04 sfx=None pal=After(-0.14) | Azir's father and all of his brothers mysteriously passed away,
+189 10:18.65-10:21.88  3.23s mov  0.2 br  121 bat0.19 sfx=None pal=Azir(0.08) | Azir was said to take the throne and become emperor.
+190 10:21.88-10:27.02  5.13s mov  0.0 br  210 bat0.09 sfx=None pal=In(0.01) | In the lore, it is implied that Zerath is the reason why the royal family died.
+191 10:27.02-10:33.63  6.62s mov  0.1 br  137 bat0.08 sfx=None pal=Zerath(0.03) | Zerath wanted Azir to become emperor so that he could take the power of the sun disk and a
+192 10:33.63-10:39.05  5.42s mov  0.0 br  197 bat0.14 sfx=beep_ui(+0.22) pal=on(0.18) | on the day of Azir's ascension, Xerath used his magic to subvert the ritual. He
+193 10:39.05-10:43.58  4.53s mov  0.2 br  114 bat0.11 sfx=None pal=He(-0.08) | pushed Azir aside, and the sun disc's rays fell on Xerath. In
+194 10:43.58-10:46.12  2.53s mov  0.3 br  125 bat0.15 sfx=bass_drop(+0.32) pal=In(-0.05) | an instant, Azir was obliterated, while
+195 10:46.12-10:50.25  4.13s mov  0.1 br  128 bat0.29 sfx=None pal=while(-0.05) | Xerath was remade as a being of pure arcane energy.
+196 10:50.25-10:54.32  4.07s mov  0.0 br  170 bat0.1 sfx=None pal=Shurima's(0.04) | Shurima's capital was destroyed, and many people were killed. Xerath
+197 10:54.32-11:00.27  5.95s mov  0.3 br  113 bat0.07 sfx=None pal=Xerath(-0.05) | betrayed Azir, and by doing so, he plunged Shurima into chaos and despair. Even
+198 11:00.27-11:02.38  2.12s mov  0.0 br  229 bat0.3 sfx=None pal=though(0.2) | though it seemed like Azir had died,
+199 11:02.38-11:05.75  3.37s mov  0.0 br  133 bat0.17 sfx=None pal=he(0.07) | he had actually managed to ascend, but not completely.
+200 11:05.75-11:10.93  5.18s mov  0.0 br  140 bat0.12 sfx=None pal=His(0.02) | His soul and body were separated from each other, and his spirit laid dormant.
+201 11:10.93-11:15.22  4.28s mov  0.1 br  115 bat0.12 sfx=None pal=Centuries(0.04) | Centuries later, he would return and ascend completely.
+202 11:15.22-11:15.72  0.50s mov  0.0 br  189 bat0.4 sfx=None pal=The(0.33) | The Great
+203 11:15.72-11:17.37  1.65s mov  0.0 br  158 bat0.08 sfx=None pal=Great(-0.03) | Darken War After
+204 11:17.37-11:19.27  1.90s mov  0.2 br   85 bat0.11 sfx=None pal=the(0.34) | the events of the Void War,
+205 11:19.27-11:23.65  4.38s mov  0.0 br  221 bat0.24 sfx=None pal=most(0.0) | most of the minds of the surviving ascended became broken and twisted. Their
+206 11:23.65-11:27.45  3.80s mov  0.1 br   60 bat0.27 sfx=None pal=Their(-0.06) | souls were scarred, and they were left with no purpose. This
+207 11:27.45-11:29.77  2.32s mov  0.0 br  146 bat0.06 sfx=None pal=This(-0.06) | drove most of them to insanity.
+208 11:29.77-11:33.92  4.15s mov  0.0 br  207 bat0.05 sfx=None pal=Combined(0.02) | Combined with Azir's downfall, Shurima was left with no stable leadership. Most
+209 11:33.92-11:39.18  5.27s mov  0.1 br  111 bat0.05 sfx=None pal=Most(-0.01) | of the Ascended had the idea that they were the rightful inheritors of the world, and
+210 11:39.18-11:41.30  2.12s mov  0.0 br   80 bat0.31 sfx=None pal=and(-0.05) | that everyone should worship them.
+211 11:41.30-11:43.92  2.62s mov  0.0 br  201 bat0.39 sfx=None pal=After(0.01) | After all, they are authentic gods.
+212 11:43.92-11:49.55  5.63s mov  0.1 br   73 bat0.16 sfx=bass_drop(+0.37) pal=So(0.05) | So they started enslaving mortals and conquered any lands that stood before them. The
+213 11:49.55-11:51.62  2.07s mov  0.3 br   70 bat0.05 sfx=None pal=The(-0.06) | people named their new tyrants the
+214 11:51.62-11:52.82  1.20s mov  0.0 br  181 bat-0.12 sfx=None pal=the(-0.17) | Darkin, meaning
+215 11:52.82-11:55.18  2.37s mov  0.0 br  182 bat0.1 sfx=None pal=meaning(-0.07) | the Fallen in ancient Shuriman.
+216 11:55.18-11:58.08  2.90s mov  0.1 br   93 bat0.13 sfx=None pal=Many(0.05) | Many of the Darkin started mastering forbidden arts, such
+217 11:58.08-11:59.38  1.30s mov  0.0 br  159 bat-0.14 sfx=None pal=as(0.07) | as blood magic. which
+218 11:59.38-12:01.93  2.55s mov  0.0 br   89 bat0.14 sfx=None pal=which(-0.15) | completely altered their appearance. Most
+219 12:01.93-12:06.87  4.93s mov  0.0 br   82 bat0.15 sfx=None pal=Most(-0.04) | of them became completely unrecognizable from the noble warriors they once were. Without
+220 12:06.87-12:09.20  2.33s mov  0.0 br  196 bat0.08 sfx=None pal=Without(-0.06) | a monarchy to establish order, or
+221 12:09.20-12:12.77  3.57s mov  0.0 br  111 bat0.34 sfx=None pal=or(-0.15) | the existential threats of the Void to test them,
+222 12:12.77-12:16.43  3.67s mov  0.1 br   73 bat0.08 sfx=None pal=Aatrox(0.08) | Aatrox and the other Darkin began to clash with one another, bringing
+223 12:16.43-12:20.35  3.92s mov  0.1 br   67 bat0.06 sfx=None pal=bringing(-0.0) | about untold suffering to the mortals they ruled over. In
+224 12:20.35-12:24.72  4.37s mov  0.1 br   77 bat0.15 sfx=None pal=In(-0.18) | response to this, legend has it that the god warrior Zulani aimed
+225 12:24.72-12:28.30  3.58s mov  0.0 br  233 bat0.07 sfx=None pal=aimed(-0.19) | to save the lives of the fallen at the request of Tanari. Zulani
+226 12:28.30-12:31.47  3.17s mov  0.2 br   68 bat0.05 sfx=None pal=Zulani(-0.03) | was initially a healer, before she ascended and
+227 12:31.47-12:36.47  5.00s mov  0.0 br  229 bat0.02 sfx=None pal=had(0.1) | had a deep mastery of blood magic. It was even rumored she could bring back the dead. Her
+228 12:36.47-12:40.22  3.75s mov  0.0 br   36 bat0.08 sfx=None pal=Her(-0.02) | actions during the war made all other Darken hate her.
+229 12:40.22-12:44.12  3.90s mov  0.0 br  141 bat0.17 sfx=None pal=However,(0.01) | However, Zolani too would eventually succumb to madness, and
+230 12:44.12-12:46.60  2.48s mov  0.3 br  101 bat-0.22 sfx=None pal=and(-0.05) | she resolved to end the war by using her
+231 12:46.60-12:47.98  1.38s mov  0.0 br  169 bat0.28 sfx=pop_clique(+0.30) pal=her(-0.13) | hemomancy to
+232 12:47.98-12:52.70  4.72s mov  0.1 br   91 bat0.17 sfx=bass_drop(+0.25) pal=subjugate(0.11) | subjugate all living beings and bring about peace through servitude. The
+233 12:52.70-12:55.92  3.22s mov  0.0 br  115 bat0.18 sfx=bass_drop(+0.26) pal=The(-0.01) | Darken War lasted for more than a thousand years, and
+234 12:55.92-12:58.97  3.05s mov  0.2 br   64 bat-0.31 sfx=None pal=and(-0.01) | stretched to the furthest parts of Runeterra. At
+235 12:58.97-13:03.13  4.17s mov  0.0 br  180 bat0.02 sfx=None pal=At(-0.02) | one point, even the ancient kingdom of Camovor was threatened. This
+236 13:03.13-13:08.58  5.45s mov  0.0 br  146 bat0.09 sfx=None pal=This(-0.02) | led the King of Camovor to pledge his loyalty to the Darkin and even offer one of his sons
+237 13:08.58-13:10.97  2.38s mov  0.0 br  232 bat0.18 sfx=None pal=Vladimir,(0.07) | Vladimir, to the God -Warriors.
+238 13:10.97-13:18.17  7.20s mov  0.1 br  106 bat0.18 sfx=None pal=There(0.02) | There were many attempts to stop the war, even between the Darkins themselves, however, wi
+239 13:18.17-13:26.50  8.33s mov  0.1 br  182 bat0.12 sfx=None pal=Eventually,(-0.5) | the previous aspect of Twilight, Maisha, gave mortals the knowledge of how to seal the Dar
+240 13:26.50-13:28.67  2.17s mov  0.3 br  114 bat0.03 sfx=glitch(+0.38) pal=One(-0.03) | of the Ascended, Zahen, together with
+241 13:28.67-13:30.05  1.38s mov  0.0 br   80 bat-0.25 sfx=None pal=with(-0.04) | the Kinkou Order, managed
+242 13:30.05-13:32.30  2.25s mov  0.1 br   60 bat0.1 sfx=None pal=managed(-0.02) | to seal most of the Darkin and helped
+243 13:32.30-13:34.37  2.07s mov  0.0 br   97 bat0.01 sfx=None pal=helped(-0.13) | put an end to the war. Most
+244 13:34.37-13:38.02  3.65s mov  0.1 br   68 bat0.1 sfx=beep_ui(+0.10) pal=Most(-0.04) | Darkin weapons are now scattered around Runeterra. Some
+245 13:38.02-13:42.72  4.70s mov  0.2 br   90 bat0.12 sfx=None pal=Some(-0.19) | of the most powerful Darkin, such as Aatrox, would eventually get revived, while
+246 13:42.72-13:46.28  3.57s mov  0.2 br   78 bat0.38 sfx=None pal=while(-0.03) | others remain sealed until this day.
+247 13:46.28-13:46.73  0.45s mov  0.0 br  158 bat0.65 sfx=None pal=Reign(0.15) | Reign
+248 13:46.73-13:48.63  1.90s mov  0.0 br  153 bat0.2 sfx=beep_ui(+0.35) pal=Reign(-0.3) | of the Iron Revenant The
+249 13:48.63-13:55.33  6.70s mov  0.0 br   84 bat0.11 sfx=beep_ui(+0.26) pal=reign(0.18) | reign of the Iron Revenant lasted from 400 before Noxus to 100 before Noxus. It
+250 13:55.33-13:59.63  4.30s mov  0.3 br   65 bat0.17 sfx=None pal=It(-0.06) | is a historical period where Mordekaiser reigned supreme over eastern
+251 13:59.63-14:01.57  1.93s mov  0.0 br   77 bat0.09 sfx=None pal=eastern(-0.14) | and central Valoran.
+252 14:01.57-14:04.77  3.20s mov  0.1 br   47 bat0.1 sfx=None pal=200(0.04) | 200 years before he became the Iron Revenant though,
+253 14:04.77-14:07.22  2.45s mov  0.0 br  120 bat0.22 sfx=None pal=Mordekaiser(0.08) | Mordekaiser was a mortal human. He
+254 14:07.22-14:09.47  2.25s mov  0.4 br   64 bat0.08 sfx=None pal=He(-0.05) | was no ordinary man though. His
+255 14:09.47-14:11.53  2.07s mov  0.0 br  158 bat-0.04 sfx=None pal=name(0.08) | name was San Uzao, and
+256 14:11.53-14:16.17  4.63s mov  0.1 br   93 bat0.19 sfx=None pal=he(0.1) | he was one of the most ruthless and feared warlords in history. He
+257 14:16.17-14:17.80  1.63s mov  0.2 br   80 bat0.1 sfx=pop_clique(+0.13) pal=He(-0.14) | was a barbarian king who
+258 14:17.80-14:22.85  5.05s mov  0.0 br  137 bat-0.06 sfx=None pal=conquered(0.01) | conquered the great grass ocean and slaughtered anyone who was in his way. He
+259 14:22.85-14:29.38  6.53s mov  0.0 br   69 bat0.2 sfx=None pal=He(-0.06) | believed in only one thing, the strong eat, and the weak have nothing to offer their gods.
+260 14:29.38-14:32.87  3.48s mov  0.0 br  206 bat0.15 sfx=None pal=Essentially,(0.01) | Essentially, he was Runeterra's version of Genghis Khan. He
+261 14:32.87-14:35.72  2.85s mov  0.2 br   85 bat0.25 sfx=None pal=He(-0.12) | hid on a life so many people that at one point he
+262 14:35.72-14:40.13  4.42s mov  0.0 br  145 bat-0.43 sfx=None pal=he(-0.13) | even attracted the demon of ruin, Natakan, to his encampment. And
+263 14:40.13-14:42.92  2.78s mov  0.2 br   58 bat0.1 sfx=None pal=And(-0.0) | to top it all off, he defeated the demon and
+264 14:42.92-14:44.97  2.05s mov  0.1 br   46 bat0.0 sfx=None pal=bound(0.07) | bound him to his will,
+265 14:44.97-14:47.57  2.60s mov  0.1 br   94 bat0.37 sfx=None pal=which(0.0) | which made him even more powerful. Despite
+266 14:47.57-14:50.88  3.32s mov  0.0 br  230 bat0.13 sfx=None pal=Despite(-0.02) | all of this, he was still a mortal man.
+267 14:50.88-14:51.22  0.33s mov 13.8 br  223 bat-0.25 sfx=None pal=Death(0.17) | Death
+268 14:51.22-14:54.18  2.97s mov  0.0 br  213 bat-0.05 sfx=None pal=Death(-0.17) | would also come for San Uzao. He
+269 14:54.18-14:58.62  4.43s mov  0.0 br   48 bat0.12 sfx=None pal=He(-0.05) | was not afraid of the afterlife, though, and met Death as an old friend. He
+270 14:58.62-15:02.17  3.55s mov  0.0 br  157 bat0.25 sfx=None pal=He(-0.13) | believed that he had earned his seat at the god's table,
+271 15:02.17-15:05.17  3.00s mov  0.0 br  201 bat0.04 sfx=None pal=and(0.04) | and that only eternal glory was waiting for him.
+272 15:05.17-15:06.35  1.18s mov  0.2 br   70 bat0.15 sfx=None pal=After(0.04) | After his passing,
+273 15:06.35-15:09.50  3.15s mov  0.0 br  210 bat0.1 sfx=None pal=he(0.0) | he found that there was no eternal glory, and there
+274 15:09.50-15:11.47  1.97s mov  0.0 br  160 bat0.41 sfx=None pal=there(-0.05) | were no gods waiting for him. It
+275 15:11.47-15:14.47  3.00s mov  0.1 br   50 bat0.04 sfx=None pal=It(-0.04) | was only darkness and emptiness.
+276 15:14.47-15:19.02  4.55s mov  0.2 br  120 bat0.08 sfx=None pal=Because(0.0) | Because of this, he refused to fade and filled himself with rage. In
+277 15:19.02-15:23.87  4.85s mov  0.1 br   73 bat0.06 sfx=None pal=In(-0.01) | the empty wasteland, he vowed to forge the kingdom that he was denied. He
+278 15:23.87-15:25.88  2.02s mov  0.0 br  139 bat0.12 sfx=None pal=He(-0.02) | learned the language of the dead and
+279 15:25.88-15:26.45  0.57s mov  0.1 br   42 bat0.04 sfx=None pal=and(-0.17) | formed a
+280 15:26.45-15:29.22  2.77s mov  0.0 br   53 bat0.33 sfx=None pal=a(-0.12) | plan to return to the realm of the living.
+281 15:29.22-15:31.32  2.10s mov  0.2 br  114 bat0.33 sfx=beep_ui(+0.38) pal=Over(0.05) | Over the hundreds of years that he was dead, his
+282 15:31.32-15:34.35  3.03s mov  0.0 br   89 bat0.02 sfx=None pal=his(-0.01) | ancient conquests faded into legend.
+283 15:34.35-15:35.87  1.52s mov  0.0 br  166 bat0.07 sfx=None pal=After(0.04) | After Valoran was ravaged by
+284 15:35.87-15:37.38  1.52s mov  0.0 br  172 bat0.02 sfx=None pal=by(-0.06) | the Great Darken War,
+285 15:37.38-15:42.65  5.27s mov  0.1 br   67 bat0.18 sfx=None pal=Sanu(0.15) | Sanu Zao's whispers from the great beyond reached a coven of powerful mages.
+286 15:42.65-15:43.77  1.12s mov  0.1 br   33 bat0.07 sfx=None pal=They(0.0) | They planned to revive
+287 15:43.77-15:44.18  0.42s mov  0.1 br   41 bat0.03 sfx=None pal=Sanu(0.04) | Sanu
+288 15:44.18-15:44.47  0.28s mov  0.1 br   49 bat-0.15 sfx=None pal=Zao(0.15) | Zao
+289 15:44.47-15:44.73  0.27s mov  0.0 br   64 bat0.35 sfx=None pal=Zao(-0.14) | and
+290 15:44.73-15:47.50  2.77s mov  0.0 br  126 bat0.09 sfx=beep_ui(+0.29) pal=and(-0.1) | use him as a weapon for their ambitions. Since
+291 15:47.50-15:54.98  7.48s mov  0.1 br  178 bat0.06 sfx=None pal=Since(-0.03) | he lacked a mortal body, they used dark metal plates in the likeness of his old armor to s
+292 15:54.98-15:57.50  2.52s mov  0.1 br   60 bat0.15 sfx=None pal=In(-0.03) | the end, they managed to resurrect him.
+293 15:57.50-16:00.58  3.08s mov  0.1 br   46 bat0.13 sfx=None pal=He(0.01) | He was back stronger and more powerful than ever. In
+294 16:00.58-16:07.38  6.80s mov  0.0 br  153 bat0.16 sfx=None pal=In(-0.05) | fact, he was way stronger than the mages that planned to use him, and he simply unalived a
+295 16:07.38-16:12.40  5.02s mov  0.2 br   71 bat0.06 sfx=None pal=He(-0.07) | now went by a new name in the language of the dead, Mordekaiser. He
+296 16:12.40-16:16.02  3.62s mov  0.2 br   91 bat0.09 sfx=None pal=He(-0.07) | quickly amassed a new army and resumed his conquest.
+297 16:16.02-16:18.42  2.40s mov  0.2 br   53 bat0.13 sfx=glitch(+0.16) pal=He(0.03) | He revived Atakan from the spirit realm and
+298 16:18.42-16:21.88  3.47s mov  0.0 br  169 bat0.29 sfx=None pal=also(0.11) | also bound Tybok, a giant fiery demon,
+299 16:21.88-16:23.97  2.08s mov  0.2 br   41 bat0.05 sfx=None pal=to(0.03) | to lay waste on his enemies.
+300 16:23.97-16:27.72  3.75s mov  0.2 br   64 bat0.18 sfx=None pal=To(0.06) | To his side he now also had a circle of acolytes, which
+301 16:27.72-16:29.77  2.05s mov  0.0 br   49 bat-0.3 sfx=None pal=which(-0.09) | included Leblanc.
+302 16:29.77-16:33.67  3.90s mov  0.0 br  140 bat0.24 sfx=None pal=She(0.04) | She helped him perform dark rituals for his conquests.
+303 16:33.67-16:42.85  9.18s mov  0.8 br   56 bat0.14 sfx=None pal=After(0.02) | After his revival, Mordekaiser forged an empire that lasted for generations. He brought un
+304 16:42.85-16:45.88  3.03s mov  0.0 br  152 bat0.15 sfx=None pal=The(-0.06) | center of his empire was the Immortal Bastion. It
+305 16:45.88-16:53.60  7.72s mov  0.2 br   34 bat0.19 sfx=None pal=It(-0.01) | became a symbol of his power, and also housed the dark and forbidden knowledge he had lear
+306 16:53.60-16:55.93  2.33s mov  0.0 br  183 bat0.09 sfx=None pal=At(-0.09) | the height of Mordekaiser's reign,
+307 16:55.93-16:59.72  3.78s mov  0.2 br   66 bat0.04 sfx=None pal=Leblanc(0.06) | Leblanc and Vladimir formed a secret cabal which served as
+308 16:59.72-17:02.53  2.82s mov  0.0 br  165 bat0.08 sfx=None pal=the(0.15) | the foundation of the Black Rose. Leblanc
+309 17:02.53-17:07.58  5.05s mov  0.0 br   96 bat0.07 sfx=None pal=Leblanc(-0.02) | saw an opportunity to unite the Noxie tribes and to seize the Immortal Bastion. With
+310 17:07.58-17:12.80  5.22s mov  0.0 br   50 bat0.04 sfx=None pal=With(-0.01) | their secret pact in place, they set a plan in motion to neutralize Mordekaiser. However,
+311 17:12.80-17:17.93  5.13s mov  0.0 br  234 bat0.19 sfx=None pal=However,(-0.01) | unknowingly they did exactly what Mordekaiser had planned all along. Once
+312 17:17.93-17:24.72  6.78s mov  0.1 br   39 bat0.04 sfx=None pal=Once(-0.08) | his spirit returned to the realm of the dead, he met all of the fading souls that he had k
+313 17:24.72-17:28.60  3.88s mov  0.2 br   68 bat0.23 sfx=None pal=He(-0.05) | forged these souls into the foundation of his afterworld,
+314 17:28.60-17:30.02  1.42s mov  0.0 br  179 bat0.08 sfx=None pal=Midna(0.07) | Midna Rognun, where
+315 17:30.02-17:37.63  7.62s mov  0.1 br   35 bat0.05 sfx=None pal=centuries(0.17) | centuries later, he continues to amass power in preparation for his final reign over Runet
+316 17:37.63-17:38.05  0.42s mov  0.0 br  153 bat0.53 sfx=None pal=The(-0.06) | 
+317 17:38.05-17:39.75  1.70s mov  0.0 br  154 bat0.11 sfx=None pal=Ruination(0.16) | Ruination of Helia 25
+318 17:39.75-17:42.32  2.57s mov  0.0 br  231 bat0.14 sfx=None pal=25(-0.2) | years before Noxus was found,
+319 17:42.32-17:46.57  4.25s mov  0.1 br   59 bat0.17 sfx=None pal=another(0.05) | another historical event took place in the southeast part of Runeterra. Shortly
+320 17:46.57-17:49.05  2.48s mov  0.0 br  154 bat0.09 sfx=None pal=Shortly(-0.02) | after the death of the king of Camavor,
+321 17:49.05-17:52.47  3.42s mov  0.0 br  227 bat0.36 sfx=None pal=his(0.02) | his second son Viego inherited the throne.
+322 17:52.47-17:56.20  3.73s mov  0.3 br   80 bat0.12 sfx=None pal=Soon(0.06) | Soon after becoming king, Viego fell in love with a seamstress named Isolde.
+323 17:56.20-17:56.98  0.78s mov  0.2 br  146 bat0.26 sfx=None pal=Isolde.(-0.05) | Their
+324 17:56.98-17:59.98  3.00s mov  0.1 br   82 bat0.07 sfx=None pal=Their(-0.01) | romance developed quickly and they got married. Viego
+325 17:59.98-18:04.22  4.23s mov  0.0 br  136 bat0.07 sfx=None pal=Viego(-0.03) | was so in love with her that he would even start to neglect his kingdom. This
+326 18:04.22-18:09.08  4.87s mov  0.0 br  209 bat0.04 sfx=None pal=This(-0.07) | resulted in the kingdom's enemies to begin plotting to end Viego's reign. they
+327 18:09.08-18:12.57  3.48s mov  0.0 br  133 bat0.06 sfx=None pal=employed(0.15) | employed an assassin to take the king's life.
+328 18:12.57-18:15.15  2.58s mov  0.1 br  172 bat0.25 sfx=None pal=Unfortunately(0.0) | Unfortunately for them, Viego's general Calista
+329 18:15.15-18:19.42  4.27s mov  0.0 br  150 bat-0.04 sfx=None pal=was(0.12) | was at the right place at the right time and managed to save the king's life. In
+330 18:19.42-18:28.15  8.73s mov  0.0 br   65 bat0.17 sfx=None pal=In(-0.03) | the chaos of the attack though, the assassin's blade it was meant for Viego would pierce t
+331 18:28.15-18:32.60  4.45s mov  0.1 br  153 bat0.27 sfx=None pal=In(0.0) | In an effort to save her, Viego summoned the greatest scholars and medics of Kamavor,
+332 18:32.60-18:35.38  2.78s mov  0.1 br   96 bat0.07 sfx=None pal=but(0.05) | but none of them were able to craft a cure for her.
+333 18:35.38-18:41.55  6.17s mov  0.0 br  154 bat0.12 sfx=None pal=Fiego(0.11) | Fiego read about the waters of life on the Blessed Isles, which were rumored to cure any a
+334 18:41.55-18:45.45  3.90s mov  0.0 br  171 bat0.2 sfx=None pal=He(-0.06) | then quickly dispatched Callista to their presumed location. So
+335 18:45.45-18:50.30  4.85s mov  0.1 br  112 bat0.1 sfx=None pal=So(-0.14) | Callista set sail to the Blessed Isles in search of a cure for the queen. A
+336 18:50.30-18:52.70  2.40s mov  0.0 br  235 bat0.12 sfx=None pal=A(-0.05) | lot of things happened on her journey,
+337 18:52.70-18:54.88  2.18s mov  0.0 br  203 bat-0.43 sfx=None pal=lots(0.03) | lots of dead ends, but to sum it all up,
+338 18:54.88-19:04.20  9.32s mov  0.0 br  169 bat0.17 sfx=None pal=she(0.13) | she first went to the Serpent Isles, but the locals had no information for her. They then 
+339 19:04.20-19:06.92  2.72s mov  0.0 br  115 bat-0.09 sfx=None pal=golden(-0.11) | maiden that would guide them through mist.
+340 19:06.92-19:07.22  0.30s mov 21.3 br  160 bat-0.05 sfx=None pal=Afterwards(0.39) | 
+341 19:07.22-19:10.03  2.82s mov  0.0 br  182 bat0.16 sfx=None pal=Afterwards(0.09) | Afterwards they randomly met up with Ryze and
+342 19:10.03-19:12.37  2.33s mov  0.0 br  156 bat0.22 sfx=None pal=and(-0.1) | his mentor Tyrus of Helya.
+343 19:12.37-19:18.53  6.17s mov  0.0 br  190 bat0.07 sfx=None pal=To(0.0) | To Callista's surprise, the ship that Ryze and Tyrus were on had a figurehead that was a g
+344 19:18.53-19:20.40  1.87s mov  0.0 br  242 bat0.22 sfx=None pal=She(-0.02) | took this as a sign and
+345 19:20.40-19:23.70  3.30s mov  0.0 br  207 bat0.08 sfx=None pal=asked(0.05) | asked Tyrus if they could guide them to the Blessed Isles.
+346 19:23.70-19:26.45  2.75s mov  0.0 br  229 bat0.07 sfx=None pal=After(0.01) | After some persuading, he agreed. He
+347 19:26.45-19:30.20  3.75s mov  0.1 br   59 bat0.16 sfx=None pal=He(-0.02) | then showed them the way to the Blessed Isles and Helya, however,
+348 19:30.20-19:32.07  1.87s mov  0.0 br  210 bat0.06 sfx=None pal=this(0.03) | this was another dead end. The
+349 19:32.07-19:36.68  4.62s mov  0.0 br  185 bat0.08 sfx=None pal=Council(0.14) | Council of Helia was basically refusing to give Calista any meaningful answers. A
+350 19:36.68-19:39.58  2.90s mov  0.0 br  229 bat0.04 sfx=None pal=A(-0.03) | week passed and Calista wasn't getting anything out of them,
+351 19:39.58-19:42.10  2.52s mov  0.0 br  165 bat0.3 sfx=None pal=so(0.03) | so she decided to go back to Camovor. Right
+352 19:42.10-19:46.13  4.03s mov  0.0 br  218 bat0.04 sfx=None pal=Right(-0.05) | before departing from Helia, a mysterious figure approached her. This
+353 19:46.13-19:48.38  2.25s mov  0.0 br  248 bat0.05 sfx=None pal=This(-0.02) | is where things get interesting. The
+354 19:48.38-19:52.67  4.28s mov  0.0 br  146 bat0.14 sfx=beep_ui(+0.17) pal=The(-0.07) | figure was Erlok Braille, a warden of the Thresholds. Braille
+355 19:52.67-19:57.13  4.47s mov  0.0 br  195 bat0.04 sfx=None pal=Braille(-0.06) | gave Calista a small vial containing the Waters of Life. Calista
+356 19:57.13-20:01.22  4.08s mov  0.0 br  210 bat0.15 sfx=None pal=Calista(-0.06) | was shocked to see that the Waters of Life were indeed real. Grael
+357 20:01.22-20:08.15  6.93s mov  0.1 br   76 bat0.1 sfx=glitch(-0.38) pal=said(0.29) | said that he could show her the location in exchange for getting a position of influence w
+358 20:08.15-20:11.68  3.53s mov  0.0 br  218 bat0.03 sfx=None pal=Kalista(0.02) | Kalista was suspicious of Grael's true motives, but hesitantly
+359 20:11.68-20:14.02  2.33s mov  0.0 br  242 bat0.04 sfx=None pal=hesitantly(-0.11) | agreed to the proposal. She
+360 20:14.02-20:18.37  4.35s mov  0.1 br  112 bat0.12 sfx=None pal=She(-0.03) | set sail back to Camavor to let Viego know about her discovery. However,
+361 20:18.37-20:19.13  0.77s mov  0.1 br  155 bat0.04 sfx=None pal=However,(-0.02) | once she
+362 20:19.13-20:21.05  1.92s mov  0.1 br  115 bat0.07 sfx=None pal=she(-0.04) | reached the kingdom, she found out that
+363 20:21.05-20:21.33  0.28s mov  3.4 br   83 bat0.02 sfx=None pal=that(-0.08) | Viego
+364 20:21.33-20:24.13  2.80s mov  0.0 br   80 bat0.09 sfx=None pal=Viego(-0.14) | had descended into madness.
+365 20:24.13-20:27.58  3.45s mov  0.1 br   61 bat0.08 sfx=None pal=The(0.04) | The queen had died a few weeks after Kalista had left. After
+366 20:27.58-20:32.53  4.95s mov  0.4 br   86 bat0.08 sfx=bass_drop(+0.14) pal=After(-0.15) | the death of Isolde, Viego had locked himself with her corpse in a tower. Seeing
+367 20:32.53-20:37.27  4.73s mov  0.1 br  147 bat0.07 sfx=None pal=Seeing(-0.0) | the state the kingdom was in, Calista refused to share her findings and was therefore
+368 20:37.27-20:39.92  2.65s mov  0.1 br  141 bat0.16 sfx=None pal=therefore(-0.02) | thrown in prison because of it. After
+369 20:39.92-20:40.22  0.30s mov 35.5 br  172 bat0.09 sfx=None pal=After(-0.03) | 
+370 20:40.22-20:43.15  2.93s mov  0.0 br  211 bat0.13 sfx=None pal=some(0.07) | some persuasion from Hecarim, though, she agreed to
+371 20:43.15-20:46.22  3.07s mov  0.1 br  163 bat0.13 sfx=None pal=show(0.16) | show them the location of the Blessed Isles. Viego,
+372 20:46.22-20:51.77  5.55s mov  0.0 br  201 bat0.03 sfx=None pal=Viego,(-0.23) | carrying the corpse of Isolde, set sail to the Blessed Isles, along with Calista and Hecar
+373 20:51.77-20:53.25  1.48s mov  0.0 br  160 bat0.08 sfx=None pal=Hecarim's(-0.06) | cavalry. Upon
+374 20:53.25-20:54.75  1.50s mov  0.0 br  183 bat0.07 sfx=None pal=reaching(0.34) | reaching the Isles,
+375 20:54.75-20:58.10  3.35s mov  0.0 br  124 bat0.11 sfx=None pal=Viego(0.04) | Viego pleaded with the masters of Helia to help his wife.
+376 20:58.10-21:01.22  3.12s mov  0.2 br  191 bat0.05 sfx=None pal=When(0.01) | When the adept scholars of Helia saw the queen's dead body,
+377 21:01.22-21:04.05  2.83s mov  0.2 br  172 bat0.09 sfx=None pal=they(0.03) | they declared that nothing could be done for her. Viego
+378 21:04.05-21:07.52  3.47s mov  0.0 br  207 bat0.08 sfx=None pal=Viego(-0.02) | was then secretly approached by Arlok Grael. He
+379 21:07.52-21:12.52  5.00s mov  0.0 br  150 bat0.13 sfx=None pal=He(-0.03) | appealed to the king that the masters had lied to him and that the queen could be saved.
+380 21:12.52-21:18.28  5.77s mov  0.0 br  126 bat0.16 sfx=None pal=They(0.11) | They would have to submerge her in the Well of Aegis, which would bring her back from the 
+381 21:18.28-21:23.27  4.98s mov  0.0 br  132 bat0.29 sfx=None pal=Viego(0.11) | Viego believed him and ordered Calista to slay anyone who opposed them. Calista
+382 21:23.27-21:26.63  3.37s mov  0.0 br  232 bat0.08 sfx=None pal=Calista(-0.02) | refused and was eventually killed in a battle between her,
+383 21:26.63-21:29.48  2.85s mov  0.0 br  142 bat0.09 sfx=None pal=her,(-0.12) | Hecarim, and her lover, Ledross.
+384 21:29.48-21:32.03  2.55s mov  0.2 br  169 bat0.16 sfx=None pal=Viego(0.05) | Viego and Graelle ultimately managed to reach the
+385 21:32.03-21:34.25  2.22s mov  0.0 br  187 bat0.11 sfx=None pal=Well(0.08) | Well of Ages deep within Helia. Viego
+386 21:34.25-21:40.05  5.80s mov  0.2 br  149 bat0.14 sfx=None pal=Viego(-0.02) | gently lowered the queen's body into the well's waters, hoping to restore her to life. Wha
+387 21:40.05-21:42.93  2.88s mov  0.0 br  126 bat0.07 sfx=None pal=What(-0.04) | Viego didn't know was that at the bottom of the well,
+388 21:42.93-21:44.57  1.63s mov  0.0 br  105 bat0.08 sfx=None pal=there(0.04) | there was a world rune. It
+389 21:44.57-21:45.00  0.43s mov  0.1 br   36 bat0.06 sfx=None pal=It(-0.02) | grew unstable
+390 21:45.00-21:45.55  0.55s mov  0.0 br   91 bat0.15 sfx=None pal=unstable(-0.07) | and
+391 21:45.55-21:45.97  0.42s mov  0.0 br   72 bat-0.07 sfx=None pal=and(-0.06) | caused
+392 21:45.97-21:46.28  0.32s mov  9.4 br   85 bat-0.03 sfx=None pal=caused(-0.14) | the
+393 21:46.28-21:48.72  2.43s mov  0.0 br   69 bat-0.34 sfx=None pal=queen(0.01) | queen to be resurrected as a wraith. In
+394 21:48.72-21:49.15  0.43s mov  0.1 br   56 bat0.08 sfx=None pal=pain(0.23) | pain
+395 21:49.15-21:49.63  0.48s mov  0.0 br   54 bat-0.07 sfx=None pal=and(0.16) | and anger,
+396 21:49.63-21:50.68  1.05s mov  0.0 br   56 bat-0.0 sfx=None pal=anger,(-0.06) | she seized
+397 21:50.68-21:51.62  0.93s mov  0.0 br   55 bat-0.1 sfx=None pal=Viego's(0.15) | Viego's blade
+398 21:51.62-21:54.07  2.45s mov  0.0 br   55 bat-0.43 sfx=None pal=and(0.15) | and thrust it through his heart. Viego's
+399 21:54.07-21:56.80  2.73s mov  0.1 br  137 bat0.09 sfx=None pal=Viego's(-0.02) | weapon was no ordinary blade though, it
+400 21:56.80-21:59.43  2.63s mov  0.0 br  159 bat0.0 sfx=None pal=it(-0.03) | was the magical sword named Sanctity.
+401 21:59.43-22:02.53  3.10s mov  0.1 br  153 bat0.09 sfx=None pal=After(0.02) | After both Viego and Isolde sank deep into the well, the
+402 22:02.53-22:03.97  1.43s mov  0.1 br  145 bat0.02 sfx=None pal=the(-0.02) | sword's magic started to react
+403 22:03.97-22:06.05  2.08s mov  0.0 br   80 bat0.21 sfx=None pal=react(-0.04) | with the waters of the well,
+404 22:06.05-22:06.70  0.65s mov  0.0 br  176 bat0.2 sfx=None pal=trapping(0.04) | trapping Viego
+405 22:06.70-22:08.05  1.35s mov  0.0 br  178 bat0.17 sfx=None pal=Viego(-0.13) | in an endless cycle
+406 22:08.05-22:10.48  2.43s mov  0.0 br  189 bat-0.16 sfx=None pal=of(0.12) | of destruction and restoration. The
+407 22:10.48-22:16.07  5.58s mov  0.0 br  156 bat0.08 sfx=None pal=The(-0.05) | waters around his body began to darken and a black mist started to seep from his wound. Th
+408 22:16.07-22:19.48  3.42s mov  0.1 br   93 bat0.06 sfx=None pal=world(0.12) | world rune within the waters became wildly unstable. The
+409 22:19.48-22:24.58  5.10s mov  0.1 br  106 bat0.12 sfx=None pal=The(-0.03) | only thing that could be heard was Grael screaming ruination above the waters. The
+410 22:24.58-22:24.88  0.30s mov  0.0 br  146 bat0.06 sfx=None pal=The(-0.05) | chamber
+411 22:24.88-22:26.05  1.17s mov  0.0 br  232 bat0.08 sfx=None pal=erupted,(0.11) | erupted, and an
+412 22:26.05-22:29.83  3.78s mov  0.0 br   91 bat-0.02 sfx=None pal=an(-0.02) | enormous wave of green magical energy engulfed the isles. From
+413 22:29.83-22:34.02  4.18s mov  0.0 br   83 bat0.06 sfx=None pal=From(-0.02) | this day forward, they became known as the Shadow Isles.
+414 22:34.02-22:34.47  0.45s mov  0.0 br  154 bat-0.61 sfx=None pal=The(0.13) | The
+415 22:34.47-22:36.13  1.67s mov  0.0 br  153 bat0.22 sfx=None pal=The(-0.32) | Rune Wars The
+416 22:36.13-22:39.63  3.50s mov  0.0 br  112 bat0.15 sfx=None pal=ruination(0.22) | ruination inadvertently triggered one of, if not the
+417 22:39.63-22:42.88  3.25s mov  0.1 br   51 bat0.13 sfx=None pal=the(-0.1) | most devastating wars rune Terra has ever seen. Helia
+418 22:42.88-22:45.35  2.47s mov  0.0 br  180 bat0.1 sfx=None pal=Helia(-0.23) | was the home of the Ancient Order whose
+419 22:45.35-22:49.12  3.77s mov  0.0 br  170 bat0.12 sfx=None pal=task(0.02) | task was to protect the most dangerous artifacts in Runeterra and
+420 22:49.12-22:52.08  2.97s mov  0.0 br  192 bat0.07 sfx=None pal=to(0.13) | to keep the knowledge of the world runes hidden. After
+421 22:52.08-22:52.38  0.30s mov  0.0 br  200 bat0.14 sfx=None pal=After(-0.01) | 
+422 22:52.38-22:53.75  1.37s mov  0.0 br  237 bat-0.03 sfx=None pal=the(0.05) | the destruction of Helia,
+423 22:53.75-22:57.58  3.83s mov  0.3 br  117 bat0.11 sfx=bass_drop(+0.12) pal=these(0.06) | these magical artifacts began finding their way into the wrong hands. At
+424 22:57.58-22:59.67  2.08s mov  0.0 br  230 bat0.2 sfx=None pal=At(-0.03) | around 13 years before Noxus,
+425 22:59.67-23:02.30  2.63s mov  0.0 br  153 bat-0.16 sfx=None pal=the(0.06) | the leaders of two rival Noxie nations pleaded
+426 23:02.30-23:03.57  1.27s mov  0.0 br  227 bat-0.34 sfx=None pal=pleaded(-0.23) | with Tyrus at
+427 23:03.57-23:04.72  1.15s mov  0.0 br  247 bat-0.02 sfx=None pal=the(0.0) | the village of Qaum. Their
+428 23:04.72-23:06.42  1.70s mov  0.0 br  236 bat0.05 sfx=None pal=Their(-0.03) | encounter escalated and
+429 23:06.42-23:12.93  6.52s mov  0.0 br   88 bat-0.42 sfx=None pal=resulted(0.13) | resulted in the complete destruction of Qaum and its surrounding territories by the power 
+430 23:12.93-23:17.52  4.58s mov  0.0 br  175 bat0.1 sfx=None pal=This(0.08) | This cascaded into a series of events where magical warfare erupted, entire
+431 23:17.52-23:17.80  0.28s mov 24.1 br  181 bat0.12 sfx=beep_ui(+0.39) pal=entire(-0.01) | nations
+432 23:17.80-23:19.63  1.83s mov  0.0 br  194 bat0.02 sfx=beep_ui(+0.11) pal=nations(-0.05) | were decimated, and the world
+433 23:19.63-23:24.10  4.47s mov  0.1 br   78 bat0.58 sfx=None pal=world(-0.0) | was brought to its knees from the sheer power of the world runes. Ryze's
+434 23:24.10-23:25.88  1.78s mov  0.0 br  227 bat0.09 sfx=None pal=Ryze's(-0.01) | master Tyrus tried
+435 23:25.88-23:29.12  3.23s mov  0.0 br  193 bat0.03 sfx=None pal=to(0.17) | to use two of the world runes for his own means.
+436 23:29.12-23:32.92  3.80s mov  0.2 br   86 bat0.08 sfx=None pal=After(0.03) | After witnessing this, Ryze confronted and unalived him,
+437 23:32.92-23:34.98  2.07s mov  0.0 br  138 bat0.09 sfx=None pal=vowing(0.09) | vowing to never use a world rune and
+438 23:34.98-23:38.63  3.65s mov  0.2 br   69 bat0.27 sfx=None pal=and(-0.01) | making it his mission to safeguard them from misuse.
+439 23:38.63-23:39.68  1.05s mov  0.0 br  244 bat0.16 sfx=None pal=In(0.02) | In Arcane,
+440 23:39.68-23:42.40  2.72s mov  0.0 br   86 bat0.08 sfx=None pal=when(0.09) | when Jayce and Victor show Heimerdinger the hex core,
+441 23:42.40-23:45.28  2.88s mov  0.0 br  163 bat0.09 sfx=None pal=he(0.03) | he recalls memories of destructive events that seem
+442 23:45.28-23:47.22  1.93s mov  0.0 br  139 bat0.01 sfx=None pal=seem(-0.13) | like the runewars. According
+443 23:47.22-23:52.97  5.75s mov  0.0 br  208 bat0.06 sfx=None pal=According(-0.01) | to Heimerdinger's wiki lore page, he was born in 676 after Noxus,
+444 23:52.97-23:55.23  2.27s mov  0.0 br  190 bat-0.09 sfx=None pal=which(0.06) | which is way after the runewars happened, so
+445 23:55.23-23:58.33  3.10s mov  0.0 br  235 bat0.08 sfx=None pal=so(-0.02) | he's either talking about a different catastrophic event, or
+446 23:58.33-24:01.45  3.12s mov  0.0 br  165 bat-0.58 sfx=None pal=or(-0.04) | Arcane is retconning when the runewars happened. In
+447 24:01.45-24:09.63  8.18s mov  0.1 br   78 bat0.14 sfx=bass_drop(+0.27) pal=any(0.22) | any case, the Rune Wars deteriorated entire civilizations and destroyed most of recorded h
+448 24:09.63-24:15.05  5.42s mov  0.0 br  183 bat0.14 sfx=None pal=This(-0.08) | is also why the existence of the Camovoron continent was forgotten by the rest of Runeterr
+449 24:15.05-24:17.47  2.42s mov  0.0 br   72 bat0.18 sfx=None pal=and(-0.2) | is missing from modern maps. The
+450 24:17.47-24:19.30  1.83s mov  0.1 br   70 bat0.17 sfx=None pal=The(-0.02) | Rune Wars is also the time when
+451 24:19.30-24:22.32  3.02s mov  0.0 br  176 bat0.08 sfx=None pal=Mihira(0.01) | Mihira became the host of the Aspect of Justice and
+452 24:22.32-24:25.17  2.85s mov  0.1 br   96 bat-0.22 sfx=None pal=gave(0.13) | gave birth to Kaio and Morgana.
+453 24:25.17-24:25.63  0.47s mov  0.0 br  152 bat0.55 sfx=None pal=The(0.3) | The
+454 24:25.63-24:29.07  3.43s mov  0.0 br  181 bat0.09 sfx=bass_drop(+0.31) pal=Birth(0.16) | Birth of Noxus and the Resurgence of Civilization After
+455 24:29.07-24:31.42  2.35s mov  0.1 br   53 bat0.13 sfx=None pal=a(0.32) | a decade of apocalyptic battle,
+456 24:31.42-24:34.28  2.87s mov  0.0 br  154 bat0.28 sfx=None pal=the(0.01) | the last of the Noxi tribes were forced to retreat inside the
+457 24:34.28-24:36.38  2.10s mov  0.0 br  166 bat0.08 sfx=None pal=immortal(0.09) | immortal bastion for shelter. When
+458 24:36.38-24:41.45  5.07s mov  0.1 br   68 bat0.21 sfx=None pal=When(-0.15) | they finally emerged, the land beyond had been ravaged, but they survived.
+459 24:41.45-24:44.48  3.03s mov  0.0 br   94 bat0.19 sfx=None pal=These(0.0) | These survivors formed modern -day Noxus. Far
+460 24:44.48-24:47.87  3.38s mov  0.2 br   75 bat0.2 sfx=None pal=Far(-0.07) | to the west, the nation founded by the great champion Orlon
+461 24:47.87-24:50.57  2.70s mov  0.0 br  222 bat-0.58 sfx=None pal=Orlon(-0.08) | crowned its first king. Originally
+462 24:50.57-24:53.18  2.62s mov  0.2 br   65 bat0.04 sfx=None pal=Originally(-0.04) | settled by refugees from the Rune Wars,
+463 24:53.18-24:56.97  3.78s mov  0.2 br  132 bat-0.09 sfx=None pal=it(0.15) | it was declared that Demacia would be a sanctuary from magic, now
+464 24:56.97-24:58.72  1.75s mov  0.0 br  165 bat-0.43 sfx=None pal=now(-0.2) | and forevermore. Interestingly
+465 24:58.72-25:02.88  4.17s mov  0.2 br  154 bat0.06 sfx=None pal=Interestingly(-0.05) | enough, the early days of Demacian culture were largely shaped by
+466 25:02.88-25:03.98  1.10s mov  0.0 br  159 bat0.07 sfx=None pal=by(-0.11) | Kao and Morgana,
+467 25:03.98-25:04.72  0.73s mov  0.0 br   59 bat0.25 sfx=None pal=Morgana,(-0.11) | who
+468 25:04.72-25:06.90  2.18s mov  0.3 br  131 bat0.1 sfx=None pal=who(-0.01) | became the nation's winged protectors.
+469 25:06.90-25:08.28  1.38s mov  0.0 br  236 bat0.18 sfx=None pal=Although(0.03) | Although they are not mages,
+470 25:08.28-25:12.20  3.92s mov  0.0 br  168 bat0.07 sfx=None pal=but(0.09) | but rather empowered by the celestial powers of the aspect of justice,
+471 25:12.20-25:15.35  3.15s mov  0.2 br   91 bat-0.16 sfx=None pal=they(0.11) | they are still far from normal mortals.
+472 25:15.35-25:15.78  0.43s mov  0.0 br  181 bat-0.31 sfx=None pal=The(0.44) | 
+473 25:15.78-25:17.93  2.15s mov  0.0 br  223 bat0.14 sfx=None pal=The(0.01) | The Noxian invasion of Ionia After
+474 25:17.93-25:20.38  2.45s mov  0.6 br   69 bat0.1 sfx=None pal=a(0.3) | a series of forced annexations and
+475 25:20.38-25:22.22  1.83s mov  0.0 br  203 bat-0.15 sfx=None pal=the(0.11) | the fall of the Drakengate, the
+476 25:22.22-25:25.13  2.92s mov  0.1 br   44 bat0.08 sfx=None pal=the(-0.03) | strength of Noxus grew to match its ambitions. The
+477 25:25.13-25:28.78  3.65s mov  0.0 br  155 bat0.12 sfx=None pal=The(-0.02) | noble houses swore, though it might take a thousand years, to
+478 25:28.78-25:32.80  4.02s mov  0.4 br   81 bat0.06 sfx=None pal=unify(0.13) | unify all the nations of Runeterra beneath a single banner. The
+479 25:32.80-25:35.47  2.67s mov  0.2 br   67 bat0.14 sfx=None pal=Noxians(0.11) | Noxians took action on what they set out to do.
+480 25:35.47-25:37.02  1.55s mov  0.0 br  154 bat0.08 sfx=None pal=After(0.02) | After careful planning,
+481 25:37.02-25:38.45  1.43s mov  0.0 br  218 bat0.07 sfx=None pal=Borum(0.07) | Borum Darkwill launched a
+482 25:38.45-25:40.92  2.47s mov  0.1 br  146 bat0.47 sfx=None pal=large(0.08) | large -scale occupation of Ionia. One
+483 25:40.92-25:43.75  2.83s mov  0.0 br  103 bat0.01 sfx=None pal=One(-0.07) | of the biggest battles of the invasion took place at the Placidium
+484 25:43.75-25:45.37  1.62s mov  0.0 br  170 bat-0.34 sfx=None pal=Placidium(-0.04) | of Navori. This
+485 25:45.37-25:46.68  1.32s mov  0.0 br  235 bat0.09 sfx=None pal=This(-0.04) | is the battle in which Swain
+486 25:46.68-25:49.07  2.38s mov  0.0 br  230 bat0.05 sfx=None pal=Swain(-0.05) | lost his arm to Irelia,
+487 25:49.07-25:51.22  2.15s mov  0.6 br   82 bat0.15 sfx=None pal=who(0.12) | who was the leader of the resistance.
+488 25:51.22-25:53.93  2.72s mov  0.1 br   72 bat0.1 sfx=None pal=After(0.03) | After nearly dying, Swain was approached by
+489 25:53.93-25:55.68  1.75s mov  0.0 br  224 bat0.02 sfx=None pal=the(0.1) | the demon Raum.
+490 25:55.68-26:00.28  4.60s mov  0.1 br  122 bat0.1 sfx=None pal=Swain(0.01) | Swain managed to outsmart the demon and took control of him, which saved his life.
+491 26:00.28-26:06.02  5.73s mov  0.0 br  140 bat0.04 sfx=None pal=Afterwards,(0.01) | Afterwards, Swain was dishonorably discharged from the Noxian army and had to return home.
+492 26:06.02-26:13.17  7.15s mov  0.1 br   92 bat0.1 sfx=None pal=With(0.01) | With his newfound powers though, Swain enacted a coup in the Noxian capital and disposed o
+493 26:13.17-26:17.92  4.75s mov  0.1 br   48 bat0.08 sfx=None pal=In(0.04) | In less than a year, Swain pulled back the majority of Noxian forces from Ionia,
+494 26:17.92-26:21.50  3.58s mov  0.0 br  164 bat0.15 sfx=None pal=leaving(0.09) | leaving only a small occupational force in the western islands. Meanwhile,
+495 26:21.50-26:25.38  3.88s mov  0.2 br   99 bat0.04 sfx=None pal=Meanwhile,(-0.29) | Irelia's revolutionary forces won a striking victory at
+496 26:25.38-26:27.33  1.95s mov  0.0 br  159 bat0.05 sfx=None pal=the(0.03) | the Battle of Dallup Bay.
+497 26:27.33-26:30.32  2.98s mov  0.0 br  166 bat0.11 sfx=None pal=Years(0.02) | Years later, after the return of Darius, Swain
+498 26:30.32-26:32.05  1.73s mov  0.1 br   47 bat0.06 sfx=None pal=Swain(-0.05) | proposed the formation of
+499 26:32.05-26:33.32  1.27s mov  0.0 br  203 bat-1.29 sfx=None pal=the(0.02) | the Trypharex. This
+500 26:33.32-26:37.55  4.23s mov  0.1 br   64 bat0.12 sfx=None pal=This(-0.11) | became, and still is, the governing body of Noxus,
+501 26:37.55-26:46.23  8.68s mov  0.0 br  201 bat-0.17 sfx=None pal=where(0.08) | where Darius represents might, Swain represents vision, and the mysterious third entity ca
+502 26:46.23-26:49.20  2.97s mov  0.1 br   54 bat0.02 sfx=None pal=The(-0.06) | Faceless, as you may have guessed, is Leblanc. This,
+503 26:49.20-26:51.18  1.98s mov  0.0 br  235 bat0.13 sfx=None pal=of(0.25) | of course, is a very summed down version of
+504 26:51.18-26:53.23  2.05s mov  1.3 br   69 bat0.1 sfx=None pal=the(0.07) | the Noxian invasion of Ionia and
+505 26:53.23-26:55.88  2.65s mov  0.0 br   65 bat0.19 sfx=None pal=Swain's(0.04) | Swain's rise in the Noxian leadership.
+506 26:55.88-27:00.97  5.08s mov  0.0 br  235 bat0.17 sfx=None pal=There(0.05) | There are so many other notable events that happened in Ionia because of the invasion, lik
+507 27:00.97-27:03.57  2.60s mov  0.0 br  131 bat-0.17 sfx=glitch(-0.28) pal=the(0.06) | the formation of the Order of Shadows, Yasuo
+508 27:03.57-27:06.93  3.37s mov  0.0 br  134 bat-0.57 sfx=None pal=Yasuo(-0.06) | unaliving his brother Yoni, and so on. If
+509 27:06.93-27:09.10  2.17s mov  0.0 br  250 bat0.13 sfx=bass_drop(+0.26) pal=If(-0.04) | you'd like me to make a more detailed video about
+510 27:09.10-27:11.68  2.58s mov  0.0 br  221 bat0.11 sfx=None pal=the(0.17) | the Noxian invasion or the Noxian
+511 27:11.68-27:15.73  4.05s mov  0.0 br  197 bat0.05 sfx=None pal=political(0.25) | political situation, please let me know in the comments. I
+512 27:15.73-27:22.08  6.35s mov  0.0 br  245 bat0.2 sfx=bass_drop(+0.22) pal=hope(0.16) | hope you enjoyed this breakdown of the most major events in League's lore and I'll see you
+--- suaves
+04:18.53-04:18.73 0.2s en79.4 br110.8->177.9 sfx=None bat0.05 pal=the
+14:20.32-14:20.55 0.23s en121.7 br161.1->106.8 sfx=None bat-0.08 pal=slaughtered
+17:09.73-17:10.07 0.33s en225.9 br37.8->60.9 sfx=None bat-0.02 pal=set
+19:40.53-19:41.05 0.52s en552.5 br161.5->170.6 sfx=None bat0.15 pal=go
+20:06.47-20:06.68 0.22s en117.1 br73.6->81.1 sfx=None bat0.15 pal=the

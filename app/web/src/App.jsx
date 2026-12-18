@@ -3,6 +3,8 @@ import { listarCanais } from './api.js'
 import { Inicio } from './Inicio.jsx'
 import { Canal } from './Canal.jsx'
 import { Chat } from './Chat.jsx'
+import { Fila } from './Fila.jsx'
+import { Indicadores } from './Indicadores.jsx'
 import { telasDe } from './telas.js'
 
 // Opções do menu lateral: trecho que vai depois do endereço do canal, nome e ícone.
@@ -11,6 +13,7 @@ const SECOES = [
   { id: 'acervo', nome: 'Acervo', icone: 'M3 7V5h6l2 2h10v12H3V7z' },
   { id: 'regras', nome: 'Regras aprendidas', icone: 'M5 4h14v16H5zM8.5 9l1.5 1.5L13 8M8.5 15h7' },
   { id: 'fila', nome: 'Fila', icone: 'M4 6h16M4 12h16M4 18h10' },
+  { id: 'referencias', nome: 'Vídeos para referência', icone: 'M4 5h16v14H4zM10 9l5 3-5 3z' },
   { id: 'configuracoes', nome: 'Configurações', icone: 'M4 7h9M17 7h3M13 5v4h4V5zM4 17h3M11 17h9M7 15v4h4v-4z' },
 ]
 
@@ -59,11 +62,14 @@ export function App() {
   }
 
   const telas = canais ? telasDe(canais) : []
-  const secao = SECOES.find((s) => s.id && rota.endsWith(`/${s.id}`))?.id ?? ''
-  const base = secao ? rota.slice(0, -(secao.length + 1)) : rota
+  const video = rota.match(/\/video\/([a-z0-9-]+)$/)
+  const secao = video ? '' : (SECOES.find((s) => s.id && rota.endsWith(`/${s.id}`))?.id ?? '')
+  const base = video ? rota.slice(0, video.index) : secao ? rota.slice(0, -(secao.length + 1)) : rota
   const tela = telas.find((t) => t.caminho === base)
   const pendentes = tela?.canal.pendentes?.[tela.formato] ?? 0
+  const propostas = tela?.canal.propostas?.[tela.formato] ?? 0
 
+  const filaGeral = rota === '/fila'
   const topo = (
     <header
       className="topo"
@@ -74,6 +80,14 @@ export function App() {
         <span className="selo" aria-hidden="true" />
         <span className="rotulo">OFICINA DO LIPESET</span>
       </button>
+      {!tela && (
+        <button className="atalho-fila" aria-current={filaGeral ? 'page' : undefined} onClick={() => ir('/fila')}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+            <path d={SECOES.find((s) => s.id === 'fila').icone} />
+          </svg>
+          Fila
+        </button>
+      )}
       {tela && (
         <nav aria-label="Seções do canal">
           {SECOES.map((s) => (
@@ -88,9 +102,9 @@ export function App() {
                 <path d={s.icone} />
               </svg>
               <span className="rotulo">{s.nome}</span>
-              {s.id === 'regras' && pendentes > 0 && (
-                <b className="contagem" aria-label={`${pendentes} esperando aprovação`}>
-                  {pendentes}
+              {(s.id === 'regras' ? pendentes : s.id === 'referencias' ? propostas : 0) > 0 && (
+                <b className="contagem" aria-label="esperando decisão">
+                  {s.id === 'regras' ? pendentes : propostas}
                 </b>
               )}
             </button>
@@ -130,8 +144,21 @@ export function App() {
       )}
       <main>
         {erro && <p className="aviso">Sem resposta do servidor ({erro}). Tentando de novo.</p>}
-        {!canais ? null : tela ? (
-          <Canal key={tela.caminho} tela={tela} secao={secao} mudou={carregar} />
+        {!canais ? null : filaGeral && !tela ? (
+          <>
+            <header className="cabecalho"><h1>Fila</h1><em>todos os canais</em></header>
+            <Fila />
+          </>
+        ) : tela ? (
+          <Canal
+            key={tela.caminho}
+            tela={tela}
+            secao={secao}
+            video={video?.[1]}
+            abrir={(id) => ir(`${tela.caminho}/video/${id}`)}
+            voltar={() => ir(tela.caminho)}
+            mudou={carregar}
+          />
         ) : (
           <Inicio
             telas={telas}
@@ -143,6 +170,7 @@ export function App() {
           />
         )}
       </main>
+      <Indicadores />
       <Chat />
     </div>
   )

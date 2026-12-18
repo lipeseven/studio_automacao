@@ -20,6 +20,7 @@ Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alt
 - Objetivo: o Studio produz vídeos sozinho e o Felipe só analisa. No uso normal ele não abre o Claude Code, só para recursos novos e correções.
 - Otimização é a palavra guia: cada passo vai para onde roda mais rápido (processador, placa ou memória) e o que puder roda em paralelo, sem nunca perder qualidade. Ganho de velocidade medido, faz.
 - Resposta visual para toda ação: o Felipe nunca fica sem retorno do que faz na Oficina. Tudo que levar tempo (envio, leitura, análise, conferência, render, busca) mostra barra de progresso ou, quando não dá para saber o tamanho, uma barra animada com o tempo decorrido e o que está acontecendo; ao terminar, mostra o resultado (feito, repetido, erro com o motivo). Ação sem barra nem confirmação visual é defeito, e peça nova só está pronta com isso.
+- Estilo visual único: toda tela e componente novo segue o tema neon escuro da Oficina (fundo escuro, bordas finas, cantos arredondados, brilho no foco e no hover, ícones de traço, cor do canal em `--h`), a partir de `app/web/src/estilo.css`; nunca o visual padrão do navegador. Classes novas levam prefixo próprio para não colidir com as existentes, e a tela é conferida no navegador antes de entregar.
 - Toda ação resolve a própria falha (tenta outro caminho ou menos carga). Nada trava esperando o Felipe, e um atalho nunca pode ser pior que o caminho normal.
 - Sempre 60 fps, na melhor qualidade possível, em todos os canais.
 - Cena que pode ser desenhada inteira em canvas usa o render direto.
@@ -63,8 +64,10 @@ São 8 passos; a quantidade pode mudar, e barras e contador saem da lista.
 - A linha do tempo se prende às palavras do roteiro, não a segundos: trocar a voz recalcula os tempos sem perder os ajustes do storyboard.
 
 - Gerenciador (igual em todos os canais e nos dois formatos): Ideia, Roteiro, Montagem, Gravação, Revisão, Publicado. O card muda de coluna sozinho, pelo andamento das etapas dentro dele.
+- Trabalho rodando: qualquer coisa que leve tempo num vídeo (conferência, geração, voz, render...) chama `marcarRodando(canal, video, passo, texto)` do núcleo de vídeos e `limparRodando(...)` ao acabar. Enquanto roda, a barra do passo e o aviso no card ficam azul-piscina ("Rodando agora · passo" + o que está acontecendo), e o passo na tela do vídeo também. Todo passo novo que rode algo deve fazer essa marcação.
 - Menu lateral do canal: Quadro de vídeos, Acervo, Regras aprendidas (com contador de pendentes), Fila (com % e mostrando todos os canais), Vídeos para referência (colar link, acompanhar e ler a análise), Configurações (voz, logo, link e ferramentas, sem editar arquivo). Chat do estúdio é botão flutuante em qualquer tela (Sonnet 5.5, esforço médio).
 - Regra proposta esperando aprovação é avisada com a contagem de pendentes no ícone do menu e no cartão do canal na tela inicial. Sem notificação do Windows.
+- Tela do vídeo, quadro "Precisa de você (N)" acima do roteiro: lista só o que espera ação do Felipe no passo atual (enviar ou gerar o roteiro, decidir os pontos da conferência, aprovar roteiro, aprovar capa, validar rascunho etc.), com botão que leva ao painel; sem pendência mostra "Nada precisa de você agora" e o que está rodando. Todo passo novo que espere o Felipe entra nesse quadro.
 - Tela do vídeo: coluna "Atividade" à direita (embaixo em tela estreita), o diário do vídeo em `atividade.jsonl` (criado, movido, roteiro recebido, conferência, decisões, aprovações, erros), do mais novo para o mais antigo. Toda ação nova do vídeo se registra com `registrarAtividade()` do núcleo de vídeos.
 - Publicados não têm tela própria: ficam na coluna Publicado do quadro, com capa e resumo.
 

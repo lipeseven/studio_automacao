@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { excluirVideo, travarVideo, verVideo } from './api.js'
+import { excluirVideo, travarVideo, verRoteiro, verVideo } from './api.js'
 import { Barras, feitos, Menu, pendencias, quando } from './Card.jsx'
 import { Icone } from './Icone.jsx'
 import { Roteiro } from './Roteiro.jsx'
@@ -43,11 +43,75 @@ function Atividade({ itens }) {
   )
 }
 
-const RODAPE = { feito: 'Concluído', voce: 'Precisa de você', fila: 'Na fila', parado: 'Aguardando' }
+// O que está esperando uma ação do Felipe, no passo em que o vídeo está. O resto segue sozinho.
+function avisosDe(video, r) {
+  const itens = []
+  let andamento = ''
+  if (video.atual === null) return { itens, andamento }
+  if (video.atual === 0) {
+    if (!r) return { itens, andamento }
+    const pend = r.achados.filter((a) => !a.decisao).length
+    if (r.etapa === 'vazio' || (r.etapa === 'erro' && !r.texto)) {
+      itens.push({ titulo: 'Envie ou gere o roteiro', texto: r.etapa === 'erro' ? r.erro : 'No painel "Roteiro", logo abaixo: cole o texto, escolha um .txt ou peça ao Sonnet para gerar a partir de um tema.', etapa: 'roteiro', botao: 'Ir para o roteiro' })
+    } else if (r.etapa === 'erro') {
+      itens.push({ titulo: r.erroEm === 'gerar' ? 'A geração do roteiro falhou' : 'A conferência dos fatos falhou', texto: r.erro, etapa: 'roteiro', botao: 'Ir para o roteiro' })
+    } else if (r.etapa === 'revisao') {
+      itens.push({ titulo: `Decida ${pend} ${pend === 1 ? 'ponto' : 'pontos'} da conferência`, texto: 'A conferência de fatos achou pontos que dependem de você: corrija ou mantenha a sua versão.', etapa: 'roteiro', botao: 'Ir para o roteiro' })
+    } else if (r.etapa === 'conferido') {
+      itens.push({ titulo: 'Aprove o roteiro', texto: 'A conferência terminou e as decisões estão tomadas. Se estiver bom, aprove; senão edite ou gere de novo.', etapa: 'roteiro', botao: 'Ir para o roteiro' })
+    } else if (r.etapa === 'aprovado' && r.capa !== 'aprovada') {
+      itens.push({ titulo: 'Aprove a capa', texto: 'O roteiro está aprovado. O vídeo só segue para a Voz guia com a capa aprovada (a ferramenta de capa ainda não foi construída).', etapa: 'capa' })
+    }
+    if (r.etapa === 'conferindo') andamento = 'O Sonnet está conferindo os fatos do roteiro.'
+    if (r.etapa === 'gerando') andamento = 'O Sonnet está escrevendo o roteiro.'
+  } else {
+    const p = video.passos[video.atual]
+    if (p?.estado === 'voce') itens.push({ titulo: p.acao, texto: p.ajuda, etapa: p.id })
+  }
+  return { itens, andamento }
+}
+
+// Quadro de avisos, acima do roteiro: só o que precisa de você.
+function Avisos({ video, r }) {
+  const { itens, andamento } = avisosDe(video, r)
+  const ir = () => document.getElementById('painel-roteiro')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (!itens.length) {
+    return (
+      <div className="avisos livre" role="status">
+        <b>Nada precisa de você agora</b>
+        <span>{andamento || 'o resto segue sozinho'}</span>
+      </div>
+    )
+  }
+  return (
+    <section className="avisos" aria-label="Precisa de você">
+      <header>
+        <h2>Precisa de você ({itens.length})</h2>
+        <span>revisão por exceção · o resto segue sozinho</span>
+      </header>
+      <ul>
+        {itens.map((a, n) => (
+          <li key={n}>
+            <div>
+              <strong>{a.titulo}</strong>
+              <p>{a.texto}</p>
+              <small>etapa: {a.etapa}</small>
+            </div>
+            {a.botao && <button onClick={ir}>{a.botao}</button>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+const RODAPE = { feito: 'Concluído', voce: 'Precisa de você', fila: 'Na fila', rodando: 'Rodando agora', parado: 'Aguardando' }
 
 export function Video({ canal, formato, id, voltar }) {
   const [video, erro, recarregar] = useAtualizado(() => verVideo(canal, formato, id), [canal, formato, id])
   const [falha, setFalha] = useState('')
+  // O roteiro é lido aqui para alimentar tanto o quadro de avisos quanto o painel do roteiro.
+  const [roteiro, erroRoteiro, recarregarRoteiro] = useAtualizado(() => verRoteiro(canal, formato, id), [canal, formato, id])
 
   const fazer = async (acao) => {
     setFalha('')
@@ -104,7 +168,7 @@ export function Video({ canal, formato, id, voltar }) {
                 </span>
                 <span className="numero">{String(i + 1).padStart(2, '0')}</span>
                 <strong>{p.nome}</strong>
-                <span className="situacao">{p.estado === 'voce' ? p.situacao : p.estado === 'feito' ? 'concluído' : '—'}</span>
+                <span className="situacao">{p.estado === 'voce' || p.estado === 'rodando' ? p.situacao : p.estado === 'feito' ? 'concluído' : '—'}</span>
                 <small>{p.ajuda}</small>
                 <span className="rodape">{RODAPE[p.estado]}</span>
               </li>
@@ -112,7 +176,12 @@ export function Video({ canal, formato, id, voltar }) {
           </ol>
           {/* Abaixo da esteira: o trabalho do passo à esquerda e o diário à direita. */}
           <div className="video-layout">
-            <div className="video-principal">{video.atual !== null && <Roteiro canal={canal} formato={formato} video={id} mudou={recarregar} />}</div>
+            <div className="video-principal">
+              <Avisos video={video} r={roteiro} />
+              {video.atual !== null && (
+                <Roteiro canal={canal} formato={formato} video={id} r={roteiro} erro={erroRoteiro} mudou={() => { recarregar(); recarregarRoteiro() }} recarregar={recarregarRoteiro} />
+              )}
+            </div>
             <Atividade itens={video.atividade ?? []} />
           </div>
         </>

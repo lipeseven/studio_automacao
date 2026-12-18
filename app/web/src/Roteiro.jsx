@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro, verRoteiro } from './api.js'
+import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro } from './api.js'
 import { useAtualizado } from './useAtualizado.js'
 
 // Ícones de traço dos botões do cabeçalho (mesmo estilo do menu lateral).
@@ -146,8 +146,8 @@ function Versoes({ canal, formato, video, fechar, restaurou, travado }) {
   )
 }
 
-export function Roteiro({ canal, formato, video, mudou }) {
-  const [r, erro, recarregar] = useAtualizado(() => verRoteiro(canal, formato, video), [canal, formato, video])
+// Os dados do roteiro vêm da tela do vídeo (r, erro, recarregar), que também alimenta o quadro de avisos.
+export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
   const [texto, setTexto] = useState('')
   const [falha, setFalha] = useState('')
   const [ocupado, setOcupado] = useState(false)
@@ -194,7 +194,7 @@ export function Roteiro({ canal, formato, video, mudou }) {
   const paragrafos = r.texto.split(/\n\s*\n/).filter((x) => x.trim()).length
 
   return (
-    <section className="roteiro cartao-roteiro">
+    <section className="roteiro cartao-roteiro" id="painel-roteiro">
       <header className="roteiro-cab">
         <h2>Roteiro</h2>
         {temTexto && (

@@ -567,3 +567,29 @@ button.link:hover { box-shadow: none; color: var(--texto); }
 .gerar-painel label { color: var(--apagado); font-size: 13px; }
 .roteiro-botoes button { display: inline-flex; align-items: center; gap: 7px; }
 .roteiro-meta { flex: 1 1 auto; white-space: nowrap; }
+
+/* Quadro de avisos: o que precisa do Felipe, acima do roteiro */
+.avisos { margin-bottom: 14px; padding: 14px 16px; border: 1px solid hsl(38 100% 58% / 0.55); border-radius: 16px; background: hsl(38 100% 55% / 0.06); box-shadow: 0 0 22px hsl(38 100% 55% / 0.1); }
+.avisos > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
+.avisos h2 { margin: 0; font-size: 16px; color: #ffbe46; letter-spacing: 0; text-transform: none; }
+.avisos > header span { color: var(--apagado); font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+.avisos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.avisos li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border: 1px solid hsl(38 100% 58% / 0.35); border-radius: 12px; background: hsl(38 100% 55% / 0.05); }
+.avisos li strong { display: block; color: #ffbe46; font-size: 15px; }
+.avisos li p { margin: 4px 0; line-height: 1.45; }
+.avisos li small { color: var(--apagado); font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+.avisos li button { flex: none; white-space: nowrap; }
+.avisos.livre { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; border-color: hsl(150 80% 55% / 0.35); background: hsl(150 80% 50% / 0.05); box-shadow: none; padding: 10px 16px; }
+.avisos.livre b { color: #6dffb0; }
+.avisos.livre span { color: var(--apagado); font-size: 13px; }
+
+/* Trabalho rodando agora: azul-piscina no card e na esteira */
+.barras i.roda { position: relative; overflow: hidden; background: linear-gradient(90deg, #19e6d8, #2bb8ff); box-shadow: 0 0 10px rgb(25 230 216 / 0.8); }
+.barras i.roda::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent); transform: translateX(-100%); animation: brilho-roda 1.4s ease-in-out infinite; }
+@keyframes brilho-roda { to { transform: translateX(100%); } }
+.rodando-agora { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border: 1px solid hsl(176 100% 55% / 0.4); border-radius: 10px; background: linear-gradient(120deg, hsl(176 100% 50% / 0.14), hsl(200 100% 55% / 0.08)); font-size: 13px; box-shadow: inset 0 0 14px hsl(176 100% 50% / 0.14); }
+.rodando-agora b { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: hsl(176 100% 68%); text-shadow: 0 0 8px hsl(176 100% 55% / 0.8); }
+.passos li.rodando { --c: 176 !important; box-shadow: 0 0 26px hsl(176 100% 50% / 0.4), 0 0 0 1px hsl(176 100% 60% / 0.55); }
+.passos li.rodando .icone { animation: pulso 1.8s ease-in-out infinite; }
+.passos li.rodando .icone svg { animation: gira-roda 1.6s linear infinite; }
+@keyframes gira-roda { to { transform: rotate(360deg); } }

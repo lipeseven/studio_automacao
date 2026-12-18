@@ -29,10 +29,24 @@ async function lerAtividade(id, video, pasta) {
 
 const NOMES_DE_COLUNA = { ideia: 'Ideia', roteiro: 'Roteiro', montagem: 'Montagem', gravacao: 'Gravação', revisao: 'Revisão', publicado: 'Publicado' }
 
+// O que está rodando agora em cada vídeo (conferência, geração, voz, render, qualquer coisa), só em memória:
+// quem começa um trabalho chama marcarRodando e, ao terminar, limparRodando. O card e a esteira mostram o passo em azul-piscina.
+const rodando = new Map()
+export function marcarRodando(canal, video, passo, texto) {
+  rodando.set(`${canal}/${video}`, { passo, texto })
+}
+// Só limpa se a marca ainda for a do mesmo trabalho (outro pode ter assumido o passo).
+export function limparRodando(canal, video, texto) {
+  const chave = `${canal}/${video}`
+  if (rodando.get(chave)?.texto === texto) rodando.delete(chave)
+}
+
 const lerDados = async (raiz, video) => JSON.parse(await readFile(join(raiz, video, 'video.json'), 'utf8'))
 
-function montar(id, { atual = null, alcancado = -1, travado = false, ...dados }) {
+function montar(id, { atual = null, alcancado = -1, travado = false, ...dados }, canal) {
+  const agora = atual === null ? null : rodando.get(`${canal}/${id}`)
   const passos = PASSOS.map(({ id: passo, nome, voce }, i) => {
+    if (agora?.passo === passo) return { id: passo, nome, estado: 'rodando', situacao: agora.texto }
     const estado = atual === null || i > atual ? 'parado' : i < atual ? 'feito' : voce ? 'voce' : 'fila'
     return { id: passo, nome, estado, ...(estado === 'voce' && voce) }
   })
@@ -40,7 +54,7 @@ function montar(id, { atual = null, alcancado = -1, travado = false, ...dados })
   return { id, ...dados, atualizado: dados.atualizado ?? dados.criado, atual, alcancado, travado, etapa, passos }
 }
 
-const lerVideo = async (raiz, video) => montar(video, await lerDados(raiz, video))
+const lerVideo = async (raiz, video, canal) => montar(video, await lerDados(raiz, video), canal)
 
 export async function listarVideos(id, formato, pasta = PASTA_CANAIS) {
   const raiz = await pastaDosVideos(id, formato, pasta)
@@ -52,7 +66,7 @@ export async function listarVideos(id, formato, pasta = PASTA_CANAIS) {
     entradas
       .filter((e) => e.isDirectory() && !/^[_.]/.test(e.name))
       // Uma pasta estragada não esconde as outras.
-      .map((e) => lerVideo(raiz, e.name).catch((erro) => console.error(`${e.name}: ${erro.message}`))),
+      .map((e) => lerVideo(raiz, e.name, id).catch((erro) => console.error(`${e.name}: ${erro.message}`))),
   )
   return videos.filter((v) => v?.formato === formato).sort((a, b) => a.criado.localeCompare(b.criado))
 }
@@ -76,7 +90,7 @@ export async function criarVideo(id, formato, titulo, pasta = PASTA_CANAIS) {
   await writeFile(join(obra, 'video.json'), JSON.stringify({ titulo, formato, criado: new Date().toISOString() }, null, 2) + '\n')
   await rename(obra, join(raiz, video))
   await registrarAtividade(id, formato, video, 'Vídeo criado', 'info', pasta)
-  return lerVideo(raiz, video)
+  return lerVideo(raiz, video, id)
 }
 
 // Uma escrita por vez, para um pedido não apagar o que o outro gravou.

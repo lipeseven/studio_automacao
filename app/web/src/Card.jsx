@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Icone } from './Icone.jsx'
 import { seguir } from './telas.js'
 
-const COR = { feito: 'feito', voce: 'voce', fila: 'voce', parado: '' }
+const COR = { feito: 'feito', voce: 'voce', fila: 'voce', rodando: 'roda', parado: '' }
 
 export function quando(iso) {
   const data = new Date(iso)
@@ -75,6 +75,7 @@ export function Barras({ video }) {
 
 export function Card({ video, abrir, travar, excluir }) {
   const esperando = video.passos.find((p) => p.estado === 'voce')
+  const rodando = video.passos.find((p) => p.estado === 'rodando')
   return (
     <article
       className="card"
@@ -93,7 +94,12 @@ export function Card({ video, abrir, travar, excluir }) {
         <Menu video={video} travar={travar} excluir={excluir} />
       </header>
       <Barras video={video} />
-      {esperando && (
+      {rodando ? (
+        <p className="rodando-agora" role="status">
+          <b>Rodando agora · {rodando.nome}</b>
+          {rodando.situacao}
+        </p>
+      ) : esperando && (
         <p className="esperando">
           <b>Aguardando você</b>
           {esperando.acao}

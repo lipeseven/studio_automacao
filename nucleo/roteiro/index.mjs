@@ -9,7 +9,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ErroDeCanal, ler, listar, PASTA_CANAIS } from '@studio/canais'
-import { avancarVideo, moverVideo, registrarAtividade, verVideo } from '@studio/videos'
+import { avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo } from '@studio/videos'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const CLAUDE_EXE = join(process.env.APPDATA ?? '', 'npm', 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe')
@@ -158,7 +158,9 @@ export async function gerarRoteiro(id, formato, video, instrucao = '', pasta = P
 }
 
 function gerarEmSegundoPlano(id, formato, video, pasta) {
-  gerar(id, formato, video, pasta).catch(async (e) => {
+  const texto = 'Sonnet escrevendo o roteiro'
+  marcarRodando(id, video, 'roteiro', texto)
+  gerar(id, formato, video, pasta).finally(() => limparRodando(id, video, texto)).catch(async (e) => {
     console.error(`gerar roteiro ${id}/${video}: ${e.message}`)
     await registrarAtividade(id, formato, video, `A geração do roteiro falhou: ${e.message}`, 'erro', pasta)
     await comTranca(dirDe(id, video, pasta), () => gravarEstado(dirDe(id, video, pasta), { etapa: 'erro', erro: e.message, erroEm: 'gerar' })).catch(() => {})
@@ -296,7 +298,9 @@ function acharTrecho(texto, trecho) {
 // ---- Conferência de fatos (Sonnet, com busca na internet) ----
 
 function conferirEmSegundoPlano(id, formato, video, pasta) {
-  conferir(id, formato, video, pasta).catch(async (e) => {
+  const texto = 'Conferindo os fatos do roteiro'
+  marcarRodando(id, video, 'roteiro', texto)
+  conferir(id, formato, video, pasta).finally(() => limparRodando(id, video, texto)).catch(async (e) => {
     console.error(`roteiro ${id}/${video}: ${e.message}`)
     await registrarAtividade(id, formato, video, `A conferência falhou: ${e.message}`, 'erro', pasta)
     await comTranca(dirDe(id, video, pasta), () => gravarEstado(dirDe(id, video, pasta), { etapa: 'erro', erro: e.message, erroEm: 'conferir' })).catch(() => {})

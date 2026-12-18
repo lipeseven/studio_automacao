@@ -217,7 +217,7 @@ main:has(.quadro-de-producao) { max-width: none; padding-top: 28px; }
 .card > p { overflow-wrap: anywhere; }
 .barras { display: flex; gap: 4px; }
 .barras i { flex: 1; height: 5px; border-radius: 999px; background: rgb(255 255 255 / 0.1); }
-.barras i.feito { background: linear-gradient(90deg, #7b5cff, #00d4ff); box-shadow: 0 0 8px rgb(0 212 255 / 0.7); }
+.barras i.feito { background: linear-gradient(90deg, #19d46a, #6dffb0); box-shadow: 0 0 8px rgb(60 255 140 / 0.7); }
 .barras i.voce { background: linear-gradient(90deg, #ffb020, #ff4fd8); box-shadow: 0 0 10px rgb(255 140 60 / 0.8); animation: pulso 1.8s ease-in-out infinite; }
 @keyframes pulso { 50% { opacity: 0.45; } }
 .esperando { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border: 1px solid hsl(36 100% 60% / 0.3); border-radius: 10px; background: linear-gradient(120deg, hsl(36 100% 55% / 0.14), hsl(315 100% 60% / 0.08)); font-size: 13px; box-shadow: inset 0 0 14px hsl(36 100% 55% / 0.12); }
@@ -265,7 +265,7 @@ main > div > .barras { margin-bottom: 22px; gap: 6px; }
 .passos li::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(160px circle at var(--x) var(--y), hsl(var(--c) 100% 65% / 0.22), transparent 70%); opacity: 0; transition: opacity 0.25s; }
 .passos li:hover { transform: translateY(-4px); box-shadow: 0 0 24px hsl(var(--c) 100% 60% / 0.45); }
 .passos li:hover::after { opacity: 1; }
-.passos li.feito { --c: 188 !important; }
+.passos li.feito { --c: 150 !important; }
 .passos li.voce, .passos li.fila { --c: 36 !important; box-shadow: 0 0 26px hsl(36 100% 55% / 0.4), 0 0 0 1px hsl(36 100% 60% / 0.55); }
 .passos .icone { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 10px; border-radius: 14px; color: hsl(var(--c) 100% 76%); border: 1px solid hsl(var(--c) 100% 68% / 0.5); background: hsl(var(--c) 100% 60% / 0.12); box-shadow: 0 0 16px hsl(var(--c) 100% 60% / 0.45), inset 0 0 10px hsl(var(--c) 100% 60% / 0.25); }
 .passos li.voce .icone { animation: pulso 1.8s ease-in-out infinite; }

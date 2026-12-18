@@ -613,7 +613,7 @@ button.link:hover { box-shadow: none; color: var(--texto); }
 .parecer-link.sem_efeito { border-color: var(--borda); background: transparent; }
 .parecer-link.sem_efeito b { color: var(--apagado); }
 /* Escolha já tomada: continua clicável, só destacada (não parece desligada) */
-.achado .roteiro-acoes button.escolhido { opacity: 1; cursor: pointer; box-shadow: 0 0 16px hsl(var(--h) 100% 60% / 0.55); }
+.achado .roteiro-acoes button.escolhido { opacity: 0.9; cursor: default; box-shadow: 0 0 16px hsl(var(--h) 100% 60% / 0.55); }
 
 /* Confirmação visual ao decidir um ponto */
 .achado.piscou { animation: pisca-decisao 1.6s ease-out; }

@@ -445,11 +445,11 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
                   <LinkDoPonto a={a} n={n} ocupado={ocupado} enviar={(i, u) => fazer(() => verificarPontoComLink(canal, formato, video, i, u))} />
                   <div className="roteiro-acoes">
                     {a.sugestao && (
-                      <button className={a.decisao === 'corrigir' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'corrigir'} disabled={ocupado} onClick={() => decidir(n, 'corrigir')}>
+                      <button className={a.decisao === 'corrigir' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'corrigir'} disabled={ocupado || (a.decisao === 'corrigir' && a.aplicada === true)} onClick={() => decidir(n, 'corrigir')}>
                         {a.decisao === 'corrigir' ? '✓ Corrigir' : 'Corrigir'}
                       </button>
                     )}
-                    <button className={a.decisao === 'manter' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'manter'} disabled={ocupado} onClick={() => decidir(n, 'manter')}>
+                    <button className={a.decisao === 'manter' ? 'principal escolhido' : ''} aria-pressed={a.decisao === 'manter'} disabled={ocupado || a.decisao === 'manter'} onClick={() => decidir(n, 'manter')}>
                       {a.decisao === 'manter' ? '✓ Manter minha versão' : 'Manter minha versão'}
                     </button>
                   </div>

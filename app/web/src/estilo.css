@@ -645,3 +645,7 @@ button.link:hover { box-shadow: none; color: var(--texto); }
 .resolvido-corpo { display: grid; gap: 6px; padding: 4px 12px 12px; font-size: 13px; }
 .resolvido-corpo button { justify-self: start; }
 .resolvido.piscou { animation: pisca-decisao 1.6s ease-out; }
+.aviso-flutuante { max-width: min(640px, calc(100vw - 48px)); }
+.aviso-flutuante span { font-weight: 500; line-height: 1.45; }
+.aviso-flutuante b { font-weight: 700; }
+.aviso-flutuante.erro { border-color: hsl(36 100% 60% / 0.8); color: #ffd28a; background: #19130a; box-shadow: 0 0 26px hsl(36 100% 55% / 0.45), 0 16px 40px rgb(0 0 0 / 0.6); }

@@ -253,11 +253,27 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
     setFoco(null)
     mostrarAviso('Ponto reaberto: ele voltou para os pendentes e o texto original foi restaurado', null)
   }
-  const mostrarAviso = (texto, ver) => {
+  const mostrarAviso = (texto, ver, extra = {}) => {
     clearTimeout(timerAviso.current)
-    setAviso({ texto, ver })
-    timerAviso.current = setTimeout(() => setAviso(null), 7000)
+    setAviso({ texto, ver, ...extra })
+    timerAviso.current = setTimeout(() => setAviso(null), extra.ms ?? 7000)
   }
+  const irAoPonto = (n) => document.querySelector(`[data-ponto="${n}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  // A leitura de um link termina sozinha, em segundo plano: quando termina, avisa na hora (mesmo que o Felipe esteja olhando outra parte).
+  const verificandoAntes = useRef({})
+  useEffect(() => {
+    if (!r) return
+    const agora = {}
+    r.achados.forEach((a, n) => {
+      if (a.verificando) return void (agora[n] = true)
+      if (!verificandoAntes.current[n]) return
+      const p = a.pareceres?.at(-1)
+      setPiscou({ n, t: Date.now() })
+      if (a.erroLink) mostrarAviso(a.erroLink, null, { titulo: 'O link não pôde ser verificado', ir: n, erro: true, ms: 15000 })
+      else if (p) mostrarAviso(p.texto, null, { titulo: PARECER[p.veredito], ir: n, ms: 20000 })
+    })
+    verificandoAntes.current = agora
+  }, [r])
   // Leva o Felipe até a frase corrigida no texto do roteiro e a faz piscar.
   const verNoTexto = (n) => {
     setFoco(null)
@@ -436,7 +452,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
             <>
             <ul className="achados">
               {r.achados.map((a, n) => (resolvido(a) ? null : (
-                <li key={n} className={`achado ${a.decisao ?? ''}${piscou?.n === n ? ' piscou' : ''}`} data-piscou={piscou?.n === n ? piscou.t : undefined}>
+                <li key={n} data-ponto={n} className={`achado ${a.decisao ?? ''}${piscou?.n === n ? ' piscou' : ''}`} data-piscou={piscou?.n === n ? piscou.t : undefined}>
                   <span className={`situacao-achado ${a.situacao}`}>{SITUACAO[a.situacao] ?? 'Para conferir'}</span>
                   <blockquote>{a.trecho}</blockquote>
                   <p className="observacao">{a.observacao}</p>
@@ -478,7 +494,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
                 </summary>
                 <ul>
                   {r.achados.map((a, n) => !resolvido(a) ? null : (
-                    <li key={n} className={`resolvido${piscou?.n === n ? ' piscou' : ''}`} data-piscou={piscou?.n === n ? piscou.t : undefined}>
+                    <li key={n} data-ponto={n} className={`resolvido${piscou?.n === n ? ' piscou' : ''}`} data-piscou={piscou?.n === n ? piscou.t : undefined}>
                       <details>
                         <summary>
                           <span className={`selo-resolvido ${a.decisao}`}>{a.decisao === 'corrigir' ? '✓ Corrigido' : a.situacao === 'confere' ? '✓ Confirmado' : '✓ Mantido'}</span>
@@ -572,8 +588,9 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
         />
       )}
       {aviso && (
-        <div className="aviso-flutuante" role="status">
-          <span>✓ {aviso.texto}</span>
+        <div className={`aviso-flutuante${aviso.erro ? ' erro' : ''}`} role="status">
+          <span>{aviso.titulo ? <><b>{aviso.erro ? '⚠' : '✓'} {aviso.titulo}</b><br />{aviso.texto}</> : `✓ ${aviso.texto}`}</span>
+          {aviso.ir !== undefined && <button onClick={() => irAoPonto(aviso.ir)}>Ir ao ponto</button>}
           {aviso.ver !== null && aviso.ver !== undefined && <button onClick={() => verNoTexto(aviso.ver)}>Ver no texto</button>}
           <button className="fechar" aria-label="Fechar aviso" onClick={() => setAviso(null)}>×</button>
         </div>

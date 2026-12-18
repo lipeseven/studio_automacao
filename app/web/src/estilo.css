@@ -512,15 +512,15 @@ main > div > .barras { margin-bottom: 22px; gap: 6px; }
 .video-principal { min-width: 0; }
 .atividade { padding: 16px 18px; border: 1px solid var(--borda); border-radius: 16px; background: rgba(255, 255, 255, 0.03); }
 .atividade h2 { font-size: 15px; margin-bottom: 12px; }
-.atividade ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-height: 70vh; overflow: auto; scrollbar-color: #2a2d3a transparent; }
-.atividade li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgb(255 255 255 / 0.06); font-size: 13px; line-height: 1.4; }
-.atividade li:last-child { border-bottom: 0; }
+.atividade > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-height: 70vh; overflow: auto; scrollbar-color: #2a2d3a transparent; }
+.atividade > ul > li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgb(255 255 255 / 0.06); font-size: 13px; line-height: 1.4; }
+.atividade > ul > li:last-child { border-bottom: 0; }
 .atividade time { color: var(--apagado); font-family: ui-monospace, Consolas, monospace; font-size: 11px; padding-top: 2px; }
-.atividade li span { position: relative; }
-.atividade li span::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #4d8dff; vertical-align: middle; box-shadow: 0 0 8px currentColor; color: #4d8dff; }
-.atividade li.ok span::before { background: #6dffb0; color: #6dffb0; }
-.atividade li.aviso span::before { background: #ffbe46; color: #ffbe46; }
-.atividade li.erro span::before { background: #ff6b6b; color: #ff6b6b; }
+.atividade > ul > li > span { position: relative; }
+.atividade > ul > li > span::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #4d8dff; vertical-align: middle; box-shadow: 0 0 8px currentColor; color: #4d8dff; }
+.atividade > ul > li.ev-ok > span::before { background: #6dffb0; color: #6dffb0; }
+.atividade > ul > li.ev-aviso > span::before { background: #ffbe46; color: #ffbe46; }
+.atividade > ul > li.ev-erro > span::before { background: #ff6b6b; color: #ff6b6b; }
 @media (min-width: 1280px) {
   .video-layout { grid-template-columns: minmax(0, 1fr) 320px; }
   .atividade { position: sticky; top: 16px; }
@@ -560,7 +560,8 @@ button.link:hover { box-shadow: none; color: var(--texto); }
 .versoes-lista button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; }
 .versoes-lista small { color: var(--apagado); font-size: 11px; }
 .versoes-texto .roteiro-leitor { max-height: 64vh; }
-.detalhes-atividade { margin: 6px 0 0; padding-left: 16px; color: var(--apagado); font-size: 12px; display: grid; gap: 3px; }
+.atividade .ev-detalhes { list-style: disc; max-height: none; overflow: visible; margin: 6px 0 0; padding-left: 16px; color: var(--apagado); font-size: 12px; display: grid; gap: 3px; }
+.atividade .ev-detalhes li { display: list-item; padding: 0; border: 0; font-size: 12px; }
 @media (max-width: 800px) { .modal-versoes { grid-template-columns: 1fr; } }
 .versoes-lista .principal small { color: rgb(255 255 255 / 0.85); }
 .gerar-painel { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid hsl(265 100% 70% / 0.4); border-radius: 14px; background: hsl(265 100% 65% / 0.06); }

@@ -23,12 +23,12 @@ function Atividade({ itens }) {
       {itens.length ? (
         <ul>
           {itens.map((a, n) => (
-            <li key={n} className={a.tipo}>
+            <li key={n} className={`ev-${a.tipo}`}>
               <time dateTime={a.quando} title={new Date(a.quando).toLocaleString('pt-BR')}>{horaDe(a.quando)}</time>
               <span>
                 {a.texto}
                 {a.detalhes?.length > 0 && (
-                  <ul className="detalhes-atividade">
+                  <ul className="ev-detalhes">
                     {a.detalhes.map((d, i) => <li key={i}>{d}</li>)}
                   </ul>
                 )}

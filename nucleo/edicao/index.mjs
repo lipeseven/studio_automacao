@@ -247,7 +247,7 @@ async function aplicarTrocas(c, dirCap, midias) {
 const arrumarIdentidade = (bruta, config) => ({
   nome: String(bruta.nome ?? 'Identidade do vídeo').slice(0, 80),
   paleta: Object.fromEntries(Object.entries(bruta.paleta ?? {}).filter(([, v]) => typeof v === 'string').slice(0, 12)),
-  fonte: { arquivo: 'fonts/fonte.ttf', familia: config.familia ?? 'FontePadrao' }, // fixa: a fonte padrão do canal
+  fonte: { arquivo: 'fonts/fonte.ttf', familia: config.familia ?? 'Comic Sans MS' }, // fixa: a fonte padrão do canal
   movimento: String(bruta.movimento ?? '').slice(0, 400),
   ritmo: String(bruta.ritmo ?? '').slice(0, 400),
   notas: String(bruta.notas ?? '').slice(0, 800),
@@ -452,7 +452,8 @@ export async function verRascunho(id, formato, video, pasta = PASTA_CANAIS) {
   for (const e of (await readdir(dir, { withFileTypes: true }).catch(() => [])).filter((x) => x.isDirectory() && x.name.startsWith('cap-')).sort((a, b) => a.name.localeCompare(b.name))) {
     const linha = await lerJson(join(dir, e.name, 'linha.json'), null)
     const n = Number(e.name.slice(4)) - 1
-    if (linha) capitulos.push({ n, titulo: linha.titulo, duracao: linha.duracao, cenas: linha.cenas, entrada: linha.entrada ?? null, camera: capa.itens.some((i) => i.item && semAcento(i.nome) === semAcento(nomeDoCapitulo(linha.titulo, capa.itens.map((x) => x.nome)))), bloco: !!blocos[n] && existsSync(join(dir, 'blocos', `cap-${nome2(n)}.mp4`)) })
+    const al = await lerJson(arqAlinhamento(id, video, pasta, n), null)
+    if (linha) capitulos.push({ n, palavras: (al?.palavras ?? []).map((w) => ({ p: w.p, i: w.i, f: w.f })), titulo: linha.titulo, duracao: linha.duracao, cenas: linha.cenas, entrada: linha.entrada ?? null, camera: capa.itens.some((i) => i.item && semAcento(i.nome) === semAcento(nomeDoCapitulo(linha.titulo, capa.itens.map((x) => x.nome)))), bloco: !!blocos[n] && existsSync(join(dir, 'blocos', `cap-${nome2(n)}.mp4`)) })
   }
   const gerando = rodandoAgora.has(`${id}/${video}`)
   const feito = await stat(join(dir, 'rascunho.mp4')).catch(() => null)

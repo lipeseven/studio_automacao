@@ -7,13 +7,14 @@ motor_preferido = ""
 [etiquetas]
 
 # Roteiro: assunto do canal e fontes para a conferência de fatos.
-# Vídeo (nucleo/edicao): tamanho, quadros e a fonte padrão do canal (arquivo .ttf).
-# [video]
-# fonte = ""
-# familia = ""
-# largura = 1920
-# altura = 1080
-# fps = 60
+# Vídeo (nucleo/edicao): tamanho, quadros e a fonte do canal. A fonte padrão de todos os canais é a Comic Sans Bold;
+# só troque estas duas linhas se o canal tiver outra (arquivo .ttf).
+[video]
+fonte = "C:/Windows/Fonts/comicbd.ttf"
+familia = "Comic Sans MS"
+largura = 1920
+altura = 1080
+fps = 60
 
 # Voz guia (nucleo/voz): uma voz só por vídeo. Só motores gratuitos; chaves ficam no .env, nunca aqui.
 # motor = "fish" (motores em nucleo/voz/motores/), modelo gratuito do motor, voz = id da voz.

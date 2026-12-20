@@ -75,3 +75,6 @@ canais/**/referencias/**/som/
 canais/**/referencias/**/quadros/
 canais/**/referencias/**/seq/
 canais/**/referencias/**/folhas/
+
+# Cópia gerada da fonte do canal (fonte do Windows, não vai para o git)
+canais/*/public/fonts/

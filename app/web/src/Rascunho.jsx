@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { gerarRascunho, miniaturaDoItem } from './api.js'
 import { Escolher } from './Capa.jsx'
 
@@ -10,7 +10,46 @@ export const MIDIA = /^(img|vid)\/([0-9a-f]{12})\.(jpg|mp4)$/
 const textoDe = (v) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? v.join('\n') : typeof v === 'object' ? JSON.stringify(v, null, 1) : String(v))
 
 // Editor de uma cena: campos do tipo certo (texto, número, sim/não, lista, mídia do acervo) e tempos. Grava direto no linha.json, sem o Claude.
-export function EditorDeCena({ canal, cena, salvar, converter, ocupado }) {
+const limpa = (p) => String(p).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') || String(p)
+const ehTempoNum = (k, v) => typeof v === 'number' && /tempo/i.test(k) && !/palavras$/i.test(k)
+const ehTempoLista = (k, v) => typeof v === 'string' && /^tempos/i.test(k)
+const rotuloGatilho = (k) => k.replace(/Tempo/g, 'Gatilho').replace(/tempo/g, 'gatilho')
+const fmt = (t) => `${seg(t)}.${Math.floor((t % 1) * 10)}`
+
+// Palavra gatilho: em vez de segundos, o Felipe escolhe a palavra do roteiro em que algo acontece. modo "fim": termina quando a palavra termina.
+function Gatilho({ palavras, t, aoMudar, de, ate, modo = 'inicio', ocupado }) {
+  const cima = (x) => (modo === 'fim' ? palavras.reduce((r, w, k) => (w.i < x - 0.01 ? k : r), 0) : palavras.reduce((r, w, k) => (w.i <= x + 0.005 ? k : r), 0))
+  const atual = cima(t)
+  const lista = []
+  palavras.forEach((w, k) => { if (k === atual || (w.i >= de - 0.01 && w.i < ate - 0.01)) lista.push(k) })
+  return (
+    <span className="rs-gat">
+      <select value={atual} disabled={ocupado} onChange={(e) => { const w = palavras[Number(e.target.value)]; aoMudar(Math.round((modo === 'fim' ? w.f : w.i) * 100) / 100) }}>
+        {lista.map((k) => <option key={k} value={k}>{limpa(palavras[k].p)} · {fmt(palavras[k].i)}</option>)}
+      </select>
+      <small>{Number(t).toFixed(2).replace('.', ',')} s</small>
+    </span>
+  )
+}
+
+// Lista de instantes ("0.46 0.92", em segundos desde o começo da cena): uma palavra gatilho por instante, com + e ×.
+function GatilhosLista({ palavras, cena, valor, aoMudar, ocupado }) {
+  const ts = String(valor).split(/\s+/).filter(Boolean).map(Number).filter(Number.isFinite)
+  const grava = (novos) => aoMudar(novos.map((x) => Math.max(0, Math.round(x * 100) / 100)).join(' '))
+  return (
+    <span className="rs-gat-lista">
+      {ts.map((t, k) => (
+        <span key={k} className="rs-gat-item">
+          <Gatilho palavras={palavras} t={cena.inicio + t} de={cena.inicio} ate={cena.fim} ocupado={ocupado} aoMudar={(s) => grava(ts.map((x, j) => (j === k ? s - cena.inicio : x)))} />
+          <button type="button" disabled={ocupado} title="Tirar este gatilho" onClick={() => grava(ts.filter((_, j) => j !== k))}>×</button>
+        </span>
+      ))}
+      <button type="button" className="rs-gat-mais" disabled={ocupado} onClick={() => grava([...ts, (ts.length ? ts[ts.length - 1] : 0) + 0.3])}>+ gatilho</button>
+    </span>
+  )
+}
+
+export function EditorDeCena({ palavras = [], canal, cena, salvar, converter, ocupado }) {
   const [convertendo, setConvertendo] = useState(null)
   const [nomeSem, setNomeSem] = useState(cena.props.nome ?? '')
   const [rascunho, setRascunho] = useState({})
@@ -40,16 +79,30 @@ export function EditorDeCena({ canal, cena, salvar, converter, ocupado }) {
     <div className="rs-ed">
       <div className="rs-ed-tempos">
         <small className="rs-ed-ancora">⚓ Os tempos ficam presos às palavras do roteiro: com a sua voz, eles acompanham a fala.</small>
-        <label>Início (s)<input type="number" step="0.01" min="0" value={inicio} onChange={(e) => setInicio(e.target.value)} /></label>
-        <label>Fim (s)<input type="number" step="0.01" min="0" value={fim} onChange={(e) => setFim(e.target.value)} /></label>
+        {palavras.length ? (
+          <>
+            <label>Começa em <Gatilho palavras={palavras} t={Number(inicio)} de={cena.inicio} ate={cena.fim} ocupado={ocupado} aoMudar={(s) => setInicio(s)} /></label>
+            <label>Termina em <Gatilho palavras={palavras} modo="fim" t={Number(fim)} de={cena.inicio} ate={cena.fim} ocupado={ocupado} aoMudar={(s) => setFim(s)} /></label>
+          </>
+        ) : (
+          <>
+            <label>Início (s)<input type="number" step="0.01" min="0" value={inicio} onChange={(e) => setInicio(e.target.value)} /></label>
+            <label>Fim (s)<input type="number" step="0.01" min="0" value={fim} onChange={(e) => setFim(e.target.value)} /></label>
+          </>
+        )}
       </div>
       {Object.entries(cena.props).map(([k, orig]) => {
         const m = typeof orig === 'string' && MIDIA.exec(orig)
         const v = valor(k)
         return (
-          <label key={k} className="rs-ed-campo">
-            <span>{k}</span>
-            {m ? (
+          <Fragment key={k}>
+          <label className="rs-ed-campo">
+            <span>{palavras.length && (ehTempoNum(k, orig) || ehTempoLista(k, orig)) ? rotuloGatilho(k) : k}</span>
+            {palavras.length && ehTempoNum(k, orig) ? (
+              <Gatilho palavras={palavras} t={cena.inicio + Number(v)} de={cena.inicio} ate={cena.fim} ocupado={ocupado} aoMudar={(s) => setRascunho({ ...rascunho, [k]: String(Math.max(0, Math.round((s - cena.inicio) * 100) / 100)) })} />
+            ) : palavras.length && ehTempoLista(k, orig) ? (
+              <GatilhosLista palavras={palavras} cena={cena} valor={v} ocupado={ocupado} aoMudar={(s) => setRascunho({ ...rascunho, [k]: s })} />
+            ) : m ? (
               <span className="rs-ed-midia">
                 <img src={miniaturaDoItem(canal, (v && v.item) || m[2])} alt="" />
                 <button type="button" disabled={ocupado} onClick={() => setEscolhendo(k)}>Trocar {m[1] === 'img' ? 'a imagem' : 'o vídeo'} da peça</button>
@@ -63,10 +116,11 @@ export function EditorDeCena({ canal, cena, salvar, converter, ocupado }) {
             ) : (
               <textarea rows={Math.min(8, Math.max(2, textoDe(v).split('\n').length))} value={k in rascunho ? rascunho[k] : textoDe(orig)} onChange={(e) => setRascunho({ ...rascunho, [k]: e.target.value })} />
             )}
-            {escolhendo === k && (
-              <Escolher canal={canal} nome={k} tipo={m && m[1] === 'vid' ? 'video' : 'imagem'} atual={null} fechar={() => setEscolhendo(null)} escolheu={(item) => { setEscolhendo(null); setRascunho({ ...rascunho, [k]: { item } }) }} />
-            )}
           </label>
+          {escolhendo === k && (
+            <Escolher canal={canal} nome="" tipo={m && m[1] === 'vid' ? 'video' : 'imagem'} atual={null} fechar={() => setEscolhendo(null)} escolheu={(item) => { setEscolhendo(null); setRascunho({ ...rascunho, [k]: { item } }) }} />
+          )}
+          </Fragment>
         )
       })}
       <div className="rs-ed-tipo">
@@ -76,7 +130,7 @@ export function EditorDeCena({ canal, cena, salvar, converter, ocupado }) {
         <input type="text" placeholder="nome no marcador (opcional)" value={nomeSem} onChange={(e) => setNomeSem(e.target.value)} />
         <button type="button" disabled={ocupado} onClick={() => converter({ para: 'sem-imagem', nome: nomeSem })}>Só o marcador [sem imagem]</button>
       </div>
-      {convertendo && <Escolher canal={canal} nome={cena.props.nome || cena.props.titulo || ''} tipo={convertendo} atual={null} fechar={() => setConvertendo(null)} escolheu={(item) => { setConvertendo(null); converter({ para: convertendo, item }) }} />}
+      {convertendo && <Escolher canal={canal} nome="" tipo={convertendo} atual={null} fechar={() => setConvertendo(null)} escolheu={(item) => { setConvertendo(null); converter({ para: convertendo, item }) }} />}
       {erroJson && <p className="ruim">{erroJson}</p>}
       <div className="rs-ed-acoes">
         <button className="principal" disabled={!mudou || ocupado} onClick={aoSalvar}>Salvar cena</button>

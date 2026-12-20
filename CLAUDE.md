@@ -17,6 +17,8 @@ Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alt
 - Cada canal usa o motor que quiser; um vídeo pode misturar os dois.
 
 ## Regras decididas
+- **Fonte padrão de todos os canais: Comic Sans Bold** (`[video]` do `canal.toml`; o `canais/_modelo` já vem com ela). Canal que precisar de outra troca só `fonte` e `familia`. A cópia da fonte em `canais/<canal>/public/fonts/` é gerada e não entra no git.
+- Peça nova (de qualquer canal) nomeia campo de tempo com `tempo` (lista de instantes: `tempos...`): o editor mostra a palavra gatilho do roteiro em vez de segundos.
 - Objetivo: o Studio produz vídeos sozinho e o Felipe só analisa. No uso normal ele não abre o Claude Code, só para recursos novos e correções.
 - Otimização é a palavra guia: cada passo vai para onde roda mais rápido (processador, placa ou memória) e o que puder roda em paralelo, sem nunca perder qualidade. Ganho de velocidade medido, faz.
 - Resposta visual para toda ação: o Felipe nunca fica sem retorno do que faz na Oficina. Tudo que levar tempo (envio, leitura, análise, conferência, render, busca) mostra barra de progresso ou, quando não dá para saber o tamanho, uma barra animada com o tempo decorrido e o que está acontecendo; ao terminar, mostra o resultado (feito, repetido, erro com o motivo). Ação sem barra nem confirmação visual é defeito, e peça nova só está pronta com isso.

@@ -62,7 +62,7 @@ export function App() {
   }
 
   const telas = canais ? telasDe(canais) : []
-  const video = rota.match(/\/video\/([a-z0-9-]+)$/)
+  const video = rota.match(/\/video\/([a-z0-9-]+)(\/storyboard)?$/)
   const secao = video ? '' : (SECOES.find((s) => s.id && rota.endsWith(`/${s.id}`))?.id ?? '')
   const base = video ? rota.slice(0, video.index) : secao ? rota.slice(0, -(secao.length + 1)) : rota
   const tela = telas.find((t) => t.caminho === base)
@@ -155,6 +155,8 @@ export function App() {
             tela={tela}
             secao={secao}
             video={video?.[1]}
+            storyboard={!!video?.[2]}
+            abrirStoryboard={(id) => ir(`${tela.caminho}/video/${id}/storyboard`)}
             abrir={(id) => ir(`${tela.caminho}/video/${id}`)}
             voltar={() => ir(tela.caminho)}
             mudou={carregar}

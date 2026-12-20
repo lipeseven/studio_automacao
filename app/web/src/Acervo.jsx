@@ -281,7 +281,7 @@ export function Acervo({ canal }) {
         {andamento?.fase === 'indexando' && <span className="ocupado"> · lendo arquivos {andamento.feitos}/{andamento.total}</span>}
         {andamento?.fase === 'etiquetando' && <span className="ocupado"> · etiquetando {andamento.total} {andamento.total === 1 ? 'item' : 'itens'}</span>}
         {andamento?.baixando > 0 && <span className="ocupado"> · baixando {andamento.baixando}</span>}
-        {!ocupado && andamento?.ultimo?.repetidas > 0 && <span> · {andamento.ultimo.repetidas} repetida(s) foram para a lixeira (ficou a de melhor qualidade)</span>}
+        {!ocupado && andamento?.ultimo?.repetidas > 0 && <span> · {andamento.ultimo.repetidas} repetida(s) recusada(s) e apagada(s) (ficou a de melhor qualidade)</span>}
       </p>
       {(erro || andamento?.aviso) && <p className="ruim">{erro || andamento.aviso}</p>}
       {andamento?.falhas?.length > 0 && <p className="ruim">Não baixou: {andamento.falhas.join(' · ')}</p>}
@@ -406,7 +406,7 @@ function situacaoDe(x, resultado) {
   if (x.fase === 'baixando') return { classe: 'andando', texto: 'Baixando…' }
   if (x.fase === 'baixado') return { classe: 'ok', texto: 'Baixado. Ele entra na lista assim que for lido.' }
   if (resultado?.situacao === 'novo') return { classe: 'ok', texto: `Entrou no acervo. ${resultado.nota ?? ''}` }
-  if (resultado?.situacao === 'repetida') return { classe: 'repetida', texto: `Repetida, foi para a lixeira. ${resultado.nota ?? ''}` }
+  if (resultado?.situacao === 'repetida') return { classe: 'repetida', texto: `Repetida, recusada e apagada. ${resultado.nota ?? ''}` }
   if (resultado?.situacao === 'erro') return { classe: 'erro', texto: resultado.nota }
   return { classe: 'andando', texto: 'Enviado. Lendo o arquivo…' }
 }
@@ -436,7 +436,7 @@ function Lote({ envios, andamento, fechar }) {
   const classe = andando ? 'andando' : erros ? 'erro' : repetidas ? 'repetida' : 'ok'
   const partes = [
     ok && `${ok} entraram no acervo`,
-    repetidas && `${repetidas} repetida${repetidas > 1 ? 's' : ''} (foram para a lixeira)`,
+    repetidas && `${repetidas} repetida${repetidas > 1 ? 's' : ''} (recusadas e apagadas)`,
     erros && `${erros} com erro`,
   ].filter(Boolean)
   const texto = andando

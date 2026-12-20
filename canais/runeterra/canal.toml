@@ -24,6 +24,20 @@ cor_texto = "#000000"
 borda = 0.04
 max_colunas = 5
 
+# Vídeo: tamanho, quadros e a fonte padrão (Comic Sans Bold). A fonte é copiada para o projeto de cada vídeo.
+[video]
+fonte = "C:/Windows/Fonts/comicbd.ttf"
+familia = "Comic Sans MS"
+largura = 1920
+altura = 1080
+fps = 60
+
+# Voz guia (uma voz só por vídeo). Só motores gratuitos: a chave fica no .env (FISH_API_KEY), nunca aqui.
+[voz]
+motor = "fish"
+modelo = "s3-pro-free"
+voz = "0ba1afd27db44eb2b4cb27fd331b93aa"
+
 # Roteiro: o que é "fato certo" para este canal. Usado na conferência de fatos do passo Roteiro.
 [roteiro]
 estrutura_padrao = "catalogo" # a que vale quando o Felipe não escolhe outra

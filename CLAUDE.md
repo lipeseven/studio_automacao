@@ -37,25 +37,31 @@ Conversar em português. O Studio 1.0 fica em outra pasta e não é lido nem alt
 - Claude roda por `claude -p` (login do plano), nunca com `--bare` (exige API paga).
 - Sonnet: chat do estúdio e buscas na internet. Opus: direção, arte, edição, áudio e SFX.
 - Tela Fila (todos os canais): mostra o que roda agora (passo e %), o que espera e o que terminou, com o canal de cada tarefa. Quem enfileira passa `{ nome, canal, tipo }` a `enfileirar()` e recebe `{ etapa(texto, pct), nome(texto) }` para contar o andamento; o registro é do servidor aberto (outra janela da Oficina aparece só como "usando a fila").
+- TUDO que leva tempo de processamento aparece na tela Fila, sem exceção (regra decidida; a Fila perde o sentido se ficar de fora): tarefa pesada entra por `enfileirar()`; o resto (Diretor/Claude, voz na nuvem, indexação e etiquetagem do acervo, conferência de roteiro, download) entra em paralelo por `acompanhar()`/`comTarefa()` do `@studio/fila`, com nome, canal, etapa e % quando der. Todo recurso novo que demore já nasce registrado na Fila.
 - Fila única: uma tarefa pesada por vez (render, Blender, transcrição, IA visual, apps Craft); downloads e buscas em paralelo. Render entra por vídeo, do início ao fim, na ordem de chegada, sem urgência.
 - Antes de tarefa pesada, conferir RAM e VRAM livres.
 - Versões dos motores travadas. Atualizar só quando o ganho compensar.
 - Mudança em código compartilhado exige render de referência de cada canal.
 
 ## Esteira do vídeo (aparece dentro do card)
-São 8 passos; a quantidade pode mudar, e barras e contador saem da lista.
+São 7 passos; a quantidade pode mudar, e barras e contador saem da lista.
 
 | Coluna | Passos |
 |---|---|
 | Ideia | nenhum |
 | Roteiro | 1. Roteiro (enviar `.txt` ou gerar; roteiro e capa aprovados) |
-| Montagem | 2. Voz guia, 3. Direção, 4. Rascunho |
-| Gravação | 5. Gravação |
-| Revisão | 6. Ressincronização, 7. Render, 8. Publicação |
-| Publicado | os 8 concluídos |
+| Montagem | 2. Voz guia, 3. Rascunho (o vídeo nasce aqui) |
+| Gravação | 4. Gravação |
+| Revisão | 5. Ressincronização, 6. Render, 7. Publicação |
+| Publicado | os 7 concluídos |
 
-- Voz guia: Fish Audio `s2.1-pro-free`, a mesma voz do legado; reserva Piper, sempre uma voz só por vídeo.
-- Rascunho: vídeo montado sobre a voz guia e storyboard, onde o Felipe ajusta quase tudo; ele assiste e valida.
+Fluxo decidido: voz gerada → voz sincronizada → o vídeo nasce → o Felipe edita → renderiza quantas versões precisar → aprova a versão (provavelmente a última) → a voz dele chega. A Direção deixou de ser passo: roda sozinha, sem aprovação, ao entrar no Rascunho (alinhamento + o que aparece), e o Felipe ajusta com o vídeo montado na frente.
+
+- Voz guia (`nucleo/voz`, feita): Fish Audio `s3-pro-free` (o `s2.1-pro-free` saiu da tabela oficial), uma voz só por vídeo, declarada no `[voz]` do `canal.toml` (motor, modelo, voz); a chave `FISH_API_KEY` fica no `.env` da raiz (fora do git; modelo em `.env.example`). Motores em `nucleo/voz/motores/<nome>.mjs` (contrato: `precisaDeChave`, `sintetizar`). **Nunca ferramenta paga**, nem como reserva automática: se o grátis falhar, o erro aparece com o motivo (a reserva prevista é o Piper, local, ainda não ligada). O passo começa sozinho quando o vídeo chega nele (gancho `aoEntrarNoPasso` do núcleo de vídeos) e ao ligar a Oficina retoma o que parou; um áudio por capítulo do roteiro (`secoesDoRoteiro`) em `dados/videos/<video>/voz/cap-NN.flac`, incremental pelo texto+motor+modelo+voz (só o que mudou é refeito), 2 capítulos em paralelo, pedidos de até 1800 caracteres com pausa de 0,45 s, tentativas com espera em limite de uso. Painel "Voz guia" (player por capítulo, refazer um ou tudo, barra de progresso, aviso ao terminar); termina e avança sozinho para a Direção. Falta de chave ou erro entra no quadro "Precisa de você".
+- Direção (`nucleo/direcao`, parte "o que aparece" feita): 1) alinhamento: o áudio de cada capítulo vai ao Whisper (`large-v3-turbo` na placa, só modelos já baixados, `transcrever.py` pela `.venv`, pela fila única) e o resultado é alinhado palavra a palavra ao roteiro (o roteiro manda; só os tempos vêm do áudio); 2) o Diretor (Opus 5.5, esforço médio, `claude -p`) lê cada frase e devolve trechos (2 a 7 s) com personagem, busca e intenção; 3) o sistema procura no acervo e dá situação a cada trecho: validado, "confirme" (não validado) ou "[sem imagem/vídeo]". Personagem nomeado só aceita imagem com a etiqueta dele: sem ela, nunca entra um substituto. Escolhas manuais do Felipe nunca são refeitas (nem por "Procurar no acervo de novo", que não chama o Diretor). Painel "Direção" com miniaturas, motivo de cada situação, alternativas e aprovação; não é passo da esteira e não espera o Felipe: roda como primeira parte do Rascunho (`garantirDirecao`), que segue direto para a montagem do vídeo. Falta: efeitos e transições, linha do tempo editável com os ajustes dele, storyboard.
+- Rascunho (`nucleo/edicao`, primeira fatia feita): ao entrar no passo, o Diretor de edição (Opus 5.5, esforço médio, `claude -p` com Read/Glob/Grep/Write/Edit limitados às pastas de peças e do vídeo) 1) define a **identidade do vídeo** (paleta, movimento, ritmo, técnicas priorizadas; a fonte é fixa, a padrão do canal), 2) um subagente por capítulo monta a **linha do tempo** (dados em `edicao/cap-NN/linha.json`: cenas com peça, início, fim, camada, `props` editáveis e faixa de palavras) seguindo a direção aprovada, 3) cada capítulo é renderizado como bloco (Remotion, **1080p direto a 60 fps**, sem upscaling; o final também é 1080p, refeito a partir dos dados) pela fila única, e a emenda sem recodificar leva a voz guia por cima. Só o capítulo que mudou é refeito (hash da linha, identidade e código das peças). O manual do Diretor é `nucleo/edicao/MANUAL.md`. Falha de conferência (peça inexistente, mídia ausente, tempos, compilação) ou de render volta ao subagente com o erro (até 3 tentativas). Painel "Rascunho" (vídeo, identidade, peças novas, cenas por capítulo, montar/montar de novo/aprovar). **Fonte padrão do canal: Comic Sans Bold** (`[video]` no `canal.toml`).
+- Peças e biblioteca: peças ficam em `canais/<canal>/src/pecas/<id>/{peca.tsx,peca.json}` (o `registro.ts` é gerado). O Diretor usa as referências como repertório e **de vez em quando cria peça própria**: ela nasce "candidata" do vídeo e, quando esse vídeo é publicado, as que foram usadas viram "disponíveis" (a biblioteca do canal cresce aos poucos; as não usadas são descartadas — `promoverPecasDoVideo`, a ligar no botão "Vídeo publicado"). `canais/<canal>/biblioteca/historico.json` guarda a sequência de peças dos vídeos recentes, dada ao Diretor para variar ordem e ritmo.
+- Depois do rascunho: o Felipe edita o que quiser (campos das peças; mudança de estrutura via "Ajuste fino" com Claude), aprova, sobe a própria voz, ressincroniza, render final 1080p, assiste, corrige a voz se preciso e aprova para publicar.
 - O Felipe grava a voz dele; ela é cortada pelo roteiro e ressincronizada no vídeo inteiro.
 - O card na coluna: capa (quando existe), título, uma barra por passo (verde concluído, laranja aguardando o Felipe, cinza não iniciado), o que ele precisa fazer, "N/8 etapas", hora da última alteração, contador de avisos (a explicar) e menu com Travar e Excluir.
 - Travar: o passo em andamento termina e o próximo não começa.
@@ -114,9 +120,19 @@ São 8 passos; a quantidade pode mudar, e barras e contador saem da lista.
 - Quando o roteiro pedir algo que o acervo não tem, um subagente Sonnet procura na internet e traz a imagem ou o vídeo; se não achar nada satisfatório, o take sai com o texto "[sem imagem/vídeo]" na tela, nunca com um substituto aleatório. (Busca na internet ainda não implementada; a tela Acervo busca só o acervo local.)
 - Um caminho só de busca, com a mesma conferência para qualquer origem. Todo trecho sai com situação (validado, não validado, não encontrado) e nota mínima: nunca entregar o "menos pior" como se fosse certo.
 
-- Imagem repetida em qualidades diferentes: fica só a melhor; as outras vão para a lixeira. Vale na migração do acervo e a cada entrada, em todos os canais. Mesma imagem com cor diferente conta como outra imagem (o hash perceptual comum ignora cor: comparar a cor também).
+- Imagem repetida em qualidades diferentes: fica só a melhor; as outras são recusadas e somem (apagadas do disco, sem lixeira). Vale na migração do acervo e a cada entrada, em todos os canais. Mesma imagem com cor diferente conta como outra imagem (o hash perceptual comum ignora cor: comparar a cor também).
 - Busca no painel: só o que passa da nota mínima; "mostrar mais" acrescenta no fim, marcado como novo, sem reordenar o que já está na tela.
 
 ## Máquina
 Ryzen 7 5700X3D, 16 GB de RAM (o limite), RTX 4060 8 GB (NVENC H.264, HEVC, AV1), Windows 11.
 O projeto fica em `C:`.
+
+## Formato catálogo sequencial (vale para todo canal desse tipo)
+- Canais que percorrem um catálogo item por item (campeões, carros, times...) compartilham as características do formato: capa em grade com muitos itens e a câmera da capa com zoom e pan; layout de página branca com o título do capítulo no topo (nome, sem epíteto) e a esfera do capítulo no canto, usado sempre que a cena não está em tela cheia nem usa a altura toda; fonte Comic Sans Bold; fundo branco; o nome e o epíteto do capítulo são ditos no início da voz e cobertos pela câmera da capa; efeitos desenhados à mão, sem traço perfeito.
+- Isso é característica do formato, não de um canal. O que é do assunto (personagens, lore, regras de um jogo) fica no canal.
+
+## Edição sem o Claude (regra decidida)
+- Depois do primeiro rascunho montado, o Felipe mexe no vídeo quantas vezes quiser sem depender do Claude nem da cota do plano: trocar imagem ou vídeo, texto na tela, estilo de entrada, e pedir novo render. O Claude só entra quando a mudança é criativa ou estrutural (ex.: um trecho que passa de "sem imagem" para "com imagem", mudança de layout pedida em linguagem natural, "Ajuste fino").
+- O render nunca chama o Claude para algo que ele não fez. Trocar imagem na Direção troca o arquivo direto nas cenas (`aplicarTrocas`, `meta.itens` guarda o item de cada trecho quando o Diretor montou); o hash do Diretor não depende de qual imagem foi escolhida. Botão "Renderizar alterações (sem Claude)" no Rascunho refaz só os capítulos que mudaram.
+- Se o Claude falhar (cota, erro) num capítulo que já foi montado, o render segue com a montagem existente e o aviso fica na Atividade. Falha de render com "sem Claude" mostra o erro; não pede correção ao Claude.
+- A fazer: campos editáveis das peças na tela (texto, entrada, estilo) gravando direto no `linha.json`, com render só do que mudou.

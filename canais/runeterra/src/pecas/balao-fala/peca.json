@@ -1,0 +1,18 @@
+{
+  "id": "balao-fala",
+  "nome": "Balão de fala",
+  "descricao": "Arte do personagem (em quadro ou recortada) de um lado e balão de fala ou de pensamento do outro, com palavras que ficam vermelhas uma a uma na fala; um segundo balão pode substituir o primeiro. Para citações do próprio personagem e pensamentos que mudam de rumo.",
+  "motor": "remotion",
+  "tecnica": "Prova oficial na tela (palavras em vermelho sincronizadas), em forma de fala do personagem",
+  "estado": "disponivel",
+  "origem": {
+    "video": "zz-teste-completo-87b816c4",
+    "em": "2026-12-19T23:19:10.310Z"
+  },
+  "usos": [
+    {
+      "video": "zz-teste-completo-87b816c4",
+      "em": "2026-12-20T00:49:33.388Z"
+    }
+  ]
+}

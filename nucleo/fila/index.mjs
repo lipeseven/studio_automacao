@@ -67,6 +67,36 @@ export function enfileirar(tarefa, meta = {}) {
   return vez
 }
 
+// Tarefa leve (voz na nuvem, busca, download): aparece na tela Fila, mas roda em paralelo, sem esperar a vez nem segurar a trava.
+// Devolve { etapa(texto, pct), nome(texto), fim(erro?) }; chamar fim() ao acabar, com a mensagem de erro se falhou.
+export function acompanhar(meta = {}) {
+  const item = { id: ++contador, nome: meta.nome ?? 'Tarefa', canal: meta.canal ?? null, tipo: meta.tipo ?? 'tarefa', paralela: true, estado: 'rodando', etapa: '', pct: null, entrou: Date.now(), inicio: Date.now(), fim: null, erro: '' }
+  registro.push(item)
+  return {
+    etapa: (texto, pct) => Object.assign(item, { etapa: texto ?? '', ...(pct !== undefined && { pct }) }),
+    nome: (texto) => texto && (item.nome = texto),
+    fim: (erro) => {
+      if (item.fim) return
+      Object.assign(item, erro ? { estado: 'erro', erro: String(erro).slice(0, 300) } : { estado: 'feita', pct: 100 }, { fim: Date.now() })
+      const feitas = registro.filter((x) => x.fim)
+      for (const velha of feitas.slice(0, Math.max(0, feitas.length - GUARDADAS))) registro.splice(registro.indexOf(velha), 1)
+    },
+  }
+}
+
+// Atalho: roda `corpo(tarefa)` como tarefa acompanhada e fecha com sucesso ou erro. Tudo que demora passa por aqui ou por enfileirar().
+export async function comTarefa(meta, corpo) {
+  const tarefa = acompanhar(meta)
+  try {
+    const r = await corpo(tarefa)
+    tarefa.fim()
+    return r
+  } catch (e) {
+    tarefa.fim(e?.message ?? e)
+    throw e
+  }
+}
+
 // Estado da fila para a tela: o que roda, o que espera, o que terminou, e se outro servidor está com a vez.
 export async function estadoDaFila() {
   const dono = Number(await readFile(TRAVA, 'utf8').catch(() => 0))

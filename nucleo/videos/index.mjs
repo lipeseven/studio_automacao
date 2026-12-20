@@ -41,6 +41,15 @@ export function limparRodando(canal, video, texto) {
   if (rodando.get(chave)?.texto === texto) rodando.delete(chave)
 }
 
+// Quem constrói um passo se registra aqui para começar sozinho quando o vídeo chega nele (avançando ou voltando pelo quadro).
+const ganchos = new Map()
+export const aoEntrarNoPasso = (passo, fazer) => ganchos.set(passo, fazer)
+function dispararGancho(id, formato, video, pasta, antes, depois) {
+  if (depois.atual === antes || depois.atual === null) return depois
+  Promise.resolve(ganchos.get(PASSOS[depois.atual]?.id)?.(id, formato, video, pasta)).catch((e) => console.error(`passo ${PASSOS[depois.atual]?.id}: ${e.message}`))
+  return depois
+}
+
 const lerDados = async (raiz, video) => JSON.parse(await readFile(join(raiz, video, 'video.json'), 'utf8'))
 
 function montar(id, { atual = null, alcancado = -1, travado = false, ...dados }, canal) {
@@ -127,8 +136,10 @@ const alterar = (id, formato, video, pasta, mudar) =>
   })
 
 // Arrastar no quadro: começa o vídeo ou volta para refazer. Nada do que foi feito é apagado.
-export const moverVideo = (id, formato, video, coluna, pasta = PASTA_CANAIS) =>
-  alterar(id, formato, video, pasta, ({ etapa, alcancado }) => {
+export const moverVideo = async (id, formato, video, coluna, pasta = PASTA_CANAIS) => {
+  let antes = null
+  const depois = await alterar(id, formato, video, pasta, ({ etapa, alcancado, atual }) => {
+    antes = atual
     if (coluna === etapa) return null
     const aviso = () => registrarAtividade(id, formato, video, `Movido para "${NOMES_DE_COLUNA[coluna]}"`, 'info', pasta)
     if (coluna === 'ideia') return aviso(), { atual: null }
@@ -138,15 +149,21 @@ export const moverVideo = (id, formato, video, coluna, pasta = PASTA_CANAIS) =>
     aviso()
     return { atual: passo, alcancado: Math.max(alcancado, passo) }
   })
+  return dispararGancho(id, formato, video, pasta, antes, depois)
+}
 
 // Termina um passo e segue para o próximo, só se o vídeo ainda está nele (o roteiro aprovado leva o card para a Montagem).
-export const avancarVideo = (id, formato, video, passo, pasta = PASTA_CANAIS) =>
-  alterar(id, formato, video, pasta, ({ atual, alcancado }) => {
+export const avancarVideo = async (id, formato, video, passo, pasta = PASTA_CANAIS) => {
+  let antes = null
+  const depois = await alterar(id, formato, video, pasta, ({ atual, alcancado }) => {
+    antes = atual
     const i = PASSOS.findIndex((p) => p.id === passo)
     if (i < 0 || atual !== i) return null
     registrarAtividade(id, formato, video, `Passo "${PASSOS[i].nome}" concluído${PASSOS[i + 1] ? `; segue para "${PASSOS[i + 1].nome}"` : ''}`, 'ok', pasta)
     return { atual: i + 1, alcancado: Math.max(alcancado, i + 1) }
   })
+  return dispararGancho(id, formato, video, pasta, antes, depois)
+}
 
 export const travarVideo = (id, formato, video, travado, pasta = PASTA_CANAIS) =>
   alterar(id, formato, video, pasta, () => {

@@ -1,0 +1,13 @@
+{
+  "id": "fontes-divididas-c01",
+  "nome": "Fontes divididas",
+  "descricao": "Duas fontes lado a lado (cartões que entram pelas bordas), um ≠ à mão entre elas, bilhete de aviso que cai por cima e a fonte escolhida circulada à mão enquanto a outra esmaece, com conclusão embaixo. Para ressalvas e fontes que divergem.",
+  "motor": "remotion",
+  "tecnica": "original (tela dividida para conflito, a partir de 'fontes que divergem')",
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-2-cf84b69a",
+    "em": "2026-12-20T05:03:44.485Z"
+  },
+  "usos": []
+}

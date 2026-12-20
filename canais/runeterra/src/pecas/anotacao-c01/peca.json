@@ -1,0 +1,13 @@
+{
+  "id": "anotacao-c01",
+  "nome": "Anotação de inventor",
+  "descricao": "Página branca com título e esfera: arte num quadro e até três notas escritas na página que entram na fala, cada uma com seta desenhada à mão até um ponto da arte e círculo de marcação torto opcional. Para partes de um personagem, sintomas, componentes de uma invenção ou conclusões anotadas sobre a arte.",
+  "motor": "remotion",
+  "tecnica": "original (caderno de inventor: seta e círculo de marcação à mão da identidade 'Caderno de Laboratório')",
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-2-cf84b69a",
+    "em": "2026-12-20T05:03:44.483Z"
+  },
+  "usos": []
+}

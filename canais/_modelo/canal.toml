@@ -7,6 +7,21 @@ motor_preferido = ""
 [etiquetas]
 
 # Roteiro: assunto do canal e fontes para a conferência de fatos.
+# Vídeo (nucleo/edicao): tamanho, quadros e a fonte padrão do canal (arquivo .ttf).
+# [video]
+# fonte = ""
+# familia = ""
+# largura = 1920
+# altura = 1080
+# fps = 60
+
+# Voz guia (nucleo/voz): uma voz só por vídeo. Só motores gratuitos; chaves ficam no .env, nunca aqui.
+# motor = "fish" (motores em nucleo/voz/motores/), modelo gratuito do motor, voz = id da voz.
+# [voz]
+# motor = "fish"
+# modelo = "s3-pro-free"
+# voz = ""
+
 # Capa em grade (nucleo/capa): estilo do canal. Tudo opcional.
 [capa]
 fundo = "#ffffff"

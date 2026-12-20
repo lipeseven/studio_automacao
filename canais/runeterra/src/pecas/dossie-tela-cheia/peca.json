@@ -1,0 +1,18 @@
+{
+  "id": "dossie-tela-cheia",
+  "nome": "Dossiê: tela cheia com palavras",
+  "descricao": "Arte ou cinemática em tela cheia com zoom lento e até três palavras em branco com contorno preto, que entram na fala e podem sair juntas pela borda (definição pela negação, rótulo de lugar).",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação + rótulo branco com contorno sobre a arte",
+  "estado": "disponivel",
+  "origem": {
+    "video": "zz-teste-completo-87b816c4",
+    "em": "2026-12-19T20:18:12.742Z"
+  },
+  "usos": [
+    {
+      "video": "zz-teste-completo-87b816c4",
+      "em": "2026-12-20T00:38:37.733Z"
+    }
+  ]
+}

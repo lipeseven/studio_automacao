@@ -1,0 +1,13 @@
+{
+  "id": "conto-fonte-c02",
+  "nome": "Página da fonte",
+  "descricao": "Arte num quadro de um lado e, do outro, a folha da obra citada com o título legível, que entra na palavra em que a obra é citada; círculo desenhado à mão marca um ponto da arte com rótulo, e uma nota escrita na folha entra na fala. Para quando o roteiro cita a fonte (conto, quadrinho, texto oficial).",
+  "motor": "remotion",
+  "tecnica": "Página da fonte quando a obra é citada + círculo citado sobre a arte",
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-2-cf84b69a",
+    "em": "2026-12-20T05:07:46.143Z"
+  },
+  "usos": []
+}

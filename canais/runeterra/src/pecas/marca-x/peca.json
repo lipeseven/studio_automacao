@@ -1,0 +1,18 @@
+{
+  "id": "marca-x",
+  "nome": "Marca no registro",
+  "descricao": "Arte num quadro (esquerda, direita ou faixa no topo) e até três palavras que entram na fala; cada uma pode levar um X vermelho desenhado e ganhar um valor novo ao lado (troca de estado), com carimbo grande opcional. Para negações, consequências e registros marcados.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo (X desenhado) e troca de estado no mesmo quadro",
+  "estado": "disponivel",
+  "origem": {
+    "video": "zz-teste-completo-87b816c4",
+    "em": "2026-12-19T23:19:10.312Z"
+  },
+  "usos": [
+    {
+      "video": "zz-teste-completo-87b816c4",
+      "em": "2026-12-20T00:49:33.221Z"
+    }
+  ]
+}

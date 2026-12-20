@@ -1,6 +1,6 @@
 // Acervo do canal: imagens e vídeos em canais/<id>/acervo/, indexados em .indice.json.
 // Entra por envio na tela, por link ou por arquivo colocado direto na pasta; todo item ganha medidas,
-// miniatura e etiquetas, e a imagem repetida em qualidade pior vai para a lixeira. Não sabe nada do assunto do canal.
+// miniatura e etiquetas, e a imagem repetida em qualidade pior é recusada e apagada. Não sabe nada do assunto do canal.
 import { spawn } from 'node:child_process'
 import { createWriteStream } from 'node:fs'
 import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
@@ -10,6 +10,7 @@ import { pipeline } from 'node:stream/promises'
 import { fileURLToPath } from 'node:url'
 import { ErroDeCanal, ler, listar as listarCanais, PASTA_CANAIS } from '@studio/canais'
 import { buscar, contarEtiquetas, norm } from './busca.mjs'
+import { acompanhar } from '@studio/fila'
 import { canonica, pedirEtiquetas, vocabularioDe } from './etiquetar.mjs'
 import { assinatura, AUDIOS, hashDe, IMAGENS, medir, mesmaImagem, miniatura, tipoDe, VIDEOS } from './midia.mjs'
 
@@ -70,6 +71,15 @@ async function limparCache(raiz, id) {
   for (const sufixo of ['', '_a', '_c']) await rm(join(cacheDe(raiz), 'min', `${id}${sufixo}.jpg`), { force: true })
 }
 
+// Repetida de qualidade pior é recusada: o arquivo some de vez (não ocupa disco nem vai para a lixeira).
+async function recusar(raiz, rel) {
+  try {
+    await rm(join(raiz, rel), { force: true })
+  } catch (e) {
+    console.error(`recusar ${rel}: ${e.message}`)
+  }
+}
+
 async function paraALixeira(raiz, rel) {
   const destino = join(raiz, 'lixeira', `${new Date().toISOString().replace(/[:.]/g, '-')}_${basename(rel)}`)
   try {
@@ -119,7 +129,7 @@ async function analisar(raiz, { rel, bytes }, origens) {
   return item
 }
 
-// Põe o item novo no índice; se for a mesma imagem de outro item, fica só a melhor e a outra vai para a lixeira.
+// Põe o item novo no índice; se for a mesma imagem de outro item, fica só a melhor e a outra é recusada e apagada.
 async function juntar(raiz, indice, novo, resumo, marcar) {
   const par = indice.itens.find((i) => i.hash === novo.hash || (novo.tipo === 'imagem' && i.tipo === 'imagem' && mesmaImagem(i, novo)))
   if (!par) {
@@ -134,7 +144,7 @@ async function juntar(raiz, indice, novo, resumo, marcar) {
   if (novoVence) {
     marcar(novo.arquivo, { situacao: 'novo', nota: `Substituiu "${par.nome}", que tinha qualidade menor.` })
     marcar(par.arquivo, { situacao: 'repetida', nota: `Trocada por "${novo.nome}", de qualidade melhor.` })
-    await paraALixeira(raiz, par.arquivo)
+    await recusar(raiz, par.arquivo)
     await limparCache(raiz, par.id)
     indice.itens = indice.itens.filter((i) => i !== par)
     indice.itens.push({
@@ -147,7 +157,7 @@ async function juntar(raiz, indice, novo, resumo, marcar) {
     })
   } else {
     marcar(novo.arquivo, { situacao: 'repetida', nota: exata ? `Idêntica a "${par.nome}", que já está no acervo.` : `Já existe "${par.nome}" com qualidade igual ou melhor.` })
-    await paraALixeira(raiz, novo.arquivo)
+    await recusar(raiz, novo.arquivo)
     if (!exata) await limparCache(raiz, novo.id)
     if (novo.link && !par.link) par.link = novo.link
   }
@@ -160,7 +170,7 @@ async function emParalelo(lista, quantos, tarefa) {
   }))
 }
 
-async function sincronizar(raiz, estado) {
+async function sincronizar(raiz, estado, id) {
   const arquivos = await varrer(raiz)
   const indice = await lerIndice(raiz)
   const noDisco = new Set(arquivos.map((a) => a.rel))
@@ -179,6 +189,7 @@ async function sincronizar(raiz, estado) {
   }
   for (const a of novos) marcar(a.rel, { situacao: 'lendo' })
   const analisados = []
+  const tarefa = acompanhar({ nome: `Acervo: lendo ${novos.length} arquivo(s) novo(s)`, canal: id, tipo: 'acervo' })
   await emParalelo(novos, 3, async (a) => {
     try {
       analisados.push(await analisar(raiz, a, origens))
@@ -189,7 +200,9 @@ async function sincronizar(raiz, estado) {
       marcar(a.rel, { situacao: 'erro', nota: `Não consegui ler o arquivo (${e.message}).` })
     }
     estado.feitos++
+    tarefa.etapa(`${estado.feitos}/${novos.length}`, Math.round((estado.feitos / Math.max(novos.length, 1)) * 100))
   })
+  tarefa.fim()
   const resumo = { novos: 0, repetidas: 0 }
   await exclusivo(raiz, async () => {
     const atual = await lerIndice(raiz)
@@ -199,7 +212,11 @@ async function sincronizar(raiz, estado) {
     for (const novo of analisados.sort((a, b) => a.arquivo.localeCompare(b.arquivo))) await juntar(raiz, atual, novo, resumo, marcar)
     await gravarIndice(raiz, atual)
   })
-  if (resumo.novos || resumo.repetidas) estado.ultimo = { ...resumo, quando: new Date().toISOString() }
+  if (resumo.novos || resumo.repetidas) {
+    // Rodadas seguidas (até 2 min entre elas) são o mesmo envio: o resumo soma em vez de mostrar só a última.
+    const antes = estado.ultimo && Date.now() - Date.parse(estado.ultimo.quando) < 120_000 ? estado.ultimo : null
+    estado.ultimo = { novos: resumo.novos + (antes?.novos ?? 0), repetidas: resumo.repetidas + (antes?.repetidas ?? 0), quando: new Date().toISOString() }
+  }
 }
 
 // ---------------------------------------------------------------- etiquetagem
@@ -217,9 +234,12 @@ async function etiquetarPendentes(raiz, canal, id, estado) {
     estado.feitos = 0
     const lote = pendentes.slice(0, LOTE)
     let resultado
+    const tarefa = acompanhar({ nome: `Acervo: etiquetando ${lote.length} imagem(ns) (restam ${pendentes.length})`, canal: id, tipo: 'acervo' })
     try {
       resultado = await pedirEtiquetas({ canal, vocabulario, itens: lote, cache: `canais/${id}/acervo/.cache` })
+      tarefa.fim()
     } catch (e) {
+      tarefa.fim(e.message)
       console.error(`etiquetar: ${e.message}`)
       estado.falhouEm = Date.now()
       estado.aviso = `A etiquetagem falhou (${e.message}). Tento de novo em alguns minutos.`
@@ -259,7 +279,7 @@ function agendar(raiz, canal, id, { forcar = false } = {}) {
     try {
       do {
         estado.deNovo = false
-        await sincronizar(raiz, estado)
+        await sincronizar(raiz, estado, id)
         await etiquetarPendentes(raiz, canal, id, estado)
       } while (estado.deNovo)
       if (estado.fase !== 'ocioso' && !estado.aviso) estado.aviso = ''
@@ -430,7 +450,9 @@ export async function baixarLink(id, link, pasta = PASTA_CANAIS) {
   if (!/^https?:$/.test(url.protocol) || privado(url.hostname)) throw new ErroDeCanal('Esse endereço não pode ser baixado.')
   const estado = estadoDe(raiz)
   estado.baixando++
+  const tarefa = acompanhar({ nome: `Acervo: baixando ${url.hostname}`, canal: id, tipo: 'download' })
   baixarUm(raiz, url.href)
+    .then((r) => (tarefa.fim(), r), (e) => { tarefa.fim(e.message); throw e })
     .then(() => agendar(raiz, canal, id, { forcar: true }))
     .catch((e) => (estado.falhas.push(`${url.hostname}: ${e.message}`), estado.falhasTotal++))
     .finally(() => estado.baixando--)
@@ -487,6 +509,13 @@ export async function excluirItem(id, item, pasta = PASTA_CANAIS) {
 const TIPOS = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.jfif': 'image/jpeg', '.jpe': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.bmp': 'image/bmp', '.avif': 'image/avif',
   '.mp4': 'video/mp4', '.m4v': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.mkv': 'video/x-matroska', '.avi': 'video/x-msvideo',
   '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.flac': 'audio/flac', '.ogg': 'audio/ogg', '.opus': 'audio/ogg', '.m4a': 'audio/mp4', '.aac': 'audio/aac' }
+
+// Vários itens de uma vez, pelo id (para quem monta o vídeo precisar da descrição e das etiquetas).
+export async function itensDoAcervo(id, ids, pasta = PASTA_CANAIS) {
+  const { raiz } = await canalDe(id, pasta)
+  const pedidos = new Set(ids)
+  return (await lerIndice(raiz)).itens.filter((i) => pedidos.has(i.id)).map(publico)
+}
 
 // Endereço do arquivo ou da miniatura de um item; null se não existir.
 export async function caminhoDoItem(id, item, qual, pasta = PASTA_CANAIS) {

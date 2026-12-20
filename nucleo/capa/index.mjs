@@ -5,9 +5,11 @@ import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { caminhoDoItem, listarAcervo } from '@studio/acervo'
 import { ErroDeCanal, ler, PASTA_CANAIS } from '@studio/canais'
-import { definirCapa, verRoteiro } from '@studio/roteiro'
+import { comTarefa } from '@studio/fila'
+import { definirCapa, secoesDoRoteiro, verRoteiro } from '@studio/roteiro'
 import { registrarAtividade, verVideo } from '@studio/videos'
-import { desenharCapa } from './desenho.mjs'
+import sharp from 'sharp'
+import { circulo, desenharCapa, layout } from './desenho.mjs'
 
 const dirDe = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video, 'capa')
 const lerJson = (arquivo, padrao) => readFile(arquivo, 'utf8').then((t) => JSON.parse(t)).catch(() => padrao)
@@ -20,19 +22,16 @@ const comTranca = (chave, tarefa) => {
   return vez
 }
 
-// Títulos dos capítulos: parágrafo de uma linha só, curto e sem pontuação de frase, seguido de texto.
-export function capitulosDoTexto(texto) {
-  const paragrafos = String(texto).replace(/\r\n/g, '\n').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-  const nomes = []
-  paragrafos.forEach((p, i) => {
-    if (i === paragrafos.length - 1) return
-    if (p.includes('\n') || p.length > 60) return
-    if (/[.!…,;:]$/.test(p)) return
-    if (!/^[\p{Lu}\d]/u.test(p)) return
-    nomes.push(p.replace(/^#+\s*/, ''))
-  })
-  return nomes
+// Títulos dos capítulos: os mesmos que dividem o roteiro em seções.
+// O título da seção pode trazer epíteto depois da vírgula ("Viktor, o Arauto das Máquinas"): ele só vale para a voz. Na capa, na esfera e na página do capítulo vai só o nome.
+// A ligação roteiro↔capa é pelo nome: se um item da capa ("Zoe") abre o título ("Zoe, o aspecto do crepúsculo"), a seção é o capítulo desse item. Sem item que case, o nome é o que vem antes da primeira vírgula.
+const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+export function nomeDoCapitulo(titulo, nomes = []) {
+  const t = semAcento(titulo)
+  const casa = [...nomes].filter(Boolean).sort((a, b) => b.length - a.length).find((n) => { const s = semAcento(n); return t === s || (t.startsWith(s) && /^[\s,;:\-–—(]/.test(t.slice(s.length))) })
+  return casa ?? String(titulo ?? '').split(',')[0].trim()
 }
+export const capitulosDoTexto = (texto, nomes = []) => secoesDoRoteiro(texto).filter((x) => x.titulo).map((x) => nomeDoCapitulo(x.titulo, nomes))
 
 const sem = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 const RUINS = new Set(['pagina branca', 'com texto', 'meme', 'reacao', 'print de site', 'documento', 'logo', 'carta', 'icone', 'emblema', 'simbolo', 'recorte sem fundo'])
@@ -63,7 +62,8 @@ async function escolherArte(id, nome, usados, pasta) {
   return livre?.i.id ?? null
 }
 
-async function renderizar(id, dir, itens, pasta) {
+const renderizar = (id, dir, itens, pasta) => comTarefa({ nome: 'Capa: desenhando a grade', canal: id, tipo: 'capa' }, () => renderizarInterno(id, dir, itens, pasta))
+async function renderizarInterno(id, dir, itens, pasta) {
   const canal = await ler(id, pasta)
   const estilo = canal.capa ?? {}
   const prontos = await Promise.all(itens.map(async (it) => ({ ...it, arquivo: it.item ? (await caminhoDoItem(id, it.item, 'arquivo', pasta))?.caminho ?? null : null })))
@@ -86,7 +86,7 @@ export async function verCapa(id, formato, video, pasta = PASTA_CANAIS) {
     await mkdir(dir, { recursive: true })
     const dados = await lerJson(join(dir, 'capa.json'), { itens: [] })
     const guardados = new Map(dados.itens.map((i) => [sem(i.nome), i]))
-    const nomes = capitulosDoTexto(roteiro.texto)
+    const nomes = capitulosDoTexto(roteiro.texto, dados.itens.map((i) => i.nome))
     const lista = nomes.map((n) => guardados.get(sem(n)) ?? { nome: n })
     for (const extra of dados.itens.filter((i) => i.extra && !nomes.some((n) => sem(n) === sem(i.nome)))) lista.push(extra)
     let mudou = JSON.stringify(lista.map((i) => i.nome)) !== JSON.stringify(dados.itens.map((i) => i.nome))
@@ -113,6 +113,18 @@ export async function verCapa(id, formato, video, pasta = PASTA_CANAIS) {
     const situacao = (await verRoteiro(id, formato, video, pasta)).capa
     return { disponivel: true, itens: lista.map(ajustes), aprovada: situacao === 'aprovada', versao: feita ? Math.round(feita.mtimeMs) : 0, tem: !!feita && lista.length > 0 }
   })
+}
+
+// A esfera de um capítulo (o mesmo círculo da capa: arte, recorte e anel) em PNG com fundo vazado, para o vídeo reaproveitar. null se o capítulo não tem arte.
+export async function esferaDoCapitulo(id, video, titulo, diametro = 512, pasta = PASTA_CANAIS) {
+  const canal = await ler(id, pasta)
+  const dados = await lerJson(join(dirDe(id, video, pasta), 'capa.json'), { itens: [] })
+  const it = dados.itens.find((i) => sem(i.nome) === sem(nomeDoCapitulo(titulo, dados.itens.map((x) => x.nome))))
+  if (!it?.item) return null
+  const arquivo = (await caminhoDoItem(id, it.item, 'arquivo', pasta))?.caminho
+  if (!arquivo) return null
+  const estilo = canal.capa ?? {}
+  return circulo(arquivo, diametro, { zoom: it.zoom ?? 1, x: it.x ?? null, y: it.y ?? null }, estilo.borda ?? 0.04, estilo.cor_borda ?? '#111')
 }
 
 // Muda o item N: trocar a arte do acervo, ajustar zoom e posição, ou voltar à escolha automática.
@@ -178,4 +190,56 @@ export async function aprovarCapa(id, formato, video, aprovar = true, pasta = PA
 
 export async function imagemDaCapa(id, video, pasta = PASTA_CANAIS) {
   return join(dirDe(id, video, pasta), 'capa.png')
+}
+
+// Dados e imagem da câmera da capa (abertura e transição de capítulos): a capa em alta resolução e, por item, onde a câmera fecha.
+// x, y: centro do círculo + nome, em fração da imagem; alto: altura do conjunto em fração da imagem; zoom: o mesmo em todos os itens (o conjunto ocupa a altura da tela com 8 px de margem).
+export async function cameraDaCapa(id, video, pasta = PASTA_CANAIS) {
+  const canal = await ler(id, pasta)
+  const estilo = canal.capa ?? {}
+  const dir = dirDe(id, video, pasta)
+  const dados = await lerJson(join(dir, 'capa.json'), { itens: [] })
+  if (!dados.itens.length) return null
+  const L = estilo.largura ?? 1920
+  const A = estilo.altura ?? 1080
+  const maxColunas = estilo.max_colunas ?? 5
+  const nomes = dados.itens.map((i) => i.nome)
+  const g1 = layout(dados.itens.length, { largura: L, altura: A, maxColunas, nomes })
+  const zoom = (1 - 16 / A) / ((g1.d + g1.folga + g1.blocoNome) / A)
+  const escala = Math.min(4, Math.max(2, Math.ceil(zoom * 1.15)))
+  const g = layout(dados.itens.length, { largura: L * escala, altura: A * escala, maxColunas, nomes })
+  const alto = g.d + g.folga + g.blocoNome
+  const arquivo = join(dir, 'capa-camera.png')
+  const origem = await stat(join(dir, 'capa.png')).catch(() => null)
+  const feita = await stat(arquivo).catch(() => null)
+  if (!feita || (origem && feita.mtimeMs < origem.mtimeMs)) {
+    const prontos = await Promise.all(dados.itens.map(async (it) => ({ ...it, arquivo: it.item ? (await caminhoDoItem(id, it.item, 'arquivo', pasta))?.caminho ?? null : null })))
+    const png = await comTarefa({ nome: 'Capa: desenhando a câmera em alta', canal: id, tipo: 'capa' }, () => desenharCapa(prontos, { largura: L * escala, altura: A * escala, fundo: estilo.fundo, corBorda: estilo.cor_borda, corTexto: estilo.cor_texto, borda: estilo.borda, maxColunas, fonte: estilo.fonte }))
+    await writeFile(arquivo, png)
+  }
+  // Mede o que está de fato desenhado (do topo do círculo ao pé das letras do nome): a câmera enquadra isso, com 8 px de margem em cima e embaixo.
+  const folgaDeMedida = Math.round(alto * 0.15)
+  const medidas = await Promise.all(g.posicoes.map(async (p) => {
+    const top = Math.max(0, p.y - folgaDeMedida)
+    const altura = Math.min(A * escala - top, alto + folgaDeMedida * 2)
+    const esq = Math.max(0, Math.round(p.cx - g.celula / 2))
+    const { data, info } = await sharp(arquivo).extract({ left: esq, top, width: Math.min(g.celula, L * escala - esq), height: altura }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+    let primeira = -1
+    let ultima = -1
+    for (let y = 0; y < info.height; y++) {
+      let achou = false
+      for (let x = 0; x < info.width && !achou; x++) {
+        const o = (y * info.width + x) * 3
+        if (data[o] < 225 || data[o + 1] < 225 || data[o + 2] < 225) achou = true
+      }
+      if (achou) { if (primeira < 0) primeira = y; ultima = y }
+    }
+    if (primeira < 0) return { topo: p.y, fundo: p.y + alto }
+    return { topo: top + primeira, fundo: top + ultima + 1 }
+  }))
+  const maior = Math.max(...medidas.map((m) => m.fundo - m.topo))
+  const itens = dados.itens.map((it, i) => ({ nome: it.nome, tem: !!it.item, x: g.posicoes[i].cx / (L * escala), y: (medidas[i].topo + medidas[i].fundo) / 2 / (A * escala), alto: maior / (A * escala) }))
+  const zoomFinal = (1 - 16 / A) / (maior / (A * escala))
+  const versao = Math.round((await stat(arquivo)).mtimeMs)
+  return { arquivo, itens, zoom: zoomFinal, escala, largura: L, altura: A, versao, nomes, fundo: estilo.fundo ?? '#ffffff' }
 }

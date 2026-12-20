@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { excluirVideo, travarVideo, verRoteiro, verVideo } from './api.js'
+import { excluirVideo, travarVideo, verDirecao, verRascunho, verRoteiro, verVideo, verVoz } from './api.js'
 import { Barras, feitos, Menu, pendencias, quando } from './Card.jsx'
 import { Icone } from './Icone.jsx'
 import { Capa } from './Capa.jsx'
+import { RascunhoNoCard } from './Rascunho.jsx'
 import { Roteiro } from './Roteiro.jsx'
+import { Voz } from './Voz.jsx'
 import { COLUNAS, seguir } from './telas.js'
 import { useAtualizado } from './useAtualizado.js'
 
@@ -45,7 +47,7 @@ function Atividade({ itens }) {
 }
 
 // O que está esperando uma ação do Felipe, no passo em que o vídeo está. O resto segue sozinho.
-function avisosDe(video, r) {
+function avisosDe(video, r, voz, dir, rasc) {
   const itens = []
   let andamento = ''
   if (video.atual === null) return { itens, andamento }
@@ -65,17 +67,23 @@ function avisosDe(video, r) {
     }
     if (r.etapa === 'conferindo') andamento = 'O Sonnet está conferindo os fatos do roteiro.'
     if (r.etapa === 'gerando') andamento = 'O Sonnet está escrevendo o roteiro.'
+  } else if (video.atual === 1 && voz && (voz.aviso || voz.erro) && !voz.gerando) {
+    itens.push({ titulo: voz.erro ? 'A voz guia falhou' : 'A voz guia não pode ser gerada', texto: voz.erro || voz.aviso, etapa: 'voz-guia', botao: 'Ir para a voz guia', alvo: 'painel-voz' })
+  } else if (video.atual === 2 && rasc?.erro && !rasc.gerando) {
+    itens.push({ titulo: 'O rascunho falhou', texto: rasc.erro, etapa: 'rascunho', botao: 'Ir para o rascunho', alvo: 'painel-rascunho' })
+  } else if (video.atual === 2 && dir?.erro && !dir.gerando) {
+    itens.push({ titulo: 'A direção falhou', texto: dir.erro, etapa: 'direcao', botao: 'Abrir o storyboard', alvo: 'storyboard' })
   } else {
     const p = video.passos[video.atual]
-    if (p?.estado === 'voce') itens.push({ titulo: p.acao, texto: p.ajuda, etapa: p.id })
+    if (p?.estado === 'voce') itens.push({ titulo: p.acao, texto: dir && p.id === 'direcao' ? `${dir.resumo.semImagem} ${dir.resumo.semImagem === 1 ? 'trecho está' : 'trechos estão'} sem imagem/vídeo e ${dir.resumo.naoValidados} para confirmar. Troque o que quiser e aprove.` : p.ajuda, etapa: p.id, ...(p.id === 'direcao' && { botao: 'Ir para a direção', alvo: 'painel-direcao' }), ...(p.id === 'rascunho' && { botao: 'Abrir o storyboard', alvo: 'storyboard' }) })
   }
   return { itens, andamento }
 }
 
 // Quadro de avisos, acima do roteiro: só o que precisa de você.
-function Avisos({ video, r }) {
-  const { itens, andamento } = avisosDe(video, r)
-  const ir = (alvo = 'painel-roteiro') => document.getElementById(alvo)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+function Avisos({ video, r, voz, dir, rasc, abrirStoryboard }) {
+  const { itens, andamento } = avisosDe(video, r, voz, dir, rasc)
+  const ir = (alvo = 'painel-roteiro') => (alvo === 'storyboard' ? abrirStoryboard?.() : document.getElementById(alvo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   if (!itens.length) {
     return (
       <div className="avisos livre" role="status">
@@ -108,11 +116,21 @@ function Avisos({ video, r }) {
 
 const RODAPE = { feito: 'Concluído', voce: 'Precisa de você', fila: 'Na fila', rodando: 'Rodando agora', parado: 'Aguardando' }
 
-export function Video({ canal, formato, id, voltar }) {
+export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
   const [video, erro, recarregar] = useAtualizado(() => verVideo(canal, formato, id), [canal, formato, id])
   const [falha, setFalha] = useState('')
   // O roteiro é lido aqui para alimentar tanto o quadro de avisos quanto o painel do roteiro.
   const [roteiro, erroRoteiro, recarregarRoteiro] = useAtualizado(() => verRoteiro(canal, formato, id), [canal, formato, id])
+
+  // Voz guia: só lida a partir do passo 2; o painel e o quadro de avisos usam o mesmo dado.
+  const naVoz = video?.alcancado >= 1
+  const [voz, , recarregarVoz] = useAtualizado(() => (naVoz ? verVoz(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naVoz])
+
+  const naDirecao = video?.alcancado >= 2
+  const [dir] = useAtualizado(() => (naDirecao ? verDirecao(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naDirecao])
+
+  const naRascunho = video?.alcancado >= 2
+  const [rasc, , recarregarRasc] = useAtualizado(() => (naRascunho ? verRascunho(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naRascunho])
 
   const fazer = async (acao) => {
     setFalha('')
@@ -150,7 +168,7 @@ export function Video({ canal, formato, id, voltar }) {
                 <span>atualizado {quando(video.atualizado)}</span>
               </p>
             </div>
-            <button className="principal" disabled title="Ainda não construído">
+            <button className="principal" disabled={!video.alcancado || video.alcancado < 2} title={video.alcancado >= 2 ? 'Vídeo, cenas e direção' : 'O storyboard abre quando o vídeo começar a nascer'} onClick={abrirStoryboard}>
               Abrir storyboard
             </button>
             <Menu
@@ -178,7 +196,9 @@ export function Video({ canal, formato, id, voltar }) {
           {/* Abaixo da esteira: o trabalho do passo à esquerda e o diário à direita. */}
           <div className="video-layout">
             <div className="video-principal">
-              <Avisos video={video} r={roteiro} />
+              <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} abrirStoryboard={abrirStoryboard} />
+              {video.atual >= 2 && rasc && <RascunhoNoCard canal={canal} formato={formato} video={id} rasc={rasc} recarregar={recarregarRasc} mudou={recarregar} abrirStoryboard={abrirStoryboard} />}
+              {video.atual >= 1 && voz && <Voz canal={canal} formato={formato} video={id} voz={voz} recarregar={recarregarVoz} mudou={recarregar} />}
               {video.atual !== null && (
                 <Roteiro canal={canal} formato={formato} video={id} r={roteiro} erro={erroRoteiro} mudou={() => { recarregar(); recarregarRoteiro() }} recarregar={recarregarRoteiro} />
               )}

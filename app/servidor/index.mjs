@@ -1,4 +1,5 @@
 // Servidor único do Studio: API e painel já montado.
+import { networkInterfaces } from 'node:os'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
@@ -8,12 +9,17 @@ import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcerv
 import { acharLogo, criar, ErroDeCanal, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
+import { converterCena, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, verDirecao } from '@studio/direcao'
+import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
 import { aprovarCapa, editarCapa, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
 import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo, verVideo } from '@studio/videos'
 
+// Chaves de API ficam no .env da raiz (fora do git).
+try { process.loadEnvFile(new URL('../../.env', import.meta.url)) } catch { /* sem .env, sem chaves */ }
 const WEB = fileURLToPath(new URL('../web/', import.meta.url))
 const DIST = resolve(WEB, 'dist')
 const PORTA = Number(process.env.PORT) || 4000
@@ -30,7 +36,10 @@ const TIPOS = {
 }
 
 // Só atende quem chegou por endereço local (barra página de fora apontando para cá).
-const local = (host) => /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host ?? '')
+// Acesso pela rede (wifi de casa): OFICINA_REDE=1 no .env. Desligado, só este PC entra. Ligado, só endereços de rede privada (192.168.x, 10.x, 172.16-31.x) entram, nunca a internet.
+const REDE = process.env.OFICINA_REDE === '1'
+const privado = (ip) => /^(::ffff:)?(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|^::1$/.test(ip ?? '')
+const local = (host) => /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host ?? '') || (REDE && /^(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(host ?? ''))
 
 function json(res, status, corpo) {
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
@@ -121,6 +130,7 @@ async function canaisComPendentes() {
 
 async function atender(req, res) {
   if (!local(req.headers.host)) return json(res, 403, { erro: 'Só endereço local.' })
+  if (REDE && !privado(req.socket.remoteAddress)) return json(res, 403, { erro: 'Só a rede local.' })
   const url = new URL(req.url, 'http://localhost')
   const caminho = url.pathname
   if (caminho === '/api/maquina' && req.method === 'GET') return json(res, 200, await estado())
@@ -197,6 +207,54 @@ async function atender(req, res) {
       if (acao === 'itens' && numero !== undefined) return json(res, 200, await editarCapa(id, formato, video, Number(numero), corpo))
       if (acao === 'itens') return json(res, 200, await mudarItensDaCapa(id, formato, video, { adicionar: corpo.adicionar, remover: corpo.remover }))
     }
+  }
+  const voz = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/voz\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|audio)(?:\/(\d{1,3}))?)?$/)
+  if (voz) {
+    const [, id, formato, video, acao, numero] = voz
+    if (req.method === 'GET' && !acao) return json(res, 200, await verVoz(id, formato, video))
+    if (req.method === 'GET' && acao === 'audio' && numero !== undefined) {
+      const arquivo = await caminhoDoAudio(id, video, Number(numero))
+      if (!arquivo) return json(res, 404, { erro: 'Esse capítulo ainda não tem áudio.' })
+      return servirComFaixa(req, res, arquivo, 'audio/flac', 'no-cache')
+    }
+    if (req.method === 'POST' && acao === 'gerar') {
+      const corpo = await corpoJson(req)
+      return json(res, 200, await gerarVoz(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true, semClaude: corpo.semClaude === true }))
+    }
+  }
+  const direcao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/direcao\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|procurar|aprovar|trecho)(?:\/(\d{1,3})\/(t\d{1,4}))?)?$/)
+  if (direcao) {
+    const [, id, formato, video, acao, capitulo, trecho] = direcao
+    if (req.method === 'GET' && !acao) return json(res, 200, await verDirecao(id, formato, video))
+    if (req.method === 'POST') {
+      const corpo = await corpoJson(req)
+      if (acao === 'gerar') return json(res, 200, await gerarDirecao(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
+      if (acao === 'procurar') return json(res, 200, await procurarDeNovo(id, formato, video))
+      if (acao === 'trecho' && trecho) return json(res, 200, await trocarImagem(id, formato, video, Number(capitulo), trecho, typeof corpo.item === 'string' ? corpo.item : null))
+    }
+  }
+  const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video))?$/)
+  if (rascunho) {
+    const [, id, formato, video, acao] = rascunho
+    if (req.method === 'GET' && !acao) return json(res, 200, await verRascunho(id, formato, video))
+    if (req.method === 'GET' && acao === 'video') {
+      const arquivo = await caminhoDoRascunho(id, video)
+      if (!arquivo) return json(res, 404, { erro: 'O rascunho ainda não foi montado.' })
+      return servirComFaixa(req, res, arquivo, 'video/mp4', 'no-cache')
+    }
+    if (req.method === 'POST') {
+      const corpo = await corpoJson(req)
+      if (acao === 'gerar') return json(res, 200, await gerarRascunho(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
+      if (acao === 'aprovar') return json(res, 200, await aprovarRascunho(id, formato, video))
+    }
+  }
+  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter)\/(\d{1,3})(?:\/([\w-]+))?$/)
+  if (edicaoManual && req.method === 'POST') {
+    const [, id, formato, video, tipo, cap, cena] = edicaoManual
+    const corpo = await corpoJson(req)
+    if (tipo === 'cena' && cena) return json(res, 200, await editarCena(id, formato, video, Number(cap), cena, corpo))
+    if (tipo === 'converter' && cena) return json(res, 200, await converterCena(id, formato, video, Number(cap), cena, corpo))
+    if (tipo === 'entrada') return json(res, 200, await editarEntrada(id, formato, video, Number(cap), corpo.entrada ?? null))
   }
   const videos = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/videos\/([a-z]+)(?:\/([a-z0-9-]+))?$/)
   if (videos) {
@@ -306,18 +364,23 @@ const jaNoAr = () =>
     .then(async (r) => r.ok && Array.isArray(await r.json()))
     .catch(() => false)
 
+const ESCUTA = REDE ? '0.0.0.0' : '127.0.0.1'
 let porta = PORTA
 servidor.on('error', async (e) => {
   if (e.code !== 'EADDRINUSE' || porta >= PORTA + 10) throw e
   if (process.argv.includes('--abrir') && (await jaNoAr())) return abrir()
   console.log(`Porta ${porta} ocupada, tentando ${porta + 1}.`)
-  servidor.listen(++porta, '127.0.0.1')
+  servidor.listen(++porta, ESCUTA)
 })
 servidor.on('listening', () => {
   retomarReferencias().catch((e) => console.error(e))
   retomarAcervos().catch((e) => console.error(e))
   retomarRoteiros().catch((e) => console.error(e))
+  retomarVozes().catch((e) => console.error(e))
+  retomarDirecoes().catch((e) => console.error(e))
+  retomarRascunhos().catch((e) => console.error(e))
   console.log(`Oficina em http://localhost:${porta}`)
+  if (REDE) for (const lista of Object.values(networkInterfaces())) for (const a of lista ?? []) if (a.family === 'IPv4' && !a.internal) console.log(`Na rede: http://${a.address}:${porta}`)
   abrir()
 })
-servidor.listen(porta, '127.0.0.1')
+servidor.listen(porta, ESCUTA)

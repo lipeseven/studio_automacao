@@ -11,6 +11,7 @@ function Tarefa({ t }) {
       <div className="tarefa-topo">
         <span className="tarefa-canal">{t.canalNome ?? 'Geral'}</span>
         <b className="tarefa-nome">{t.nome}</b>
+        {t.paralela && <span className="tarefa-paralela">em paralelo</span>}
         <span className="tarefa-tempo">{t.estado === 'esperando' ? 'esperando a vez' : tempo(t.decorrido)}</span>
       </div>
       {t.estado === 'rodando' && (

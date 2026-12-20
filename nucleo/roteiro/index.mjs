@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { comTarefa } from '@studio/fila'
 import { ErroDeCanal, ler, listar, PASTA_CANAIS } from '@studio/canais'
 import { avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo } from '@studio/videos'
 
@@ -174,7 +175,8 @@ function gerarEmSegundoPlano(id, formato, video, pasta) {
   })
 }
 
-async function gerar(id, formato, video, pasta) {
+const gerar = (id, formato, video, pasta) => comTarefa({ nome: `Roteiro: escrevendo (${video})`, canal: id, tipo: 'roteiro' }, () => gerarInterno(id, formato, video, pasta))
+async function gerarInterno(id, formato, video, pasta) {
   const dir = dirDe(id, video, pasta)
   const rel = relative(RAIZ, dir).replaceAll('\\', '/')
   const canal = await ler(id, pasta)
@@ -313,7 +315,8 @@ export async function verificarComLink(id, formato, video, numero, url, pasta = 
   return verRoteiro(id, formato, video, pasta)
 }
 
-async function lerLink(id, formato, video, numero, url, pasta) {
+const lerLink = (id, formato, video, numero, url, pasta) => comTarefa({ nome: `Roteiro: lendo o link do ponto ${numero + 1} (${video})`, canal: id, tipo: 'roteiro' }, () => lerLinkInterno(id, formato, video, numero, url, pasta))
+async function lerLinkInterno(id, formato, video, numero, url, pasta) {
   const dir = dirDe(id, video, pasta)
   const rel = relative(RAIZ, dir).replaceAll('\\', '/')
   const canal = await ler(id, pasta)
@@ -394,6 +397,25 @@ export async function aprovarRoteiro(id, formato, video, pasta = PASTA_CANAIS) {
   return verRoteiro(id, formato, video, pasta)
 }
 
+// Divide o roteiro em seções: título (parágrafo de uma linha, curto e sem pontuação de frase) e o texto narrado que vem depois.
+// Sem títulos (história corrida), sai uma seção só, sem título.
+export function secoesDoRoteiro(texto) {
+  const paragrafos = String(texto).replace(/\r\n/g, '\n').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+  const secoes = []
+  paragrafos.forEach((p, i) => {
+    const linhaCurta = i < paragrafos.length - 1 && !p.includes('\n') && p.length <= 60 && /^[\p{Lu}\d]/u.test(p)
+    // Título comum (sem pontuação final) ou "Nome, epíteto." (o ponto final do epíteto não torna a linha uma frase do texto).
+    const comEpiteto = linhaCurta && /^[^,.!?…:;]{1,30},\s+(o|a|os|as|um|uma)\s[^.!?…:;]+\.$/iu.test(p)
+    const titulo = linhaCurta && (!/[.!…,;:]$/.test(p) || comEpiteto)
+    if (titulo) secoes.push({ titulo: p.replace(/^#+\s*/, '').replace(/\.$/, ''), paragrafos: [] })
+    else {
+      if (!secoes.length) secoes.push({ titulo: null, paragrafos: [] })
+      secoes.at(-1).paragrafos.push(p)
+    }
+  })
+  return secoes.filter((x) => x.paragrafos.length || x.titulo)
+}
+
 // A capa tem a própria ferramenta (nucleo/capa); aqui só fica a situação dela, porque o passo depende das duas aprovações.
 export async function definirCapa(id, formato, video, situacao, pasta = PASTA_CANAIS) {
   const dir = dirDe(id, video, pasta)
@@ -465,7 +487,8 @@ const chaveDe = (p) => createHash('sha1').update(p.replace(/\s+/g, ' ')).digest(
 
 // Confere só os parágrafos que ainda não foram conferidos (novos ou alterados); o resto vem do que já foi conferido
 // (conferidos.json, por parágrafo). Assim o roteiro inteiro não é conferido de novo a cada mudança.
-async function conferir(id, formato, video, pasta) {
+const conferir = (id, formato, video, pasta) => comTarefa({ nome: `Roteiro: conferindo os fatos (${video})`, canal: id, tipo: 'roteiro' }, () => conferirInterno(id, formato, video, pasta))
+async function conferirInterno(id, formato, video, pasta) {
   const dir = dirDe(id, video, pasta)
   const rel = relative(RAIZ, dir).replaceAll('\\', '/')
   const canal = await ler(id, pasta)

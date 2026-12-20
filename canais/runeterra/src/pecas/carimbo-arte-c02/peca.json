@@ -1,0 +1,13 @@
+{
+  "id": "carimbo-arte-c02",
+  "nome": "Arte carimbada",
+  "descricao": "A arte de um lado (em quadro, ou solta e inteira quando é pequena) com um carimbo grande que bate por cima na palavra; do outro lado, até duas palavras que entram na fala, cada uma com X desenhado à mão e valor novo embaixo. Para veredictos, fins, coisas inéditas e consequências.",
+  "motor": "remotion",
+  "tecnica": "Arquivo perdido como prova (carimbo grande e inclinado) + troca de estado",
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-2-cf84b69a",
+    "em": "2026-12-20T05:07:46.142Z"
+  },
+  "usos": []
+}

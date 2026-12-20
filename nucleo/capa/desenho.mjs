@@ -64,7 +64,7 @@ async function arteQuadrada(arquivo, d, { zoom = 1, x = null, y = null } = {}) {
   return sharp(arquivo, { failOn: 'none' }).rotate().extract({ left, top, width: lado, height: lado }).resize(d, d).png().toBuffer()
 }
 
-async function circulo(arquivo, d, ajuste, borda, corBorda) {
+export async function circulo(arquivo, d, ajuste, borda, corBorda) {
   const anel = Math.max(4, Math.round(d * borda))
   const mascara = Buffer.from(`<svg width="${d}" height="${d}"><circle cx="${d / 2}" cy="${d / 2}" r="${d / 2}" fill="#fff"/></svg>`)
   const contorno = Buffer.from(`<svg width="${d}" height="${d}"><circle cx="${d / 2}" cy="${d / 2}" r="${d / 2 - anel / 2}" fill="none" stroke="${corBorda}" stroke-width="${anel}"/></svg>`)

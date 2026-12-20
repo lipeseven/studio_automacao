@@ -1,0 +1,18 @@
+{
+  "id": "cartaz-citacao",
+  "nome": "Cartaz com citação",
+  "descricao": "Página branca com título e esfera: arte num quadro (faixa no topo ou coluna à esquerda) e texto que se acumula, terminando numa citação com palavras que ficam vermelhas uma a uma na fala. Aproximação seca opcional. Para convites e falas oficiais, etimologias e conclusões.",
+  "motor": "remotion",
+  "tecnica": "Prova oficial na tela (palavras vermelhas sincronizadas) e texto que se acumula na etimologia terminando na aproximação seca do rosto",
+  "estado": "disponivel",
+  "origem": {
+    "video": "zz-teste-completo-87b816c4",
+    "em": "2026-12-19T22:53:44.962Z"
+  },
+  "usos": [
+    {
+      "video": "zz-teste-completo-87b816c4",
+      "em": "2026-12-20T00:49:33.465Z"
+    }
+  ]
+}

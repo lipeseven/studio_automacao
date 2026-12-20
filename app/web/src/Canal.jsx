@@ -3,15 +3,20 @@ import { Fila } from './Fila.jsx'
 import { Gerenciador } from './Gerenciador.jsx'
 import { Referencias } from './Referencias.jsx'
 import { Regras } from './Regras.jsx'
+import { Storyboard } from './Storyboard.jsx'
 import { Video } from './Video.jsx'
 import { matiz } from './telas.js'
 
-export function Canal({ tela: { canal, formato }, secao, video, abrir, voltar, mudou }) {
+export function Canal({ tela: { canal, formato }, secao, video, storyboard, abrirStoryboard, abrir, voltar, mudou }) {
   const logo = canal.logos?.[formato]
   if (video && !canal.erro) {
     return (
       <div style={{ '--h': matiz(canal.id) }}>
-        <Video key={video} canal={canal.id} formato={formato} id={video} voltar={voltar} />
+        {storyboard ? (
+          <Storyboard key={video} canal={canal.id} formato={formato} id={video} voltarAoCard={() => abrir(video)} />
+        ) : (
+          <Video key={video} canal={canal.id} formato={formato} id={video} voltar={voltar} abrirStoryboard={() => abrirStoryboard(video)} />
+        )}
       </div>
     )
   }

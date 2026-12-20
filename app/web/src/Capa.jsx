@@ -3,7 +3,7 @@ import { ajustarCapa, aprovarCapa, buscarAcervo, miniaturaDoItem, mudarItensDaCa
 import { useAtualizado } from './useAtualizado.js'
 
 // Escolha de outra imagem do acervo para um item da capa.
-function Escolher({ canal, nome, atual, fechar, escolheu }) {
+export function Escolher({ canal, nome, atual, fechar, escolheu, tipo = 'imagem' }) {
   const [texto, setTexto] = useState(nome)
   const [achados, setAchados] = useState(null)
   const [erro, setErro] = useState('')
@@ -11,13 +11,13 @@ function Escolher({ canal, nome, atual, fechar, escolheu }) {
     let vivo = true
     setAchados(null)
     const t = setTimeout(() => {
-      buscarAcervo(canal, { texto, tipo: 'imagem', limite: 40, ordem: texto.trim() ? '' : 'recentes' }).then(
+      buscarAcervo(canal, { texto, tipo, limite: 40, ordem: texto.trim() ? '' : 'recentes' }).then(
         (r) => vivo && (setAchados(r.itens), setErro('')),
         (e) => vivo && setErro(e.message),
       )
     }, 250)
     return () => { vivo = false; clearTimeout(t) }
-  }, [canal, texto])
+  }, [canal, texto, tipo])
   return (
     <div className="cp-escolher">
       <div className="cp-escolher-topo">

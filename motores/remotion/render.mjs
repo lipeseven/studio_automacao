@@ -27,6 +27,9 @@ const LIMITES = {
 const RAM_PARA_ANOTAR = 2 * 2 ** 30; // com menos RAM livre no início, a máquina está disputada: não anota a escolha
 const CONCORRENCIA = 4; // 16 GB de RAM: o padrão do Remotion (8) trava em cenas pesadas
 const BITRATE = 40_000_000;
+// Um render rápido de uma chamada só fica muito mais lento que o dobro quando o bloco é longo (medido: 11,6 mil quadros passaram de 20 min,
+// enquanto pedaços de 1200 quadros levam ~13 ms por quadro, uns 2,5 min no total). Blocos longos saem em pedaços e são juntados sem recodificar.
+const SEGMENTO_RAPIDO = 1200;
 const TIPOS = { ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".json": "application/json" };
 
 // Assíncrono para, no prazo estourado, encerrar a árvore inteira: matar só o shell deixa Chrome e FFmpeg rodando.
@@ -55,7 +58,7 @@ const rodar = (cmd, cwd, prazoMs) =>
 const cli = (args, cwd, prazoMs = 10 * 60_000) => rodar(`npx remotion ${args.map((a) => `"${a}"`).join(" ")}`, cwd, prazoMs);
 
 // Muda quando muda algo que entra no pacote: código importado (inclusive de fora do canal), public/ ou versões.
-async function impressaoDoPacote(canal) {
+async function impressaoDoPacote(canal, publico = join(canal, "public")) {
   const { metafile } = await esbuild.build({
     absWorkingDir: canal, entryPoints: ["src/index.ts"], outdir: "nao-grava", write: false, metafile: true,
     bundle: true, jsx: "automatic", logLevel: "silent", loader: CARREGADORES,
@@ -65,7 +68,6 @@ async function impressaoDoPacote(canal) {
     const caminho = resolve(canal, arq);
     if (!arq.includes("node_modules") && existsSync(caminho)) soma.update(arq).update(readFileSync(caminho));
   }
-  const publico = join(canal, "public");
   if (existsSync(publico))
     for (const nome of readdirSync(publico, { recursive: true }).sort()) {
       const info = statSync(join(publico, nome));
@@ -75,7 +77,7 @@ async function impressaoDoPacote(canal) {
 }
 
 // Página que renderiza no próprio navegador, servida só em localhost.
-async function abrirRapido(canal, obra) {
+async function abrirRapido(canal, obra, publico = join(canal, "public")) {
   const contrato = join(canal, "src/composicoes.ts");
   if (!existsSync(contrato)) throw new Error("canal sem src/composicoes.ts");
   await esbuild.build({
@@ -101,7 +103,6 @@ async function abrirRapido(canal, obra) {
     loader: CARREGADORES,
   });
   let destino = null;
-  const publico = join(canal, "public");
   const servidor = http.createServer((req, res) => {
     const caminho = decodeURIComponent(new URL(req.url, "http://x").pathname);
     if (req.method === "POST") return void req.pipe(createWriteStream(destino)).on("finish", () => res.end("ok"));
@@ -154,8 +155,10 @@ const ssim = async (a, quadroA, imagemB) => {
  * Renderiza os quadros [de, ate] de uma composição para "saida", já no padrão de bloco.
  * modo: "auto" (decide por amostra), "rapido" ou "normal".
  */
-export async function renderBloco({ canal, composicao, de, ate, saida, props, modo = "auto", concorrencia, gl = "angle" }) {
+export async function renderBloco({ canal, composicao, de, ate, saida, props, modo = "auto", concorrencia, gl = "angle", publico: pastaPublica }) {
   canal = resolve(canal);
+  // public/ do canal por padrão; um vídeo pode trazer a dele (imagens e fonte só do que ele usa).
+  const pastaDoPublico = resolve(pastaPublica ?? join(canal, "public"));
   saida = resolve(saida);
   const obra = `${saida}.obra`;
   mkdirSync(obra, { recursive: true });
@@ -172,18 +175,18 @@ export async function renderBloco({ canal, composicao, de, ate, saida, props, mo
   const pacoteNormal = async () => {
     if (pacote) return pacote;
     const guardados = join(canal, "dados/render/site");
-    const chaveSite = await impressaoDoPacote(canal).catch(() => null); // sem impressão, não reaproveita
+    const chaveSite = await impressaoDoPacote(canal, pastaDoPublico).catch(() => null); // sem impressão, não reaproveita
     const final = chaveSite ? join(guardados, chaveSite) : join(obra, "site");
     if (!existsSync(join(final, "index.html"))) {
       if (chaveSite) rmSync(guardados, { recursive: true, force: true }); // só o pacote atual fica
       const montagem = `${final}.montando`;
-      await cli(["bundle", "src/index.ts", `--out-dir=${montagem}`, `--public-dir=${join(canal, "public")}`, "--log=error"], canal);
+      await cli(["bundle", "src/index.ts", `--out-dir=${montagem}`, `--public-dir=${pastaDoPublico}`, "--log=error"], canal);
       renameSync(montagem, final); // pacote pela metade nunca é usado
     }
     return (pacote = final);
   };
 
-  const publico = `--public-dir=${join(canal, "public")}`;
+  const publico = `--public-dir=${pastaDoPublico}`;
   const flagsNormal = (a, b, arquivo, paralelo = concorrencia ?? CONCORRENCIA) => [
     "render", pacote, composicao, arquivo, `--frames=${a}-${b}`, "--codec=h264", "--color-space=bt709", `--gl=${gl}`,
     "--hardware-acceleration=if-possible", `--video-bitrate=${BITRATE / 1_000_000}M`, "--image-format=jpeg", "--jpeg-quality=95",
@@ -226,11 +229,23 @@ export async function renderBloco({ canal, composicao, de, ate, saida, props, mo
     const lembrado = memoria[chave]?.chrome === versaoChrome ? memoria[chave] : null;
     if (modo === "rapido" || (modo === "auto" && lembrado?.caminho !== "normal")) {
       try {
-        rapido = await abrirRapido(canal, obra);
+        rapido = await abrirRapido(canal, obra, pastaDoPublico);
         if (modo === "auto" && !lembrado) lembrar({ caminho: "rapido", ...(await escolher(rapido)) });
         // prazo: se o bloco inteiro passar do que o normal levaria, desiste e volta para o normal
         const msNormal = memoria[chave]?.msPorQuadroNormal;
-        await rapido.render(composicao, de, ate, props, bruto, msNormal ? msNormal * quadros + 20_000 : (quadros / 8) * 1000 + 60_000);
+        const partes = [];
+        for (let a = de, i = 0; a <= ate; a += SEGMENTO_RAPIDO, i++) {
+          const b = Math.min(a + SEGMENTO_RAPIDO - 1, ate);
+          const q = b - a + 1;
+          const arq = quadros > SEGMENTO_RAPIDO ? join(obra, `parte-${i}.mp4`) : bruto;
+          await rapido.render(composicao, a, b, props, arq, msNormal ? msNormal * q + 20_000 : (q / 8) * 1000 + 60_000);
+          partes.push(arq);
+        }
+        if (partes.length > 1) {
+          const lista = join(obra, "partes.txt");
+          writeFileSync(lista, partes.map((p) => `file '${p.replace(/\\/g, "/")}'`).join("\n"));
+          await rodar(`ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "${lista}" -c copy "${bruto}"`, undefined, 10 * 60_000);
+        }
         normalizar(bruto, saida, quadros);
         return { saida, caminho: "rapido", quadros };
       } catch (e) {

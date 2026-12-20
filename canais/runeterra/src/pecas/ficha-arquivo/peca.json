@@ -1,0 +1,18 @@
+{
+  "id": "ficha-arquivo",
+  "nome": "Ficha de arquivo",
+  "descricao": "Cartão de registro com cabeçalho, citação oficial (trecho em vermelho sincronizado) e campos que entram na fala, são rasurados e recebem carimbo. Para registros incertos, arquivos perdidos e fontes que divergem.",
+  "motor": "remotion",
+  "tecnica": "original (da identidade 'Arquivo Incerto'), com troca de estado no mesmo quadro",
+  "estado": "disponivel",
+  "origem": {
+    "video": "zz-teste-completo-87b816c4",
+    "em": "2026-12-19T20:18:12.743Z"
+  },
+  "usos": [
+    {
+      "video": "zz-teste-completo-87b816c4",
+      "em": "2026-12-20T00:38:37.879Z"
+    }
+  ]
+}

@@ -835,6 +835,7 @@ button.link:hover { box-shadow: none; color: var(--texto); }
 .rs-ed input[type="text"], .rs-ed input[type="number"], .rs-ed select, .rs-ed textarea { background: #0b0d14; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; font: inherit; }
 .rs-ed input:focus, .rs-ed select:focus, .rs-ed textarea:focus { outline: none; border-color: hsl(var(--h) 100% 60%); box-shadow: 0 0 12px hsl(var(--h) 100% 60% / 0.3); }
 .rs-ed-midia { display: flex; align-items: center; gap: 10px; }
+.rs-ed-midia button { flex: 1; min-width: 0; white-space: nowrap; line-height: 1.3; font-size: 13px; padding: 8px 4px; }
 .rs-ed-midia img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--borda); }
 .rs-ed-acoes { display: flex; gap: 8px; }
 .rs-ed-ok { margin: 6px 0 0; color: hsl(150 80% 65%); font-size: 12px; }
@@ -933,7 +934,7 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 .sb-detalhe .rs-ed > .rs-ed-tempos, .sb-detalhe .rs-ed > .rs-ed-tipo, .sb-detalhe .rs-ed > .rs-ed-acoes, .sb-detalhe .rs-ed > p { grid-column: 1 / -1; }
 .sb-detalhe .rs-ed > .rs-ed-campo:has(textarea) { grid-column: 1 / -1; }
 .sb-detalhe .rs-ed-campo { display: grid; gap: 3px; margin: 0; }
-.sb-detalhe .rs-ed-campo > span:first-child { font-size: 11px; color: var(--apagado); }
+.sb-detalhe .rs-ed-campo > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: help; font-size: 11px; color: var(--apagado); }
 .sb-detalhe .rs-ed-campo input[type="text"], .sb-detalhe .rs-ed-campo input[type="number"], .sb-detalhe .rs-ed-campo textarea { width: 100%; }
 
 .sb-mudancas { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid hsl(36 100% 55% / 0.5); border-radius: 12px; background: hsl(36 100% 50% / 0.06); }

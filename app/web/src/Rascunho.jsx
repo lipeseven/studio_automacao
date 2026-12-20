@@ -49,13 +49,12 @@ function GatilhosLista({ palavras, cena, valor, aoMudar, ocupado }) {
   )
 }
 
-export function EditorDeCena({ palavras = [], canal, cena, salvar, converter, ocupado }) {
+export function EditorDeCena({ soDiretor = [], rotulos = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
   const [convertendo, setConvertendo] = useState(null)
   const [nomeSem, setNomeSem] = useState(cena.props.nome ?? '')
   const [rascunho, setRascunho] = useState({})
   const [inicio, setInicio] = useState(cena.inicio)
   const [fim, setFim] = useState(cena.fim)
-  const [escolhendo, setEscolhendo] = useState(null)
   const [erroJson, setErroJson] = useState('')
   const valor = (k) => (k in rascunho ? rascunho[k] : cena.props[k])
   const mudou = Object.keys(rascunho).length > 0 || Number(inicio) !== cena.inicio || Number(fim) !== cena.fim
@@ -91,22 +90,16 @@ export function EditorDeCena({ palavras = [], canal, cena, salvar, converter, oc
           </>
         )}
       </div>
-      {Object.entries(cena.props).map(([k, orig]) => {
-        const m = typeof orig === 'string' && MIDIA.exec(orig)
+      {Object.entries(cena.props).filter(([k, orig]) => !soDiretor.includes(k) && !(typeof orig === 'string' && MIDIA.test(orig))).map(([k, orig]) => {
         const v = valor(k)
         return (
           <Fragment key={k}>
           <label className="rs-ed-campo">
-            <span>{palavras.length && (ehTempoNum(k, orig) || ehTempoLista(k, orig)) ? rotuloGatilho(k) : k}</span>
+            <span title={rotulos[k] ? `${rotulos[k]} (${k})` : k}>{rotulos[k] ? rotulos[k].replace(/\s*\([^)]*\)/g, '').trim() : palavras.length && (ehTempoNum(k, orig) || ehTempoLista(k, orig)) ? rotuloGatilho(k) : k}</span>
             {palavras.length && ehTempoNum(k, orig) ? (
               <Gatilho palavras={palavras} t={cena.inicio + Number(v)} de={cena.inicio} ate={cena.fim} ocupado={ocupado} aoMudar={(s) => setRascunho({ ...rascunho, [k]: String(Math.max(0, Math.round((s - cena.inicio) * 100) / 100)) })} />
             ) : palavras.length && ehTempoLista(k, orig) ? (
               <GatilhosLista palavras={palavras} cena={cena} valor={v} ocupado={ocupado} aoMudar={(s) => setRascunho({ ...rascunho, [k]: s })} />
-            ) : m ? (
-              <span className="rs-ed-midia">
-                <img src={miniaturaDoItem(canal, (v && v.item) || m[2])} alt="" />
-                <button type="button" disabled={ocupado} onClick={() => setEscolhendo(k)}>Trocar {m[1] === 'img' ? 'a imagem' : 'o vídeo'} da peça</button>
-              </span>
             ) : typeof orig === 'boolean' ? (
               <input type="checkbox" checked={!!v} onChange={(e) => setRascunho({ ...rascunho, [k]: e.target.checked })} />
             ) : typeof orig === 'number' ? (
@@ -117,9 +110,6 @@ export function EditorDeCena({ palavras = [], canal, cena, salvar, converter, oc
               <textarea rows={Math.min(8, Math.max(2, textoDe(v).split('\n').length))} value={k in rascunho ? rascunho[k] : textoDe(orig)} onChange={(e) => setRascunho({ ...rascunho, [k]: e.target.value })} />
             )}
           </label>
-          {escolhendo === k && (
-            <Escolher canal={canal} nome="" tipo={m && m[1] === 'vid' ? 'video' : 'imagem'} atual={null} fechar={() => setEscolhendo(null)} escolheu={(item) => { setEscolhendo(null); setRascunho({ ...rascunho, [k]: { item } }) }} />
-          )}
           </Fragment>
         )
       })}

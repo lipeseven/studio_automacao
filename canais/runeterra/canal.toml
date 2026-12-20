@@ -32,6 +32,10 @@ largura = 1920
 altura = 1080
 fps = 60
 
+# Campos de peça que só o Diretor decide: o editor da cena não os mostra.
+[editor]
+so_diretor = ["esferaEntra"]
+
 # Voz guia (uma voz só por vídeo). Só motores gratuitos: a chave fica no .env (FISH_API_KEY), nunca aqui.
 [voz]
 motor = "fish"

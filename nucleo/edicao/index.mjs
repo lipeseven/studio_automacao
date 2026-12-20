@@ -54,6 +54,25 @@ async function lerPecas(id, pasta) {
   return lista
 }
 
+// Rótulos legíveis dos campos de cada peça (o que a peça declara em `campos`), para o editor não mostrar o nome do código.
+const cacheRotulos = new Map()
+async function rotulosDasPecas(id, pasta, pecas) {
+  const saida = {}
+  for (const p of pecas) {
+    const arq = join(dirPecas(id, pasta), p.id, 'peca.tsx')
+    const st = await stat(arq).catch(() => null)
+    if (!st) continue
+    const c = cacheRotulos.get(arq)
+    if (c && c.m === st.mtimeMs) { saida[p.id] = c.r; continue }
+    const txt = await readFile(arq, 'utf8').catch(() => '')
+    const r = {}
+    for (const m of txt.matchAll(/(\w+):\s*\{\s*tipo:\s*'\w+',\s*rotulo:\s*'((?:[^'\\]|\\.)*)'/g)) r[m[1]] = m[2].replace(/\\'/g, "'")
+    cacheRotulos.set(arq, { m: st.mtimeMs, r })
+    saida[p.id] = r
+  }
+  return saida
+}
+
 // O registro que o Remotion importa é gerado a partir das pastas: o subagente só cria a pasta.
 async function regenerarRegistro(id, pasta) {
   const pecas = await lerPecas(id, pasta)
@@ -468,6 +487,8 @@ export async function verRascunho(id, formato, video, pasta = PASTA_CANAIS) {
     editados: await editadosDe(id, video, pasta, dir),
     alteracoes: await alteracoesDe(id, video, pasta, dir),
     nomesDasPecas: Object.fromEntries(todasAsPecas.map((p) => [p.id, p.nome])),
+    rotulosDosCampos: await rotulosDasPecas(id, pasta, todasAsPecas),
+    camposDoDiretor: (await ler(id, pasta).catch(() => ({}))).editor?.so_diretor ?? [],
     pecasNovas: pecas.map((p) => ({ id: p.id, nome: p.nome, descricao: p.descricao })),
     tamanho: { largura: 1920, altura: 1080, fps: 60 },
   }

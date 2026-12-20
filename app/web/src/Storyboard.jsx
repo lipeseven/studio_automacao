@@ -35,7 +35,7 @@ const miniDaCena = (canal, cena) => {
   return null
 }
 
-function Linha({ palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, confirmar, salvarCena, converterCena }) {
+function Linha({ soDiretor, rotulos, palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, confirmar, salvarCena, converterCena }) {
   const { cena, takes, principal } = par
   const [escolhendo, setEscolhendo] = useState(null)
   const [rotulo, classe] = principal ? (SELO[principal.situacao] ?? SELO.nao_encontrado) : ['', '']
@@ -97,7 +97,7 @@ function Linha({ palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir,
             </div>
           ))}
           <p className="sb-secao">Cena na tela · {nomeDaPeca(nomes, cena.peca)} <small>O que aparece no vídeo: tempos, textos e mídias da peça.</small></p>
-          <EditorDeCena key={`${cena.inicio}-${cena.fim}-${JSON.stringify(cena.props).length}`} palavras={palavras} canal={canal} cena={cena} salvar={salvarCena(cena)} converter={converterCena(cena)} ocupado={ocupado} />
+          <EditorDeCena key={`${cena.inicio}-${cena.fim}-${JSON.stringify(cena.props).length}`} soDiretor={soDiretor} rotulos={rotulos} palavras={palavras} canal={canal} cena={cena} salvar={salvarCena(cena)} converter={converterCena(cena)} ocupado={ocupado} />
         </div>
       )}
     </li>
@@ -354,7 +354,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
               {linhas.map((par) => {
                 const chave = `${cap.n}-${par.cena.id}`
                 return (
-                  <Linha key={par.cena.id} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
+                  <Linha key={par.cena.id} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
                     ativa={tocando.cap === capAtivo && tocando.cena === par.cena.id} aberta={aberta === chave} brilho={brilho === chave}
                     abrir={() => setAberta(aberta === chave ? null : chave)} ir={() => irPara(capAtivo, par.cena)}
                     ocupado={ocupado || trabalhando} trocar={trocar} confirmar={confirmarImagem} salvarCena={salvarCena(cap.n)} converterCena={converterCena(cap.n)} />

@@ -16,6 +16,10 @@ largura = 1920
 altura = 1080
 fps = 60
 
+# Editor da cena: campos de peça que só o Diretor decide (o editor não os mostra).
+# [editor]
+# so_diretor = ["esferaEntra"]
+
 # Voz guia (nucleo/voz): uma voz só por vídeo. Só motores gratuitos; chaves ficam no .env, nunca aqui.
 # motor = "fish" (motores em nucleo/voz/motores/), modelo gratuito do motor, voz = id da voz.
 # [voz]

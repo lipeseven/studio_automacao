@@ -9,8 +9,8 @@ import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcerv
 import { acharLogo, criar, ErroDeCanal, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
-import { converterCena, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
-import { gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, verDirecao } from '@studio/direcao'
+import { converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { confirmarTrechos, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, verDirecao } from '@studio/direcao'
 import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
 import { aprovarCapa, editarCapa, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
@@ -222,7 +222,7 @@ async function atender(req, res) {
       return json(res, 200, await gerarVoz(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true, semClaude: corpo.semClaude === true }))
     }
   }
-  const direcao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/direcao\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|procurar|aprovar|trecho)(?:\/(\d{1,3})\/(t\d{1,4}))?)?$/)
+  const direcao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/direcao\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|procurar|aprovar|trecho|confirmar)(?:\/(\d{1,3})\/(t\d{1,4}))?)?$/)
   if (direcao) {
     const [, id, formato, video, acao, capitulo, trecho] = direcao
     if (req.method === 'GET' && !acao) return json(res, 200, await verDirecao(id, formato, video))
@@ -230,10 +230,11 @@ async function atender(req, res) {
       const corpo = await corpoJson(req)
       if (acao === 'gerar') return json(res, 200, await gerarDirecao(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
       if (acao === 'procurar') return json(res, 200, await procurarDeNovo(id, formato, video))
+      if (acao === 'confirmar') return json(res, 200, { confirmados: await confirmarTrechos(id, formato, video, { capitulo: Number.isInteger(corpo.capitulo) ? corpo.capitulo : null, trecho: typeof corpo.trecho === 'string' ? corpo.trecho : null }) })
       if (acao === 'trecho' && trecho) return json(res, 200, await trocarImagem(id, formato, video, Number(capitulo), trecho, typeof corpo.item === 'string' ? corpo.item : null))
     }
   }
-  const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video))?$/)
+  const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video|desfazer))?$/)
   if (rascunho) {
     const [, id, formato, video, acao] = rascunho
     if (req.method === 'GET' && !acao) return json(res, 200, await verRascunho(id, formato, video))
@@ -246,6 +247,7 @@ async function atender(req, res) {
       const corpo = await corpoJson(req)
       if (acao === 'gerar') return json(res, 200, await gerarRascunho(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
       if (acao === 'aprovar') return json(res, 200, await aprovarRascunho(id, formato, video))
+      if (acao === 'desfazer') return json(res, 200, await desfazerAlteracao(id, formato, video, String(corpo.id ?? ''), { dispensar: corpo.dispensar === true }))
     }
   }
   const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter)\/(\d{1,3})(?:\/([\w-]+))?$/)

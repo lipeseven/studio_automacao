@@ -420,11 +420,47 @@ export async function trocarImagem(id, formato, video, capitulo, trechoId, item,
     if (item) {
       if (!(await caminhoDoItem(id, item, 'arquivo', pasta))) throw new ErroDeCanal('Essa imagem não está mais no acervo.')
     }
+    t.anterior = { item: t.item ?? null, manual: !!t.manual, situacao: t.situacao, nota: t.nota ?? 0, motivo: t.motivo ?? '' } // para desfazer a troca
     Object.assign(t, { item: item ?? null, manual: true, situacao: item ? 'validado' : 'nao_encontrado', nota: item ? 1 : 0, motivo: item ? 'Escolhida por você.' : 'Marcado por você sem imagem/vídeo.' })
     await gravarJson(join(dir, 'direcao.json'), dados)
   })
   await registrarAtividade(id, formato, video, `Direção: trecho ${trechoId} do capítulo ${capitulo + 1} ${item ? 'com imagem trocada' : 'marcado sem imagem/vídeo'}`, 'info', pasta)
   return verDirecao(id, formato, video, pasta)
+}
+
+// O Felipe confirma que a imagem escolhida serve (trecho "Confirme"): um trecho, um capítulo ou todos. Não muda o vídeo, só a situação do trecho;
+// a confirmação conta como escolha dele (nunca é refeita sozinha).
+export async function confirmarTrechos(id, formato, video, { capitulo = null, trecho = null } = {}, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  let n = 0
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'direcao.json'), null)
+    for (const c of dados?.capitulos ?? []) {
+      if (capitulo !== null && c.n !== capitulo) continue
+      for (const t of c.takes) {
+        if (t.situacao !== 'nao_validado' || !t.item || (trecho && t.id !== trecho)) continue
+        Object.assign(t, { situacao: 'validado', manual: true, nota: 1, motivo: 'Confirmada por você.' })
+        n++
+      }
+    }
+    if (n) await gravarJson(join(dir, 'direcao.json'), dados)
+  })
+  if (!n) throw new ErroDeCanal('Não há trecho para confirmar.')
+  await registrarAtividade(id, formato, video, `Direção: ${n} ${n === 1 ? 'trecho confirmado' : 'trechos confirmados'} por você`, 'info', pasta)
+  return n
+}
+
+// Devolve um trecho ao estado que ele tinha (desfazer uma troca de imagem feita depois do último render).
+export async function restaurarTrecho(id, formato, video, capitulo, trechoId, estado, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'direcao.json'), null)
+    const t = dados?.capitulos.find((c) => c.n === capitulo)?.takes.find((x) => x.id === trechoId)
+    if (!t) throw new ErroDeCanal('Esse trecho não existe.')
+    Object.assign(t, { item: estado.item ?? null, manual: !!estado.manual, situacao: estado.situacao, nota: estado.nota ?? 0, motivo: estado.motivo ?? '' })
+    delete t.anterior
+    await gravarJson(join(dir, 'direcao.json'), dados)
+  })
 }
 
 // A direção não é mais um passo da esteira nem espera o Felipe: ela roda como parte da montagem do vídeo (passo Rascunho).

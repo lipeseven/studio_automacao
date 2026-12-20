@@ -127,6 +127,7 @@ const direcao = (canal, formato, video, resto = '') => `/api/canais/${canal}/dir
 export const verDirecao = (canal, formato, video) => pedir(direcao(canal, formato, video))
 export const gerarDirecao = (canal, formato, video, opcoes = {}) => pedir(direcao(canal, formato, video, '/gerar'), comJson('POST', opcoes))
 export const procurarDirecaoDeNovo = (canal, formato, video) => pedir(direcao(canal, formato, video, '/procurar'), comJson('POST', {}))
+export const confirmarTrechosDaDirecao = (canal, formato, video, corpo) => pedir(direcao(canal, formato, video, '/confirmar'), comJson('POST', corpo))
 export const trocarImagemDoTrecho = (canal, formato, video, capitulo, trecho, item) => pedir(direcao(canal, formato, video, `/trecho/${capitulo}/${trecho}`), comJson('POST', { item }))
 export const aprovarDirecao = (canal, formato, video) => pedir(direcao(canal, formato, video, '/aprovar'), comJson('POST', {}))
 const rascunho = (canal, formato, video, resto = '') => `/api/canais/${canal}/rascunho/${formato}/${video}${resto}`
@@ -135,6 +136,7 @@ export const gerarRascunho = (canal, formato, video, opcoes = {}) => pedir(rascu
 export const editarCenaDoRascunho = (canal, formato, video, cap, cena, mudanca) => pedir(rascunho(canal, formato, video, `/cena/${cap}/${cena}`), comJson('POST', mudanca))
 export const converterCenaDoRascunho = (canal, formato, video, cap, cena, corpo) => pedir(rascunho(canal, formato, video, `/converter/${cap}/${cena}`), comJson('POST', corpo))
 export const editarEntradaDoRascunho = (canal, formato, video, cap, entrada) => pedir(rascunho(canal, formato, video, `/entrada/${cap}`), comJson('POST', { entrada }))
+export const desfazerAlteracaoDoRascunho = (canal, formato, video, alteracao, dispensar = false) => pedir(rascunho(canal, formato, video, '/desfazer'), comJson('POST', { id: alteracao, dispensar }))
 export const aprovarRascunho = (canal, formato, video) => pedir(rascunho(canal, formato, video, '/aprovar'), comJson('POST', {}))
 export const urlDoRascunho = (canal, formato, video, versao) => `${rascunho(canal, formato, video, '/video')}?v=${versao}`
 const capa = (canal, formato, video, resto = '') => `/api/canais/${canal}/capa/${formato}/${video}${resto}`

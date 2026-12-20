@@ -39,6 +39,7 @@ export function EditorDeCena({ canal, cena, salvar, converter, ocupado }) {
   return (
     <div className="rs-ed">
       <div className="rs-ed-tempos">
+        <small className="rs-ed-ancora">⚓ Os tempos ficam presos às palavras do roteiro: com a sua voz, eles acompanham a fala.</small>
         <label>Início (s)<input type="number" step="0.01" min="0" value={inicio} onChange={(e) => setInicio(e.target.value)} /></label>
         <label>Fim (s)<input type="number" step="0.01" min="0" value={fim} onChange={(e) => setFim(e.target.value)} /></label>
       </div>
@@ -51,7 +52,7 @@ export function EditorDeCena({ canal, cena, salvar, converter, ocupado }) {
             {m ? (
               <span className="rs-ed-midia">
                 <img src={miniaturaDoItem(canal, (v && v.item) || m[2])} alt="" />
-                <button type="button" disabled={ocupado} onClick={() => setEscolhendo(k)}>Trocar {m[1] === 'img' ? 'imagem' : 'vídeo'}</button>
+                <button type="button" disabled={ocupado} onClick={() => setEscolhendo(k)}>Trocar {m[1] === 'img' ? 'a imagem' : 'o vídeo'} da peça</button>
               </span>
             ) : typeof orig === 'boolean' ? (
               <input type="checkbox" checked={!!v} onChange={(e) => setRascunho({ ...rascunho, [k]: e.target.checked })} />
@@ -69,11 +70,11 @@ export function EditorDeCena({ canal, cena, salvar, converter, ocupado }) {
         )
       })}
       <div className="rs-ed-tipo">
-        <span>Trocar o tipo da cena (vira uma cena simples, sem o layout atual):</span>
-        <button type="button" disabled={ocupado} onClick={() => setConvertendo('imagem')}>Imagem…</button>
-        <button type="button" disabled={ocupado} onClick={() => setConvertendo('video')}>Vídeo…</button>
-        <input type="text" placeholder="nome (opcional)" value={nomeSem} onChange={(e) => setNomeSem(e.target.value)} />
-        <button type="button" disabled={ocupado} onClick={() => converter({ para: 'sem-imagem', nome: nomeSem })}>Sem imagem</button>
+        <span>Mudar o tipo da cena (o layout atual é trocado por algo simples):</span>
+        <button type="button" disabled={ocupado} onClick={() => setConvertendo('imagem')}>Só uma imagem…</button>
+        <button type="button" disabled={ocupado} onClick={() => setConvertendo('video')}>Só um vídeo…</button>
+        <input type="text" placeholder="nome no marcador (opcional)" value={nomeSem} onChange={(e) => setNomeSem(e.target.value)} />
+        <button type="button" disabled={ocupado} onClick={() => converter({ para: 'sem-imagem', nome: nomeSem })}>Só o marcador [sem imagem]</button>
       </div>
       {convertendo && <Escolher canal={canal} nome={cena.props.nome || cena.props.titulo || ''} tipo={convertendo} atual={null} fechar={() => setConvertendo(null)} escolheu={(item) => { setConvertendo(null); converter({ para: convertendo, item }) }} />}
       {erroJson && <p className="ruim">{erroJson}</p>}

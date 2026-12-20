@@ -887,7 +887,7 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 .sb-linha.sb-sem { border-color: rgb(255 122 122 / 0.45); background: rgb(255 122 122 / 0.04); }
 .sb-linha.ativa { border-color: hsl(var(--h, 265) 90% 65% / 0.9); box-shadow: 0 0 0 1px hsl(var(--h, 265) 90% 65% / 0.5), 0 0 18px hsl(var(--h, 265) 90% 60% / 0.3); }
 .sb-linha.sb-brilho { animation: cp-brilho-item 1.6s ease-out; }
-.sb-linha-topo { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 7px 10px; cursor: pointer; }
+.sb-linha-topo { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 7px 10px; cursor: pointer; }
 .sb-mini { width: 88px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #14161f; display: grid; place-items: center; color: var(--apagado); font-size: 12px; text-transform: uppercase; }
 .sb-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sb-info { min-width: 0; display: grid; gap: 3px; }
@@ -925,3 +925,32 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 .sb-detalhe .rs-ed-campo { display: grid; gap: 3px; margin: 0; }
 .sb-detalhe .rs-ed-campo > span:first-child { font-size: 11px; color: var(--apagado); }
 .sb-detalhe .rs-ed-campo input[type="text"], .sb-detalhe .rs-ed-campo input[type="number"], .sb-detalhe .rs-ed-campo textarea { width: 100%; }
+
+.sb-mudancas { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid hsl(36 100% 55% / 0.5); border-radius: 12px; background: hsl(36 100% 50% / 0.06); }
+.sb-mudancas summary { cursor: pointer; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; list-style: none; }
+.sb-mudancas summary::-webkit-details-marker { display: none; }
+.sb-mudancas summary::before { content: '▸'; color: #ffd28a; transition: transform 0.15s; }
+.sb-mudancas details[open] summary::before { transform: rotate(90deg); }
+.sb-mudancas ul { list-style: none; display: grid; gap: 4px; margin: 8px 0 6px; max-height: 220px; overflow-y: auto; scrollbar-width: thin; }
+.sb-mudancas li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; font-size: 12px; padding: 4px 8px; border-radius: 8px; background: rgb(255 255 255 / 0.03); }
+.sb-mud-cap { color: #cdb8ff; font-weight: 700; }
+.sb-mud-texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-mudancas small { color: var(--apagado); font-size: 11px; }
+.sb-mud-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.sb-mud-aviso { color: #ffd28a !important; }
+.sb-tag { font-style: normal; font-size: 11px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--borda); white-space: nowrap; }
+.sb-tag.nao { color: #6dffb0; border-color: hsl(150 80% 55% / 0.45); background: hsl(150 80% 50% / 0.07); }
+.sb-tag.usa { color: #ffb86b; border-color: hsl(25 100% 60% / 0.6); background: hsl(25 100% 55% / 0.1); }
+.sb-desfazer { padding: 2px 10px; font-size: 11px; border-radius: 999px; }
+.sb-mud-acoes .sb-confirma { border-color: rgb(255 122 122 / 0.7); color: #ffb0b0; }
+.sb-mudancas li .sb-tag { justify-self: start; }
+.sb-mud-texto { min-width: 0; }
+.sb-confirmar { padding: 4px 12px; font-size: 12px; border-radius: 999px; color: #6dffb0; border-color: hsl(150 80% 55% / 0.5); white-space: nowrap; }
+.sb-confirmar:hover { box-shadow: 0 0 14px hsl(150 90% 55% / 0.35); }
+.sb-confirmar-todas { margin-left: auto; padding: 4px 12px; font-size: 12px; border-radius: 999px; color: #6dffb0; border-color: hsl(150 80% 55% / 0.5); }
+.sb-confirmar-todas.sb-confirma { border-color: rgb(255 122 122 / 0.7); color: #ffb0b0; }
+.rs-ed-ancora { flex-basis: 100%; color: var(--apagado); font-size: 11px; }
+.sb-mini.vazia { border: 1px dashed var(--borda); background: transparent; }
+.sb-secao { font-size: 12px; font-weight: 700; color: #cdb8ff; margin-top: 6px; }
+.sb-secao small { color: var(--apagado); font-weight: 400; margin-left: 6px; }
+.sb-sem-volta { color: var(--apagado); font-size: 11px; }

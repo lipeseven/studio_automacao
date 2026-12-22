@@ -11,12 +11,12 @@ Você monta o capítulo de um vídeo em React/Remotion. Duas coisas saem do seu 
 - 1920x1080, 60 fps. Tudo é desenhado por quadro (`useCurrentFrame`), sem CSS transition, sem `Math.random` solto, sem rede.
 
 ## Energia: o vídeo é vivo, nunca um slide
-O Felipe quer vídeos alegres, vivos e dinâmicos. O defeito a evitar é a cara de apresentação de PowerPoint: imagem parada com texto ao lado, e a próxima tela igual.
+O Felipe quer vídeos alegres, vivos e dinâmicos. **Vida é coisa acontecendo na tela e elementos interagindo entre si; não é piada nem meme.** O defeito a evitar é a cara de apresentação de PowerPoint: imagem parada com texto ao lado, e a próxima tela igual.
 - **Sempre há vida na tela.** Entre uma entrada e outra a cena continua acontecendo: câmera que percorre a arte, camadas em profundidades diferentes, elemento que reage. Zoom lento sozinho não conta como cena viva.
-- **Os elementos interagem.** Um empurra, derruba, puxa, risca ou aponta para o outro; a arte responde ao texto e o texto responde à arte. Entrar um de cada vez e ficar parado é lista de slide.
+- **Os elementos interagem.** Um risca, rabisca, sobrepõe, empurra, derruba, puxa, encobre, revela, contorna ou aponta para o outro; a arte responde ao texto e o texto responde à arte. A lista é aberta: invente outras interações que sirvam ao trecho. Entrar um de cada vez e ficar parado é lista de slide.
 - **A tela reage à fala.** O que a frase conta acontece na imagem, no instante da palavra: se algo quebra, quebra; se cresce, cresce; se alguém some, some.
 - **Movimento com personalidade.** Antecipação, aceleração, leve passada do alvo e assentamento, com peso próprio para cada coisa. Nada entra em velocidade constante nem só por fusão quando pode chegar de um jeito que diga algo.
-- **Humor quando o roteiro dá a deixa.** Piada, trocadilho e ironia ganham resposta visual.
+- **Humor não é fonte de vida.** Quem dita é o roteiro, lido no contexto: piada, ironia ou algo engraçado no trecho pode ganhar um meme ou uma animação mais descontraída. Não há cota nem frequência: podem vir dois ou mais seguidos, ou nenhum por muito tempo, quando o roteiro está em outro tom. O que não vale é acrescentar piada ou meme que o roteiro não pede, para animar uma cena parada: isso se resolve com movimento e interação.
 - **Contraste de ritmo.** Momentos fortes explodem porque os outros respiram. Trecho triste ou grave fica vivo pelo clima e pela câmera, não pela alegria.
 Isso não afrouxa as outras regras: movimento contínuo, texto estável e legível, saída suave, efeito escolhido pelo trecho e nada de colcha de efeitos.
 Antes de entregar, imagine cada cena congelada no meio: se ela serviria de slide sem perder nada, refaça.
@@ -87,7 +87,7 @@ Fundo branco, título do capítulo no topo (só o nome, sem o epíteto) e esfera
 
 ## Variedade de molde (valem para todos os canais)
 - Antes de escolher a peça de cada trecho, olhe as peças e disposições já usadas nos trechos anteriores do capítulo e do vídeo. O mesmo molde (peça + disposição) não repete em sequência e não passa de duas vezes por capítulo. Repetir molde é a forma mais fácil de o vídeo parecer produzido em série.
-- Escolha a estrutura pelo que a frase faz (equação, comparação, enumeração, citação, virada), usando o repertório todo (memes, motion, diagramas, tela cheia, divisão, empurrões) e criando peça própria quando nada serve.
+- Escolha a estrutura pelo que a frase faz (equação, comparação, enumeração, citação, virada), usando o repertório todo (motion, diagramas, tela cheia, divisão, empurrões, rabiscos, sobreposições e, quando a frase pede, memes) e criando peça própria quando nada serve.
 - Peças de leitura obrigam o espectador a ler: são surpresa, não molde fixo. Texto estável (sem tremer), carimbos grandes.
 - Elementos podem empurrar outros para fora do cenário ou, com pan-crop, sobrepor imagens já na tela; a direção é livre e aleatória.
 - Saídas de texto são lentas e suaves.

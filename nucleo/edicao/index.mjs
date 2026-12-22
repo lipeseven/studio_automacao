@@ -1145,7 +1145,7 @@ const comoProcurar = (acervo) => `O acervo INTEIRO do canal (${acervo.total} ite
 function promptDoPlano({ id, video, canal, capitulo, cena, trechos, identidade, pecas, texto, refazer, vizinhas, acervo }) {
   return `Você é o Diretor de edição de um vídeo do canal "${canal.nome}". O Felipe fez um PEDIDO ESPECIAL para UMA cena do capítulo "${capitulo.titulo}". O manual (formato, peças, regras) e as regras do canal (obrigatórias) estão no seu contexto.
 
-${refazer ? `PEDIDO DO FELIPE: refazer ESTA cena do zero, com outra solução. Ele não deu instrução: a escolha é sua, pelo que a frase FAZ (o roteiro manda: piada, ironia ou reação pedem um meme ou uma reação; enumeração, comparação, virada e citação pedem a estrutura que servem a elas).
+${refazer ? `PEDIDO DO FELIPE: refazer ESTA cena do zero, com outra solução. Ele não deu instrução: a escolha é sua, pelo que a frase FAZ (o roteiro manda: piada, ironia, reação ou algo engraçado, pela frase ou pelo contexto, pode levar um meme, uma reação ou uma animação mais descontraída, nunca só para animar a cena; enumeração, comparação, virada e citação pedem a estrutura que servem a elas).
 - A solução NÃO pode ser a mesma de agora (peça e disposição diferentes da atual) e não pode repetir o molde das cenas vizinhas.
 - A cena nasce do zero: procure bons assets. Pode manter as mídias que ela já usa (caminhos img/ ou vid/) ou trocar por itens do acervo (lista abaixo), o que servir melhor à frase.
 Cenas vizinhas (para não repetir molde): ${JSON.stringify(vizinhas)}

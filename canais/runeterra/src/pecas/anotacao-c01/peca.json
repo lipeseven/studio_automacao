@@ -9,5 +9,9 @@
     "video": "teste-2-cf84b69a",
     "em": "2026-12-20T05:03:44.483Z"
   },
-  "usos": []
+  "usos": [],
+  "ajuda": {
+    "quadroX": "Onde fica o centro do quadro da arte, na horizontal: 0 é a esquerda da página, 1 a direita.",
+    "quadroY": "Onde fica o centro do quadro da arte, na vertical: 0 é o topo da página, 1 a base."
+  }
 }

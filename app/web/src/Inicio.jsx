@@ -1,8 +1,27 @@
 import { useState } from 'react'
-import { criarCanal } from './api.js'
+import { criarCanal, excluirCanal } from './api.js'
+import { Icone } from './Icone.jsx'
 import { matiz, seguir } from './telas.js'
 
-export function Inicio({ telas, abrir, criado }) {
+export function Inicio({ telas, abrir, criado, mudou }) {
+  const [excluindo, setExcluindo] = useState('') // caminho do cartão que pede confirmação
+  const [enviando, setEnviando] = useState(false)
+  const [aviso, setAviso] = useState(null)
+
+  const excluir = async (canal) => {
+    setEnviando(true)
+    try {
+      await excluirCanal(canal.id)
+      await mudou()
+      setExcluindo('')
+      setAviso({ texto: `Canal "${canal.nome}" excluído. A pasta está em canais/.lixeira.` })
+    } catch (falha) {
+      setAviso({ erro: true, texto: falha.message })
+    } finally {
+      setEnviando(false)
+    }
+  }
+
   return (
     <>
       <section className="abertura">
@@ -13,7 +32,25 @@ export function Inicio({ telas, abrir, criado }) {
       </section>
       <ul className="grade">
         {telas.map(({ canal, formato, caminho }) => (
-          <li key={caminho}>
+          <li key={caminho} className="xc-item">
+            {excluindo === caminho ? (
+              <div className="cartao formulario xc-confirma" role="alertdialog" aria-label={`Excluir o canal ${canal.nome}`} onKeyDown={(e) => e.key === 'Escape' && setExcluindo('')}>
+                <strong>Excluir "{canal.nome}"?</strong>
+                <p>Vídeos, acervo e regras do canal saem da Oficina{canal.formatos?.length > 1 ? ', nos dois formatos' : ''}. A pasta vai para canais/.lixeira.</p>
+                <div className="acoes">
+                  <button type="button" className="xc-sim" disabled={enviando} onClick={() => excluir(canal)}>
+                    {enviando ? 'Excluindo…' : 'Excluir canal'}
+                  </button>
+                  <button type="button" autoFocus disabled={enviando} onClick={() => setExcluindo('')}>
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            ) : (
+            <>
+            <button type="button" className="xc-lixo" title="Excluir canal" aria-label={`Excluir o canal ${canal.nome}`} onClick={() => { setAviso(null); setExcluindo(caminho) }}>
+              <Icone nome="lixo" />
+            </button>
             <button
               className="cartao"
               style={{ '--h': matiz(canal.id) }}
@@ -48,6 +85,8 @@ export function Inicio({ telas, abrir, criado }) {
                 )}
               </span>
             </button>
+            </>
+            )}
             {canal.youtube && !canal.erro && (
               <a
                 className="externo"
@@ -66,6 +105,12 @@ export function Inicio({ telas, abrir, criado }) {
           <NovoCanal criado={criado} />
         </li>
       </ul>
+      {aviso && (
+        <div className={`aviso-flutuante${aviso.erro ? ' erro' : ''}`} role="status">
+          <span>{aviso.texto}</span>
+          <button type="button" className="fechar" aria-label="Fechar" onClick={() => setAviso(null)}>×</button>
+        </div>
+      )}
     </>
   )
 }

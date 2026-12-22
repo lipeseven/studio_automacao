@@ -9,5 +9,8 @@
     "video": "teste-2-cf84b69a",
     "em": "2026-12-20T05:07:46.142Z"
   },
-  "usos": []
+  "usos": [],
+  "ajuda": {
+    "encaixe": "Se a arte fica presa num quadro ou solta na página, sem moldura."
+  }
 }

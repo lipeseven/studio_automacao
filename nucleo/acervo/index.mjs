@@ -308,6 +308,13 @@ export async function listarAcervo(id, params = {}, pasta = PASTA_CANAIS) {
   return { itens: achados.itens.map(publico), total: achados.total, geral: indice.itens.length, versao: indice.versao, etiquetavel: Object.keys(vocabularioDe(canal)).length > 0, andamento: andamento(raiz) }
 }
 
+// Todos os itens, sem busca nem limite (índice que o Claude consulta); também dispara a indexação do que entrou na pasta.
+export async function acervoCompleto(id, pasta = PASTA_CANAIS) {
+  const { canal, raiz } = await canalDe(id, pasta)
+  agendar(raiz, canal, id)
+  return (await lerIndice(raiz)).itens.map(publico)
+}
+
 export async function estadoDoAcervo(id, pasta = PASTA_CANAIS) {
   const { canal, raiz } = await canalDe(id, pasta)
   agendar(raiz, canal, id)

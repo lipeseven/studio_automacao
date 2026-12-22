@@ -14,5 +14,10 @@
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:38:37.961Z"
     }
-  ]
+  ],
+  "ajuda": {
+    "escurecer": "Em quantos segundos a página escurece. 0 já começa escura.",
+    "divisao": "Largura da arte na página, de 0 a 1 (0,55 é um pouco mais da metade).",
+    "destaque": "Palavra do texto que é destacada junto da fala. Escreva igual ao texto."
+  }
 }

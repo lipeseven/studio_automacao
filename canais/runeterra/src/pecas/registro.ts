@@ -10,9 +10,11 @@ import * as p7 from './dossie-tela-cheia/peca'
 import * as p8 from './ficha-arquivo/peca'
 import * as p9 from './fontes-divididas-c01/peca'
 import * as p10 from './fotos-evidencia/peca'
-import * as p11 from './marca-x/peca'
-import * as p12 from './pagina-crepusculo/peca'
-import * as p13 from './quadro-equacao/peca'
+import * as p11 from './lousa-do-inventor-c01/peca'
+import * as p12 from './marca-x/peca'
+import * as p13 from './pagina-crepusculo/peca'
+import * as p14 from './quadro-equacao/peca'
+import * as p15 from './rotulos-que-seguem-a-camera-c01/peca'
 export const registro: Record<string, { Peca: any; meta: any }> = {
   'anotacao-c01': { Peca: p0.Peca, meta: p0.meta },
   'balao-fala': { Peca: p1.Peca, meta: p1.meta },
@@ -25,7 +27,9 @@ export const registro: Record<string, { Peca: any; meta: any }> = {
   'ficha-arquivo': { Peca: p8.Peca, meta: p8.meta },
   'fontes-divididas-c01': { Peca: p9.Peca, meta: p9.meta },
   'fotos-evidencia': { Peca: p10.Peca, meta: p10.meta },
-  'marca-x': { Peca: p11.Peca, meta: p11.meta },
-  'pagina-crepusculo': { Peca: p12.Peca, meta: p12.meta },
-  'quadro-equacao': { Peca: p13.Peca, meta: p13.meta },
+  'lousa-do-inventor-c01': { Peca: p11.Peca, meta: p11.meta },
+  'marca-x': { Peca: p12.Peca, meta: p12.meta },
+  'pagina-crepusculo': { Peca: p13.Peca, meta: p13.meta },
+  'quadro-equacao': { Peca: p14.Peca, meta: p14.meta },
+  'rotulos-que-seguem-a-camera-c01': { Peca: p15.Peca, meta: p15.meta },
 }

@@ -14,5 +14,12 @@
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:38:37.804Z"
     }
-  ]
+  ],
+  "ajuda": {
+    "divisao": "Na dupla de lado a lado, quanto da página fica com o primeiro lado (0,5 é metade).",
+    "lacunaB": "Mostra um espaço tracejado vazio antes de o segundo item entrar.",
+    "antesImagemB": "Arte que ocupava o espaço do segundo item e sai empurrada quando ele entra.",
+    "antesTextoB": "Texto que ocupava o espaço do segundo item e sai empurrado quando ele entra. Use | para quebrar linhas.",
+    "destaque": "Parte exata da citação que fica em vermelho, no ritmo da fala."
+  }
 }

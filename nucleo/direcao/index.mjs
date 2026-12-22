@@ -145,7 +145,7 @@ Regras:
 - Agrupe frases seguidas num mesmo trecho quando o assunto visual é o mesmo (de..ate são índices de frases, inclusive). Cada trecho deve ficar entre 2 e ${TRECHO_MAXIMO} segundos; frase sozinha maior que isso pode ficar sozinha (o sistema divide). Todas as frases devem pertencer a algum trecho, em ordem, sem buracos.
 - Varie: não repita a mesma ideia visual em trechos seguidos sem motivo.
 - "personagem": o nome exato do personagem principal que a imagem deve mostrar, ou null se o trecho não é sobre um personagem específico (lugar, objeto, conceito).
-- Memes e imagens de reação do acervo são bem-vindos: quando a frase é uma piada, ironia, exagero ou referência da internet, peça um meme (ou reação) em vez de uma imagem séria. Escreva "meme" na busca. Não force em frase séria.
+- Memes e imagens de reação do acervo (há muitos): quem decide é o roteiro, sem cota nem frequência fixa. Quando a frase é uma piada, ironia, exagero, absurdo, referência da internet ou uma reação óbvia (ex.: "e sumiram sem deixar explicações" pede o meme do homem confuso), peça um meme em vez de uma imagem séria. Escreva "meme" na busca junto da emoção ou situação (\"meme espanto\", \"meme ironia\"). Frase séria ou de lore pesado não leva meme; frase que pede um leva, mesmo que apareçam vários seguidos ou nenhum no capítulo.
 - "busca": 3 a 6 palavras-chave em português para procurar no acervo (lugar, objeto, clima), sem repetir o nome do personagem.
 - "tipo": "imagem", "video" ou "qualquer".
 - "intencao": uma frase curta sobre o que esse trecho mostra e por quê.

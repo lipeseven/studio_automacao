@@ -6,10 +6,10 @@ import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcervo, excluirItem, listarAcervo, receberArquivo, retomarAcervos } from '@studio/acervo'
-import { acharLogo, criar, ErroDeCanal, listar } from '@studio/canais'
+import { acharLogo, criar, ErroDeCanal, excluir, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
-import { converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { aprovarPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
 import { confirmarTrechos, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, verDirecao } from '@studio/direcao'
 import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
 import { aprovarCapa, editarCapa, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
@@ -138,6 +138,12 @@ async function atender(req, res) {
     if (req.method === 'GET') return json(res, 200, await canaisComPendentes())
     if (req.method === 'POST') return json(res, 201, await criar(await corpoJson(req)))
   }
+  const umCanal = req.method === 'DELETE' && caminho.match(/^\/api\/canais\/([a-z0-9-]+)$/)
+  if (umCanal) {
+    const fila = await estadoDaFila()
+    if (JSON.stringify([fila.rodando, fila.esperando]).includes(`"canal":"${umCanal[1]}"`)) throw new ErroDeCanal('Esse canal tem tarefa rodando ou na fila. Espere terminar.')
+    return json(res, 200, await excluir(umCanal[1]))
+  }
   const pedido = req.method === 'GET' && caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/logo\/([a-z]+)$/)
   if (pedido) {
     const logo = await acharLogo(pedido[1], pedido[2])
@@ -234,7 +240,7 @@ async function atender(req, res) {
       if (acao === 'trecho' && trecho) return json(res, 200, await trocarImagem(id, formato, video, Number(capitulo), trecho, typeof corpo.item === 'string' ? corpo.item : null))
     }
   }
-  const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video|desfazer))?$/)
+  const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video|desfazer|pedido-aprovar|pedido-descartar))?$/)
   if (rascunho) {
     const [, id, formato, video, acao] = rascunho
     if (req.method === 'GET' && !acao) return json(res, 200, await verRascunho(id, formato, video))
@@ -247,15 +253,18 @@ async function atender(req, res) {
       const corpo = await corpoJson(req)
       if (acao === 'gerar') return json(res, 200, await gerarRascunho(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
       if (acao === 'aprovar') return json(res, 200, await aprovarRascunho(id, formato, video))
+      if (acao === 'pedido-aprovar') return json(res, 200, await aprovarPedido(id, formato, video, String(corpo.id ?? ''), corpo.modo === 'cena' ? 'cena' : 'reutilizavel'))
+      if (acao === 'pedido-descartar') return json(res, 200, await descartarPedido(id, formato, video, String(corpo.id ?? '')))
       if (acao === 'desfazer') return json(res, 200, await desfazerAlteracao(id, formato, video, String(corpo.id ?? ''), { dispensar: corpo.dispensar === true }))
     }
   }
-  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter)\/(\d{1,3})(?:\/([\w-]+))?$/)
+  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter|pedido)\/(\d{1,3})(?:\/([\w-]+))?$/)
   if (edicaoManual && req.method === 'POST') {
     const [, id, formato, video, tipo, cap, cena] = edicaoManual
     const corpo = await corpoJson(req)
     if (tipo === 'cena' && cena) return json(res, 200, await editarCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'converter' && cena) return json(res, 200, await converterCena(id, formato, video, Number(cap), cena, corpo))
+    if (tipo === 'pedido' && cena) return json(res, 200, await pedirParaCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'entrada') return json(res, 200, await editarEntrada(id, formato, video, Number(cap), corpo.entrada ?? null))
   }
   const videos = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/videos\/([a-z]+)(?:\/([a-z0-9-]+))?$/)

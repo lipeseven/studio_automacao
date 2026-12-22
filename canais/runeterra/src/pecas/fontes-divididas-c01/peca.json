@@ -9,5 +9,12 @@
     "video": "teste-2-cf84b69a",
     "em": "2026-12-20T05:03:44.485Z"
   },
-  "usos": []
+  "usos": [],
+  "ajuda": {
+    "fonteA": "Nome da fonte que fica à esquerda (quem diz isso).",
+    "textoA": "O que a fonte da esquerda conta, em uma frase curta.",
+    "fonteB": "Nome da fonte que fica à direita (quem diz isso).",
+    "textoB": "O que a fonte da direita conta, em uma frase curta.",
+    "escolha": "Qual das duas fontes é marcada como a escolhida no fim da cena. \"nenhuma\" não marca."
+  }
 }

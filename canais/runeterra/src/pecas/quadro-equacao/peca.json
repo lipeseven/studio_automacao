@@ -14,5 +14,17 @@
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:38:38.034Z"
     }
-  ]
+  ],
+  "ajuda": {
+    "rasura1": "Segundo da cena em que o termo 1 é riscado. -1 não risca.",
+    "novo1": "Valor que aparece no lugar do termo 1 depois de riscado.",
+    "rasura2": "Segundo da cena em que o termo 2 é riscado. -1 não risca.",
+    "novo2": "Valor que aparece no lugar do termo 2 depois de riscado.",
+    "rasura3": "Segundo da cena em que o termo 3 é riscado. -1 não risca.",
+    "novo3": "Valor que aparece no lugar do termo 3 depois de riscado.",
+    "rasura4": "Segundo da cena em que o termo 4 é riscado. -1 não risca.",
+    "novo4": "Valor que aparece no lugar do termo 4 depois de riscado.",
+    "rasura5": "Segundo da cena em que o termo 5 é riscado. -1 não risca.",
+    "novo5": "Valor que aparece no lugar do termo 5 depois de riscado."
+  }
 }

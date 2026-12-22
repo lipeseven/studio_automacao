@@ -14,5 +14,11 @@
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:49:33.465Z"
     }
-  ]
+  ],
+  "ajuda": {
+    "secoZoom": "Quanto a câmera aproxima de uma vez ao destacar um ponto (1 é normal, 2 é o dobro).",
+    "secoX": "Ponto da aproximação seca, na horizontal: 0 é a esquerda, 1 a direita.",
+    "secoY": "Ponto da aproximação seca, na vertical: 0 é o topo, 1 a base.",
+    "destaque": "Parte exata da citação que fica em vermelho. Escreva igual ao texto."
+  }
 }

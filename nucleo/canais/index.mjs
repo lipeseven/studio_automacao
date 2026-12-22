@@ -110,6 +110,20 @@ export async function criar({ nome, formato }, pasta = PASTA_CANAIS) {
   return ler(id, pasta)
 }
 
+// Excluir não apaga: a pasta inteira vai para canais/.lixeira (some da lista, que ignora nomes com ponto).
+export async function excluir(id, pasta = PASTA_CANAIS) {
+  if (!id || apelido(id) !== id || !(await stat(join(pasta, id)).catch(() => null))?.isDirectory()) throw new ErroDeCanal('Canal desconhecido.')
+  const lixeira = join(pasta, '.lixeira')
+  await mkdir(lixeira, { recursive: true })
+  const destino = join(lixeira, `${id}-${new Date().toISOString().replace(/[:.]/g, '-')}`)
+  try {
+    await rename(join(pasta, id), destino)
+  } catch (e) {
+    throw new ErroDeCanal(['EPERM', 'EBUSY', 'EACCES'].includes(e.code) ? 'A pasta do canal está em uso (algum arquivo aberto). Feche o que estiver usando e tente de novo.' : e.message)
+  }
+  return { id }
+}
+
 // Para quem recebe canal e formato de fora (URL): só um canal válido que tenha esse formato.
 export async function exigirCanal(id, formato, pasta = PASTA_CANAIS) {
   const canal = /^[a-z0-9-]+$/.test(id) ? await ler(id, pasta) : null

@@ -14,5 +14,11 @@
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:49:33.388Z"
     }
-  ]
+  ],
+  "ajuda": {
+    "emQuadro": "Ligado, a arte aparece dentro de um quadro. Desligado, vira um recorte solto na página.",
+    "tipo": "Forma do balão: de fala (rabinho) ou de pensamento (nuvem).",
+    "destaque1": "Palavras do balão 1 pintadas de vermelho, na ordem em que aparecem, separadas por |.",
+    "destaque2": "Palavras do balão 2 pintadas de vermelho, na ordem em que aparecem, separadas por |."
+  }
 }

@@ -163,6 +163,7 @@ export function App() {
           />
         ) : (
           <Inicio
+            mudou={carregar}
             telas={telas}
             abrir={ir}
             criado={(id) => {

@@ -26,6 +26,8 @@ export const criarCanal = (dados) =>
     body: JSON.stringify(dados),
   })
 
+export const excluirCanal = (id) => pedir(`/api/canais/${id}`, { method: 'DELETE' })
+
 export const listarRegras = (canal, formato) => pedir(`/api/canais/${canal}/regras/${formato}`)
 
 export const decidirRegra = (canal, formato, id, aprovar) =>
@@ -136,6 +138,9 @@ export const gerarRascunho = (canal, formato, video, opcoes = {}) => pedir(rascu
 export const editarCenaDoRascunho = (canal, formato, video, cap, cena, mudanca) => pedir(rascunho(canal, formato, video, `/cena/${cap}/${cena}`), comJson('POST', mudanca))
 export const converterCenaDoRascunho = (canal, formato, video, cap, cena, corpo) => pedir(rascunho(canal, formato, video, `/converter/${cap}/${cena}`), comJson('POST', corpo))
 export const editarEntradaDoRascunho = (canal, formato, video, cap, entrada) => pedir(rascunho(canal, formato, video, `/entrada/${cap}`), comJson('POST', { entrada }))
+export const pedirClaudeNaCena = (canal, formato, video, cap, cena, texto, refazer = false) => pedir(rascunho(canal, formato, video, `/pedido/${cap}/${cena}`), comJson('POST', { texto, refazer }))
+export const aprovarPedidoDoClaude = (canal, formato, video, id, modo) => pedir(rascunho(canal, formato, video, '/pedido-aprovar'), comJson('POST', { id, modo }))
+export const descartarPedidoDoClaude = (canal, formato, video, id) => pedir(rascunho(canal, formato, video, '/pedido-descartar'), comJson('POST', { id }))
 export const desfazerAlteracaoDoRascunho = (canal, formato, video, alteracao, dispensar = false) => pedir(rascunho(canal, formato, video, '/desfazer'), comJson('POST', { id: alteracao, dispensar }))
 export const aprovarRascunho = (canal, formato, video) => pedir(rascunho(canal, formato, video, '/aprovar'), comJson('POST', {}))
 export const urlDoRascunho = (canal, formato, video, versao) => `${rascunho(canal, formato, video, '/video')}?v=${versao}`

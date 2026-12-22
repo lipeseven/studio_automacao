@@ -1,11 +1,15 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { gerarRascunho, miniaturaDoItem } from './api.js'
 import { Escolher } from './Capa.jsx'
+import { EdicaoManual } from './EdicaoManual.jsx'
+import { Gatilho } from './Gatilho.jsx'
 
 export const seg = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const resumoDosCampos = (props) =>
   Object.entries(props ?? {}).slice(0, 6).map(([k, v]) => `${k}: ${typeof v === 'string' ? v.slice(0, 28) : JSON.stringify(v).slice(0, 28)}`).join(' · ')
 
+// Campos que só a janela de edição manual mexe (câmera por pontos e foco no fim): não aparecem na lista de campos da cena.
+const CAMPOS_MANUAIS = ['temposEnquadre', 'pontosEnquadre', 'focoXAte', 'focoYAte']
 export const MIDIA = /^(img|vid)\/([0-9a-f]{12})\.(jpg|mp4)$/
 const textoDe = (v) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? v.join('\n') : typeof v === 'object' ? JSON.stringify(v, null, 1) : String(v))
 
@@ -15,22 +19,6 @@ const ehTempoNum = (k, v) => typeof v === 'number' && /tempo/i.test(k) && !/pala
 const ehTempoLista = (k, v) => typeof v === 'string' && /^tempos/i.test(k)
 const rotuloGatilho = (k) => k.replace(/Tempo/g, 'Gatilho').replace(/tempo/g, 'gatilho')
 const fmt = (t) => `${seg(t)}.${Math.floor((t % 1) * 10)}`
-
-// Palavra gatilho: em vez de segundos, o Felipe escolhe a palavra do roteiro em que algo acontece. modo "fim": termina quando a palavra termina.
-function Gatilho({ palavras, t, aoMudar, de, ate, modo = 'inicio', ocupado }) {
-  const cima = (x) => (modo === 'fim' ? palavras.reduce((r, w, k) => (w.i < x - 0.01 ? k : r), 0) : palavras.reduce((r, w, k) => (w.i <= x + 0.005 ? k : r), 0))
-  const atual = cima(t)
-  const lista = []
-  palavras.forEach((w, k) => { if (k === atual || (w.i >= de - 0.01 && w.i < ate - 0.01)) lista.push(k) })
-  return (
-    <span className="rs-gat">
-      <select value={atual} disabled={ocupado} onChange={(e) => { const w = palavras[Number(e.target.value)]; aoMudar(Math.round((modo === 'fim' ? w.f : w.i) * 100) / 100) }}>
-        {lista.map((k) => <option key={k} value={k}>{limpa(palavras[k].p)} · {fmt(palavras[k].i)}</option>)}
-      </select>
-      <small>{Number(t).toFixed(2).replace('.', ',')} s</small>
-    </span>
-  )
-}
 
 // Lista de instantes ("0.46 0.92", em segundos desde o começo da cena): uma palavra gatilho por instante, com + e ×.
 function GatilhosLista({ palavras, cena, valor, aoMudar, ocupado }) {
@@ -49,7 +37,56 @@ function GatilhosLista({ palavras, cena, valor, aoMudar, ocupado }) {
   )
 }
 
-export function EditorDeCena({ soDiretor = [], rotulos = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
+const segundos = (de) => Math.max(0, Math.round((Date.now() - new Date(de).getTime()) / 1000))
+const ROTULO_DO_PEDIDO = { planejando: 'O Claude está lendo a cena e planejando', fazendo: 'O Claude está criando a peça e conferindo' }
+
+// Pedido especial ao Claude para esta cena: ele planeja primeiro; peça nova só é criada depois do OK do Felipe.
+function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, ocupado }) {
+  const [texto, setTexto] = useState('')
+  const ativo = pedidos.some((p) => p.estado === 'planejando' || p.estado === 'fazendo')
+  const aguardando = pedidos.find((p) => p.estado === 'aguardando')
+  const recentes = pedidos.filter((p) => p.estado !== 'descartado' && p.estado !== 'desfeito' && !p.renderizado).slice(-3).reverse()
+  return (
+    <div className="rs-ped">
+      <div className="rs-ped-cab"><b>Pedido especial ao Claude</b><em>Usa Claude</em></div>
+      <small>Descreva o que você quer nesta cena. O Claude planeja primeiro e só mexe nesta cena.</small>
+      <textarea rows={2} value={texto} maxLength={700} disabled={ocupado || ativo} onChange={(e) => setTexto(e.target.value)} placeholder="Ex.: uma lousa onde o texto aparece em giz, ou uma blueprint de invenção com ele fazendo planos" />
+      <div className="rs-ped-acoes">
+        <button type="button" className="principal" disabled={ocupado || ativo || texto.trim().length < 8} onClick={() => pedir(texto.trim(), () => setTexto(''))}>Pedir ao Claude</button>
+        <button type="button" disabled={ocupado || ativo} title="Sem texto: o Claude refaz esta cena do zero com outra solução, decidida pelo que a frase diz (peça e disposição diferentes, sem repetir as vizinhas). Usa Claude. Dá para desfazer nas alterações pendentes." onClick={() => pedir('', null, true)}>Refazer esta cena</button>
+        <small>{texto.trim().length}/700</small>
+      </div>
+      {recentes.map((p) => (
+        <div key={p.id} className={`rs-ped-item ${p.estado}`}>
+          <p className="rs-ped-texto">{p.refazer ? p.texto : `“${p.texto}”`}</p>
+          {(p.estado === 'planejando' || p.estado === 'fazendo') && (
+            <>
+              <div className="cp-barra" role="progressbar" aria-label={ROTULO_DO_PEDIDO[p.estado]}><i /></div>
+              <small>{ROTULO_DO_PEDIDO[p.estado]} · {segundos(p.quando)} s</small>
+            </>
+          )}
+          {p.estado === 'aguardando' && p === aguardando && (
+            <div className="rs-ped-plano">
+              <b>Plano do Claude: peça nova “{p.plano.nome}”</b>
+              <p>{p.plano.resumo}</p>
+              <p className="rs-ped-como">{p.plano.como}</p>
+              <div className="rs-ped-acoes">
+                <button type="button" className="principal" disabled={ocupado} title="Genérica, com todos os campos editáveis. Entra na biblioteca do canal quando o vídeo for publicado." onClick={() => aprovar(p.id, 'reutilizavel')}>Gerar uma peça a partir disso</button>
+                <button type="button" className="principal" disabled={ocupado} title="Feita só para esta cena, com os detalhes dela. Não entra na biblioteca do canal." onClick={() => aprovar(p.id, 'cena')}>Gerar exclusivamente para esta cena</button>
+                <button type="button" disabled={ocupado} onClick={() => descartar(p.id)}>Descartar</button>
+                <small>Usa Claude de novo (alguns minutos). Passe o mouse nos botões para ver a diferença. Se falhar, a cena fica como está.</small>
+              </div>
+            </div>
+          )}
+          {p.estado === 'feito' && <p className="rs-ped-ok">✓ {p.plano?.abordagem === 'peca-nova' ? `Peça “${p.plano.nome}” criada e posta na cena.` : p.refazer ? 'Cena refeita.' : 'Cena ajustada.'} {p.plano?.resumo} <small>Falta renderizar; dá para desfazer nas alterações pendentes.</small></p>}
+          {p.estado === 'erro' && <p className="ruim">{p.erro}</p>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function EditorDeCena({ pedidos = [], pedir, aprovarPedido, descartarPedido, soDiretor = [], rotulos = {}, ajuda = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
   const [convertendo, setConvertendo] = useState(null)
   const [nomeSem, setNomeSem] = useState(cena.props.nome ?? '')
   const [rascunho, setRascunho] = useState({})
@@ -57,6 +94,11 @@ export function EditorDeCena({ soDiretor = [], rotulos = {}, palavras = [], cana
   const [fim, setFim] = useState(cena.fim)
   const [erroJson, setErroJson] = useState('')
   const valor = (k) => (k in rascunho ? rascunho[k] : cena.props[k])
+  // Edição manual (janela à parte): o enquadramento da arte e os recursos manuais que vierem. Só há enquadramento quando a peça lê zoom/foco e tem uma imagem.
+  const [manual, setManual] = useState(false)
+  const arte = Object.values(cena.props).map((x) => typeof x === 'string' && MIDIA.exec(x)).find((m) => m && m[1] === 'img')
+  const temEnquadre = !!arte && ('zoomDe' in cena.props || 'focoX' in cena.props)
+  const aspectoDaMoldura = typeof cena.props.largura === 'number' && typeof cena.props.altura === 'number' && cena.props.largura > 2 && cena.props.altura > 2 ? cena.props.largura / cena.props.altura : undefined
   const mudou = Object.keys(rascunho).length > 0 || Number(inicio) !== cena.inicio || Number(fim) !== cena.fim
   const aoSalvar = () => {
     const props = {}
@@ -89,13 +131,14 @@ export function EditorDeCena({ soDiretor = [], rotulos = {}, palavras = [], cana
             <label>Fim (s)<input type="number" step="0.01" min="0" value={fim} onChange={(e) => setFim(e.target.value)} /></label>
           </>
         )}
+        <button type="button" className="rs-ed-manual" disabled={ocupado} title="Ajustes feitos à mão, sem Claude: enquadramento da arte e o que vier depois." onClick={() => setManual(true)}>Abrir edição manual</button>
       </div>
-      {Object.entries(cena.props).filter(([k, orig]) => !soDiretor.includes(k) && !(typeof orig === 'string' && MIDIA.test(orig))).map(([k, orig]) => {
+      {Object.entries(cena.props).filter(([k, orig]) => !soDiretor.includes(k) && !CAMPOS_MANUAIS.includes(k) && !(typeof orig === 'string' && MIDIA.test(orig))).map(([k, orig]) => {
         const v = valor(k)
         return (
           <Fragment key={k}>
           <label className="rs-ed-campo">
-            <span title={rotulos[k] ? `${rotulos[k]} (${k})` : k}>{rotulos[k] ? rotulos[k].replace(/\s*\([^)]*\)/g, '').trim() : palavras.length && (ehTempoNum(k, orig) || ehTempoLista(k, orig)) ? rotuloGatilho(k) : k}</span>
+            <span title={ajuda[k] ?? rotulos[k]?.match(/\(([^)]+)\)/)?.[1]}>{rotulos[k] ? rotulos[k].replace(/\s*\([^)]*\)/g, '').trim() : palavras.length && (ehTempoNum(k, orig) || ehTempoLista(k, orig)) ? rotuloGatilho(k) : k}</span>
             {palavras.length && ehTempoNum(k, orig) ? (
               <Gatilho palavras={palavras} t={cena.inicio + Number(v)} de={cena.inicio} ate={cena.fim} ocupado={ocupado} aoMudar={(s) => setRascunho({ ...rascunho, [k]: String(Math.max(0, Math.round((s - cena.inicio) * 100) / 100)) })} />
             ) : palavras.length && ehTempoLista(k, orig) ? (
@@ -120,7 +163,9 @@ export function EditorDeCena({ soDiretor = [], rotulos = {}, palavras = [], cana
         <input type="text" placeholder="nome no marcador (opcional)" value={nomeSem} onChange={(e) => setNomeSem(e.target.value)} />
         <button type="button" disabled={ocupado} onClick={() => converter({ para: 'sem-imagem', nome: nomeSem })}>Só o marcador [sem imagem]</button>
       </div>
+      {pedir && <PedidoAoClaude pedidos={pedidos} pedir={pedir} aprovar={aprovarPedido} descartar={descartarPedido} ocupado={ocupado} />}
       {convertendo && <Escolher canal={canal} nome="" tipo={convertendo} atual={null} fechar={() => setConvertendo(null)} escolheu={(item) => { setConvertendo(null); converter({ para: convertendo, item }) }} />}
+      {manual && <EdicaoManual canal={canal} cena={cena} palavras={palavras} arte={temEnquadre ? arte : null} aspecto={aspectoDaMoldura} salvar={salvar} fechar={() => setManual(false)} ocupado={ocupado} />}
       {erroJson && <p className="ruim">{erroJson}</p>}
       <div className="rs-ed-acoes">
         <button className="principal" disabled={!mudou || ocupado} onClick={aoSalvar}>Salvar cena</button>

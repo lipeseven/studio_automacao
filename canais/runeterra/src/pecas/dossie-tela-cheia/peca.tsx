@@ -2,6 +2,7 @@ import React from 'react'
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
 import { Video } from '@remotion/media'
 import type { MetaDaPeca, PropsDaPeca } from '../../../../../motores/remotion/base/tipos'
+import { enquadre } from '../../../../../motores/remotion/base/enquadre'
 
 export const meta: MetaDaPeca = {
   nome: 'Dossiê: tela cheia com palavras',
@@ -14,6 +15,8 @@ export const meta: MetaDaPeca = {
     zoomAte: { tipo: 'numero', rotulo: 'Zoom final', padrao: 1.05 },
     focoX: { tipo: 'numero', rotulo: 'Foco X (0 a 1)', padrao: 0.5 },
     focoY: { tipo: 'numero', rotulo: 'Foco Y (0 a 1)', padrao: 0.5 },
+    focoXAte: { tipo: 'numero', rotulo: 'Foco X no fim da cena', padrao: -1 },
+    focoYAte: { tipo: 'numero', rotulo: 'Foco Y no fim da cena', padrao: -1 },
     entrada: { tipo: 'opcao', rotulo: 'Entrada', opcoes: ['corte', 'fusao'], padrao: 'corte' },
     palavra1: { tipo: 'texto', rotulo: 'Palavra 1', padrao: '' },
     tempo1: { tipo: 'numero', rotulo: 'Palavra 1 entra em (s)', padrao: 0 },
@@ -39,6 +42,8 @@ type Campos = {
   zoomAte?: number
   focoX?: number
   focoY?: number
+  focoXAte?: number
+  focoYAte?: number
   entrada?: 'corte' | 'fusao'
   palavra1?: string; tempo1?: number; x1?: number; y1?: number
   palavra2?: string; tempo2?: number; x2?: number; y2?: number
@@ -56,9 +61,8 @@ const contorno = (r: number) => {
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<Campos>) {
   const frame = useCurrentFrame()
-  const z = interpolate(frame, [0, quadros], [Math.max(1, campos.zoomDe ?? 1), Math.max(1, campos.zoomAte ?? 1.05)], { extrapolateRight: 'clamp' })
+  const { z, origem } = enquadre(campos, frame, quadros, { zoomAte: 1.05, focoY: 0.5 })
   const op = campos.entrada === 'fusao' ? interpolate(frame, [0, Math.round(0.3 * fps)], [0, 1], { extrapolateRight: 'clamp' }) : 1
-  const origem = `${(campos.focoX ?? 0.5) * 100}% ${(campos.focoY ?? 0.5) * 100}%`
   const ehVideo = /^vid\//.test(campos.midia)
   const tam = campos.tamanho ?? 110
   const saidaQ = (campos.saidaPalavras ?? -1) >= 0 ? Math.round((campos.saidaPalavras as number) * fps) : -1

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  aprovarRascunho, confirmarTrechosDaDirecao, converterCenaDoRascunho, desfazerAlteracaoDoRascunho, editarCenaDoRascunho, editarEntradaDoRascunho, gerarDirecao, gerarRascunho,
+  aprovarPedidoDoClaude, descartarPedidoDoClaude, pedirClaudeNaCena, aprovarRascunho, confirmarTrechosDaDirecao, converterCenaDoRascunho, desfazerAlteracaoDoRascunho, editarCenaDoRascunho, editarEntradaDoRascunho, gerarDirecao, gerarRascunho,
   miniaturaDoItem, procurarDirecaoDeNovo, trocarImagemDoTrecho, urlDoRascunho, verDirecao, verRascunho, verVideo,
 } from './api.js'
 import { Escolher } from './Capa.jsx'
@@ -10,7 +10,8 @@ import { useAtualizado } from './useAtualizado.js'
 const SELO = { validado: ['✓ Validada', 'sb-ok'], nao_validado: ['Confirme', 'sb-meio'], nao_encontrado: ['Não achei no acervo', 'sb-sem'], capa: ['Capa', 'sb-ok'] }
 
 // Cena do rascunho + trechos da direção que cobrem o mesmo tempo, numa linha só.
-function juntar(cenas, takes) {
+const PECAS_DE_MIDIA = new Set(['imagem', 'video', 'sem-imagem'])
+function juntar(cenas, takes, comMidia) {
   const lista = [...cenas].sort((a, b) => a.inicio - b.inicio)
   return lista.map((x) => {
     const cobre = takes
@@ -18,7 +19,12 @@ function juntar(cenas, takes) {
       .filter((o) => o.sobra > 0.01)
       .sort((a, b) => b.sobra - a.sobra)
       .map((o) => o.t)
-    return { cena: x, takes: cobre, principal: cobre[0] ?? null }
+    const semMidia = Array.isArray(comMidia) && !PECAS_DE_MIDIA.has(x.peca) && !comMidia.includes(x.peca) // peça sem campo de mídia: não há imagem a achar
+    // A cena já usa uma imagem (ex.: o Claude pôs uma do acervo ao refazer a cena) mas a direção ficou sem item: a imagem da cena vale, não é "não achei".
+    const itemDaCena = Object.values(x.props ?? {}).map((v) => typeof v === 'string' && MIDIA.exec(v)).find(Boolean)?.[2] ?? null
+    const p0 = cobre[0] ?? null
+    const midiaDaCena = !semMidia && !!itemDaCena && !!p0 && !p0.item && p0.situacao === 'nao_encontrado' && !p0.manual ? itemDaCena : null
+    return { cena: x, takes: cobre, principal: p0, semMidia, midiaDaCena, situ: semMidia || midiaDaCena ? 'validado' : (p0?.situacao ?? null) }
   })
 }
 
@@ -35,10 +41,10 @@ const miniDaCena = (canal, cena) => {
   return null
 }
 
-function Linha({ soDiretor, rotulos, palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, confirmar, salvarCena, converterCena }) {
-  const { cena, takes, principal } = par
+function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor, rotulos, ajuda, palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, confirmar, salvarCena, converterCena }) {
+  const { cena, takes, principal, semMidia, midiaDaCena, situ } = par
   const [escolhendo, setEscolhendo] = useState(null)
-  const [rotulo, classe] = principal ? (SELO[principal.situacao] ?? SELO.nao_encontrado) : ['', '']
+  const [rotulo, classe] = situ ? (SELO[situ] ?? SELO.nao_encontrado) : ['', '']
   const mini = miniDaCena(canal, cena)
   const vazia = cena.peca === 'sem-imagem'
   const direcaoTemImagem = vazia && !!principal?.item
@@ -46,38 +52,38 @@ function Linha({ soDiretor, rotulos, palavras, nomes, canal, cap, par, ativa, ab
   return (
     <li className={`sb-linha${ativa ? ' ativa' : ''}${aberta ? ' aberta' : ''}${brilho ? ' sb-brilho' : ''} ${classe}`} data-cena={chave}>
       <div className="sb-linha-topo" onClick={ir} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && ir()}>
-        <div className={`sb-mini${vazia ? ' vazia' : ''}`}>{mini ? <img src={mini} alt="" loading="lazy" /> : <span>{vazia ? "—" : nomeDaPeca(nomes, cena.peca).slice(0, 2)}</span>}</div>
+        <div className={`sb-mini${vazia ? ' vazia' : ''}`}>{mini ? <img src={mini} alt="" loading="lazy" /> : <span>{vazia ? "—" : nomeDaPeca(nomes, cena.peca)}</span>}</div>
         <div className="sb-info">
           <div className="sb-meta">
             <time>{seg(cena.inicio)}–{seg(cena.fim)}</time>
             <em className="rs-peca">{nomeDaPeca(nomes, cena.peca)}</em>
-            {direcaoTemImagem ? <em className="sb-selo sb-meio">a direção achou uma imagem; a cena só tem o marcador [sem imagem]</em> : principal && principal.situacao !== 'validado' && <em className={`sb-selo ${classe}`}>{rotulo}</em>}
+            {direcaoTemImagem ? <em className="sb-selo sb-meio">a direção achou uma imagem; a cena só tem o marcador [sem imagem]</em> : principal && situ !== 'validado' && <em className={`sb-selo ${classe}`}>{rotulo}</em>}
             {principal?.manual && principal.motivo !== 'Confirmada por você.' && <em className="dr-pers">sua escolha</em>}
             {principal?.personagem && <em className="dr-pers">{principal.personagem}</em>}
           </div>
           <p>{principal?.texto ?? Object.values(cena.props ?? {}).find((v) => typeof v === 'string' && !MIDIA.test(v) && v.length > 2) ?? ''}</p>
         </div>
         {direcaoTemImagem && <button type="button" className="sb-confirmar" disabled={ocupado} title="Põe a imagem que a direção escolheu nesta cena" onClick={(e) => { e.stopPropagation(); converter({ para: 'auto', item: principal.item }) }}>Usar a imagem</button>}
-        {!direcaoTemImagem && principal?.situacao === 'nao_validado' && principal.item && <button type="button" className="sb-confirmar" disabled={ocupado} title="A imagem serve: marcar como confirmada" onClick={(e) => { e.stopPropagation(); confirmar(cap, principal) }}>✓ Confirmar</button>}
+        {!direcaoTemImagem && situ === 'nao_validado' && principal.item && <button type="button" className="sb-confirmar" disabled={ocupado} title="A imagem serve: marcar como confirmada" onClick={(e) => { e.stopPropagation(); confirmar(cap, principal) }}>✓ Confirmar</button>}
         <button type="button" className="sb-editar" aria-expanded={aberta} onClick={(e) => { e.stopPropagation(); abrir() }}>{aberta ? 'fechar' : 'editar'}</button>
       </div>
       {brilho && <p className="rs-ed-ok">✓ Salvo; falta renderizar.</p>}
       {aberta && (
         <div className="sb-detalhe">
-          {takes.some((t) => t.situacao !== 'capa') && <p className="sb-secao">Fala e imagem escolhida pela direção <small>É o que o acervo achou para a fala. Ao renderizar, entra na cena sozinha.</small></p>}
-          {takes.filter((t) => t.situacao !== 'capa').map((t) => (
+          {!semMidia && takes.some((t) => t.situacao !== 'capa') && <p className="sb-secao">Fala e imagem escolhida pela direção <small>É o que o acervo achou para a fala. Ao renderizar, entra na cena sozinha.</small></p>}
+          {(semMidia ? [] : takes.filter((t) => t.situacao !== 'capa')).map((t) => (
             <div key={t.id} className="sb-trecho">
               <div className="sb-trecho-cab">
                 <b>Imagem desta fala</b>
                 <time>{seg(t.inicio)}–{seg(t.fim)}</time>
-                <em className={`sb-selo ${(SELO[t.situacao] ?? SELO.nao_encontrado)[1]}`}>{(SELO[t.situacao] ?? SELO.nao_encontrado)[0]}</em>
+                {midiaDaCena && t === principal ? <em className="sb-selo sb-ok">Imagem da cena</em> : <em className={`sb-selo ${(SELO[t.situacao] ?? SELO.nao_encontrado)[1]}`}>{(SELO[t.situacao] ?? SELO.nao_encontrado)[0]}</em>}
               </div>
               <p className="dr-texto">{t.texto}</p>
               {t.intencao && <p className="dr-intencao">{t.intencao}</p>}
-              {t.motivo && <p className="dr-motivo">{t.motivo}</p>}
+              {midiaDaCena && t === principal ? <p className="dr-motivo">A cena já usa uma imagem do acervo (escolhida ao refazer a cena). A direção não achou nada para este trecho.</p> : t.motivo && <p className="dr-motivo">{t.motivo}</p>}
               <div className="dr-acoes">
                 {t.situacao === 'nao_validado' && t.item && <button className="sb-confirmar" disabled={ocupado} onClick={() => confirmar(cap, t)}>✓ Confirmar imagem</button>}
-                {t.item && <img className="sb-atual" src={miniaturaDoItem(canal, t.item)} alt="Imagem atual" />}
+                {(t.item || (midiaDaCena && t === principal)) && <img className="sb-atual" src={miniaturaDoItem(canal, t.item ?? midiaDaCena)} alt="Imagem atual" />}
                 <button disabled={ocupado} onClick={() => setEscolhendo(t.id)}>{t.item ? 'Trocar imagem' : 'Escolher imagem'}</button>
                 {t.item && <button disabled={ocupado} title="Tira a imagem desta fala: a cena fica vazia no próximo render" onClick={() => trocar(cap, t, null, 'Imagem removida desta fala')}>Remover imagem</button>}
                 {t.alternativas?.length > 0 && (
@@ -97,7 +103,7 @@ function Linha({ soDiretor, rotulos, palavras, nomes, canal, cap, par, ativa, ab
             </div>
           ))}
           <p className="sb-secao">Cena na tela · {nomeDaPeca(nomes, cena.peca)} <small>O que aparece no vídeo: tempos, textos e mídias da peça.</small></p>
-          <EditorDeCena key={`${cena.inicio}-${cena.fim}-${JSON.stringify(cena.props).length}`} soDiretor={soDiretor} rotulos={rotulos} palavras={palavras} canal={canal} cena={cena} salvar={salvarCena(cena)} converter={converterCena(cena)} ocupado={ocupado} />
+          <EditorDeCena key={`${cena.inicio}-${cena.fim}-${JSON.stringify(cena.props).length}`} pedidos={(pedidos ?? []).filter((p) => p.cenaId === cena.id)} pedir={pedirClaude(cena)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={soDiretor} rotulos={rotulos} ajuda={ajuda} palavras={palavras} canal={canal} cena={cena} salvar={salvarCena(cena)} converter={converterCena(cena)} ocupado={ocupado} />
         </div>
       )}
     </li>
@@ -138,6 +144,21 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
     }
     gerandoAntes.current = rasc.gerando
   }, [rasc])
+
+  const estadosDosPedidos = useRef(null)
+  useEffect(() => {
+    const atuais = Object.fromEntries((rasc?.pedidos ?? []).map((p) => [p.id, p.estado]))
+    const antes = estadosDosPedidos.current
+    estadosDosPedidos.current = atuais
+    if (!antes) return
+    for (const p of rasc?.pedidos ?? []) {
+      const a = antes[p.id]
+      if (!a || a === p.estado) continue
+      if (p.estado === 'aguardando') avisar(`O Claude fez um plano: peça nova “${p.plano?.nome}”. Abra a cena para aprovar.`, { titulo: 'Plano pronto', ms: 12000 })
+      else if (p.estado === 'feito') avisar(p.plano?.resumo || 'Cena ajustada. Falta renderizar.', { titulo: 'Pedido ao Claude feito', ms: 12000 })
+      else if (p.estado === 'erro') avisar(p.erro, { erro: true, titulo: 'O pedido ao Claude falhou', ms: 15000 })
+    }
+  }, [rasc?.pedidos])
 
   const fazer = async (texto, acao, depois) => {
     setFalha('')
@@ -191,8 +212,8 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   // Linha do tempo do vídeo inteiro: uma faixa por cena, colorida pela situação; clicar leva o vídeo e a lista até ela.
   const faixas = useMemo(() => caps.flatMap((c, i) => {
     const takes = dir?.capitulos.find((d) => d.n === c.n)?.takes ?? []
-    return juntar(c.cenas, takes).map((p) => ({ cap: i, par: p, de: inicios[i] + p.cena.inicio, ate: inicios[i] + p.cena.fim }))
-  }), [caps, dir, inicios])
+    return juntar(c.cenas, takes, rasc?.pecasComMidia).map((p) => ({ cap: i, par: p, de: inicios[i] + p.cena.inicio, ate: inicios[i] + p.cena.fim }))
+  }), [caps, dir, inicios, rasc?.pecasComMidia])
   const totalSeg = caps.reduce((s, c) => s + c.duracao, 0) || 1
   const saltar = (f) => {
     setCapAtivo(f.cap)
@@ -208,6 +229,9 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const trocar = (cap, t, item, texto) => fazer(texto, () => trocarImagemDoTrecho(canal, formato, id, cap, t.id, item))
   const salvarCena = (n) => (cena) => (mudanca, depois) => fazer('Cena salva. Falta renderizar para ver no vídeo.', async () => { await editarCenaDoRascunho(canal, formato, id, n, cena.id, mudanca); depois?.() }, () => setBrilho(`${n}-${cena.id}`))
   const converterCena = (n) => (cena) => (corpo) => fazer(corpo.para === 'sem-imagem' ? 'Cena agora só com o marcador [sem imagem]. Falta renderizar.' : `Cena agora com ${corpo.para === 'imagem' ? 'imagem' : 'vídeo'}. Falta renderizar.`, () => converterCenaDoRascunho(canal, formato, id, n, cena.id, corpo), () => setBrilho(`${n}-${cena.id}`))
+  const pedirClaude = (n) => (cena) => (texto, depois, refazer = false) => fazer(refazer ? 'O Claude está refazendo a cena' : 'Pedido enviado: o Claude está planejando', async () => { await pedirClaudeNaCena(canal, formato, id, n, cena.id, texto, refazer); depois?.() }, () => setBrilho(`${n}-${cena.id}`))
+  const aprovarPedido = (pid, modo) => fazer(modo === 'cena' ? 'Plano aprovado: o Claude vai criar uma peça só para esta cena' : 'Plano aprovado: o Claude vai criar uma peça reutilizável', () => aprovarPedidoDoClaude(canal, formato, id, pid, modo))
+  const descartarPedido = (pid) => fazer('Plano descartado', () => descartarPedidoDoClaude(canal, formato, id, pid))
   const salvarEntrada = (n) => (entrada) => fazer('Entrada salva. Falta renderizar para ver no vídeo.', () => editarEntradaDoRascunho(canal, formato, id, n, entrada))
   const desfazer = (a) => fazer(`Desfeito: ${a.texto}`, () => desfazerAlteracaoDoRascunho(canal, formato, id, a.id))
   const descartarTodas = () => fazer('Todas as alterações foram descartadas', () => desfazerAlteracaoDoRascunho(canal, formato, id, 'todas'))
@@ -228,13 +252,13 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const usaClaude = alt.filter((a) => a.claude).length
   const semClaude = alt.length - usaClaude
   const pendentes = Math.max(alt.length, editados.length)
-  const resumo = dir?.resumo
+  const resumo = dir?.resumo && { validados: faixas.filter((f) => f.par.situ === 'validado').length, naoValidados: faixas.filter((f) => f.par.situ === 'nao_validado').length, semImagem: faixas.filter((f) => f.par.situ === 'nao_encontrado').length } // conta cenas que precisam de imagem; ficha de arquivo e afins não entram como "não achadas"
   const cap = caps[Math.min(capAtivo, Math.max(caps.length - 1, 0))]
   const takesDoCap = dir?.capitulos.find((c) => c.n === cap?.n)?.takes ?? []
-  let linhas = cap ? juntar(cap.cenas, takesDoCap) : []
-  const contagem = { todas: linhas.length, sem: linhas.filter((l) => l.principal?.situacao === 'nao_encontrado').length, confirmar: linhas.filter((l) => l.principal?.situacao === 'nao_validado').length }
-  if (filtro === 'sem') linhas = linhas.filter((l) => l.principal?.situacao === 'nao_encontrado')
-  if (filtro === 'confirmar') linhas = linhas.filter((l) => l.principal?.situacao === 'nao_validado')
+  let linhas = cap ? juntar(cap.cenas, takesDoCap, rasc.pecasComMidia) : []
+  const contagem = { todas: linhas.length, sem: linhas.filter((l) => l.situ === 'nao_encontrado').length, confirmar: linhas.filter((l) => l.situ === 'nao_validado').length }
+  if (filtro === 'sem') linhas = linhas.filter((l) => l.situ === 'nao_encontrado')
+  if (filtro === 'confirmar') linhas = linhas.filter((l) => l.situ === 'nao_validado')
   const estadoTexto = trabalhando ? 'Trabalhando…' : rasc.pronta ? (rasc.aprovada ? '✓ Aprovado' : 'Pronto') : rasc.erro ? 'Falhou' : 'Pendente'
   const estadoClasse = trabalhando ? 'roda' : rasc.pronta ? 'ok' : rasc.erro ? 'ruim' : ''
 
@@ -271,7 +295,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
           {rasc.versao > 0 && (
             <div className="sb-tempo" role="group" aria-label="Linha do tempo do vídeo">
               {faixas.map((f) => {
-                const s = f.par.principal?.situacao
+                const s = f.par.situ
                 const ativa = tocando.cap === f.cap && tocando.cena === f.par.cena.id
                 return <button key={`${f.cap}-${f.par.cena.id}`} className={`${s === 'nao_encontrado' ? 'sb-sem' : s === 'nao_validado' ? 'sb-meio' : 'sb-ok'}${ativa ? ' ativa' : ''}`} style={{ flexGrow: f.ate - f.de }} title={`${seg(f.de)} · ${f.par.cena.peca}`} onClick={() => saltar(f)} />
               })}
@@ -354,7 +378,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
               {linhas.map((par) => {
                 const chave = `${cap.n}-${par.cena.id}`
                 return (
-                  <Linha key={par.cena.id} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
+                  <Linha key={par.cena.id} pedidos={(rasc.pedidos ?? []).filter((p) => p.cap === cap.n)} pedirClaude={pedirClaude(cap.n)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} ajuda={rasc.ajudaDosCampos?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
                     ativa={tocando.cap === capAtivo && tocando.cena === par.cena.id} aberta={aberta === chave} brilho={brilho === chave}
                     abrir={() => setAberta(aberta === chave ? null : chave)} ir={() => irPara(capAtivo, par.cena)}
                     ocupado={ocupado || trabalhando} trocar={trocar} confirmar={confirmarImagem} salvarCena={salvarCena(cap.n)} converterCena={converterCena(cap.n)} />

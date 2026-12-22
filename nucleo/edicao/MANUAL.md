@@ -47,7 +47,8 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<{ imagem:
   return <AbsoluteFill>{/* ... */}</AbsoluteFill>
 }
 ```
-- `peca.json`: `{ "id": "<id>", "nome": "...", "descricao": "...", "motor": "remotion", "tecnica": "qual técnica da folha inspirou, ou 'original'" }`
+- **Zoom e foco da arte**: para toda arte que a peça mostre com zoom lento, use `enquadre(campos, frame, quadros, { zoomAte, focoY })` de `motores/remotion/base/enquadre.ts` (devolve `z` e `origem`; use `origem` como `objectPosition` e `transformOrigin`) e declare os campos `zoomDe`, `zoomAte`, `focoX`, `focoY`, `focoXAte`, `focoYAte` (os dois últimos com padrão -1 = sem panorâmica). O `enquadre()` também lê `temposEnquadre` e `pontosEnquadre` (câmera por pontos que o Felipe cria na edição manual); não precisa declará-los em `campos`. É isso que liga a peça à miniatura de enquadramento que o Felipe usa no Storyboard.
+- `peca.json`: `{ "id": "<id>", "nome": "...", "descricao": "...", "motor": "remotion", "tecnica": "qual técnica da folha inspirou, ou 'original'", "ajuda": { "<campo>": "uma frase dizendo o que o campo FAZ na cena" } }`. O `ajuda` é a dica que o Felipe vê ao passar o mouse no campo: diga o que o campo faz e como usar (escala, o que muda na tela), nunca repita o rótulo. Escreva uma dica para cada campo que não seja óbvio (zoom, foco, tempos e entradas têm dica padrão do sistema).
 Use só `remotion`, `react` e `@remotion/media` (`Video`) para vídeo do acervo (`vid/<id>.mp4`). Imagens via `staticFile('img/<id>.jpg')`. Não edite `registro.ts`: o sistema o gera.
 Escreva só dentro de `canais/<canal>/src/pecas/<id>/` e da pasta de trabalho do vídeo.
 

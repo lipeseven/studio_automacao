@@ -1,0 +1,19 @@
+{
+  "id": "lousa-do-inventor-c01",
+  "nome": "Lousa do inventor",
+  "descricao": "Página branca com título e esfera; abaixo, uma placa de inventor em dois estilos: lousa verde com giz (moldura de madeira, manchas de giz apagado, bandeja com giz) ou planta técnica azul (grade, cotas à mão, carimbo de legenda). A arte fica num quadro de um lado (preso com fita na lousa; moldura tracejada com cotas na planta) e, do outro, até quatro linhas escritas na fala, cada uma podendo ser rasurada à mão e corrigida por cima. Para inventores, projetos, relíquias, armas e qualquer raciocínio que se escreve e se corrige.",
+  "motor": "remotion",
+  "tecnica": "Peça nova própria: 'planta técnica' com a arte em quadro e cotas à mão; mais 'a conta refeita' e 'troca de estado' (rasura e valor novo escrito por cima)",
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-2-cf84b69a",
+    "em": "2026-12-20T20:30:04.604Z"
+  },
+  "usos": [],
+  "exclusiva": true,
+  "ajuda": {
+    "deriva": "Quanto a placa desliza devagar durante a cena, como fração da tela (0,02 é 2%).",
+    "projeto": "Nome do projeto escrito no carimbo da planta. Vazio usa o título do capítulo.",
+    "folha": "Número da folha escrito no carimbo da planta."
+  }
+}

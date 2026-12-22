@@ -14,5 +14,21 @@
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:38:37.879Z"
     }
-  ]
+  ],
+  "ajuda": {
+    "cabecalho": "Palavra de topo da ficha (ex.: REGISTRO).",
+    "destaque": "Parte exata da citação que fica em vermelho.",
+    "campo1Rotulo": "Nome do campo 1 da ficha (ex.: Nome, Origem).",
+    "campo1Valor": "O que está escrito no campo 1.",
+    "campo1Rasura": "Segundo da cena em que o valor do campo 1 é riscado. -1 não risca.",
+    "campo1Novo": "Valor que aparece no lugar, depois de riscar o campo 1.",
+    "campo2Rotulo": "Nome do campo 2 da ficha.",
+    "campo2Valor": "O que está escrito no campo 2.",
+    "campo2Rasura": "Segundo da cena em que o valor do campo 2 é riscado. -1 não risca.",
+    "campo2Novo": "Valor que aparece no lugar, depois de riscar o campo 2.",
+    "campo3Rotulo": "Nome do campo 3 da ficha.",
+    "campo3Valor": "O que está escrito no campo 3.",
+    "campo3Rasura": "Segundo da cena em que o valor do campo 3 é riscado. -1 não risca.",
+    "campo3Novo": "Valor que aparece no lugar, depois de riscar o campo 3."
+  }
 }

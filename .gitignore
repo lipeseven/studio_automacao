@@ -63,6 +63,9 @@ desktop.ini
 # Testes descartáveis
 _apagar_apos_teste/
 
+# Canais excluídos pela Oficina
+canais/.lixeira/
+
 # Acervo dos canais (mídia; só na máquina)
 canais/*/acervo/
 

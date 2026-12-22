@@ -1,6 +1,7 @@
 import React from 'react'
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
 import type { MetaDaPeca, PropsDaPeca } from '../../../../../motores/remotion/base/tipos'
+import { enquadre } from '../../../../../motores/remotion/base/enquadre'
 
 export const meta: MetaDaPeca = {
   nome: 'Página do crepúsculo',
@@ -15,6 +16,8 @@ export const meta: MetaDaPeca = {
     divisao: { tipo: 'numero', rotulo: 'Largura da arte (0 a 1)', padrao: 0.55 },
     focoX: { tipo: 'numero', rotulo: 'Foco X da arte', padrao: 0.5 },
     focoY: { tipo: 'numero', rotulo: 'Foco Y da arte', padrao: 0.45 },
+    focoXAte: { tipo: 'numero', rotulo: 'Foco X no fim da cena', padrao: -1 },
+    focoYAte: { tipo: 'numero', rotulo: 'Foco Y no fim da cena', padrao: -1 },
     zoomDe: { tipo: 'numero', rotulo: 'Zoom inicial', padrao: 1 },
     zoomAte: { tipo: 'numero', rotulo: 'Zoom final', padrao: 1.04 },
     linha1: { tipo: 'texto', rotulo: 'Linha 1', padrao: '' },
@@ -72,8 +75,7 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<Campos>) 
   const wa = Math.round(W * (campos.divisao ?? 0.55))
   const pA = campos.entrada && campos.entrada !== 'nenhuma' ? prog(0, 0.28) : 1
   const desl = campos.entrada === 'esquerda' ? `translate(${-(1 - pA) * (X0 + wa + 200)}px, 0)` : campos.entrada === 'baixo' ? `translate(0, ${(1 - pA) * 1200}px)` : 'none'
-  const z = interpolate(frame, [0, quadros], [Math.max(1, campos.zoomDe ?? 1), Math.max(1, campos.zoomAte ?? 1.04)], { extrapolateRight: 'clamp' })
-  const origem = `${(campos.focoX ?? 0.5) * 100}% ${(campos.focoY ?? 0.45) * 100}%`
+  const { z, origem } = enquadre(campos, frame, quadros, { zoomAte: 1.04, focoY: 0.45 })
   const tam = campos.tamanhoTexto ?? 72
   const vermelho = !!campos.destaque && frame >= s(campos.tempoDestaque)
 

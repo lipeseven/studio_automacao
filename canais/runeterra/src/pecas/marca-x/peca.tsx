@@ -2,6 +2,7 @@ import React from 'react'
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
 import { caminhoDoTraco } from '../_comum/RiscoMao'
 import type { MetaDaPeca, PropsDaPeca } from '../../../../../motores/remotion/base/tipos'
+import { enquadre } from '../../../../../motores/remotion/base/enquadre'
 
 const direcoes = ['nenhuma', 'esquerda', 'direita', 'baixo', 'cima']
 
@@ -27,6 +28,8 @@ export const meta: MetaDaPeca = {
     entradaImagem: { tipo: 'opcao', rotulo: 'Entrada da arte', opcoes: direcoes, padrao: 'esquerda' },
     focoX: { tipo: 'numero', rotulo: 'Foco X da arte', padrao: 0.5 },
     focoY: { tipo: 'numero', rotulo: 'Foco Y da arte', padrao: 0.4 },
+    focoXAte: { tipo: 'numero', rotulo: 'Foco X no fim da cena', padrao: -1 },
+    focoYAte: { tipo: 'numero', rotulo: 'Foco Y no fim da cena', padrao: -1 },
     zoomDe: { tipo: 'numero', rotulo: 'Zoom inicial', padrao: 1 },
     zoomAte: { tipo: 'numero', rotulo: 'Zoom final', padrao: 1.04 },
     rotulo: { tipo: 'texto', rotulo: 'Legenda embaixo da arte (só nas laterais)', padrao: '' },
@@ -87,8 +90,7 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<Campos>) 
   }
 
   const pI = campos.entradaImagem && campos.entradaImagem !== 'nenhuma' ? prog(0, 0.26) : 1
-  const z = interpolate(frame, [0, quadros], [Math.max(1, campos.zoomDe ?? 1), Math.max(1, campos.zoomAte ?? 1.04)], { extrapolateRight: 'clamp' })
-  const origem = `${(campos.focoX ?? 0.5) * 100}% ${(campos.focoY ?? 0.4) * 100}%`
+  const { z, origem } = enquadre(campos, frame, quadros, { zoomAte: 1.04, focoY: 0.4 })
   const pEsf = campos.esferaEntra ? prog(0, 0.25) : 1
   const pRot = campos.rotulo ? prog(s(campos.rotuloTempo), 0.22) : 0
 

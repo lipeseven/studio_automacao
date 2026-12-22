@@ -64,7 +64,8 @@ export function buscar(itens, p = {}) {
     let trecho = null
     if (termos.length) {
       const texto = { descricao: norm(item.descricao), resto: norm(`${item.nome} ${item.link ?? ''} ${item.arquivo}`) }
-      nota = etiquetas.some((t) => t.inteira === frase) ? 1 : termos.reduce((soma, t) => soma + casar(t, etiquetas, texto), 0) / termos.length
+      // nome exato (sem contar pontuação) ou etiqueta exata é certeza
+      nota = palavras(item.nome).join(' ') === palavras(frase).join(' ') || etiquetas.some((t) => t.inteira === frase) ? 1 : termos.reduce((soma, t) => soma + casar(t, etiquetas, texto), 0) / termos.length
       // O melhor momento do vídeo para o que se procura; entre momentos iguais, o que tem a etiqueta pedida.
       let melhor = 0
       for (const m of momentos) {

@@ -52,18 +52,31 @@ export function buscar(itens, p = {}) {
       if (duracaoMin != null && (item.duracao ?? 0) < duracaoMin) continue
       if (duracaoMax != null && (item.duracao ?? 0) > duracaoMax) continue
     }
-    const etiquetas = (item.etiquetas ?? []).map((t) => ({ inteira: norm(t), palavras: palavras(t) }))
+    const marcar = (lista) => lista.map((t) => ({ inteira: norm(t), palavras: palavras(t) }))
+    const momentos = item.trechos ?? []
+    // vídeo vale também pelo que aparece em qualquer momento dele
+    const etiquetas = marcar([...new Set([...(item.etiquetas ?? []), ...momentos.flatMap((m) => m.etiquetas ?? [])])])
     if (selecionadas.length) {
       const tem = (s) => etiquetas.some((t) => t.inteira === s)
       if (!(p.qualquer ? selecionadas.some(tem) : selecionadas.every(tem))) continue
     }
     let nota = 1
+    let trecho = null
     if (termos.length) {
       const texto = { descricao: norm(item.descricao), resto: norm(`${item.nome} ${item.link ?? ''} ${item.arquivo}`) }
       nota = etiquetas.some((t) => t.inteira === frase) ? 1 : termos.reduce((soma, t) => soma + casar(t, etiquetas, texto), 0) / termos.length
+      // O melhor momento do vídeo para o que se procura; entre momentos iguais, o que tem a etiqueta pedida.
+      let melhor = 0
+      for (const m of momentos) {
+        const marcas = marcar(m.etiquetas ?? [])
+        const alvo = { descricao: norm(m.descricao), resto: '' }
+        const n = termos.reduce((soma, t) => soma + casar(t, marcas, alvo), 0) / termos.length
+        const pontos = n + (selecionadas.some((s) => marcas.some((x) => x.inteira === s)) ? 0.05 : 0)
+        if (n > 0 && pontos > melhor) { melhor = pontos; trecho = { de: m.de, ate: m.ate, descricao: m.descricao }; nota = Math.max(nota, n) }
+      }
       if (nota < NOTA_MINIMA) continue
     }
-    achados.push({ ...item, nota: Math.round(nota * 100) / 100 })
+    achados.push({ ...item, nota: Math.round(nota * 100) / 100, ...(trecho && { trecho }) })
   }
 
   const ordem = p.ordem || (termos.length ? 'relevancia' : 'nome') // sem texto, ordem alfabética

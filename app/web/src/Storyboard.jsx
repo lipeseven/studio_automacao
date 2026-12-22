@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   aprovarPedidoDoClaude, descartarPedidoDoClaude, pedirClaudeNaCena, aprovarRascunho, confirmarTrechosDaDirecao, converterCenaDoRascunho, desfazerAlteracaoDoRascunho, editarCenaDoRascunho, editarEntradaDoRascunho, gerarDirecao, gerarRascunho,
-  miniaturaDoItem, procurarDirecaoDeNovo, trocarImagemDoTrecho, descartarImagemDoTrecho, usarLinkNoTrecho, buscarNaInternetParaOTrecho, urlDoRascunho, verDirecao, verRascunho, verVideo,
+  miniaturaDoItem, procurarDirecaoDeNovo, trocarImagemDoTrecho, escolherMomentoDoTrecho, descartarImagemDoTrecho, usarLinkNoTrecho, buscarNaInternetParaOTrecho, urlDoRascunho, verDirecao, verRascunho, verVideo,
 } from './api.js'
 import { Escolher } from './Capa.jsx'
 import { EditorDeCena, EditorDeEntrada, MIDIA, seg } from './Rascunho.jsx'
@@ -11,22 +11,44 @@ const SELO = { validado: ['✓ Validada', 'sb-ok'], nao_validado: ['Confirme', '
 
 // Cena do rascunho + trechos da direção que cobrem o mesmo tempo, numa linha só.
 const PECAS_DE_MIDIA = new Set(['imagem', 'video', 'sem-imagem'])
-function juntar(cenas, takes, comMidia) {
+// Imagens e vídeos que a cena de fato mostra: [campo, id do item].
+const midiasDaCena = (x) => Object.entries(x.props ?? {}).map(([k, v]) => [k, typeof v === 'string' && MIDIA.exec(v)?.[2]]).filter(([, id]) => id)
+
+// `alteracoes` diz o que foi trocado numa fala e ainda não entrou na cena (entra no próximo render).
+function juntar(cenas, takes, comMidia, alteracoes, cap) {
   const lista = [...cenas].sort((a, b) => a.inicio - b.inicio)
+  const sobra = (x, t) => Math.min(x.fim, t.fim) - Math.max(x.inicio, t.inicio)
+  const maior = (opcoes, medir) => opcoes.reduce((a, b) => (a && medir(a) >= medir(b) ? a : b), null)
+  const usa = (x, item) => !!item && Object.values(x.props ?? {}).some((v) => typeof v === 'string' && MIDIA.exec(v)?.[2] === item)
+  // Cada fala fica numa cena só: a que mostra a imagem dela ou, se nenhuma mostra, a que mais a cobre. A sobra de uma fala na cena vizinha não repete o bloco lá.
+  const dona = new Map(takes.map((t) => {
+    const perto = lista.filter((x) => sobra(x, t) > 0.01)
+    const comImagem = perto.filter((x) => usa(x, t.item))
+    return [t.id, maior(comImagem.length ? comImagem : perto, (x) => sobra(x, t))]
+  }))
   return lista.map((x) => {
-    const cobre = takes
-      .map((t) => ({ t, sobra: Math.min(x.fim, t.fim) - Math.max(x.inicio, t.inicio) }))
-      .filter((o) => o.sobra > 0.01)
-      .sort((a, b) => b.sobra - a.sobra)
-      .map((o) => o.t)
+    const perto = takes.filter((t) => sobra(x, t) > 0.01)
+    const proprias = perto.filter((t) => dona.get(t.id) === x)
+    // cena sem fala própria (uma fala longa dividida em duas cenas) mostra a que mais a cobre
+    const escolhidas = proprias.length ? proprias : perto.length ? [maior(perto, (t) => sobra(x, t))] : []
+    const cobre = [...escolhidas].sort((a, b) => a.inicio - b.inicio)
     const semMidia = Array.isArray(comMidia) && !PECAS_DE_MIDIA.has(x.peca) && !comMidia.includes(x.peca) // peça sem campo de mídia: não há imagem a achar
     // A cena já usa uma imagem (ex.: o Claude pôs uma do acervo ao refazer a cena) mas a direção ficou sem item: a imagem da cena vale, não é "não achei".
     const itemDaCena = Object.values(x.props ?? {}).map((v) => typeof v === 'string' && MIDIA.exec(v)).find(Boolean)?.[2] ?? null
-    const p0 = cobre[0] ?? null
+    const p0 = maior(cobre, (t) => sobra(x, t))
     const midiaDaCena = !semMidia && !!itemDaCena && !!p0 && !p0.item && p0.situacao === 'nao_encontrado' && !p0.manual ? itemDaCena : null
-    return { cena: x, takes: cobre, principal: p0, semMidia, midiaDaCena, situ: semMidia || midiaDaCena ? 'validado' : (p0?.situacao ?? null) }
+    // Cena com imagens próprias (ex.: refeita pelo Claude): não mostra a escolha da direção, então o que vale é o que está nela.
+    const usadas = midiasDaCena(x).map(([, id]) => id)
+    const aguarda = (t) => alteracoes?.some((a) => a.id === `trecho:${cap}:${t.id}`)
+    const propria = !semMidia && usadas.length > 0 && cobre.some((t) => t.item && !usadas.includes(t.item) && !aguarda(t))
+    return { cena: x, takes: cobre, principal: p0, semMidia, midiaDaCena, propria, situ: semMidia || midiaDaCena || propria ? 'validado' : (p0?.situacao ?? null) }
   })
 }
+
+// O que a voz diz entre dois instantes: o texto do cartão acompanha o começo e o fim da CENA, não o do trecho da direção.
+const falaEntre = (palavras, de, ate) => (palavras ?? []).filter((w) => w.i >= de - 0.01 && w.i < ate - 0.01).map((w) => w.p).join(' ')
+// Com várias falas na cena, cada uma vai do seu começo ao começo da próxima; a primeira começa e a última termina com a cena.
+const recorte = (cena, falas, n) => [n === 0 ? cena.inicio : falas[n].inicio, n === falas.length - 1 ? cena.fim : falas[n + 1].inicio]
 
 // Nomes que dizem o que a cena é (o id da peça "sem-imagem" parecia um estado, não um tipo de cena).
 const NOME_DO_SISTEMA = { 'sem-imagem': 'Marcador [sem imagem]', imagem: 'Imagem simples', video: 'Vídeo simples' }
@@ -68,8 +90,8 @@ const miniDaCena = (canal, cena) => {
   return null
 }
 
-function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor, rotulos, ajuda, artes, palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, confirmar, descartar, links, enviarLink, procurarImagem, salvarCena, converterCena }) {
-  const { cena, takes, principal, semMidia, midiaDaCena, situ } = par
+function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor, rotulos, ajuda, artes, palavras, repetida, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, escolherMomento, confirmar, descartar, links, enviarLink, procurarImagem, salvarCena, converterCena }) {
+  const { cena, takes, principal, semMidia, midiaDaCena, propria, situ } = par
   const [escolhendo, setEscolhendo] = useState(null)
   const [rotulo, classe] = situ ? (SELO[situ] ?? SELO.nao_encontrado) : ['', '']
   const mini = miniDaCena(canal, cena)
@@ -88,7 +110,7 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
             {principal?.manual && !principal.fonte && principal.motivo !== 'Confirmada por você.' && <em className="dr-pers">sua escolha</em>}
             {principal?.personagem && <em className="dr-pers">{principal.personagem}</em>}
           </div>
-          <p>{principal?.texto ?? Object.values(cena.props ?? {}).find((v) => typeof v === 'string' && !MIDIA.test(v) && v.length > 2) ?? ''}</p>
+          <p>{falaEntre(palavras, cena.inicio, cena.fim) || (principal?.texto ?? Object.values(cena.props ?? {}).find((v) => typeof v === 'string' && !MIDIA.test(v) && v.length > 2) ?? '')}</p>
         </div>
         {direcaoTemImagem && <button type="button" className="sb-confirmar" disabled={ocupado} title="Põe a imagem que a direção escolheu nesta cena" onClick={(e) => { e.stopPropagation(); converter({ para: 'auto', item: principal.item }) }}>Usar a imagem</button>}
         {!direcaoTemImagem && situ === 'nao_validado' && principal.item && (
@@ -102,16 +124,34 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
       {brilho && <p className="rs-ed-ok">✓ Salvo; falta renderizar.</p>}
       {aberta && (
         <div className="sb-detalhe">
-          {!semMidia && takes.some((t) => t.situacao !== 'capa') && <p className="sb-secao">Fala e imagem escolhida pela direção <small>É o que o acervo achou para a fala. Ao renderizar, entra na cena sozinha.</small></p>}
-          {(semMidia ? [] : takes.filter((t) => t.situacao !== 'capa')).map((t) => (
+          {!semMidia && !propria && takes.some((t) => t.situacao !== 'capa') && <p className="sb-secao">Fala e imagem escolhida pela direção <small>É o que o acervo achou para a fala. Ao renderizar, entra na cena sozinha.</small></p>}
+          {propria && (
+            <div className="sb-trecho">
+              <p className="sb-secao">Imagens desta cena <small>Esta cena tem montagem própria: trocar aqui muda só a imagem, o layout fica.</small></p>
+              <div className="sb-proprias">
+                {midiasDaCena(cena).map(([campo, item]) => (
+                  <figure key={campo}>
+                    <img src={miniaturaDoItem(canal, item)} alt="" loading="lazy" />
+                    <figcaption>{rotulos?.[campo] ?? campo}</figcaption>
+                    <button type="button" disabled={ocupado} onClick={() => setEscolhendo(`campo:${campo}`)}>Trocar</button>
+                    {escolhendo === `campo:${campo}` && (
+                      <Escolher canal={canal} nome={principal?.personagem ?? ''} tipo={cena.props[campo].startsWith('vid') ? 'video' : 'imagem'} atual={item} fechar={() => setEscolhendo(null)}
+                        escolheu={(id) => { setEscolhendo(null); salvarCena(cena)({ props: {}, midia: { [campo]: id }, inicio: cena.inicio, fim: cena.fim }) }} />
+                    )}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+          {(semMidia || propria ? [] : takes.filter((t) => t.situacao !== 'capa')).map((t, n, falas) => (
             <div key={t.id} className="sb-trecho">
               <div className="sb-trecho-cab">
                 <b>Imagem desta fala</b>
-                <time>{seg(t.inicio)}–{seg(t.fim)}</time>
+                <time>{seg(recorte(cena, falas, n)[0])}–{seg(recorte(cena, falas, n)[1])}</time>
                 {midiaDaCena && t === principal ? <em className="sb-selo sb-ok">Imagem da cena</em> : <em className={`sb-selo ${(SELO[t.situacao] ?? SELO.nao_encontrado)[1]}`}>{(SELO[t.situacao] ?? SELO.nao_encontrado)[0]}</em>}
               </div>
-              <p className="dr-texto">{t.texto}</p>
-              {t.intencao && <p className="dr-intencao">{t.intencao}</p>}
+              <p className="dr-texto">{falaEntre(palavras, ...recorte(cena, falas, n)) || t.texto}</p>
+              {t.intencao && !repetida(t) && <p className="dr-intencao">{t.intencao}</p>}
               {midiaDaCena && t === principal ? <p className="dr-motivo">A cena já usa uma imagem do acervo (escolhida ao refazer a cena). A direção não achou nada para este trecho.</p> : t.motivo && <p className="dr-motivo">{t.motivo}{t.fonte && <> <a href={t.fonte} target="_blank" rel="noreferrer">ver a fonte</a></>}</p>}
               <div className="dr-acoes">
                 {t.situacao === 'nao_validado' && t.item && <button className="sb-confirmar" disabled={ocupado} onClick={() => confirmar(cap, t)}>✓ Confirmar imagem</button>}
@@ -129,6 +169,14 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
                   </span>
                 )}
               </div>
+              {t.momentos?.length > 0 && (
+                <label className="sb-momento">Momento do vídeo
+                  <select value={t.videoInicio ?? ''} disabled={ocupado} onChange={(e) => escolherMomento(cap, t, Number(e.target.value))}>
+                    {t.videoInicio == null && <option value="">desde o começo</option>}
+                    {t.momentos.map((m) => <option key={m.de} value={m.de}>{seg(m.de)}–{seg(m.ate)} · {m.descricao}</option>)}
+                  </select>
+                </label>
+              )}
               <LinkDoTrecho estado={links[`${cap}-${t.id}`]} enviar={(link) => enviarLink(cap, t, link)} procurar={() => procurarImagem(cap, t)} ocupado={ocupado} />
               {escolhendo === t.id && (
                 <Escolher canal={canal} nome={t.personagem ?? t.busca} atual={t.item} fechar={() => setEscolhendo(null)}
@@ -247,8 +295,8 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   // Linha do tempo do vídeo inteiro: uma faixa por cena, colorida pela situação; clicar leva o vídeo e a lista até ela.
   const faixas = useMemo(() => caps.flatMap((c, i) => {
     const takes = dir?.capitulos.find((d) => d.n === c.n)?.takes ?? []
-    return juntar(c.cenas, takes, rasc?.pecasComMidia).map((p) => ({ cap: i, par: p, de: inicios[i] + p.cena.inicio, ate: inicios[i] + p.cena.fim }))
-  }), [caps, dir, inicios, rasc?.pecasComMidia])
+    return juntar(c.cenas, takes, rasc?.pecasComMidia, rasc?.alteracoes, c.n).map((p) => ({ cap: i, par: p, de: inicios[i] + p.cena.inicio, ate: inicios[i] + p.cena.fim }))
+  }), [caps, dir, inicios, rasc?.pecasComMidia, rasc?.alteracoes])
   const totalSeg = caps.reduce((s, c) => s + c.duracao, 0) || 1
   const saltar = (f) => {
     setCapAtivo(f.cap)
@@ -262,6 +310,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const confirmarImagem = (cap, t) => fazer('Imagem confirmada', () => confirmarTrechosDaDirecao(canal, formato, id, { capitulo: cap, trecho: t.id }))
   const confirmarCapitulo = (cap, n) => fazer(`${n} ${n === 1 ? 'trecho confirmado' : 'trechos confirmados'}`, () => confirmarTrechosDaDirecao(canal, formato, id, { capitulo: cap }))
   const trocar = (cap, t, item, texto) => fazer(texto, () => trocarImagemDoTrecho(canal, formato, id, cap, t.id, item))
+  const escolherMomento = (cap, t, inicio) => fazer('Momento do vídeo trocado. Falta renderizar.', () => escolherMomentoDoTrecho(canal, formato, id, cap, t.id, inicio))
   const descartar = async (cap, t) => {
     let novo = null
     setFalha('')
@@ -317,7 +366,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const cenaDoTrecho = (n, t) => {
     const c = caps.find((x) => x.n === n)
     const takes = dir?.capitulos.find((d) => d.n === n)?.takes ?? []
-    const par = c && juntar(c.cenas, takes, rasc?.pecasComMidia).find((p) => p.takes.some((x) => x.id === t.id))
+    const par = c && juntar(c.cenas, takes, rasc?.pecasComMidia, rasc?.alteracoes, c.n).find((p) => p.takes.some((x) => x.id === t.id))
     return par ? `${n}-${par.cena.id}` : null
   }
   const salvarCena = (n) => (cena) => (mudanca, depois) => fazer('Cena salva. Falta renderizar para ver no vídeo.', async () => { await editarCenaDoRascunho(canal, formato, id, n, cena.id, mudanca); depois?.() }, () => setBrilho(`${n}-${cena.id}`))
@@ -348,7 +397,9 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const resumo = dir?.resumo && { validados: faixas.filter((f) => f.par.situ === 'validado').length, naoValidados: faixas.filter((f) => f.par.situ === 'nao_validado').length, semImagem: faixas.filter((f) => f.par.situ === 'nao_encontrado').length } // conta cenas que precisam de imagem; ficha de arquivo e afins não entram como "não achadas"
   const cap = caps[Math.min(capAtivo, Math.max(caps.length - 1, 0))]
   const takesDoCap = dir?.capitulos.find((c) => c.n === cap?.n)?.takes ?? []
-  let linhas = cap ? juntar(cap.cenas, takesDoCap, rasc.pecasComMidia) : []
+  // Uma fala longa dividida em vários trechos repete a mesma frase de intenção do Diretor: ela aparece só no primeiro.
+  const intencaoRepetida = (t) => takesDoCap[takesDoCap.findIndex((x) => x.id === t.id) - 1]?.intencao === t.intencao
+  let linhas = cap ? juntar(cap.cenas, takesDoCap, rasc.pecasComMidia, rasc.alteracoes, cap.n) : []
   const contagem = { todas: linhas.length, sem: linhas.filter((l) => l.situ === 'nao_encontrado').length, confirmar: linhas.filter((l) => l.situ === 'nao_validado').length }
   if (filtro === 'sem') linhas = linhas.filter((l) => l.situ === 'nao_encontrado')
   if (filtro === 'confirmar') linhas = linhas.filter((l) => l.situ === 'nao_validado')
@@ -399,7 +450,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
             <div className="sb-agora">
               <small>Tocando agora · {seg(agora)}</small>
               <b>{nomeDaPeca(rasc.nomesDasPecas, cenaAgora.peca)}</b>
-              <p>{takeAgora?.principal?.texto ?? ''}</p>
+              <p>{(takeAgora && (falaEntre(caps[tocando.cap]?.palavras, takeAgora.cena.inicio, takeAgora.cena.fim) || takeAgora.principal?.texto)) ?? ''}</p>
             </div>
           )}
           {trabalhando && (
@@ -471,7 +522,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
               {linhas.map((par) => {
                 const chave = `${cap.n}-${par.cena.id}`
                 return (
-                  <Linha key={par.cena.id} pedidos={(rasc.pedidos ?? []).filter((p) => p.cap === cap.n)} pedirClaude={pedirClaude(cap.n)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} ajuda={rasc.ajudaDosCampos?.[par.cena.peca]} artes={rasc.artesDasPecas?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
+                  <Linha key={par.cena.id} escolherMomento={escolherMomento} repetida={intencaoRepetida} pedidos={(rasc.pedidos ?? []).filter((p) => p.cap === cap.n)} pedirClaude={pedirClaude(cap.n)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} ajuda={rasc.ajudaDosCampos?.[par.cena.peca]} artes={rasc.artesDasPecas?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
                     ativa={tocando.cap === capAtivo && tocando.cena === par.cena.id} aberta={aberta === chave} brilho={brilho === chave}
                     abrir={() => setAberta(aberta === chave ? null : chave)} ir={() => irPara(capAtivo, par.cena)}
                     ocupado={ocupado || trabalhando} trocar={trocar} confirmar={confirmarImagem} descartar={descartar} links={links} enviarLink={enviarLink} procurarImagem={procurarImagem} salvarCena={salvarCena(cap.n)} converterCena={converterCena(cap.n)} />

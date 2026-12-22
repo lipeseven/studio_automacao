@@ -11,7 +11,7 @@ import { acharLogo, criar, ErroDeCanal, excluir, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
 import { aprovarPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
-import { buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
+import { escolherMomento, buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
 import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
 import { aprovarCapa, editarCapa, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
@@ -250,6 +250,7 @@ async function atender(req, res) {
       if (acao === 'descartar' && trecho) return json(res, 200, await descartarImagem(id, formato, video, Number(capitulo), trecho))
       if (acao === 'internet' && trecho) return json(res, 200, await buscarNaInternet(id, formato, video, Number(capitulo), trecho))
       if (acao === 'link' && trecho) return json(res, 200, await usarLink(id, formato, video, Number(capitulo), trecho, corpo.link))
+      if (acao === 'trecho' && trecho && typeof corpo.inicio === 'number') return json(res, 200, await escolherMomento(id, formato, video, Number(capitulo), trecho, corpo.inicio))
       if (acao === 'trecho' && trecho) return json(res, 200, await trocarImagem(id, formato, video, Number(capitulo), trecho, typeof corpo.item === 'string' ? corpo.item : null))
     }
   }

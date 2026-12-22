@@ -116,7 +116,7 @@ Regras:
 - "personagem": o nome exato do personagem principal que a imagem deve mostrar, ou null se o trecho não é sobre um personagem específico (lugar, objeto, conceito).
 - Memes e imagens de reação do acervo (há muitos): quem decide é o roteiro, sem cota nem frequência fixa. Quando a frase é uma piada, ironia, exagero, absurdo, referência da internet ou uma reação óbvia (ex.: "e sumiram sem deixar explicações" pede o meme do homem confuso), peça um meme em vez de uma imagem séria. Escreva "meme" na busca junto da emoção ou situação (\"meme espanto\", \"meme ironia\"). Frase séria ou de lore pesado não leva meme; frase que pede um leva, mesmo que apareçam vários seguidos ou nenhum no capítulo.
 - "busca": 3 a 6 palavras-chave em português para procurar no acervo (lugar, objeto, clima), sem repetir o nome do personagem.
-- "tipo": "imagem", "video" ou "qualquer".
+- "tipo": "imagem", "video" ou "qualquer". Peça "video" quando a frase é AÇÃO ou movimento que um vídeo mostra muito melhor que uma imagem parada (luta, ataque, transformação, explosão, perseguição, cena de cinemática); "qualquer" quando os dois servem; "imagem" para retrato, lugar parado, objeto e ideia.
 - "intencao": uma frase curta sobre o que esse trecho mostra e por quê.
 ${nomesNoAcervo.length ? `\nNomes de personagem que o acervo usa (só para escrever os nomes do mesmo jeito; NÃO limite sua direção a eles): ${nomesNoAcervo.join(', ')}.\n` : ''}
 Frases do capítulo "${capitulo}":
@@ -226,10 +226,11 @@ async function procurar(id, trecho, usados, pasta) {
     const todos = (await listarAcervo(id, { etiquetas: [pers], limite: 200 }, pasta)).itens.filter(naoAudio)
     const relevantes = trecho.busca ? (await listarAcervo(id, { etiquetas: [pers], texto: trecho.busca, limite: 200 }, pasta)).itens : []
     const nota = new Map(relevantes.map((i) => [i.id, i.nota]))
-    candidatos = todos.map((i) => ({ i, relev: nota.get(i.id) ?? 0 }))
+    const momento = new Map(relevantes.map((i) => [i.id, i.trecho]))
+    candidatos = todos.map((i) => ({ i, relev: nota.get(i.id) ?? 0, momento: momento.get(i.id) }))
   } else {
     const r = await listarAcervo(id, { texto: trecho.busca, limite: 40 }, pasta)
-    candidatos = r.itens.filter(naoAudio).map((i) => ({ i, relev: i.nota }))
+    candidatos = r.itens.filter(naoAudio).map((i) => ({ i, relev: i.nota, momento: i.trecho }))
   }
   // O que o Felipe descartou neste trecho não volta.
   if (trecho.recusadas?.length) candidatos = candidatos.filter((c) => !trecho.recusadas.includes(c.i.id))
@@ -237,13 +238,14 @@ async function procurar(id, trecho, usados, pasta) {
     const doTipo = candidatos.filter((c) => (trecho.tipo === 'video' ? c.i.tipo === 'video' : c.i.tipo === 'imagem'))
     if (doTipo.length) candidatos = doTipo
   }
-  const ordem = candidatos.map((c) => ({ ...c, pontos: c.relev * 10 + qualidade(c.i) - (usados.has(c.i.id) ? 4 : 0) })).sort((a, b) => b.pontos - a.pontos)
+  const ordem = candidatos.map((c) => ({ ...c, pontos: c.relev * 10 + qualidade(c.i) - (usados.has(c.i.id) ? 4 : 0) + (trecho.tipo !== 'imagem' && c.momento ? 0.5 : 0) })).sort((a, b) => b.pontos - a.pontos)
   const melhor = ordem[0]
   const alternativas = ordem.slice(1, 9).map((c) => ({ id: c.i.id, nota: c.relev }))
-  if (!melhor) return { item: null, situacao: 'nao_encontrado', nota: 0, alternativas: [], motivo: pers ? `Não há nenhuma imagem de ${pers} no acervo.` : `Nada no acervo passa da nota mínima para: ${trecho.busca || 'o pedido'}.` }
+  const doMomento = { videoInicio: melhor?.momento?.de, videoTrecho: melhor?.momento?.descricao } // sem momento: os campos somem do trecho
+  if (!melhor) return { ...doMomento, item: null, situacao: 'nao_encontrado', nota: 0, alternativas: [], motivo: pers ? `Não há nenhuma imagem de ${pers} no acervo.` : `Nada no acervo passa da nota mínima para: ${trecho.busca || 'o pedido'}.` }
   const validado = pers ? melhor.relev >= 0.6 : melhor.relev >= 0.8
   const motivo = validado ? '' : pers ? `É ${pers}, mas nada no acervo confirma a cena pedida.` : 'Parecida com o pedido, sem certeza.'
-  return { item: melhor.i.id, situacao: validado ? 'validado' : 'nao_validado', nota: Math.round(melhor.relev * 100) / 100, alternativas, motivo }
+  return { ...doMomento, item: melhor.i.id, situacao: validado ? 'validado' : 'nao_validado', nota: Math.round(melhor.relev * 100) / 100, alternativas, motivo }
 }
 
 async function procurarTodos(id, capitulos, pasta) {
@@ -271,6 +273,9 @@ export async function verDirecao(id, formato, video, pasta = PASTA_CANAIS) {
   // Direção de outro roteiro ou de outra voz não vale: os textos e tempos dela são os antigos.
   const emDia = completa && caps.every((c) => dados.capitulos.some((d) => d.n === c.n && daVozDeAgora(d, c)))
   const trechos = capitulos.flatMap((c) => c.takes)
+  // Fala com vídeo leva a lista de momentos dele, para o Felipe escolher outro.
+  const comMomentos = new Map((await itensDoAcervo(id, [...new Set(trechos.map((t) => t.item).filter(Boolean))], pasta)).filter((i) => i.trechos).map((i) => [i.id, i.trechos]))
+  for (const t of trechos) if (comMomentos.has(t.item)) t.momentos = comMomentos.get(t.item)
   const conta = (s) => trechos.filter((t) => t.situacao === s).length
   return {
     etapa: gerando ? estado.etapa : estado.etapa === 'erro' ? 'erro' : completa ? 'pronta' : 'vazio',
@@ -421,6 +426,21 @@ export async function procurarDeNovo(id, formato, video, pasta = PASTA_CANAIS) {
 }
 
 // O Felipe troca (ou tira) a imagem de um trecho; a escolha dele nunca é refeita sozinha.
+// O Felipe escolhe o momento do vídeo que entra nesta fala (um dos trechos analisados).
+export async function escolherMomento(id, formato, video, capitulo, trechoId, inicio, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'direcao.json'), null)
+    const t = dados?.capitulos.find((c) => c.n === capitulo)?.takes.find((x) => x.id === trechoId)
+    if (!t?.item) throw new ErroDeCanal('Esse trecho não tem vídeo.')
+    const momento = (await itensDoAcervo(id, [t.item], pasta))[0]?.trechos?.find((m) => m.de === inicio)
+    if (!momento) throw new ErroDeCanal('Esse momento não existe no vídeo.')
+    Object.assign(t, { videoInicio: momento.de, videoTrecho: momento.descricao, manual: true })
+    await gravarJson(join(dir, 'direcao.json'), dados)
+  })
+  return verDirecao(id, formato, video, pasta)
+}
+
 export async function trocarImagem(id, formato, video, capitulo, trechoId, item, pasta = PASTA_CANAIS, motivo = 'Escolhida por você.') {
   const dir = dirDe(id, video, pasta)
   let saiu = null
@@ -435,6 +455,13 @@ export async function trocarImagem(id, formato, video, capitulo, trechoId, item,
     saiu = t.item
     t.automatico ??= { item: t.item ?? null, situacao: t.situacao } // a primeira escolha do sistema: base do aprendizado
     t.anterior = { item: t.item ?? null, manual: !!t.manual, situacao: t.situacao, nota: t.nota ?? 0, motivo: t.motivo ?? '' } // para desfazer a troca
+    delete t.videoInicio
+    delete t.videoTrecho
+    if (item && item !== saiu && t.busca) {
+      // vídeo escolhido à mão: já começa no momento que combina com a fala
+      const achado = (await listarAcervo(id, { texto: t.busca, tipo: 'video', limite: 200 }, pasta)).itens.find((i) => i.id === item)
+      if (achado?.trecho) Object.assign(t, { videoInicio: achado.trecho.de, videoTrecho: achado.trecho.descricao })
+    }
     Object.assign(t, { item: item ?? null, manual: true, situacao: item ? 'validado' : 'nao_encontrado', nota: item ? 1 : 0, motivo: item ? motivo : 'Marcado por você sem imagem/vídeo.' })
     if (item && t.recusadas) t.recusadas = t.recusadas.filter((x) => x !== item)
     delete t.fonte

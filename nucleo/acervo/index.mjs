@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url'
 import { criarTranca, trocar } from '@studio/base'
 import { ErroDeCanal, ler, listar as listarCanais, PASTA_CANAIS } from '@studio/canais'
 import { buscar, contarEtiquetas, norm } from './busca.mjs'
-import { acompanhar } from '@studio/fila'
+import { acompanhar, enfileirar } from '@studio/fila'
+import { cortesDe, descreverTrechos, folhasDe, segmentar } from './trechos.mjs'
 import { canonica, pedirEtiquetas, vocabularioDe } from './etiquetar.mjs'
 import { assinatura, AUDIOS, hashDe, IMAGENS, medir, mesmaImagem, miniatura, tipoDe, VIDEOS } from './midia.mjs'
 
@@ -200,7 +201,7 @@ async function sincronizar(raiz, estado, id) {
     for (const novo of analisados) {
       const velho = atual.itens.find((i) => sumidos.has(i.arquivo) && i.hash === novo.hash)
       if (!velho) continue
-      for (const k of ['etiquetas', 'descricao', 'etiquetado', 'tentativas', 'entrada', 'link', 'aConfirmar']) if (velho[k] !== undefined) novo[k] = velho[k]
+      for (const k of ['etiquetas', 'descricao', 'etiquetado', 'tentativas', 'entrada', 'link', 'aConfirmar', 'trechos', 'trechosTentativas']) if (velho[k] !== undefined) novo[k] = velho[k]
     }
     const voltaram = new Set(analisados.map((n) => n.id))
     for (const s of sumiram) if (!voltaram.has(s.id)) await limparCache(raiz, s.id)
@@ -256,6 +257,56 @@ async function etiquetarPendentes(raiz, canal, id, estado) {
   }
 }
 
+// ---------------------------------------------------------------- trechos dos vídeos (uma vez por vídeo)
+// Roda à parte da indexação: o ffmpeg espera a fila pesada, e arquivo novo não pode ficar parado atrás disso.
+const faltaAnalisar = (i) => i.tipo === 'video' && !i.aConfirmar && i.etiquetado && !i.trechos && (i.trechosTentativas ?? 0) < 2
+
+async function analisarVideos(raiz, canal, id, estado) {
+  const vocabulario = vocabularioDe(canal)
+  if (!Object.keys(vocabulario).length) return
+  for (;;) {
+    const pendentes = (await lerIndice(raiz)).itens.filter(faltaAnalisar)
+    if (!pendentes.length) return
+    const item = pendentes[0]
+    const pastaRel = `canais/${id}/acervo/.cache/trechos-${item.id}`
+    const nome = `Acervo: momentos de "${item.nome}" (faltam ${pendentes.length} vídeo(s))`
+    let trechos = null
+    let erro = null
+    try {
+      const { pedacos, folhas } = await enfileirar(async (t) => {
+        const arquivo = join(raiz, item.arquivo)
+        t.etapa('Achando os cortes de cena')
+        const pedacos = segmentar(await cortesDe(arquivo), item.duracao)
+        t.etapa(`Tirando um quadro de ${pedacos.length} trecho(s)`)
+        return { pedacos, folhas: await folhasDe(arquivo, pedacos, pastaRel) }
+      }, { nome, canal: id, tipo: 'acervo' })
+      const tarefa = acompanhar({ nome, canal: id, tipo: 'acervo' })
+      tarefa.etapa(`O Claude está descrevendo ${pedacos.length} trecho(s)`)
+      try {
+        trechos = await descreverTrechos({ canal, vocabulario, item, trechos: pedacos, folhas, pastaRel })
+        tarefa.fim()
+      } catch (e) {
+        tarefa.fim(e.message)
+        throw e
+      }
+    } catch (e) {
+      erro = e
+      console.error(`trechos ${item.arquivo}: ${e.message}`)
+    } finally {
+      await rm(join(RAIZ, pastaRel), { recursive: true, force: true }).catch(() => {})
+    }
+    await exclusivo(raiz, async () => {
+      const atual = await lerIndice(raiz)
+      const vivo = atual.itens.find((i) => i.id === item.id)
+      if (!vivo) return
+      if (trechos) vivo.trechos = trechos
+      else vivo.trechosTentativas = (vivo.trechosTentativas ?? 0) + 1
+      await gravarIndice(raiz, atual)
+    })
+    if (erro) { estado.aviso = `Não consegui analisar os momentos de "${item.nome}" (${erro.message}). Tento de novo mais tarde.`; return } // cota ou falha: não insiste agora
+  }
+}
+
 // ---------------------------------------------------------------- andamento
 const estados = new Map()
 const estadoDe = (raiz) => {
@@ -278,6 +329,12 @@ function agendar(raiz, canal, id, { forcar = false } = {}) {
         await sincronizar(raiz, estado, id)
         await etiquetarPendentes(raiz, canal, id, estado)
       } while (estado.deNovo)
+      if (!estado.analisando && Date.now() - (estado.analiseFalhouEm ?? 0) > 30 * 60_000) {
+        estado.analisando = analisarVideos(raiz, canal, id, estado)
+          .catch((e) => console.error(`trechos: ${e.message}`))
+          .finally(() => { estado.analisando = null; if (estado.aviso.startsWith('Não consegui analisar')) estado.analiseFalhouEm = Date.now() })
+      }
+
       if (estado.fase !== 'ocioso' && !estado.aviso) estado.aviso = ''
     } catch (e) {
       console.error(`acervo: ${e.message}`)

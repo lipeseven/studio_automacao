@@ -130,6 +130,7 @@ export const verDirecao = (canal, formato, video) => pedir(direcao(canal, format
 export const gerarDirecao = (canal, formato, video, opcoes = {}) => pedir(direcao(canal, formato, video, '/gerar'), comJson('POST', opcoes))
 export const procurarDirecaoDeNovo = (canal, formato, video) => pedir(direcao(canal, formato, video, '/procurar'), comJson('POST', {}))
 export const confirmarTrechosDaDirecao = (canal, formato, video, corpo) => pedir(direcao(canal, formato, video, '/confirmar'), comJson('POST', corpo))
+export const escolherMomentoDoTrecho = (canal, formato, video, capitulo, trecho, inicio) => pedir(direcao(canal, formato, video, `/trecho/${capitulo}/${trecho}`), comJson('POST', { inicio }))
 export const trocarImagemDoTrecho = (canal, formato, video, capitulo, trecho, item) => pedir(direcao(canal, formato, video, `/trecho/${capitulo}/${trecho}`), comJson('POST', { item }))
 export const descartarImagemDoTrecho = (canal, formato, video, capitulo, trecho) => pedir(direcao(canal, formato, video, `/descartar/${capitulo}/${trecho}`), comJson('POST', {}))
 export const usarLinkNoTrecho = (canal, formato, video, capitulo, trecho, link) => pedir(direcao(canal, formato, video, `/link/${capitulo}/${trecho}`), comJson('POST', { link }))

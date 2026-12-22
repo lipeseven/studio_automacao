@@ -1030,3 +1030,17 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 .pb-resumo { display: grid; gap: 4px; font-size: 13px; color: var(--apagado); overflow-wrap: anywhere; }
 .pb-resumo a { color: hsl(var(--h) 100% 78%); }
 .regra .rg-tipo { color: hsl(36 100% 70%); }
+
+/* Cena com imagens próprias: uma ficha por imagem */
+.sb-proprias { display: flex; flex-wrap: wrap; gap: 12px; }
+.sb-proprias figure { margin: 0; width: 140px; display: flex; flex-direction: column; gap: 4px; }
+.sb-proprias img { width: 140px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid rgb(255 255 255 / 0.1); }
+.sb-proprias figcaption { font-size: 12px; opacity: 0.7; }
+
+/* Momentos do vídeo: lista no Acervo e escolha na fala */
+.ac-momentos summary { cursor: pointer; font-size: 13px; }
+.ac-momentos ul { list-style: none; margin: 8px 0; padding: 0; max-height: 180px; overflow-y: auto; }
+.ac-momentos button { width: 100%; text-align: left; font-size: 12px; padding: 5px 8px; margin-bottom: 4px; }
+.ac-momentos time { opacity: 0.6; margin-right: 6px; }
+.sb-momento { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 12px; }
+.sb-momento select { border-radius: 8px; max-width: 100%; }

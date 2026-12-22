@@ -12,7 +12,7 @@ export const tipoDe = (arquivo) => {
   return IMAGENS.has(ext) ? 'imagem' : VIDEOS.has(ext) ? 'video' : AUDIOS.has(ext) ? 'audio' : null
 }
 
-function rodar(comando, args, { minutos = 3 } = {}) {
+export function rodar(comando, args, { minutos = 3 } = {}) {
   return new Promise((ok, falhou) => {
     const filho = spawn(comando, args, { windowsHide: true })
     const partes = []

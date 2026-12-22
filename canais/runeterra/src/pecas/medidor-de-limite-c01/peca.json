@@ -1,0 +1,95 @@
+{
+  "id": "medidor-de-limite-c01",
+  "nome": "Medidor de limite",
+  "descricao": "Arte em tela cheia com um medidor de pressão desenhado à mão em volta de um ponto dela: o ponteiro da força dispara e bate no traço vermelho do limite. Uma foto da cena anterior viaja até a arte e fica como lembrança; no fim, um nome entra pela borda com seta à mão até o personagem.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte em tela cheia",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "foto",
+      "rotulo": "Foto da lembrança",
+      "largura": 860,
+      "altura": 500,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "fotoFundo",
+      "rotulo": "Foto coberta no começo",
+      "largura": 860,
+      "altura": 500,
+      "nomes": {
+        "zoomDe": "zoomDe1",
+        "zoomAte": "zoomAte1",
+        "focoX": "focoX1",
+        "focoY": "focoY1",
+        "focoXAte": "focoXAte1",
+        "focoYAte": "focoYAte1",
+        "temposEnquadre": "temposEnquadre1",
+        "pontosEnquadre": "pontosEnquadre1"
+      }
+    }
+  ],
+  "ajuda": {
+    "imagem": "Sobe por baixo, cobre a página e fica até o fim. O medidor, os óculos e a seta estão posicionados para o Viktor com o frasco: outra arte pede reposicionar o medidor, e o brilho dos óculos não acompanha.",
+    "tempoArte": "Instante em que a arte começa a subir e cobrir a página da cena anterior.",
+    "palavraForca": "Aparece embaixo do medidor quando o ponteiro dispara; diz o que está crescendo.",
+    "palavraLimite": "Cai em vermelho ao lado do traço vermelho no instante em que o ponteiro bate nele.",
+    "tempoMedidor": "Instante em que o arco e as marcas começam a ser riscados em volta do frasco.",
+    "tempoForca": "O ponteiro sai do zero aqui e leva até o tempo da batida para chegar ao limite: quanto mais perto um do outro, mais rápido o disparo.",
+    "tempoLimite": "O ponteiro para no traço vermelho e recua um pouco, e a energia do frasco baixa. Prenda à palavra do limite.",
+    "medidorX": "Move o medidor na horizontal junto com a arte: 0 é a borda esquerda dela, 1 a direita.",
+    "medidorY": "Move o medidor na vertical junto com a arte: 0 é o topo dela, 1 a base.",
+    "raio": "Abre ou fecha o arco em volta do frasco. Acima de uns 310 ele passa do topo da tela.",
+    "tamanho": "Muda juntas a palavra da força, a do limite e o nome do fim.",
+    "corTraco": "Pinta o arco, as marcas, o ponteiro, a linha da lembrança e a seta. O contorno preto continua.",
+    "corForca": "Pinta a faixa que enche atrás do ponteiro, os raios e o brilho do frasco e dos óculos.",
+    "corLimite": "Pinta o traço em que o ponteiro bate, a zona proibida depois dele e a palavra do limite.",
+    "foto": "Começa no mesmo lugar da cena anterior, encolhe e pousa na mesa. Use a mesma foto da cena anterior para não haver salto.",
+    "legendaFoto": "Texto que a foto traz da cena anterior; some durante a viagem. Mantenha igual ao de lá.",
+    "legendaDepois": "Substitui a legenda quando a foto pousa, em letra maior para ler na foto pequena. Use uma ou duas palavras.",
+    "tempoFoto": "Instante em que a foto sai do lugar da cena anterior; a viagem dura 0,8 s.",
+    "tempoLembranca": "A foto se ergue de leve e uma linha à mão sai dela até a mão de Viktor.",
+    "fotoX": "Onde a foto pousa na horizontal da arte: 0 é a borda esquerda, 1 a direita.",
+    "fotoY": "Onde a foto pousa na vertical da arte: 0 é o topo, 1 a base.",
+    "escalaFoto": "Quanto a foto encolhe ao pousar: 0.46 é pouco menos da metade; acima de 0.5 ela encosta na palavra da força.",
+    "nome": "Entra pela borda direita com uma seta à mão até a cabeça de Viktor. Vazio tira o nome e a seta.",
+    "tempoAtencao": "Os óculos brilham e três riscos saltam em volta da cabeça de Viktor.",
+    "tempoNome": "O nome desliza da direita e, logo depois, a seta é riscada até Viktor.",
+    "titulo": "Só aparece no começo, até a arte cobrir a página. Mantenha igual ao da cena anterior.",
+    "esfera": "Só aparece no começo, até a arte cobrir a página. Mantenha a mesma da cena anterior.",
+    "fotoFundo": "Fica na página até a arte subir por cima. Use a mesma foto da cena anterior para não haver salto.",
+    "legendaFundo": "Texto embaixo da foto que é coberta. Mantenha igual ao da cena anterior."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-2-cf84b69a",
+    "em": "2026-12-22T16:27:29.351Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

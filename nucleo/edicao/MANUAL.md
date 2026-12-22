@@ -30,7 +30,7 @@ Arquivo `linha.json` do capítulo:
 ```
 - Tempos em segundos desde o começo do capítulo. A primeira cena começa em 0 e a última termina na `duracao`.
 - `palavras`: faixa de palavras do capítulo (as dos trechos que vieram na direção) a que a cena está presa.
-- Cenas podem se sobrepor no tempo (transições, sobreposições, legendas por cima): use `camada` (maior fica por cima).
+- Na camada 0 as cenas são ENCADEADAS: cada uma começa exatamente na palavra seguinte ao fim da anterior (`fim` de uma = `inicio` da próxima), sem buraco nem sobreposição. Sobreposições (transições, legendas por cima) usam `camada` 1 ou mais (maior fica por cima).
 - `props` são os **campos editáveis** da peça: o Felipe os muda numa tela. Nada de valor fixo escondido no código da peça.
 - A direção diz o que aparece em cada trecho (imagem do acervo, situação, intenção). Siga-a: se um trecho tem imagem, ela deve aparecer; se está "sem imagem", use `sem-imagem`. O que cerca a imagem (movimento, texto, composição, transições) é com você.
 
@@ -60,7 +60,7 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<{ imagem:
 ```
 - **Zoom e foco da arte**: para toda arte que a peça mostre com zoom lento, use `enquadre(campos, frame, quadros, { zoomAte, focoY })` de `motores/remotion/base/enquadre.ts` (devolve `z` e `origem`; use `origem` como `objectPosition` e `transformOrigin`) e declare os campos `zoomDe`, `zoomAte`, `focoX`, `focoY`, `focoXAte`, `focoYAte` (os dois últimos com padrão -1 = sem panorâmica). O `enquadre()` também lê `temposEnquadre` e `pontosEnquadre` (câmera por pontos que o Felipe cria na edição manual); não precisa declará-los em `campos`. É isso que liga a peça à miniatura de enquadramento que o Felipe usa no Storyboard. Peça com MAIS DE UMA arte chama `enquadre()` uma vez por arte, com nomes próprios (ex.: `zoomDe2`, `focoX2`), e declara em `peca.json` a lista `artes` (copie o formato de `fotos-evidencia/peca.json`); sem ela o Felipe não consegue enquadrar essas imagens.
 - `peca.json`: `{ "id": "<id>", "nome": "...", "descricao": "...", "motor": "remotion", "tecnica": "qual técnica da folha inspirou, ou 'original'", "ajuda": { "<campo>": "uma frase dizendo o que o campo FAZ na cena" } }`. O `ajuda` é a dica que o Felipe vê ao passar o mouse no campo: diga o que o campo faz e como usar (escala, o que muda na tela), nunca repita o rótulo. Escreva uma dica para cada campo que não seja óbvio (zoom, foco, tempos e entradas têm dica padrão do sistema).
-Use só `remotion`, `react` e `@remotion/media` (`Video`) para vídeo do acervo (`vid/<id>.mp4`). Imagens via `staticFile('img/<id>.jpg')`. Não edite `registro.ts`: o sistema o gera.
+Use só `remotion`, `react` e `@remotion/media` (`Video`) para vídeo do acervo (`vid/<id>.mp4`). Quando `midia.inicio` vem no trecho, é o segundo do vídeo onde está o momento pedido (`midia.momento`): use em `videoInicio` (`trimBefore`). Na lista do acervo, cada vídeo traz os momentos com o segundo inicial. Imagens via `staticFile('img/<id>.jpg')`. Não edite `registro.ts`: o sistema o gera.
 Escreva só dentro de `canais/<canal>/src/pecas/<id>/` e da pasta de trabalho do vídeo.
 - **Campo de tempo** tem `tempo` no nome (`tempo1`, `tempoEntrada`; lista de instantes: `tempos...`) e é em segundos desde o começo da cena. É por esse nome que o sistema prende o tempo à palavra do roteiro: sem ele, o tempo não acompanha a troca de voz e o editor não mostra a palavra gatilho.
 - Desenho que imita traço à mão (rasura, X, seta, círculo) tem curva e tremor, nunca traço perfeito.

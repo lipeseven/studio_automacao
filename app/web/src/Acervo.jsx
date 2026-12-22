@@ -384,6 +384,20 @@ function Detalhe({ canal, item, grupos, fechar, trocou, sumiu }) {
           </p>
           {item.link && <p className="apagado origem-link">{item.link}</p>}
           <p className="apagado caminho">{item.arquivo}</p>
+          {item.tipo === 'video' && (item.trechos ? (
+            <details className="ac-momentos">
+              <summary>Momentos ({item.trechos.length})</summary>
+              <ul>
+                {item.trechos.map((m) => (
+                  <li key={m.de}>
+                    <button type="button" onClick={(e) => { const v = e.currentTarget.closest('.modal').querySelector('video'); v.currentTime = m.de; v.play() }}>
+                      <time>{duracao(m.de)}</time> {m.descricao}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : <p className="apagado">Momentos ainda não analisados.</p>)}
           <label className="acervo-rotulo">Nome do arquivo
             <input value={nome} maxLength={100} onChange={(e) => (setNome(e.target.value), setRenomeado(false))} onBlur={renomear} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
           </label>

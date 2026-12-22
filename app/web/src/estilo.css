@@ -1044,3 +1044,25 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 .ac-momentos time { opacity: 0.6; margin-right: 6px; }
 .sb-momento { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 12px; }
 .sb-momento select { border-radius: 8px; max-width: 100%; }
+
+/* Conta do Claude (botão fixo ao lado do chat e janela) */
+.ct-botao { position: fixed; right: 90px; bottom: 30px; z-index: 4; display: flex; align-items: center; gap: 8px; max-width: 260px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: var(--apagado); background: rgb(12 13 19 / 0.85); border-radius: 999px; --h: 255; }
+.ct-botao:hover { color: var(--texto); }
+.ct-ponto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ruim); box-shadow: 0 0 8px var(--ruim); }
+.ct-ponto.ligado { background: #6dffb0; box-shadow: 0 0 8px #3cff8c; }
+.ct-janela { grid-template-rows: auto 1fr; width: min(560px, 100%); --h: 255; }
+.ct-corpo { display: flex; flex-direction: column; gap: 14px; padding: 16px; overflow-y: auto; }
+.ct-chave { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.ct-chave input { width: 16px; height: 16px; accent-color: hsl(var(--h) 90% 66%); }
+.ct-lista { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ct-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--borda); border-radius: 12px; }
+.ct-lista li.ct-ativa { border-color: hsl(var(--h) 100% 68% / 0.6); box-shadow: 0 0 16px hsl(var(--h) 100% 60% / 0.3); }
+.ct-lista li > div { flex: 1; min-width: 180px; display: grid; overflow-wrap: anywhere; }
+.ct-lista small { color: var(--apagado); }
+.ct-login { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.ct-login a { color: hsl(var(--h) 100% 78%); margin-right: 12px; }
+.ct-login form { display: flex; gap: 8px; }
+.ct-login input { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--borda); border-radius: 10px; background: #0b0c12; }
+.ct-barra { height: 5px; border-radius: 999px; background: linear-gradient(90deg, transparent, hsl(var(--h, 255) 100% 68%), transparent) 0 0 / 40% 100% no-repeat, rgb(255 255 255 / 0.1); animation: ct-anda 1.2s linear infinite; }
+@keyframes ct-anda { from { background-position: -70% 0, 0 0; } to { background-position: 170% 0, 0 0; } }
+.ct-feito { color: #6dffb0; font-size: 13px; }

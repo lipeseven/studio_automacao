@@ -3,14 +3,15 @@
 // sem memória e sem configurações pessoais. O que a tarefa precisa saber vai no pedido ou em `contexto`.
 // O gasto de cada chamada fica em dados/uso-claude.jsonl, por tarefa.
 import { spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
 import { appendFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { EXE, comTrocaDeConta } from './contas.mjs'
+
+export * from './contas.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
-const EXE = join(process.env.APPDATA ?? '', 'npm', 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe')
 const USO = join(RAIZ, 'dados', 'uso-claude.jsonl')
 export const MODELOS = { opus: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' }
 const SISTEMA_SIMPLES = 'Você é um agente da Oficina, um estúdio de vídeos. Cumpra a tarefa pedida usando só as ferramentas disponíveis e responda apenas no formato pedido. Quando houver várias leituras independentes, faça todas na mesma mensagem.'
@@ -40,9 +41,9 @@ export function lerResultado(saida) {
   }
 }
 
-async function anotarUso(tarefa, modelo, r, segundos, erro) {
+async function anotarUso(tarefa, modelo, conta, r, segundos, erro) {
   const u = r?.usage ?? {}
-  const linha = { quando: new Date().toISOString(), tarefa, modelo, turnos: r?.num_turns ?? null, entrada: u.input_tokens ?? null, cacheEscrito: u.cache_creation_input_tokens ?? null, cacheLido: u.cache_read_input_tokens ?? null, saida: u.output_tokens ?? null, segundos, ...(erro && { erro: erro.slice(0, 160) }) }
+  const linha = { quando: new Date().toISOString(), tarefa, modelo, conta, turnos: r?.num_turns ?? null, entrada: u.input_tokens ?? null, cacheEscrito: u.cache_creation_input_tokens ?? null, cacheLido: u.cache_read_input_tokens ?? null, saida: u.output_tokens ?? null, segundos, ...(erro && { erro: erro.slice(0, 160) }) }
   try {
     await mkdir(join(RAIZ, 'dados'), { recursive: true })
     await appendFile(USO, JSON.stringify(linha) + '\n')
@@ -51,9 +52,9 @@ async function anotarUso(tarefa, modelo, r, segundos, erro) {
   }
 }
 
-function executar(args, pedido, minutos) {
+function executar(args, pedido, minutos, env) {
   return new Promise((ok, falha) => {
-    const filho = spawn(existsSync(EXE) ? EXE : 'claude', args, { cwd: RAIZ, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } })
+    const filho = spawn(EXE, args, { cwd: RAIZ, windowsHide: true, env: { ...env, PYTHONIOENCODING: 'utf-8', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } })
     let saida = ''
     let erros = ''
     let estourou = false
@@ -67,29 +68,36 @@ function executar(args, pedido, minutos) {
   })
 }
 
-// Devolve o texto da resposta final. Erro vem com o motivo (prazo, cota, login).
+// Devolve o texto da resposta final. Erro vem com o motivo (prazo, cota, login). Cota acabada troca de conta (contas.mjs).
 export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, contexto = '', ...opcoes } = {}) {
-  const inicio = Date.now()
   let pasta = null
-  let resultado = null
-  let erro = ''
   try {
     if (contexto) {
       pasta = await mkdtemp(join(tmpdir(), 'oficina-'))
       await writeFile(join(pasta, 'contexto.md'), contexto)
     }
-    const { codigo, saida, erros, estourou } = await executar(argumentos({ ...opcoes, arquivoDeContexto: pasta && join(pasta, 'contexto.md') }), pedido, minutos)
-    resultado = lerResultado(saida)
-    if (estourou) throw new Error(`o Claude passou de ${minutos} min e foi interrompido`)
-    if (codigo !== 0 || !resultado || resultado.is_error) {
-      throw new Error(ultimaLinha(String(resultado?.result ?? '')) || ultimaLinha(erros) || ultimaLinha(resultado ? '' : saida) || `o Claude parou com código ${codigo}`)
-    }
-    return String(resultado.result ?? '')
-  } catch (e) {
-    erro = e.message
-    throw e
+    const args = argumentos({ ...opcoes, arquivoDeContexto: pasta && join(pasta, 'contexto.md') })
+    // Cada tentativa (uma por conta) entra na medição.
+    return await comTrocaDeConta(async (conta, env) => {
+      const inicio = Date.now()
+      let resultado = null
+      let erro = ''
+      try {
+        const { codigo, saida, erros, estourou } = await executar(args, pedido, minutos, env)
+        resultado = lerResultado(saida)
+        if (estourou) throw new Error(`o Claude passou de ${minutos} min e foi interrompido`)
+        if (codigo !== 0 || !resultado || resultado.is_error) {
+          throw new Error(ultimaLinha(String(resultado?.result ?? '')) || ultimaLinha(erros) || ultimaLinha(resultado ? '' : saida) || `o Claude parou com código ${codigo}`)
+        }
+        return String(resultado.result ?? '')
+      } catch (e) {
+        erro = e.message
+        throw e
+      } finally {
+        await anotarUso(tarefa, opcoes.modelo ?? 'opus', conta, resultado, Math.round((Date.now() - inicio) / 1000), erro)
+      }
+    })
   } finally {
     if (pasta) await rm(pasta, { recursive: true, force: true }).catch(() => {})
-    await anotarUso(tarefa, opcoes.modelo ?? 'opus', resultado, Math.round((Date.now() - inicio) / 1000), erro)
   }
 }

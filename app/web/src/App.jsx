@@ -5,6 +5,7 @@ import { Canal } from './Canal.jsx'
 import { Chat } from './Chat.jsx'
 import { Fila } from './Fila.jsx'
 import { Indicadores } from './Indicadores.jsx'
+import { Contas } from './Contas.jsx'
 import { telasDe } from './telas.js'
 
 // Opções do menu lateral: trecho que vai depois do endereço do canal, nome e ícone.
@@ -174,6 +175,7 @@ export function App() {
         )}
       </main>
       <Indicadores />
+      <Contas />
       <Chat />
     </div>
   )

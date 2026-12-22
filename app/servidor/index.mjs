@@ -10,6 +10,7 @@ import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcerv
 import { acharLogo, criar, ErroDeCanal, excluir, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
+import { ErroDeConta, adicionarConta, ativarConta, definirAutomatica, desistir, entrarNaConta, enviarCodigo, removerConta, verContas } from '@studio/claude'
 import { aprovarPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
 import { escolherMomento, buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
 import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
@@ -144,6 +145,20 @@ async function atender(req, res) {
   const url = new URL(req.url, 'http://localhost')
   const caminho = url.pathname
   if (caminho === '/api/maquina' && req.method === 'GET') return json(res, 200, await estado())
+  if (caminho === '/api/claude' && req.method === 'GET') return json(res, 200, await verContas())
+  const conta = req.method === 'POST' && caminho.match(/^\/api\/claude\/(adicionar|ativar|automatica|entrar|codigo|remover|desistir)$/)
+  if (conta) {
+    const corpo = await corpoJson(req) // exigir JSON barra pedido vindo de outra página
+    const id = String(corpo.id ?? '')
+    if (conta[1] === 'adicionar') await entrarNaConta(await adicionarConta())
+    if (conta[1] === 'ativar') await ativarConta(id)
+    if (conta[1] === 'automatica') await definirAutomatica(corpo.ligada === true)
+    if (conta[1] === 'entrar') await entrarNaConta(id)
+    if (conta[1] === 'codigo') enviarCodigo(corpo.codigo)
+    if (conta[1] === 'remover') await removerConta(id)
+    if (conta[1] === 'desistir') desistir()
+    return json(res, 200, await verContas())
+  }
   if (caminho === '/api/canais') {
     if (req.method === 'GET') return json(res, 200, await canaisComPendentes())
     if (req.method === 'POST') return json(res, 201, await criar(await corpoJson(req)))
@@ -388,8 +403,9 @@ if (!existsSync(join(DIST, 'index.html'))) {
 
 const servidor = createServer((req, res) => {
   atender(req, res).catch((e) => {
-    if (!(e instanceof ErroDeCanal)) console.error(e)
-    if (!res.headersSent) json(res, e instanceof ErroDeCanal ? 400 : 500, { erro: e.message })
+    const doPedido = e instanceof ErroDeCanal || e instanceof ErroDeConta
+    if (!doPedido) console.error(e)
+    if (!res.headersSent) json(res, doPedido ? 400 : 500, { erro: e.message })
   })
 })
 

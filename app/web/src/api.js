@@ -161,3 +161,6 @@ export const verPublicacao = (canal, formato, video) => pedir(publicacao(canal, 
 export const publicarVideo = (canal, formato, video) => pedir(publicacao(canal, formato, video), comJson('POST', {}))
 export const urlDaCapaPublicada = (canal, formato, video) => `${publicacao(canal, formato, video)}/capa`
 export const urlDoResumo = (canal, formato, video) => `${publicacao(canal, formato, video)}/resumo`
+
+export const verContas = () => pedir('/api/claude')
+export const mudarConta = (acao, dados = {}) => pedir(`/api/claude/${acao}`, comJson('POST', dados))

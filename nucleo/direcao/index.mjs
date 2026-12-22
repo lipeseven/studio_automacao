@@ -5,42 +5,36 @@
 // Núcleo sem assunto: o assunto e o estilo do canal vêm do canal.toml e dos arquivos do canal. O Felipe revisa e aprova o resultado.
 // Guardado em dados/videos/<video>/direcao/: alinhamento/cap-NN.json, direcao.json e estado.json.
 import { spawn } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { caminhoDoItem, etiquetasDoAcervo, listarAcervo } from '@studio/acervo'
-import { ErroDeCanal, ler, listar, PASTA_CANAIS } from '@studio/canais'
+import { caminhoDoItem, etiquetasDoAcervo, listarAcervo, baixarParaUso, aprovarItens, apagarNaoAprovados, itensDoAcervo } from '@studio/acervo'
+import { criarTranca, gravarJson, lerJson, semAcento as sem, sha } from '@studio/base'
+import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoEstilo } from '@studio/canais'
+import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, enfileirar } from '@studio/fila'
-import { estado as estadoDaMaquina } from '@studio/maquina'
+import { esperarMemoria } from '@studio/maquina'
 import { secoesDoRoteiro } from '@studio/roteiro'
-import { aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
-import { caminhoDoAudio } from '@studio/voz'
+import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
+import { vozesDoVideo } from '@studio/voz'
 import { alinhar, frases } from './alinhar.mjs'
+import { imagemDaPagina, lerAchados, perguntarAoSonnet, promptDaBusca } from './internet.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const PYTHON = join(RAIZ, '.venv', 'Scripts', 'python.exe')
-const CLAUDE_EXE = join(process.env.APPDATA ?? '', 'npm', 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe')
 const VERSAO_DO_DIRETOR = 2 // muda quando o prompt muda: refaz a direção guardada
 const TRECHO_MAXIMO = 7 // segundos; trecho maior é dividido para a imagem mudar
 const RUINS = new Set(['pagina branca', 'logo']) // meme, reação, print e documento NÃO são ruins na direção: servem a piadas e referências
 
 const dirVideo = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video)
 const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'direcao')
-const lerJson = (arquivo, padrao) => readFile(arquivo, 'utf8').then((t) => JSON.parse(t)).catch(() => padrao)
-const gravarJson = (arquivo, dados) => writeFile(arquivo, JSON.stringify(dados, null, 2) + '\n')
-const sha = (t) => createHash('sha1').update(t).digest('hex').slice(0, 16)
-const sem = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 const nomeCap = (n) => `cap-${String(n + 1).padStart(2, '0')}.json`
 
-const trancas = new Map()
-const comTranca = (chave, tarefa) => {
-  const vez = (trancas.get(chave) ?? Promise.resolve()).then(tarefa)
-  trancas.set(chave, vez.catch(() => {}))
-  return vez
-}
+const comTranca = criarTranca()
 const rodandoAgora = new Set()
+const hashDaDirecao = (c, versao = VERSAO_DO_DIRETOR) => sha(`${c.vozHash}|${versao}`)
+// Feita sobre a voz de agora, com qualquer versão do prompt: prompt novo não invalida sozinho um vídeo já montado.
+const daVozDeAgora = (feito, c) => Array.from({ length: VERSAO_DO_DIRETOR }, (_, k) => hashDaDirecao(c, k + 1)).includes(feito.hash)
 
 async function gravarEstado(dir, mudanca) {
   const atual = await lerJson(join(dir, 'estado.json'), {})
@@ -50,8 +44,8 @@ async function gravarEstado(dir, mudanca) {
 // ---------------------------------------------------------------- dados do vídeo
 async function capitulosDoVideo(id, video, pasta) {
   const texto = await readFile(join(dirVideo(id, video, pasta), 'roteiro', 'roteiro.md'), 'utf8').catch(() => '')
-  const voz = await lerJson(join(dirVideo(id, video, pasta), 'voz', 'voz.json'), { capitulos: [] })
-  return secoesDoRoteiro(texto).map((s, n) => ({ n, titulo: s.titulo ?? 'Roteiro', nTitulo: s.titulo ? s.titulo.split(/\s+/).filter(Boolean).length : 0, palavras: (s.titulo ? [`${s.titulo}.`, ...s.paragrafos] : s.paragrafos).join(' ').split(/\s+/).filter(Boolean), vozHash: voz.capitulos.find((c) => c.n === n)?.hash ?? null })).filter((c) => c.palavras.length)
+  const vozes = await vozesDoVideo(id, video, pasta)
+  return secoesDoRoteiro(texto).map((s, n) => ({ n, titulo: s.titulo ?? 'Roteiro', nTitulo: s.titulo ? s.titulo.split(/\s+/).filter(Boolean).length : 0, palavras: (s.titulo ? [`${s.titulo}.`, ...s.paragrafos] : s.paragrafos).join(' ').split(/\s+/).filter(Boolean), vozHash: vozes.get(n)?.hash ?? null, audio: vozes.get(n)?.arquivo ?? null })).filter((c) => c.palavras.length)
 }
 
 // ---------------------------------------------------------------- 1. alinhamento
@@ -76,7 +70,7 @@ function rodarPython(trabalhos, aoProgresso) {
   })
 }
 
-async function alinharCapitulos(id, video, pasta, dir, capitulos, fila) {
+async function semAlinhamento(dir, capitulos) {
   const pasta2 = join(dir, 'alinhamento')
   await mkdir(pasta2, { recursive: true })
   const pendentes = []
@@ -84,20 +78,17 @@ async function alinharCapitulos(id, video, pasta, dir, capitulos, fila) {
     const guardado = await lerJson(join(pasta2, nomeCap(c.n)), null)
     if (!(guardado && guardado.hash === c.vozHash)) pendentes.push(c)
   }
-  if (!pendentes.length) return
+  return pendentes
+}
+
+async function alinharCapitulos(dir, pendentes, fila) {
+  const pasta2 = join(dir, 'alinhamento')
   const trabalhos = []
   for (const c of pendentes) {
-    const audio = await caminhoDoAudio(id, video, c.n, pasta)
-    if (!audio) throw new Error(`O capítulo "${c.titulo}" ainda não tem áudio da voz guia.`)
-    trabalhos.push({ audio, saida: join(pasta2, `.ouvido-${c.n}.json`) })
+    if (!c.audio) throw new Error(`O capítulo "${c.titulo}" ainda não tem áudio da voz guia.`)
+    trabalhos.push({ audio: c.audio, saida: join(pasta2, `.ouvido-${c.n}.json`) })
   }
-  // Antes de tarefa pesada: memória livre (a placa cuida do resto; o modelo é pequeno).
-  for (let t = 0; t < 12; t++) {
-    const m = await estadoDaMaquina().catch(() => null)
-    if (!m || m.ram < 96) break
-    fila?.etapa('Esperando memória livre', null)
-    await new Promise((ok) => setTimeout(ok, 10_000))
-  }
+  await esperarMemoria((texto) => fila?.etapa(texto, null))
   fila?.etapa(`Ouvindo o áudio (0/${pendentes.length})`, 0)
   await rodarPython(trabalhos, (feito) => fila?.etapa(`Ouvindo o áudio (${feito}/${pendentes.length})`, Math.round((feito / pendentes.length) * 100)))
   for (const [k, c] of pendentes.entries()) {
@@ -110,34 +101,12 @@ async function alinharCapitulos(id, video, pasta, dir, capitulos, fila) {
 }
 
 // ---------------------------------------------------------------- 2. diretor
-function pedirAoClaude(prompt, minutos = 15) {
-  return new Promise((ok, falha) => {
-    const exe = existsSync(CLAUDE_EXE) ? CLAUDE_EXE : 'claude'
-    const args = ['-p', '--model', 'claude-opus-5-5', '--effort', 'medium', '--setting-sources', 'project', '--strict-mcp-config', '--tools', 'Read,Grep', '--permission-mode', 'dontAsk', '--allowedTools', 'Read,Grep']
-    const filho = spawn(exe, args, { cwd: RAIZ, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } })
-    let saida = ''
-    let erro = ''
-    const limite = setTimeout(() => filho.kill(), minutos * 60_000)
-    filho.stdout.setEncoding('utf8').on('data', (d) => (saida += d))
-    filho.stderr.setEncoding('utf8').on('data', (d) => (erro = (erro + d).slice(-1500)))
-    filho.on('error', (e) => (clearTimeout(limite), falha(e)))
-    filho.on('close', (c) => {
-      clearTimeout(limite)
-      if (c === 0 && saida.trim()) return ok(saida)
-      falha(new Error((erro.trim() || saida.trim()).split('\n').pop()?.slice(0, 300) || `o Claude parou com código ${c}`))
-    })
-    filho.stdin.end(prompt)
-  })
-}
-
-const relativo = (p) => p.replace(/\\/g, '/')
-
-function promptDoDiretor({ canal, id, capitulo, frasesDoCap, nomesNoAcervo }) {
+function promptDoDiretor({ canal, capitulo, frasesDoCap, nomesNoAcervo }) {
   const lista = frasesDoCap.map((f, i) => `[${i}] (${f.inicio.toFixed(1)}s a ${f.fim.toFixed(1)}s, ${(f.fim - f.inicio).toFixed(1)}s) ${f.texto}`).join('\n')
   return `Você é o Diretor de um vídeo do canal "${canal.nome}" (assunto: ${canal.roteiro?.assunto ?? 'não informado'}).
 Sua tarefa: para o capítulo "${capitulo}", dizer o que deve APARECER na tela enquanto cada trecho da narração é falado. Você só decide o que aparece; outra parte do sistema procura a imagem ou o vídeo no acervo do canal.
 
-Antes, leia de relance ${relativo(join('canais', id, 'referencias', 'folha_estilo.md'))} (se existir) só para ver como o canal costuma usar imagens e vídeos; não gaste tempo demais nela. Ela é repertório, não receita.
+Você tem no contexto as regras do canal (cumpra as que tocam à escolha das imagens) e o repertório de técnicas dele (se houver), só para ver como ele costuma usar imagens e vídeos: é repertório, não receita. Não precisa ler arquivo nenhum.
 
 Regras:
 - O roteiro dirige a escolha: leia o que a frase FAZ e mostre o que ela pede (quem é citado, o lugar, o objeto, a ideia). Seja específico: nome do personagem, lugar ou objeto.
@@ -262,6 +231,8 @@ async function procurar(id, trecho, usados, pasta) {
     const r = await listarAcervo(id, { texto: trecho.busca, limite: 40 }, pasta)
     candidatos = r.itens.filter(naoAudio).map((i) => ({ i, relev: i.nota }))
   }
+  // O que o Felipe descartou neste trecho não volta.
+  if (trecho.recusadas?.length) candidatos = candidatos.filter((c) => !trecho.recusadas.includes(c.i.id))
   if (trecho.tipo !== 'qualquer') {
     const doTipo = candidatos.filter((c) => (trecho.tipo === 'video' ? c.i.tipo === 'video' : c.i.tipo === 'imagem'))
     if (doTipo.length) candidatos = doTipo
@@ -296,14 +267,17 @@ export async function verDirecao(id, formato, video, pasta = PASTA_CANAIS) {
   const caps = await capitulosDoVideo(id, video, pasta)
   const gerando = rodandoAgora.has(`${id}/${video}`)
   const capitulos = dados.capitulos.map((c) => ({ ...c, nome: c.titulo }))
+  const completa = dados.capitulos.length > 0 && dados.capitulos.length === caps.length
+  // Direção de outro roteiro ou de outra voz não vale: os textos e tempos dela são os antigos.
+  const emDia = completa && caps.every((c) => dados.capitulos.some((d) => d.n === c.n && daVozDeAgora(d, c)))
   const trechos = capitulos.flatMap((c) => c.takes)
   const conta = (s) => trechos.filter((t) => t.situacao === s).length
   return {
-    etapa: gerando ? estado.etapa : estado.etapa === 'erro' ? 'erro' : dados.capitulos.length && dados.capitulos.length === caps.length ? 'pronta' : 'vazio',
+    etapa: gerando ? estado.etapa : estado.etapa === 'erro' ? 'erro' : completa ? 'pronta' : 'vazio',
     gerando, mensagem: estado.mensagem ?? '', erro: gerando ? '' : estado.erro ?? '', feitos: estado.feitos ?? 0, total: estado.total ?? caps.length,
     vozPronta: caps.length > 0 && caps.every((c) => c.vozHash),
     capitulos, resumo: { trechos: trechos.length, validados: conta('validado'), naoValidados: conta('nao_validado'), semImagem: conta('nao_encontrado') },
-    pronta: !gerando && dados.capitulos.length > 0 && dados.capitulos.length === caps.length && estado.etapa !== 'erro',
+    pronta: !gerando && emDia && estado.etapa !== 'erro', desatualizada: completa && !emDia,
     segundos: Math.round(capitulos.reduce((s, c) => s + (c.takes.at(-1)?.fim ?? 0), 0)),
   }
 }
@@ -322,6 +296,26 @@ export async function gerarDirecao(id, formato, video, { refazer = null, tudo = 
   return verDirecao(id, formato, video, pasta)
 }
 
+const CAMPOS_DA_ESCOLHA = ['item', 'manual', 'situacao', 'nota', 'motivo', 'fonte', 'automatico', 'anterior', 'recusadas', 'linksRecusados', 'buscou']
+// Traz para a direção nova o estado de agora de cada trecho: no capítulo que não foi refeito, tudo; no refeito, só o que o Felipe
+// escolheu à mão, no trecho com o mesmo texto narrado.
+export function manterEscolhas(novos, atuais, refeitos = new Set()) {
+  for (const c of novos) {
+    const atual = atuais.find((x) => x.hash === c.hash && x.n === c.n) ?? atuais.find((x) => x.hash === c.hash) ?? atuais.find((x) => x.titulo === c.titulo)
+    if (!atual) continue
+    for (const t of c.takes) {
+      if (t.situacao === 'capa') continue
+      const refeito = refeitos.has(c.n)
+      const antes = atual.takes.find((x) => x.texto === t.texto && (refeito ? x.manual : x.id === t.id))
+      if (!antes) continue
+      for (const campo of CAMPOS_DA_ESCOLHA) {
+        if (antes[campo] !== undefined) t[campo] = antes[campo]
+        else if (!refeito) delete t[campo]
+      }
+    }
+  }
+}
+
 async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, chave }) {
   let marca = ''
   const tarefa = acompanhar({ nome: `Direção do vídeo: ${video}`, canal: id, tipo: 'direcao' })
@@ -330,7 +324,9 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
   try {
     marcar('Alinhando o áudio ao roteiro')
     await gravarEstado(dir, { etapa: 'alinhando', mensagem: 'Alinhando o áudio ao roteiro (Whisper)' })
-    await enfileirar((fila) => alinharCapitulos(id, video, pasta, dir, caps, fila), { nome: 'Alinhamento do áudio', canal: id, tipo: 'transcricao' })
+    const semAudioLido = await semAlinhamento(dir, caps)
+    // Só entra na fila única (atrás de um render, por exemplo) se há áudio novo para ouvir.
+    if (semAudioLido.length) await enfileirar((fila) => alinharCapitulos(dir, semAudioLido, fila), { nome: 'Alinhamento do áudio', canal: id, tipo: 'transcricao' })
 
     const canal = await ler(id, pasta)
     const grupos = await etiquetasDoAcervo(id, pasta).catch(() => null)
@@ -339,14 +335,24 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
     const resultado = []
     const pendentes = []
     for (const c of caps) {
-      const velho = antigo.capitulos.find((x) => x.n === c.n)
-      const hash = sha(`${c.vozHash}|${VERSAO_DO_DIRETOR}`)
-      if (velho && velho.hash === hash && !tudo && c.n !== refazer) resultado[c.n] = await comCapa(velho, c, dir)
+      const hash = hashDaDirecao(c)
+      // Pelo texto narrado, não pela posição: capítulo que só mudou de lugar não volta ao Diretor.
+      const velho = antigo.capitulos.find((x) => x.n === c.n && x.hash === hash) ?? antigo.capitulos.find((x) => x.hash === hash)
+      if (velho && !tudo && c.n !== refazer) resultado[c.n] = await comCapa({ ...velho, n: c.n, titulo: c.titulo }, c, dir)
       else pendentes.push({ c, hash })
     }
     let feitos = caps.length - pendentes.length
     await gravarEstado(dir, { etapa: 'dirigindo', mensagem: `O Diretor está lendo os capítulos (${feitos}/${caps.length})`, feitos, total: caps.length })
     marcar(`O Diretor está lendo os capítulos (${feitos}/${caps.length})`, Math.round((feitos / caps.length) * 100))
+    const estilo = pastaDoEstilo(canal, formato, pasta)
+    const texto = (arq) => (pendentes.length ? readFile(arq, 'utf8').then((t) => t.trim()).catch(() => '') : '')
+    // Regras e folha vão inteiras: é o estilo do canal, e resumir aqui custa qualidade.
+    const folha = await texto(join(estilo, 'referencias', 'folha_estilo.md'))
+    const regras = await Promise.all([...new Set([join(pasta, id, 'CLAUDE.md'), join(estilo, 'CLAUDE.md'), join(estilo, 'regras.md')])].map(texto))
+    const contexto = [
+      regras.some(Boolean) && `Regras do canal (obrigatórias no que toca à escolha das imagens):\n${regras.filter(Boolean).join('\n\n')}`,
+      folha && `Repertório de técnicas do canal (é repertório, não receita; a observação do Felipe numa técnica vale à risca):\n${folha}`,
+    ].filter(Boolean).join('\n\n')
     const fila = [...pendentes]
     let falha = null
     const trabalhador = async () => {
@@ -356,7 +362,7 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
           if (!al) throw new Error(`Falta o alinhamento do capítulo "${p.c.titulo}".`)
           const abertura = tomadaDeCapa(al.palavras, p.c.nTitulo)
           const fr = frases(al.palavras).filter((f) => !abertura || f.a >= p.c.nTitulo)
-          const bruto = await pedirAoClaude(promptDoDiretor({ canal, id, capitulo: p.c.titulo, frasesDoCap: fr, nomesNoAcervo }))
+          const bruto = await pedirAoClaude(promptDoDiretor({ canal, capitulo: p.c.titulo, frasesDoCap: fr, nomesNoAcervo }), { tarefa: 'direcao', contexto, simples: true })
           const takes = montarTrechos(lerResposta(bruto), fr, al.palavras)
           if (abertura) takes.unshift(abertura)
           resultado[p.c.n] = { n: p.c.n, titulo: p.c.titulo, hash: p.hash, duracao: al.duracao, takes }
@@ -374,11 +380,16 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
     await gravarEstado(dir, { etapa: 'buscando', mensagem: 'Procurando as imagens no acervo' })
     marcar('Procurando as imagens no acervo')
     const capitulos = resultado.filter(Boolean)
-    // Escolhas manuais do Felipe nos capítulos que não foram refeitos continuam valendo.
-    await procurarTodos(id, capitulos, pasta)
-    await gravarJson(join(dir, 'direcao.json'), { capitulos, atualizado: new Date().toISOString() })
+    // Escolhas manuais do Felipe continuam valendo, inclusive as feitas enquanto o Diretor trabalhava: vale o arquivo de agora, não a cópia do começo.
+    await comTranca(dir, async () => {
+      manterEscolhas(capitulos, (await lerJson(join(dir, 'direcao.json'), { capitulos: [] })).capitulos, new Set(pendentes.map((p) => p.c.n)))
+      await procurarTodos(id, capitulos, pasta)
+      await gravarJson(join(dir, 'direcao.json'), { capitulos, atualizado: new Date().toISOString() })
+    })
+    await limparDaInternet(id, antigo.capitulos.flatMap((c) => c.takes).map((t) => t.item), pasta)
+    await completarNaInternet(id, formato, video, capitulos, pasta, marcar)
     await gravarEstado(dir, { etapa: 'pronta', mensagem: '', erro: '' })
-    const total = capitulos.flatMap((c) => c.takes)
+    const total = (await lerJson(join(dir, 'direcao.json'), { capitulos })).capitulos.flatMap((c) => c.takes)
     const sem = total.filter((t) => t.situacao === 'nao_encontrado').length
     await registrarAtividade(id, formato, video, `Direção pronta: ${total.length} trechos, ${total.filter((t) => t.situacao === 'validado').length} validados, ${sem} sem imagem/vídeo`, sem ? 'aviso' : 'ok', pasta)
   } catch (e) {
@@ -410,8 +421,9 @@ export async function procurarDeNovo(id, formato, video, pasta = PASTA_CANAIS) {
 }
 
 // O Felipe troca (ou tira) a imagem de um trecho; a escolha dele nunca é refeita sozinha.
-export async function trocarImagem(id, formato, video, capitulo, trechoId, item, pasta = PASTA_CANAIS) {
+export async function trocarImagem(id, formato, video, capitulo, trechoId, item, pasta = PASTA_CANAIS, motivo = 'Escolhida por você.') {
   const dir = dirDe(id, video, pasta)
+  let saiu = null
   await comTranca(dir, async () => {
     const dados = await lerJson(join(dir, 'direcao.json'), null)
     const t = dados?.capitulos.find((c) => c.n === capitulo)?.takes.find((x) => x.id === trechoId)
@@ -420,12 +432,153 @@ export async function trocarImagem(id, formato, video, capitulo, trechoId, item,
     if (item) {
       if (!(await caminhoDoItem(id, item, 'arquivo', pasta))) throw new ErroDeCanal('Essa imagem não está mais no acervo.')
     }
+    saiu = t.item
+    t.automatico ??= { item: t.item ?? null, situacao: t.situacao } // a primeira escolha do sistema: base do aprendizado
     t.anterior = { item: t.item ?? null, manual: !!t.manual, situacao: t.situacao, nota: t.nota ?? 0, motivo: t.motivo ?? '' } // para desfazer a troca
-    Object.assign(t, { item: item ?? null, manual: true, situacao: item ? 'validado' : 'nao_encontrado', nota: item ? 1 : 0, motivo: item ? 'Escolhida por você.' : 'Marcado por você sem imagem/vídeo.' })
+    Object.assign(t, { item: item ?? null, manual: true, situacao: item ? 'validado' : 'nao_encontrado', nota: item ? 1 : 0, motivo: item ? motivo : 'Marcado por você sem imagem/vídeo.' })
+    if (item && t.recusadas) t.recusadas = t.recusadas.filter((x) => x !== item)
+    delete t.fonte
     await gravarJson(join(dir, 'direcao.json'), dados)
   })
+  if (item) await aprovarItens(id, [item], pasta) // escolhida por ele: está aprovada
+  if (saiu && saiu !== item) await limparDaInternet(id, [saiu], pasta)
   await registrarAtividade(id, formato, video, `Direção: trecho ${trechoId} do capítulo ${capitulo + 1} ${item ? 'com imagem trocada' : 'marcado sem imagem/vídeo'}`, 'info', pasta)
   return verDirecao(id, formato, video, pasta)
+}
+
+const acharTrecho = (dados, capitulo, trechoId) => {
+  const t = dados?.capitulos.find((c) => c.n === capitulo)?.takes.find((x) => x.id === trechoId)
+  if (!t) throw new ErroDeCanal('Esse trecho não existe.')
+  if (t.situacao === 'capa') throw new ErroDeCanal('Esse trecho é a abertura do capítulo: a câmera da capa cobre o nome.')
+  return t
+}
+
+// "Essa não serve": a imagem sai do trecho, não é mais oferecida para ele e o acervo sugere a próxima (sem outra, o trecho fica sem imagem).
+export async function descartarImagem(id, formato, video, capitulo, trechoId, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  let novo = null
+  let saiu = null
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'direcao.json'), null)
+    const t = acharTrecho(dados, capitulo, trechoId)
+    if (!t.item) throw new ErroDeCanal('Este trecho não tem imagem para descartar.')
+    t.automatico ??= { item: t.item, situacao: t.situacao }
+    t.anterior = { item: t.item, manual: !!t.manual, situacao: t.situacao, nota: t.nota ?? 0, motivo: t.motivo ?? '' }
+    t.recusadas = [...new Set([...(t.recusadas ?? []), t.item])]
+    saiu = t.item
+    const link = (await itensDoAcervo(id, [t.item], pasta))[0]?.link
+    if (link) t.linksRecusados = [...new Set([...(t.linksRecusados ?? []), link])]
+    delete t.fonte
+    const usados = new Set(dados.capitulos.flatMap((c) => c.takes).filter((x) => x !== t && x.item).map((x) => x.item))
+    Object.assign(t, { manual: false }, await procurar(id, t, usados, pasta))
+    if (!t.item) t.motivo = 'Você descartou o que o acervo tinha para este trecho.'
+    novo = t.item
+    await gravarJson(join(dir, 'direcao.json'), dados)
+  })
+  await limparDaInternet(id, [saiu], pasta)
+  await registrarAtividade(id, formato, video, `Direção: imagem descartada no trecho ${trechoId} do capítulo ${capitulo + 1}${novo ? ', há outra sugestão' : ', sem outra opção no acervo'}`, 'info', pasta)
+  return { novo }
+}
+
+// O Felipe manda o link: a Oficina baixa para o acervo e usa no trecho. Link enviado por ele já vale como confirmado.
+export async function usarLink(id, formato, video, capitulo, trechoId, link, pasta = PASTA_CANAIS) {
+  acharTrecho(await lerJson(join(dirDe(id, video, pasta), 'direcao.json'), null), capitulo, trechoId)
+  const item = await baixarParaUso(id, link, pasta)
+  if (item.tipo === 'audio') throw new ErroDeCanal('Esse link é de um áudio: o trecho precisa de imagem ou vídeo.')
+  await trocarImagem(id, formato, video, capitulo, trechoId, item.id, pasta, 'Do link que você enviou.')
+  return { item: item.id, nome: item.nome }
+}
+
+// Apaga o que veio da internet, não foi aprovado e nenhum trecho de nenhum vídeo do canal usa mais.
+async function limparDaInternet(id, ids, pasta) {
+  const videos = join(pasta, id, 'dados', 'videos')
+  const usados = new Set()
+  for (const v of await readdir(videos).catch(() => [])) {
+    const dados = await lerJson(join(videos, v, 'direcao', 'direcao.json'), null)
+    for (const t of dados?.capitulos.flatMap((c) => c.takes) ?? []) if (t.item) usados.add(t.item)
+  }
+  const orfaos = ids.filter((i) => i && !usados.has(i))
+  if (orfaos.length) await apagarNaoAprovados(id, orfaos, pasta)
+}
+
+const procurandoNaInternet = new Set()
+const LARGURA_MINIMA = 600
+
+// Procura na internet a imagem de um trecho, baixa para o acervo e deixa no trecho para o Felipe confirmar. Pode não achar nada.
+export async function buscarNaInternet(id, formato, video, capitulo, trechoId, pasta = PASTA_CANAIS, { perguntar = perguntarAoSonnet } = {}) {
+  const dir = dirDe(id, video, pasta)
+  const trecho = acharTrecho(await lerJson(join(dir, 'direcao.json'), null), capitulo, trechoId)
+  const chave = `${id}/${video}/${capitulo}/${trechoId}`
+  if (procurandoNaInternet.has(chave)) throw new ErroDeCanal('Já estou procurando uma imagem para este trecho.')
+  procurandoNaInternet.add(chave)
+  const tarefa = acompanhar({ nome: `Internet: imagem para "${(trecho.busca || trecho.texto).slice(0, 40)}"`, canal: id, tipo: 'busca' })
+  let erro = ''
+  try {
+    const canal = await ler(id, pasta)
+    const recusados = trecho.linksRecusados ?? []
+    const servir = async (endereco, fechados) => {
+      if (!endereco) return null
+      const item = await baixarParaUso(id, endereco, pasta, { soImagem: true, aConfirmar: true }).catch(() => (fechados.add(new URL(endereco).hostname), null))
+      if (!item || item.tipo !== 'imagem') return null
+      if (item.id === trecho.item) return null
+      if ((item.aConfirmar && item.largura < LARGURA_MINIMA) || trecho.recusadas?.includes(item.id)) return limparDaInternet(id, [item.id], pasta).then(() => null)
+      return item
+    }
+    let item = null
+    let pagina = null
+    const fechados = new Set()
+    // Se nada baixar porque os sites recusam, pesquisa mais uma vez fora deles (a recusa é respeitada, nunca contornada).
+    for (let rodada = 1; rodada <= 2 && !item && (rodada === 1 || fechados.size); rodada++) {
+      tarefa.etapa(rodada === 1 ? 'O Sonnet está pesquisando' : 'Pesquisando em outros sites')
+      const achados = lerAchados(await perguntar(promptDaBusca({ assunto: canal.roteiro?.assunto, trecho, recusados, sitesFechados: [...fechados] })))
+      for (const [i, achado] of achados.entries()) {
+        tarefa.etapa(`Baixando a opção ${i + 1} de ${achados.length}`)
+        item = (await servir(achado.imagem, fechados)) ?? (achado.pagina ? await servir(await imagemDaPagina(achado.pagina).catch(() => null), fechados) : null)
+        if (item) { pagina = achado.pagina ?? achado.imagem; break }
+      }
+    }
+    let saiu = null
+    await comTranca(dir, async () => {
+      const dados = await lerJson(join(dir, 'direcao.json'), null)
+      const t = acharTrecho(dados, capitulo, trechoId)
+      t.buscou = true
+      if (item) {
+        saiu = t.item
+        t.anterior = { item: t.item ?? null, manual: !!t.manual, situacao: t.situacao, nota: t.nota ?? 0, motivo: t.motivo ?? '' }
+        Object.assign(t, { item: item.id, manual: true, situacao: 'nao_validado', nota: 0.5, fonte: pagina, motivo: `Baixada da internet (${new URL(pagina).hostname}): confirme.` })
+      } else if (!t.item) t.motivo = 'Procurei no acervo e na internet e não achei nada que sirva. Cole um link.'
+      await gravarJson(join(dir, 'direcao.json'), dados)
+    })
+    if (saiu) await limparDaInternet(id, [saiu], pasta)
+    await registrarAtividade(id, formato, video, `Internet: ${item ? `imagem encontrada para o trecho ${trechoId} do capítulo ${capitulo + 1} (confirme)` : `nada que sirva para o trecho ${trechoId} do capítulo ${capitulo + 1}`}`, item ? 'info' : 'aviso', pasta)
+    return { achou: !!item, nome: item?.nome ?? '' }
+  } catch (e) {
+    erro = e.message
+    throw e instanceof ErroDeCanal ? e : new ErroDeCanal(`A busca na internet falhou: ${e.message}`)
+  } finally {
+    procurandoNaInternet.delete(chave)
+    tarefa.fim(erro)
+  }
+}
+
+// Depois da direção: o que o acervo não tem é procurado na internet (uma vez por trecho; o botão repete quando o Felipe quiser).
+// Falha aqui nunca trava o vídeo: o trecho fica sem imagem.
+async function completarNaInternet(id, formato, video, capitulos, pasta, avisar) {
+  const fila = capitulos.flatMap((c) => c.takes.filter((t) => t.situacao === 'nao_encontrado' && !t.manual && !t.buscou).map((t) => [c.n, t.id]))
+  const total = fila.length
+  let feitos = 0
+  let falhas = 0
+  const trabalhador = async () => {
+    for (let p = fila.shift(); p && falhas < 2; p = fila.shift()) {
+      avisar(`Procurando na internet o que o acervo não tem (${feitos}/${total})`, Math.round((feitos / total) * 100))
+      await buscarNaInternet(id, formato, video, p[0], p[1], pasta).catch(async (e) => {
+        falhas++
+        await registrarAtividade(id, formato, video, e.message, 'erro', pasta)
+      })
+      feitos++
+    }
+  }
+  await Promise.all([trabalhador(), trabalhador()])
 }
 
 // O Felipe confirma que a imagem escolhida serve (trecho "Confirme"): um trecho, um capítulo ou todos. Não muda o vídeo, só a situação do trecho;
@@ -433,6 +586,7 @@ export async function trocarImagem(id, formato, video, capitulo, trechoId, item,
 export async function confirmarTrechos(id, formato, video, { capitulo = null, trecho = null } = {}, pasta = PASTA_CANAIS) {
   const dir = dirDe(id, video, pasta)
   let n = 0
+  const confirmados = []
   await comTranca(dir, async () => {
     const dados = await lerJson(join(dir, 'direcao.json'), null)
     for (const c of dados?.capitulos ?? []) {
@@ -440,12 +594,14 @@ export async function confirmarTrechos(id, formato, video, { capitulo = null, tr
       for (const t of c.takes) {
         if (t.situacao !== 'nao_validado' || !t.item || (trecho && t.id !== trecho)) continue
         Object.assign(t, { situacao: 'validado', manual: true, nota: 1, motivo: 'Confirmada por você.' })
+        confirmados.push(t.item)
         n++
       }
     }
     if (n) await gravarJson(join(dir, 'direcao.json'), dados)
   })
   if (!n) throw new ErroDeCanal('Não há trecho para confirmar.')
+  await aprovarItens(id, confirmados, pasta)
   await registrarAtividade(id, formato, video, `Direção: ${n} ${n === 1 ? 'trecho confirmado' : 'trechos confirmados'} por você`, 'info', pasta)
   return n
 }
@@ -459,6 +615,10 @@ export async function restaurarTrecho(id, formato, video, capitulo, trechoId, es
     if (!t) throw new ErroDeCanal('Esse trecho não existe.')
     Object.assign(t, { item: estado.item ?? null, manual: !!estado.manual, situacao: estado.situacao, nota: estado.nota ?? 0, motivo: estado.motivo ?? '' })
     delete t.anterior
+    delete t.fonte
+    // Imagem recusada da internet já foi apagada: não há para onde voltar.
+    if (t.item && !(await itensDoAcervo(id, [t.item], pasta)).length) Object.assign(t, { item: null, manual: false, situacao: 'nao_encontrado', nota: 0, motivo: 'A imagem anterior tinha sido recusada e foi apagada.' })
+    if (t.recusadas) t.recusadas = t.recusadas.filter((x) => x !== t.item) // desfazer um descarte libera a imagem
     await gravarJson(join(dir, 'direcao.json'), dados)
   })
 }

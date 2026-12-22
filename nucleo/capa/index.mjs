@@ -1,9 +1,10 @@
 // Ferramenta de capa em grade: um círculo por capítulo do roteiro, com a arte do acervo e o nome embaixo.
 // Núcleo sem assunto: o estilo (fonte, cores, colunas) vem do [capa] do canal.toml e a arte vem do acervo do canal.
 // Guardado em dados/videos/<video>/capa/: capa.json (itens e ajustes) e capa.png. A aprovação mora no estado do roteiro.
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { mkdir, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { caminhoDoItem, listarAcervo } from '@studio/acervo'
+import { criarTranca, gravarJson, lerJson, semAcento, semAcento as sem } from '@studio/base'
 import { ErroDeCanal, ler, PASTA_CANAIS } from '@studio/canais'
 import { comTarefa } from '@studio/fila'
 import { definirCapa, secoesDoRoteiro, verRoteiro } from '@studio/roteiro'
@@ -12,20 +13,12 @@ import sharp from 'sharp'
 import { circulo, desenharCapa, layout } from './desenho.mjs'
 
 const dirDe = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video, 'capa')
-const lerJson = (arquivo, padrao) => readFile(arquivo, 'utf8').then((t) => JSON.parse(t)).catch(() => padrao)
-const gravarJson = (arquivo, dados) => writeFile(arquivo, JSON.stringify(dados, null, 2) + '\n')
 
-const trancas = new Map()
-const comTranca = (chave, tarefa) => {
-  const vez = (trancas.get(chave) ?? Promise.resolve()).then(tarefa)
-  trancas.set(chave, vez.catch(() => {}))
-  return vez
-}
+const comTranca = criarTranca()
 
 // Títulos dos capítulos: os mesmos que dividem o roteiro em seções.
 // O título da seção pode trazer epíteto depois da vírgula ("Viktor, o Arauto das Máquinas"): ele só vale para a voz. Na capa, na esfera e na página do capítulo vai só o nome.
 // A ligação roteiro↔capa é pelo nome: se um item da capa ("Zoe") abre o título ("Zoe, o aspecto do crepúsculo"), a seção é o capítulo desse item. Sem item que case, o nome é o que vem antes da primeira vírgula.
-const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 export function nomeDoCapitulo(titulo, nomes = []) {
   const t = semAcento(titulo)
   const casa = [...nomes].filter(Boolean).sort((a, b) => b.length - a.length).find((n) => { const s = semAcento(n); return t === s || (t.startsWith(s) && /^[\s,;:\-–—(]/.test(t.slice(s.length))) })
@@ -33,7 +26,6 @@ export function nomeDoCapitulo(titulo, nomes = []) {
 }
 export const capitulosDoTexto = (texto, nomes = []) => secoesDoRoteiro(texto).filter((x) => x.titulo).map((x) => nomeDoCapitulo(x.titulo, nomes))
 
-const sem = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 const RUINS = new Set(['pagina branca', 'com texto', 'meme', 'reacao', 'print de site', 'documento', 'logo', 'carta', 'icone', 'emblema', 'simbolo', 'recorte sem fundo'])
 const BONS = new Set(['close', 'retrato'])
 

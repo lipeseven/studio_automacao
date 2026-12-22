@@ -2,6 +2,7 @@
 import { networkInterfaces } from 'node:os'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
+import { pipeline } from 'node:stream'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,12 +11,13 @@ import { acharLogo, criar, ErroDeCanal, excluir, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
 import { aprovarPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
-import { confirmarTrechos, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, verDirecao } from '@studio/direcao'
+import { buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
 import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
 import { aprovarCapa, editarCapa, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
+import { capaDoPublicado, listarPublicados, publicarVideo, resumoDoPublicado, retomarPublicacoes, verPublicacao } from '@studio/publicacao'
 import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo, verVideo } from '@studio/videos'
 
 // Chaves de API ficam no .env da raiz (fora do git).
@@ -62,6 +64,13 @@ async function corpoJson(req, limite = 10_000) {
   }
 }
 
+// Entrega o arquivo e sempre o fecha, mesmo se o navegador desistir no meio (cada pulo no vídeo é um pedido abandonado).
+function enviar(caminho, res, opcoes) {
+  pipeline(createReadStream(caminho, opcoes), res, (e) => {
+    if (e && e.code !== 'ERR_STREAM_PREMATURE_CLOSE') console.error(`${caminho}: ${e.message}`)
+  })
+}
+
 function arquivo(res, caminho) {
   let alvo = resolve(join(DIST, caminho))
   const dentro = alvo.startsWith(DIST + sep) && existsSync(alvo) && statSync(alvo).isFile()
@@ -73,7 +82,7 @@ function arquivo(res, caminho) {
     'content-type': TIPOS[extname(alvo)] ?? 'application/octet-stream',
     'cache-control': caminho.startsWith('/assets/') ? 'max-age=31536000, immutable' : 'no-cache',
   })
-  createReadStream(alvo).pipe(res)
+  enviar(alvo, res)
 }
 
 // Serve um arquivo local com suporte a faixa (Range), para o vídeo poder pular e a imagem carregar inteira.
@@ -94,7 +103,8 @@ function servirComFaixa(req, res, arquivo, tipo, cache = 'no-store') {
     ...(faixa && { 'content-range': `bytes ${inicio}-${fim}/${size}` }),
     'content-security-policy': "sandbox; default-src 'none'",
   })
-  return createReadStream(arquivo, { start: inicio, end: fim }).pipe(res)
+  if (size === 0) return res.end()
+  return enviar(arquivo, res, { start: inicio, end: fim })
 }
 
 // Filtros da busca do acervo, vindos da URL; tudo opcional.
@@ -153,7 +163,7 @@ async function atender(req, res) {
         'cache-control': 'max-age=31536000, immutable', // a versão vai no endereço
         'content-security-policy': "sandbox; default-src 'none'; style-src 'unsafe-inline'",
       })
-      return createReadStream(logo.caminho).pipe(res)
+      return enviar(logo.caminho, res)
     }
   }
   const regras = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/regras\/([a-z]+)(?:\/([0-9a-f-]+))?$/)
@@ -225,10 +235,10 @@ async function atender(req, res) {
     }
     if (req.method === 'POST' && acao === 'gerar') {
       const corpo = await corpoJson(req)
-      return json(res, 200, await gerarVoz(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true, semClaude: corpo.semClaude === true }))
+      return json(res, 200, await gerarVoz(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
     }
   }
-  const direcao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/direcao\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|procurar|aprovar|trecho|confirmar)(?:\/(\d{1,3})\/(t\d{1,4}))?)?$/)
+  const direcao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/direcao\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|procurar|trecho|confirmar|descartar|link|internet)(?:\/(\d{1,3})\/(t\d{1,4}))?)?$/)
   if (direcao) {
     const [, id, formato, video, acao, capitulo, trecho] = direcao
     if (req.method === 'GET' && !acao) return json(res, 200, await verDirecao(id, formato, video))
@@ -237,6 +247,9 @@ async function atender(req, res) {
       if (acao === 'gerar') return json(res, 200, await gerarDirecao(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
       if (acao === 'procurar') return json(res, 200, await procurarDeNovo(id, formato, video))
       if (acao === 'confirmar') return json(res, 200, { confirmados: await confirmarTrechos(id, formato, video, { capitulo: Number.isInteger(corpo.capitulo) ? corpo.capitulo : null, trecho: typeof corpo.trecho === 'string' ? corpo.trecho : null }) })
+      if (acao === 'descartar' && trecho) return json(res, 200, await descartarImagem(id, formato, video, Number(capitulo), trecho))
+      if (acao === 'internet' && trecho) return json(res, 200, await buscarNaInternet(id, formato, video, Number(capitulo), trecho))
+      if (acao === 'link' && trecho) return json(res, 200, await usarLink(id, formato, video, Number(capitulo), trecho, corpo.link))
       if (acao === 'trecho' && trecho) return json(res, 200, await trocarImagem(id, formato, video, Number(capitulo), trecho, typeof corpo.item === 'string' ? corpo.item : null))
     }
   }
@@ -251,7 +264,7 @@ async function atender(req, res) {
     }
     if (req.method === 'POST') {
       const corpo = await corpoJson(req)
-      if (acao === 'gerar') return json(res, 200, await gerarRascunho(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
+      if (acao === 'gerar') return json(res, 200, await gerarRascunho(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true, semClaude: corpo.semClaude === true }))
       if (acao === 'aprovar') return json(res, 200, await aprovarRascunho(id, formato, video))
       if (acao === 'pedido-aprovar') return json(res, 200, await aprovarPedido(id, formato, video, String(corpo.id ?? ''), corpo.modo === 'cena' ? 'cena' : 'reutilizavel'))
       if (acao === 'pedido-descartar') return json(res, 200, await descartarPedido(id, formato, video, String(corpo.id ?? '')))
@@ -283,6 +296,19 @@ async function atender(req, res) {
       await excluirVideo(id, formato, video)
       return json(res, 200, {})
     }
+  }
+  const publicacao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/publicacao\/([a-z]+)(?:\/([a-z0-9-]+)(?:\/(capa|resumo))?)?$/)
+  if (publicacao) {
+    const [, id, formato, video, arquivo] = publicacao
+    if (req.method === 'GET' && !video) return json(res, 200, await listarPublicados(id, formato))
+    if (req.method === 'GET' && arquivo) {
+      const alvo = arquivo === 'capa' ? capaDoPublicado(id, video) : resumoDoPublicado(id, video)
+      if (!existsSync(alvo)) return json(res, 404, { erro: 'Esse vídeo não está entre os publicados.' })
+      return servirComFaixa(req, res, alvo, arquivo === 'capa' ? 'image/png' : 'text/plain; charset=utf-8', 'no-cache')
+    }
+    if (req.method === 'GET') return json(res, 200, await verPublicacao(id, formato, video))
+    // corpoJson exige o cabeçalho de JSON: pedido vindo de outra página é barrado pelo navegador.
+    if (req.method === 'POST' && video && !arquivo) { await corpoJson(req); return json(res, 200, await publicarVideo(id, formato, video)) }
   }
   const clipe = req.method === 'GET' && caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/clipes\/([a-z]+)\/([\w-]{11})\/([0-9a-f]{10}_\d+\.mp4)$/)
   if (clipe) {
@@ -390,6 +416,7 @@ servidor.on('listening', () => {
   retomarVozes().catch((e) => console.error(e))
   retomarDirecoes().catch((e) => console.error(e))
   retomarRascunhos().catch((e) => console.error(e))
+  retomarPublicacoes().catch((e) => console.error(e))
   console.log(`Oficina em http://localhost:${porta}`)
   if (REDE) for (const lista of Object.values(networkInterfaces())) for (const a of lista ?? []) if (a.family === 'IPv4' && !a.internal) console.log(`Na rede: http://${a.address}:${porta}`)
   abrir()

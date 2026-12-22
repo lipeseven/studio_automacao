@@ -1,17 +1,26 @@
 // Padrão único dos blocos. Blocos normalizados têm parâmetros idênticos e são
 // emendados sem recodificar, então corrigir um bloco não refaz os outros.
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { promisify } from "node:util";
 
 export const FPS = 60;
 
-const ffmpeg = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["ignore", "ignore", "inherit"] });
+// Assíncrono: o servidor da Oficina chama daqui e não pode parar de responder enquanto o ffmpeg trabalha.
+const executar = promisify(execFile);
+const ffmpeg = async (args) => {
+  try {
+    await executar("ffmpeg", ["-v", "error", "-y", ...args], { windowsHide: true, maxBuffer: 16 * 2 ** 20 });
+  } catch (e) {
+    throw new Error(`ffmpeg: ${String(e.stderr || e.message).trim().split("\n").pop()}`);
+  }
+};
 
 /** Converte a saída de qualquer motor para H.264 NVENC, bt709, faixa de TV, sem B-frames. */
 // Passe "quadros": o HyperFrames com --start/--end pode entregar um quadro a mais.
-export function normalizar(entrada, saida, quadros) {
-  ffmpeg([
+export async function normalizar(entrada, saida, quadros) {
+  await ffmpeg([
     "-i", entrada, "-an",
     ...(quadros ? ["-frames:v", String(quadros)] : []),
     "-vf", `scale=in_color_matrix=bt709:out_color_matrix=bt709:out_range=tv,format=yuv420p,fps=${FPS}`,
@@ -23,11 +32,11 @@ export function normalizar(entrada, saida, quadros) {
 }
 
 /** Emenda blocos já normalizados, sem recodificar. */
-export function juntar(blocos, saida) {
+export async function juntar(blocos, saida) {
   const lista = `${saida}.txt`;
   writeFileSync(lista, blocos.map((b) => `file '${resolve(b).replaceAll("\\", "/").replaceAll("'", "'\\''")}'`).join("\n"));
   try {
-    ffmpeg(["-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", "-movflags", "+faststart", saida]);
+    await ffmpeg(["-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", "-movflags", "+faststart", saida]);
   } finally {
     rmSync(lista, { force: true });
   }

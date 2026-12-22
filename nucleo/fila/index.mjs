@@ -1,5 +1,5 @@
 // Fila única: uma tarefa pesada por vez, na ordem de chegada, mesmo com mais de um servidor aberto.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -14,17 +14,31 @@ const vivo = (pid) => {
   }
 }
 
+// Quem está com a vez renova a data da trava a cada 10 s. Trava sem renovação há mais de 1 min é de quem caiu, mesmo que o Windows tenha
+// dado o número do processo dele a outro programa. (Trava só com o número, sem "vivo", é de uma Oficina antiga: vale a regra do processo.)
+const RENOVAR = 10_000
+const VELHA = 60_000
+export async function travaAbandonada(arquivo = TRAVA, agora = Date.now()) {
+  const [texto, info] = await Promise.all([readFile(arquivo, 'utf8').catch(() => null), stat(arquivo).catch(() => null)])
+  if (texto === null || !info) return false // já foi solta
+  const dono = Number.parseInt(texto, 10)
+  if (!dono) return agora - info.mtimeMs > RENOVAR // vazia: quem criou caiu antes de escrever
+  if (dono === process.pid) return true // aqui dentro é uma tarefa por vez: se a trava é "minha" antes de eu pegar, sobrou de um processo antigo
+  return !vivo(dono) || (texto.includes('vivo') && agora - info.mtimeMs > VELHA)
+}
+
 async function pegar() {
   await mkdir(dirname(TRAVA), { recursive: true })
   for (;;) {
     try {
-      return await writeFile(TRAVA, String(process.pid), { flag: 'wx' })
+      await writeFile(TRAVA, `${process.pid} vivo`, { flag: 'wx' })
+      const relogio = setInterval(() => { const d = new Date(); utimes(TRAVA, d, d).catch(() => {}) }, RENOVAR)
+      relogio.unref()
+      return relogio
     } catch (e) {
       if (e.code !== 'EEXIST') throw e
     }
-    const dono = Number(await readFile(TRAVA, 'utf8').catch(() => 0))
-    // Dono morto (janela fechada no meio): a trava dele não segura ninguém.
-    if (dono && dono !== process.pid && !vivo(dono)) await rm(TRAVA, { force: true })
+    if (await travaAbandonada()) await rm(TRAVA, { force: true })
     else await new Promise((ok) => setTimeout(ok, 3000))
   }
 }
@@ -45,7 +59,7 @@ export function enfileirar(tarefa, meta = {}) {
     nome: (texto) => texto && (item.nome = texto),
   }
   const vez = fila.then(async () => {
-    await pegar()
+    const relogio = await pegar()
     Object.assign(item, { estado: 'rodando', inicio: Date.now() })
     try {
       const r = await tarefa(andamento)
@@ -57,6 +71,7 @@ export function enfileirar(tarefa, meta = {}) {
       throw e
     } finally {
       item.fim = Date.now()
+      clearInterval(relogio)
       await rm(TRAVA, { force: true })
       // Guarda só as últimas terminadas.
       const feitas = registro.filter((x) => x.fim)
@@ -99,7 +114,7 @@ export async function comTarefa(meta, corpo) {
 
 // Estado da fila para a tela: o que roda, o que espera, o que terminou, e se outro servidor está com a vez.
 export async function estadoDaFila() {
-  const dono = Number(await readFile(TRAVA, 'utf8').catch(() => 0))
+  const dono = Number.parseInt(await readFile(TRAVA, 'utf8').catch(() => '0'), 10)
   const agora = Date.now()
   const vista = (x) => ({ ...x, decorrido: x.inicio ? Math.round(((x.fim ?? agora) - x.inicio) / 1000) : null })
   return {

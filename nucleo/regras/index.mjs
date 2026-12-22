@@ -47,15 +47,27 @@ export async function listarRegras(id, formato, pasta = PASTA_CANAIS) {
   }
 }
 
+// Tudo que o aprendizado precisa saber para não repetir proposta.
+export async function regrasConhecidas(id, formato, pasta = PASTA_CANAIS) {
+  const c = await caminhos(id, formato, pasta)
+  const fila = await lerFila(c.fila)
+  return { aprovadas: itensDe(await texto(c.aprovadas, '')), pendentes: fila.pendentes.map((p) => p.regra), reprovadas: fila.reprovadas }
+}
+
 // Usado pelo aprendizado. O que já foi reprovado, aprovado ou está esperando não volta.
-export function propor(id, formato, { regra, motivo }, pasta = PASTA_CANAIS) {
+// tipo: criar, ajustar (troca a regra `de` por `regra`) ou revogar (tira a regra `de`).
+export function propor(id, formato, { tipo = 'criar', de = '', regra, motivo }, pasta = PASTA_CANAIS) {
   return emFila(async () => {
     const c = await caminhos(id, formato, pasta)
     const fila = await lerFila(c.fila)
-    const nova = umaLinha(regra)
-    const conhecidas = [...fila.reprovadas, ...fila.pendentes.map((p) => p.regra), ...itensDe(await texto(c.aprovadas, ''))]
-    if (!nova || conhecidas.some((r) => r.toLowerCase() === nova.toLowerCase())) return false
-    fila.pendentes.push({ id: randomUUID(), regra: nova, motivo: umaLinha(motivo) })
+    const aprovadas = itensDe(await texto(c.aprovadas, ''))
+    const igual = (a, b) => a.toLowerCase() === b.toLowerCase()
+    const alvo = tipo === 'criar' ? null : aprovadas.find((r) => igual(r, umaLinha(de)))
+    if (tipo !== 'criar' && !alvo) return false // a regra que ele quer mudar não está valendo
+    const nova = tipo === 'revogar' ? `Revogar: ${alvo}` : umaLinha(regra)
+    const conhecidas = [...fila.reprovadas, ...fila.pendentes.map((p) => p.regra), ...aprovadas]
+    if (!nova || conhecidas.some((r) => igual(r, nova))) return false
+    fila.pendentes.push({ id: randomUUID(), regra: nova, motivo: umaLinha(motivo), ...(alvo && { tipo, de: alvo }) })
     await gravar(c.fila, JSON.stringify(fila, null, 2) + '\n')
     return true
   })
@@ -69,9 +81,17 @@ export function decidir(id, formato, idRegra, aprovar, pasta = PASTA_CANAIS) {
     if (!alvo) throw new ErroDeCanal('Essa regra não está mais esperando.')
     fila.pendentes = fila.pendentes.filter((p) => p !== alvo)
     if (aprovar) {
-      const atual = await texto(c.aprovadas, CABECALHO)
-      const separa = itensDe(atual).length ? '' : '\n'
-      await gravar(c.aprovadas, `${atual.trimEnd()}\n${separa}- ${alvo.regra}\n`)
+      const atual = (await texto(c.aprovadas, CABECALHO)).replace(/\r\n/g, '\n')
+      const linhas = atual.trimEnd().split('\n')
+      const onde = alvo.de ? linhas.findIndex((l) => l.startsWith('- ') && l.slice(2).trim() === alvo.de) : -1
+      if (alvo.tipo === 'revogar') { if (onde >= 0) linhas.splice(onde, 1) }
+      else if (onde >= 0) linhas[onde] = `- ${alvo.regra}`
+      else {
+        if (!itensDe(atual).length) linhas.push('')
+        linhas.push(`- ${alvo.regra}`)
+      }
+      await gravar(c.aprovadas, linhas.join('\n').trimEnd() + '\n')
+      if (alvo.de) fila.reprovadas.push(alvo.de) // a que saiu não é proposta de novo
     } else {
       fila.reprovadas.push(alvo.regra)
     }

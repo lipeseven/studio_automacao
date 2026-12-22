@@ -1,31 +1,24 @@
 // Passo 2 da esteira: voz guia. Uma voz só por vídeo, um áudio por capítulo (seção) do roteiro.
 // Núcleo sem assunto e sem motor fixo: o canal declara [voz] no canal.toml (motor, modelo, voz) e o motor fica em motores/<nome>.mjs.
 // Incremental: o resultado de cada capítulo é guardado pelo texto + motor + modelo + voz; só o que mudou é refeito.
-// Guardado em dados/videos/<video>/voz/: voz.json e cap-NN.flac.
+// Guardado em dados/videos/<video>/voz/: voz.json e um .flac por texto narrado (voz-<hash>.flac): o nome segue o texto, não a posição,
+// então trocar capítulos de ordem não troca os áudios. (Os cap-NN.flac de antes continuam valendo pelo voz.json.)
 import { spawn } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { criarTranca, gravarJson, lerJson, sha } from '@studio/base'
 import { ErroDeCanal, ler, listar, PASTA_CANAIS } from '@studio/canais'
 import { acompanhar } from '@studio/fila'
 import { secoesDoRoteiro } from '@studio/roteiro'
-import { aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
+import { aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, PASSOS, registrarAtividade, verVideo } from '@studio/videos'
 
 const dirVideo = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video)
 const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'voz')
-const lerJson = (arquivo, padrao) => readFile(arquivo, 'utf8').then((t) => JSON.parse(t)).catch(() => padrao)
-const gravarJson = (arquivo, dados) => writeFile(arquivo, JSON.stringify(dados, null, 2) + '\n')
-const sha = (t) => createHash('sha1').update(t).digest('hex').slice(0, 16)
 const CONCORRENCIA = 2 // o plano gratuito tem limite de uso: poucos pedidos ao mesmo tempo
 const TAMANHO_MAXIMO = 1800 // caracteres por pedido; parágrafos inteiros, nunca cortados no meio
 
-const trancas = new Map()
-const comTranca = (chave, tarefa) => {
-  const vez = (trancas.get(chave) ?? Promise.resolve()).then(tarefa)
-  trancas.set(chave, vez.catch(() => {}))
-  return vez
-}
+const comTranca = criarTranca()
 const rodandoAgora = new Set()
 
 function rodar(comando, args) {
@@ -66,10 +59,11 @@ function pedidos(paragrafos) {
   return grupos.map((g) => g.texto)
 }
 
-const nomeDoArquivo = (n) => `cap-${String(n + 1).padStart(2, '0')}.flac`
+const nomeDoArquivo = (hash) => `voz-${hash}.flac`
+const hashDaSecao = (config, s) => sha(`${config.motor}|${config.modelo}|${config.voz}|${s.paragrafos.join('\n\n')}`)
 
 // Gera o áudio de um capítulo: um pedido por grupo de parágrafos, uma pausa curta entre eles, tudo em um .flac.
-async function gerarCapitulo({ dir, n, texto, config, motor, chave }) {
+async function gerarCapitulo({ dir, n, hash, texto, config, motor, chave }) {
   const partes = pedidos(texto)
   const temporarios = []
   try {
@@ -78,12 +72,12 @@ async function gerarCapitulo({ dir, n, texto, config, motor, chave }) {
       await writeFile(wav, await motor.sintetizar({ texto: partes[i], config, chave }))
       temporarios.push(wav)
     }
-    const destino = join(dir, nomeDoArquivo(n))
+    const destino = join(dir, nomeDoArquivo(hash))
     const entradas = temporarios.flatMap((t) => ['-i', t])
     const filtro = temporarios.map((_, i) => `[${i}:a]${i < temporarios.length - 1 ? 'apad=pad_dur=0.45' : 'anull'}[a${i}]`).join(';') + `;${temporarios.map((_, i) => `[a${i}]`).join('')}concat=n=${temporarios.length}:v=0:a=1[fim]`
     await rodar('ffmpeg', ['-v', 'error', '-y', ...entradas, '-filter_complex', filtro, '-map', '[fim]', '-c:a', 'flac', destino])
     const duracao = Number(await rodar('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', destino]))
-    return { arquivo: nomeDoArquivo(n), duracao: Math.round(duracao * 10) / 10 }
+    return { arquivo: nomeDoArquivo(hash), duracao: Math.round(duracao * 10) / 10 }
   } finally {
     await Promise.all(temporarios.map((t) => rm(t, { force: true })))
   }
@@ -112,7 +106,7 @@ export async function verVoz(id, formato, video, pasta = PASTA_CANAIS) {
   if (config && motor && !temChave(motor)) aviso = `Falta a chave ${motor.precisaDeChave} no arquivo .env da Oficina.`
   const secoes = await secoesDoVideo(id, video, pasta)
   const capitulos = secoes.map((s) => {
-    const hash = config ? sha(`${config.motor}|${config.modelo}|${config.voz}|${s.paragrafos.join('\n\n')}`) : ''
+    const hash = config ? hashDaSecao(config, s) : ''
     const guardado = dados.capitulos.find((c) => c.hash === hash && existsSync(join(dir, c.arquivo ?? '-')))
     const falhou = dados.erros?.[s.n]
     const rodando = rodandoAgora.has(`${id}/${video}`) && dados.fazendo?.includes(s.n)
@@ -146,7 +140,7 @@ export async function gerarVoz(id, formato, video, { refazer = null, tudo = fals
   rodandoAgora.add(chaveRodando)
   const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
   const valido = (s) => {
-    const hash = sha(`${config.motor}|${config.modelo}|${config.voz}|${s.paragrafos.join('\n\n')}`)
+    const hash = hashDaSecao(config, s)
     return !tudo && s.n !== refazer && dados.capitulos.some((c) => c.hash === hash && existsSync(join(dir, c.arquivo ?? '-')))
   }
   const fazer = secoes.filter((s) => !valido(s))
@@ -169,11 +163,11 @@ async function produzir({ id, formato, video, pasta, dir, config, motor, secoes,
   const trabalhador = async () => {
     for (let s = fila.shift(); s; s = fila.shift()) {
       try {
-        const r = await gerarCapitulo({ dir, n: s.n, texto: s.paragrafos, config, motor, chave })
-        const hash = sha(`${config.motor}|${config.modelo}|${config.voz}|${s.paragrafos.join('\n\n')}`)
+        const hash = hashDaSecao(config, s)
+        const r = await gerarCapitulo({ dir, n: s.n, hash, texto: s.paragrafos, config, motor, chave })
         await comTranca(dir, async () => {
           const d = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
-          d.capitulos = [...d.capitulos.filter((c) => c.arquivo !== r.arquivo), { n: s.n, hash, ...r, em: Date.now() }]
+          d.capitulos = [...d.capitulos.filter((c) => c.hash !== hash), { n: s.n, hash, ...r, em: Date.now() }]
           d.fazendo = (d.fazendo ?? []).filter((n) => n !== s.n)
           await gravarJson(join(dir, 'voz.json'), d)
         })
@@ -209,12 +203,22 @@ async function produzir({ id, formato, video, pasta, dir, config, motor, secoes,
   if (estado?.pronta) await avancarVideo(id, formato, video, 'voz-guia', pasta)
 }
 
-export async function caminhoDoAudio(id, video, n, pasta = PASTA_CANAIS) {
-  const dados = await lerJson(join(dirDe(id, video, pasta), 'voz.json'), { capitulos: [] })
-  const achado = dados.capitulos.find((c) => c.n === n)
-  const arquivo = achado && join(dirDe(id, video, pasta), achado.arquivo)
-  return arquivo && existsSync(arquivo) ? arquivo : null
+// O áudio que vale para cada capítulo do roteiro de agora, achado pelo texto (nunca pela posição). Map n -> { hash, arquivo }.
+export async function vozesDoVideo(id, video, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
+  const config = await configDoCanal(id, pasta).catch(() => null)
+  const vozes = new Map()
+  if (!config) return vozes
+  for (const s of await secoesDoVideo(id, video, pasta)) {
+    const hash = hashDaSecao(config, s)
+    const achado = dados.capitulos.find((c) => c.hash === hash && existsSync(join(dir, c.arquivo ?? '-')))
+    if (achado) vozes.set(s.n, { hash, arquivo: join(dir, achado.arquivo) })
+  }
+  return vozes
 }
+
+export const caminhoDoAudio = async (id, video, n, pasta = PASTA_CANAIS) => (await vozesDoVideo(id, video, pasta)).get(n)?.arquivo ?? null
 
 // O vídeo chegou no passo Voz guia: começa sozinho se a voz do canal estiver pronta para uso.
 aoEntrarNoPasso('voz-guia', async (id, formato, video, pasta) => {
@@ -232,7 +236,7 @@ export async function retomarVozes(pasta = PASTA_CANAIS) {
       if (!e.isDirectory()) continue
       const video = await lerJson(join(raiz, e.name, 'video.json'), {})
       const dados = await lerJson(join(raiz, e.name, 'voz', 'voz.json'), null)
-      if (video.formato && video.atual === 1 && (dados?.fazendo?.length || !dados)) {
+      if (video.formato && PASSOS[video.atual]?.id === 'voz-guia' && (dados?.fazendo?.length || (!dados && !video.travado))) {
         gerarVoz(canal.id, video.formato, e.name, {}, pasta).catch((x) => console.error(`voz ${canal.id}/${e.name}: ${x.message}`))
       }
     }

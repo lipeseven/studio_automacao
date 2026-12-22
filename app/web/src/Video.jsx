@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { excluirVideo, travarVideo, verDirecao, verRascunho, verRoteiro, verVideo, verVoz } from './api.js'
+import { excluirVideo, travarVideo, verDirecao, verPublicacao, verRascunho, verRoteiro, verVideo, verVoz } from './api.js'
 import { Barras, feitos, Menu, pendencias, quando } from './Card.jsx'
 import { Icone } from './Icone.jsx'
 import { Capa } from './Capa.jsx'
+import { Publicacao, Publicado } from './Publicacao.jsx'
 import { RascunhoNoCard } from './Rascunho.jsx'
 import { Roteiro } from './Roteiro.jsx'
 import { Voz } from './Voz.jsx'
@@ -47,7 +48,7 @@ function Atividade({ itens }) {
 }
 
 // O que está esperando uma ação do Felipe, no passo em que o vídeo está. O resto segue sozinho.
-function avisosDe(video, r, voz, dir, rasc) {
+function avisosDe(video, r, voz, dir, rasc, pub) {
   const itens = []
   let andamento = ''
   if (video.atual === null) return { itens, andamento }
@@ -73,6 +74,9 @@ function avisosDe(video, r, voz, dir, rasc) {
     itens.push({ titulo: 'O rascunho falhou', texto: rasc.erro, etapa: 'rascunho', botao: 'Ir para o rascunho', alvo: 'painel-rascunho' })
   } else if (video.atual === 2 && dir?.erro && !dir.gerando) {
     itens.push({ titulo: 'A direção falhou', texto: dir.erro, etapa: 'direcao', botao: 'Abrir o storyboard', alvo: 'storyboard' })
+  } else if (video.passos[video.atual]?.id === 'publicacao') {
+    if (pub?.estado === 'rodando') andamento = 'A publicação está rodando.'
+    else itens.push({ titulo: pub?.estado === 'erro' ? 'A publicação parou' : 'Publique o vídeo', texto: pub?.estado === 'erro' ? `${pub.erro} Nada foi apagado.` : 'Assista e publique. Quando o vídeo estiver no ar, avise a Oficina no botão "Vídeo publicado".', etapa: 'publicacao', botao: 'Ir para a publicação', alvo: 'painel-publicacao' })
   } else {
     const p = video.passos[video.atual]
     if (p?.estado === 'voce') itens.push({ titulo: p.acao, texto: dir && p.id === 'direcao' ? `${dir.resumo.semImagem} ${dir.resumo.semImagem === 1 ? 'trecho está' : 'trechos estão'} sem imagem/vídeo e ${dir.resumo.naoValidados} para confirmar. Troque o que quiser e aprove.` : p.ajuda, etapa: p.id, ...(p.id === 'direcao' && { botao: 'Ir para a direção', alvo: 'painel-direcao' }), ...(p.id === 'rascunho' && { botao: 'Abrir o storyboard', alvo: 'storyboard' }) })
@@ -81,8 +85,8 @@ function avisosDe(video, r, voz, dir, rasc) {
 }
 
 // Quadro de avisos, acima do roteiro: só o que precisa de você.
-function Avisos({ video, r, voz, dir, rasc, abrirStoryboard }) {
-  const { itens, andamento } = avisosDe(video, r, voz, dir, rasc)
+function Avisos({ video, r, voz, dir, rasc, pub, abrirStoryboard }) {
+  const { itens, andamento } = avisosDe(video, r, voz, dir, rasc, pub)
   const ir = (alvo = 'painel-roteiro') => (alvo === 'storyboard' ? abrirStoryboard?.() : document.getElementById(alvo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   if (!itens.length) {
     return (
@@ -132,6 +136,11 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
   const naRascunho = video?.alcancado >= 2
   const [rasc, , recarregarRasc] = useAtualizado(() => (naRascunho ? verRascunho(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naRascunho])
 
+  const naPublicacao = video?.passos[video.atual]?.id === 'publicacao'
+  const [pub, , recarregarPub] = useAtualizado(() => (naPublicacao ? verPublicacao(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naPublicacao])
+  // Terminou: a pasta não existe mais, então nada mais desta tela pode ser lido.
+  const publicado = pub?.estado === 'publicado'
+
   const fazer = async (acao) => {
     setFalha('')
     try {
@@ -149,8 +158,9 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
         <span aria-hidden="true">/</span>
         <span>{video?.titulo}</span>
       </nav>
-      {(falha || erro) && <p className="ruim">{falha || erro}</p>}
-      {video && (
+      {publicado && <Publicado titulo={video.titulo} pub={pub} voltar={voltar} />}
+      {(falha || erro) && !publicado && <p className="ruim">{falha || erro}</p>}
+      {video && !publicado && (
         <>
           <header className="topo-video" style={{ '--passo': COLUNAS.find((c) => c.id === video.etapa)?.h }}>
             <div>
@@ -196,8 +206,10 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
           {/* Abaixo da esteira: o trabalho do passo à esquerda e o diário à direita. */}
           <div className="video-layout">
             <div className="video-principal">
-              <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} abrirStoryboard={abrirStoryboard} />
-              {video.atual >= 2 && rasc && <RascunhoNoCard canal={canal} formato={formato} video={id} rasc={rasc} recarregar={recarregarRasc} mudou={recarregar} abrirStoryboard={abrirStoryboard} />}
+              <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} pub={pub} abrirStoryboard={abrirStoryboard} />
+              {naPublicacao && pub && <Publicacao canal={canal} formato={formato} video={id} titulo={video.titulo} pub={pub} recarregar={recarregarPub} mudou={recarregar} />}
+              {/* Publicando, o vídeo sai da tela: tocando, ele prende o arquivo e a pasta não pode ser apagada. */}
+              {video.atual >= 2 && rasc && pub?.estado !== 'rodando' && <RascunhoNoCard canal={canal} formato={formato} video={id} rasc={rasc} recarregar={recarregarRasc} mudou={recarregar} abrirStoryboard={abrirStoryboard} />}
               {video.atual >= 1 && voz && <Voz canal={canal} formato={formato} video={id} voz={voz} recarregar={recarregarVoz} mudou={recarregar} />}
               {video.atual !== null && (
                 <Roteiro canal={canal} formato={formato} video={id} r={roteiro} erro={erroRoteiro} mudou={() => { recarregar(); recarregarRoteiro() }} recarregar={recarregarRoteiro} />

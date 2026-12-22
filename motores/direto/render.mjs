@@ -67,7 +67,7 @@ export async function renderDireto({ pagina, saida, segundos, dados = {}, bitrat
     const quadros = await page.evaluate(codificar, { fps: FPS, segundos, bitrate });
     if (erros.length) throw new Error(`erro na cena: ${erros.join("; ")}`);
     execFileSync("ffmpeg", ["-v", "error", "-y", "-r", String(FPS), "-i", bruto, "-c", "copy", cru]);
-    normalizar(cru, saida, quadros);
+    await normalizar(cru, saida, quadros);
     return quadros;
   } finally {
     await browser.close();

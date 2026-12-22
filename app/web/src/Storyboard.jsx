@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   aprovarPedidoDoClaude, descartarPedidoDoClaude, pedirClaudeNaCena, aprovarRascunho, confirmarTrechosDaDirecao, converterCenaDoRascunho, desfazerAlteracaoDoRascunho, editarCenaDoRascunho, editarEntradaDoRascunho, gerarDirecao, gerarRascunho,
-  miniaturaDoItem, procurarDirecaoDeNovo, trocarImagemDoTrecho, urlDoRascunho, verDirecao, verRascunho, verVideo,
+  miniaturaDoItem, procurarDirecaoDeNovo, trocarImagemDoTrecho, descartarImagemDoTrecho, usarLinkNoTrecho, buscarNaInternetParaOTrecho, urlDoRascunho, verDirecao, verRascunho, verVideo,
 } from './api.js'
 import { Escolher } from './Capa.jsx'
 import { EditorDeCena, EditorDeEntrada, MIDIA, seg } from './Rascunho.jsx'
@@ -32,6 +32,33 @@ function juntar(cenas, takes, comMidia) {
 const NOME_DO_SISTEMA = { 'sem-imagem': 'Marcador [sem imagem]', imagem: 'Imagem simples', video: 'Vídeo simples' }
 const nomeDaPeca = (nomes, id) => NOME_DO_SISTEMA[id] ?? nomes?.[id] ?? id
 
+// Link colado no próprio trecho: baixa, entra no acervo e já fica no trecho. A barra vive fora da linha, para não sumir ao fechar.
+function LinkDoTrecho({ estado, enviar, procurar, ocupado }) {
+  const [link, setLink] = useState('')
+  const [agora, setAgora] = useState(Date.now())
+  useEffect(() => { if (estado?.ok) setLink('') }, [estado?.ok])
+  useEffect(() => {
+    if (!estado?.desde) return
+    const relogio = setInterval(() => setAgora(Date.now()), 1000)
+    return () => clearInterval(relogio)
+  }, [estado?.desde])
+  if (estado?.desde) return (
+    <div className="rs-barra" role="progressbar" aria-label={estado.procurando ? 'Procurando na internet' : 'Baixando o link'}>
+      <i />
+      <span>{estado.procurando ? 'O Sonnet está procurando na internet' : 'Baixando e guardando no acervo'} · {seg(Math.max(0, (agora - estado.desde) / 1000))}</span>
+    </div>
+  )
+  return (
+    <form className="sb-link" onSubmit={(e) => { e.preventDefault(); enviar(link.trim()) }}>
+      <input type="url" aria-label="Link da imagem ou vídeo" placeholder="Colar link de imagem ou vídeo para usar aqui" value={link} onChange={(e) => setLink(e.target.value)} />
+      <button disabled={ocupado || !link.trim()}>Baixar e usar</button>
+      <button type="button" disabled={ocupado} title="O Sonnet procura na internet, baixa e deixa aqui para você confirmar. Usa a cota do Claude." onClick={procurar}>Procurar automaticamente</button>
+      {estado?.erro && <p className="ruim">{estado.erro}</p>}
+      {estado?.ok && <p className="rs-ed-ok">✓ {estado.ok}</p>}
+    </form>
+  )
+}
+
 // A miniatura mostra o que a CENA exibe (a mídia dos campos dela), não o que a direção escolheu para o trecho.
 const miniDaCena = (canal, cena) => {
   for (const v of Object.values(cena.props ?? {})) {
@@ -41,7 +68,7 @@ const miniDaCena = (canal, cena) => {
   return null
 }
 
-function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor, rotulos, ajuda, palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, confirmar, salvarCena, converterCena }) {
+function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor, rotulos, ajuda, artes, palavras, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, confirmar, descartar, links, enviarLink, procurarImagem, salvarCena, converterCena }) {
   const { cena, takes, principal, semMidia, midiaDaCena, situ } = par
   const [escolhendo, setEscolhendo] = useState(null)
   const [rotulo, classe] = situ ? (SELO[situ] ?? SELO.nao_encontrado) : ['', '']
@@ -58,13 +85,18 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
             <time>{seg(cena.inicio)}–{seg(cena.fim)}</time>
             <em className="rs-peca">{nomeDaPeca(nomes, cena.peca)}</em>
             {direcaoTemImagem ? <em className="sb-selo sb-meio">a direção achou uma imagem; a cena só tem o marcador [sem imagem]</em> : principal && situ !== 'validado' && <em className={`sb-selo ${classe}`}>{rotulo}</em>}
-            {principal?.manual && principal.motivo !== 'Confirmada por você.' && <em className="dr-pers">sua escolha</em>}
+            {principal?.manual && !principal.fonte && principal.motivo !== 'Confirmada por você.' && <em className="dr-pers">sua escolha</em>}
             {principal?.personagem && <em className="dr-pers">{principal.personagem}</em>}
           </div>
           <p>{principal?.texto ?? Object.values(cena.props ?? {}).find((v) => typeof v === 'string' && !MIDIA.test(v) && v.length > 2) ?? ''}</p>
         </div>
         {direcaoTemImagem && <button type="button" className="sb-confirmar" disabled={ocupado} title="Põe a imagem que a direção escolheu nesta cena" onClick={(e) => { e.stopPropagation(); converter({ para: 'auto', item: principal.item }) }}>Usar a imagem</button>}
-        {!direcaoTemImagem && situ === 'nao_validado' && principal.item && <button type="button" className="sb-confirmar" disabled={ocupado} title="A imagem serve: marcar como confirmada" onClick={(e) => { e.stopPropagation(); confirmar(cap, principal) }}>✓ Confirmar</button>}
+        {!direcaoTemImagem && situ === 'nao_validado' && principal.item && (
+          <span className="sb-decidir">
+            <button type="button" className="sb-confirmar" disabled={ocupado} title="A imagem serve: marcar como confirmada" onClick={(e) => { e.stopPropagation(); confirmar(cap, principal) }}>✓ Confirmar</button>
+            {principal.fonte && <button type="button" className="sb-descartar" disabled={ocupado} title="Não serve: apaga a imagem que veio da internet" onClick={(e) => { e.stopPropagation(); descartar(cap, principal) }}>✕ Descartar</button>}
+          </span>
+        )}
         <button type="button" className="sb-editar" aria-expanded={aberta} onClick={(e) => { e.stopPropagation(); abrir() }}>{aberta ? 'fechar' : 'editar'}</button>
       </div>
       {brilho && <p className="rs-ed-ok">✓ Salvo; falta renderizar.</p>}
@@ -80,9 +112,10 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
               </div>
               <p className="dr-texto">{t.texto}</p>
               {t.intencao && <p className="dr-intencao">{t.intencao}</p>}
-              {midiaDaCena && t === principal ? <p className="dr-motivo">A cena já usa uma imagem do acervo (escolhida ao refazer a cena). A direção não achou nada para este trecho.</p> : t.motivo && <p className="dr-motivo">{t.motivo}</p>}
+              {midiaDaCena && t === principal ? <p className="dr-motivo">A cena já usa uma imagem do acervo (escolhida ao refazer a cena). A direção não achou nada para este trecho.</p> : t.motivo && <p className="dr-motivo">{t.motivo}{t.fonte && <> <a href={t.fonte} target="_blank" rel="noreferrer">ver a fonte</a></>}</p>}
               <div className="dr-acoes">
                 {t.situacao === 'nao_validado' && t.item && <button className="sb-confirmar" disabled={ocupado} onClick={() => confirmar(cap, t)}>✓ Confirmar imagem</button>}
+                {t.situacao === 'nao_validado' && t.item && t.fonte && <button className="sb-descartar" disabled={ocupado} title="Não serve: apaga a imagem que veio da internet" onClick={() => descartar(cap, t)}>✕ Descartar</button>}
                 {(t.item || (midiaDaCena && t === principal)) && <img className="sb-atual" src={miniaturaDoItem(canal, t.item ?? midiaDaCena)} alt="Imagem atual" />}
                 <button disabled={ocupado} onClick={() => setEscolhendo(t.id)}>{t.item ? 'Trocar imagem' : 'Escolher imagem'}</button>
                 {t.item && <button disabled={ocupado} title="Tira a imagem desta fala: a cena fica vazia no próximo render" onClick={() => trocar(cap, t, null, 'Imagem removida desta fala')}>Remover imagem</button>}
@@ -96,6 +129,7 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
                   </span>
                 )}
               </div>
+              <LinkDoTrecho estado={links[`${cap}-${t.id}`]} enviar={(link) => enviarLink(cap, t, link)} procurar={() => procurarImagem(cap, t)} ocupado={ocupado} />
               {escolhendo === t.id && (
                 <Escolher canal={canal} nome={t.personagem ?? t.busca} atual={t.item} fechar={() => setEscolhendo(null)}
                   escolheu={(id) => { setEscolhendo(null); trocar(cap, t, id, 'Imagem do trecho trocada') }} />
@@ -103,7 +137,7 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
             </div>
           ))}
           <p className="sb-secao">Cena na tela · {nomeDaPeca(nomes, cena.peca)} <small>O que aparece no vídeo: tempos, textos e mídias da peça.</small></p>
-          <EditorDeCena key={`${cena.inicio}-${cena.fim}-${JSON.stringify(cena.props).length}`} pedidos={(pedidos ?? []).filter((p) => p.cenaId === cena.id)} pedir={pedirClaude(cena)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={soDiretor} rotulos={rotulos} ajuda={ajuda} palavras={palavras} canal={canal} cena={cena} salvar={salvarCena(cena)} converter={converterCena(cena)} ocupado={ocupado} />
+          <EditorDeCena key={`${cena.inicio}-${cena.fim}-${JSON.stringify(cena.props).length}`} pedidos={(pedidos ?? []).filter((p) => p.cenaId === cena.id)} pedir={pedirClaude(cena)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={soDiretor} rotulos={rotulos} ajuda={ajuda} artes={artes} palavras={palavras} canal={canal} cena={cena} salvar={salvarCena(cena)} converter={converterCena(cena)} ocupado={ocupado} />
         </div>
       )}
     </li>
@@ -125,6 +159,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const [aviso, setAviso] = useState(null)
   const [confirmar, setConfirmar] = useState('')
   const [confirmar2, setConfirmar2] = useState(false)
+  const [links, setLinks] = useState({})
   const playerRef = useRef(null)
   const listaRef = useRef(null)
   const temporizador = useRef(null)
@@ -227,6 +262,64 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const confirmarImagem = (cap, t) => fazer('Imagem confirmada', () => confirmarTrechosDaDirecao(canal, formato, id, { capitulo: cap, trecho: t.id }))
   const confirmarCapitulo = (cap, n) => fazer(`${n} ${n === 1 ? 'trecho confirmado' : 'trechos confirmados'}`, () => confirmarTrechosDaDirecao(canal, formato, id, { capitulo: cap }))
   const trocar = (cap, t, item, texto) => fazer(texto, () => trocarImagemDoTrecho(canal, formato, id, cap, t.id, item))
+  const descartar = async (cap, t) => {
+    let novo = null
+    setFalha('')
+    setOcupado(true)
+    try {
+      ;({ novo } = await descartarImagemDoTrecho(canal, formato, id, cap, t.id))
+      await Promise.all([recarregarRasc(), recarregarDir()])
+      setBrilho(cenaDoTrecho(cap, t))
+      avisar(novo ? 'Imagem descartada. Há outra sugestão no trecho.' : 'Imagem descartada. O acervo não tem outra: cole um link no trecho.')
+    } catch (e) {
+      setFalha(e.message)
+      avisar(e.message, { erro: true, titulo: 'Não deu certo', ms: 10000 })
+    } finally {
+      setOcupado(false)
+    }
+  }
+  // Cada link roda por conta própria: o resto da tela continua livre enquanto baixa.
+  const enviarLink = async (cap, t, link) => {
+    const chave = `${cap}-${t.id}`
+    const marcar = (estado) => setLinks((l) => ({ ...l, [chave]: estado }))
+    marcar({ desde: Date.now() })
+    try {
+      const { nome } = await usarLinkNoTrecho(canal, formato, id, cap, t.id, link)
+      await Promise.all([recarregarRasc(), recarregarDir()])
+      marcar({ ok: `“${nome}” está neste trecho. Falta renderizar.` })
+      setBrilho(cenaDoTrecho(cap, t))
+      avisar(`“${nome}” baixada e posta no trecho`)
+    } catch (e) {
+      marcar({ erro: e.message })
+      avisar(e.message, { erro: true, titulo: 'O link não funcionou', ms: 12000 })
+    }
+  }
+  const procurarImagem = async (cap, t) => {
+    const chave = `${cap}-${t.id}`
+    const marcar = (estado) => setLinks((l) => ({ ...l, [chave]: estado }))
+    marcar({ desde: Date.now(), procurando: true })
+    try {
+      const { achou, nome } = await buscarNaInternetParaOTrecho(canal, formato, id, cap, t.id)
+      await Promise.all([recarregarRasc(), recarregarDir()])
+      if (!achou) {
+        marcar({ erro: 'Não achei nada que sirva na internet. Cole um link.' })
+        avisar('Não achei nada que sirva na internet. Cole um link no trecho.', { erro: true, titulo: 'Nada encontrado', ms: 12000 })
+        return
+      }
+      marcar({ ok: `“${nome}” veio da internet. Confirme ou descarte acima.` })
+      setBrilho(cenaDoTrecho(cap, t))
+      avisar(`“${nome}” baixada: confirme ou descarte`)
+    } catch (e) {
+      marcar({ erro: e.message })
+      avisar(e.message, { erro: true, titulo: 'A busca não funcionou', ms: 12000 })
+    }
+  }
+  const cenaDoTrecho = (n, t) => {
+    const c = caps.find((x) => x.n === n)
+    const takes = dir?.capitulos.find((d) => d.n === n)?.takes ?? []
+    const par = c && juntar(c.cenas, takes, rasc?.pecasComMidia).find((p) => p.takes.some((x) => x.id === t.id))
+    return par ? `${n}-${par.cena.id}` : null
+  }
   const salvarCena = (n) => (cena) => (mudanca, depois) => fazer('Cena salva. Falta renderizar para ver no vídeo.', async () => { await editarCenaDoRascunho(canal, formato, id, n, cena.id, mudanca); depois?.() }, () => setBrilho(`${n}-${cena.id}`))
   const converterCena = (n) => (cena) => (corpo) => fazer(corpo.para === 'sem-imagem' ? 'Cena agora só com o marcador [sem imagem]. Falta renderizar.' : `Cena agora com ${corpo.para === 'imagem' ? 'imagem' : 'vídeo'}. Falta renderizar.`, () => converterCenaDoRascunho(canal, formato, id, n, cena.id, corpo), () => setBrilho(`${n}-${cena.id}`))
   const pedirClaude = (n) => (cena) => (texto, depois, refazer = false) => fazer(refazer ? 'O Claude está refazendo a cena' : 'Pedido enviado: o Claude está planejando', async () => { await pedirClaudeNaCena(canal, formato, id, n, cena.id, texto, refazer); depois?.() }, () => setBrilho(`${n}-${cena.id}`))
@@ -378,10 +471,10 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
               {linhas.map((par) => {
                 const chave = `${cap.n}-${par.cena.id}`
                 return (
-                  <Linha key={par.cena.id} pedidos={(rasc.pedidos ?? []).filter((p) => p.cap === cap.n)} pedirClaude={pedirClaude(cap.n)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} ajuda={rasc.ajudaDosCampos?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
+                  <Linha key={par.cena.id} pedidos={(rasc.pedidos ?? []).filter((p) => p.cap === cap.n)} pedirClaude={pedirClaude(cap.n)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} ajuda={rasc.ajudaDosCampos?.[par.cena.peca]} artes={rasc.artesDasPecas?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} cap={cap.n} par={par}
                     ativa={tocando.cap === capAtivo && tocando.cena === par.cena.id} aberta={aberta === chave} brilho={brilho === chave}
                     abrir={() => setAberta(aberta === chave ? null : chave)} ir={() => irPara(capAtivo, par.cena)}
-                    ocupado={ocupado || trabalhando} trocar={trocar} confirmar={confirmarImagem} salvarCena={salvarCena(cap.n)} converterCena={converterCena(cap.n)} />
+                    ocupado={ocupado || trabalhando} trocar={trocar} confirmar={confirmarImagem} descartar={descartar} links={links} enviarLink={enviarLink} procurarImagem={procurarImagem} salvarCena={salvarCena(cap.n)} converterCena={converterCena(cap.n)} />
                 )
               })}
               {!linhas.length && <li className="sb-vazio">{caps.length ? 'Nenhuma cena neste filtro.' : 'O vídeo ainda não tem cenas.'}</li>}

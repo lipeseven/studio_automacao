@@ -1,5 +1,6 @@
 import React from 'react'
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
+import { enquadre } from '../../../../../motores/remotion/base/enquadre'
 import type { MetaDaPeca, PropsDaPeca } from '../../../../../motores/remotion/base/tipos'
 
 const direcoes = ['nenhuma', 'esquerda', 'direita', 'baixo', 'cima']
@@ -60,18 +61,22 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<Campos>) 
   const fotos = [1, 2, 3]
     .map((n) => ({
       src: txt(`foto${n}`), q: Math.round(num(`tempo${n}`, 0) * fps), legenda: txt(`legenda${n}`),
-      x: num(`x${n}`, 0.5), y: num(`y${n}`, 0.5), w: num(`largura${n}`, 820), h: num(`altura${n}`, 480),
-      inc: Math.max(-8, Math.min(8, num(`inclinacao${n}`, 0))), ent: (txt(`entrada${n}`) || 'baixo') as Dir, fx: num(`focoX${n}`, 0.5), fy: num(`focoY${n}`, 0.4),
+      n, x: num(`x${n}`, 0.5), y: num(`y${n}`, 0.5), w: num(`largura${n}`, 820), h: num(`altura${n}`, 480),
+      inc: Math.max(-8, Math.min(8, num(`inclinacao${n}`, 0))), ent: (txt(`entrada${n}`) || 'baixo') as Dir,
     }))
     .filter((f) => f.src)
+    // enquadramento de cada foto (os campos de sempre com o número dela), calculado para todas antes de qualquer corte
+    .map((f) => {
+      const c = Object.fromEntries(['zoomDe', 'zoomAte', 'focoX', 'focoY', 'focoXAte', 'focoYAte', 'temposEnquadre', 'pontosEnquadre'].map((k) => [k, campos[k + f.n]]))
+      return { ...f, arte: enquadre(c as Parameters<typeof enquadre>[0], frame, quadros, { zoomAte: 1.04, focoY: 0.4 }, f.q) }
+    })
 
   return (
     <AbsoluteFill style={{ background: fundo, overflow: 'hidden' }}>
       {fotos.map((f, i) => {
         if (frame < f.q) return null
         const p = f.ent === 'nenhuma' ? 1 : prog(f.q)
-        const z = interpolate(frame, [f.q, Math.max(f.q + 1, quadros)], [1, 1.04], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
-        const origem = `${f.fx * 100}% ${f.fy * 100}%`
+        const { z, origem } = f.arte
         const pad = 16
         const faixa = f.legenda ? Math.round(tamL * 1.7) : pad
         const W = f.w + pad * 2, H = f.h + pad + faixa

@@ -4,9 +4,10 @@ import { EnquadreDaArte } from './Enquadre.jsx'
 
 // Janela da edição manual de uma cena: tudo que o Felipe ajusta à mão, sem Claude, fica aqui dentro (hoje: enquadramento da arte).
 // Recurso manual novo entra como mais uma seção desta janela, não no editor da cena. Tem o próprio "Salvar", que grava só o que mudou aqui.
-export function EdicaoManual({ canal, cena, palavras, arte, aspecto, salvar, fechar, ocupado }) {
+export function EdicaoManual({ canal, cena, palavras, arte, aspecto, artes = [], salvar, fechar, ocupado }) {
   const [patch, setPatch] = useState({})
   const [confirmando, setConfirmando] = useState(false)
+  const [aba, setAba] = useState(0)
   const mudou = Object.keys(patch).length > 0
   const tenta = () => { if (mudou && !confirmando) setConfirmando(true); else fechar() }
   useEffect(() => {
@@ -16,6 +17,20 @@ export function EdicaoManual({ canal, cena, palavras, arte, aspecto, salvar, fec
   })
   const secoes = []
   if (arte) secoes.push(<EnquadreDaArte key="enquadre" canal={canal} item={arte[2]} props={{ ...cena.props, ...patch }} cena={cena} palavras={palavras} aspecto={aspecto} ocupado={ocupado} aoMudar={(p) => setPatch((r) => ({ ...r, ...p }))} />)
+  // Várias artes: uma aba por imagem. O enquadramento fala sempre os nomes comuns; aqui eles viram os campos daquela imagem.
+  if (artes.length) {
+    const a = artes[Math.min(aba, artes.length - 1)]
+    const atuais = { ...cena.props, ...patch }
+    const dela = Object.fromEntries(Object.entries(a.nomes).filter(([, real]) => atuais[real] !== undefined).map(([base, real]) => [base, atuais[real]]))
+    secoes.length = 0
+    secoes.push(
+      <div key="abas" className="em-abas" role="tablist" aria-label="Imagens da cena">
+        {artes.map((x, i) => <button key={x.rotulo} type="button" role="tab" aria-selected={x === a} className={x === a ? 'ativa' : ''} onClick={() => setAba(i)}>{x.rotulo}</button>)}
+      </div>,
+      <EnquadreDaArte key={`enquadre-${a.rotulo}`} canal={canal} item={a.item} props={dela} cena={cena} palavras={palavras} aspecto={a.aspecto} ocupado={ocupado}
+        aoMudar={(p) => setPatch((r) => ({ ...r, ...Object.fromEntries(Object.entries(p).map(([base, v]) => [a.nomes[base], v])) }))} />,
+    )
+  }
   return createPortal(
     <div className="em-fundo" role="dialog" aria-modal="true" aria-label="Edição manual da cena" onMouseDown={(e) => e.target === e.currentTarget && tenta()}>
       <div className="em-janela">

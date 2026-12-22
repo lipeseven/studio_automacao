@@ -1,0 +1,7 @@
+{
+  "name": "@studio/publicacao",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": { "@studio/base": "*", "@studio/acervo": "*", "@studio/canais": "*", "@studio/capa": "*", "@studio/claude": "*", "@studio/edicao": "*", "@studio/fila": "*", "@studio/regras": "*", "@studio/videos": "*" }
+}

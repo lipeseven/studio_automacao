@@ -1,14 +1,16 @@
 // Quadro de produção. Vale para qualquer canal e formato.
 // O card muda de coluna sozinho, pelo andamento das etapas; arrastar serve para começar ou refazer.
 import { useState } from 'react'
-import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo } from './api.js'
+import { criarVideo, excluirVideo, listarPublicados, listarVideos, moverVideo, travarVideo } from './api.js'
 import { Card } from './Card.jsx'
+import { CardPublicado } from './CardPublicado.jsx'
 import { NovaIdeia } from './Ideias.jsx'
 import { COLUNAS } from './telas.js'
 import { useAtualizado } from './useAtualizado.js'
 
 export function Gerenciador({ canal, formato, abrir }) {
   const [videos, erro, recarregar] = useAtualizado(() => listarVideos(canal, formato), [canal, formato])
+  const [publicados] = useAtualizado(() => listarPublicados(canal, formato), [canal, formato])
   const [falha, setFalha] = useState('')
   const [sobre, setSobre] = useState('') // coluna com um card passando por cima
 
@@ -41,6 +43,7 @@ export function Gerenciador({ canal, formato, abrir }) {
       <div className="quadro-de-producao">
         {COLUNAS.map((coluna) => {
           const daColuna = (videos ?? []).filter((v) => v.etapa === coluna.id)
+          const jaPublicados = coluna.id === 'publicado' ? publicados ?? [] : []
           return (
             <section
               key={coluna.id}
@@ -57,13 +60,14 @@ export function Gerenciador({ canal, formato, abrir }) {
             >
               <header>
                 <h2>{coluna.nome}</h2>
-                <span>{daColuna.length}</span>
+                <span>{daColuna.length + jaPublicados.length}</span>
               </header>
               {coluna.id === 'ideia' && <NovaIdeia criar={criar} />}
               {daColuna.map((v) => (
                 <Card key={v.id} video={v} abrir={abrir} travar={travar} excluir={excluir} />
               ))}
-              {daColuna.length === 0 && coluna.id !== 'ideia' && <p className="vazio">Nenhum vídeo</p>}
+              {jaPublicados.map((v) => <CardPublicado key={v.id} canal={canal} formato={formato} video={v} />)}
+              {daColuna.length + jaPublicados.length === 0 && coluna.id !== 'ideia' && <p className="vazio">Nenhum vídeo</p>}
             </section>
           )
         })}

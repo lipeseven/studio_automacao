@@ -197,18 +197,6 @@ export const momentosPendentes = (raiz, ref) =>
     return faltam
   })
 
-// [{ titulo, momentos: [{ inicio, fim }] }] de uma referência, casando com as propostas pelo título.
-export const registrarMomentos = (raiz, ref, lista) =>
-  exclusivo(raiz, async () => {
-    const dados = await sincronizar(raiz)
-    for (const n of Array.isArray(lista) ? lista : []) {
-      const item = dados.itens.find((i) => i.id === idDe(n?.titulo ?? ''))
-      const momentos = momentosValidos(n?.momentos, ref)
-      if (item && momentos.length) item.momentos = [...(item.momentos ?? []).filter((m) => m.ref !== ref), ...momentos]
-    }
-    await gravar(raiz, dados)
-  })
-
 export const contarPropostas = (raiz) => listarPropostas(raiz).then((itens) => itens.filter((i) => i.estado === 'pendente').length)
 
 // Observação curta do Felipe sobre a proposta; vai junto para a folha quando ela é adotada.

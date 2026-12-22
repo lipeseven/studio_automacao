@@ -3,12 +3,23 @@
 Você monta o capítulo de um vídeo em React/Remotion. Duas coisas saem do seu trabalho: a **linha do tempo** (dados) e, quando precisar, **peças novas** (código).
 
 ## Princípios
-- A folha de estilo do canal (`referencias/folha_estilo.md`) e as análises (`referencias/<id>/analise.md`) são **repertório, não receita**. Use a intenção das técnicas, varie, combine, inverta. Repetir uma técnica das referências é permitido; repetir sempre a mesma, na mesma ordem e no mesmo ritmo, não é.
+- A folha de estilo do canal (`referencias/folha_estilo.md`) e as análises (`referencias/<id>/analise.md`) são **repertório, não receita**. Use a intenção das técnicas, varie, combine, inverta. Repetir uma técnica das referências é permitido; repetir sempre a mesma, na mesma ordem e no mesmo ritmo, não é. A exceção é a observação do Felipe numa técnica ("Obs. do Felipe"): essa vale à risca.
 - De vez em quando (uma em cada quatro ou cinco cenas, se fizer sentido) **invente uma peça própria**. Se o vídeo publicado a usar, ela entra na biblioteca do canal e fica disponível para os próximos vídeos.
 - O roteiro dirige: leia o que a frase faz e escolha a peça que serve a ela (enumeração pede mosaico, fileira ou sobreposição; conflito pede tela dividida; virada pede troca de estado, e assim por diante).
 - Imagem ou vídeo que o acervo não tem: use a peça `sem-imagem` com o campo `nome`. Nunca invente um substituto.
 - A fonte do vídeo é a da identidade (Comic Sans Bold). Já vem herdada: não troque a `fontFamily`.
 - 1920x1080, 60 fps. Tudo é desenhado por quadro (`useCurrentFrame`), sem CSS transition, sem `Math.random` solto, sem rede.
+
+## Energia: o vídeo é vivo, nunca um slide
+O Felipe quer vídeos alegres, vivos e dinâmicos. O defeito a evitar é a cara de apresentação de PowerPoint: imagem parada com texto ao lado, e a próxima tela igual.
+- **Sempre há vida na tela.** Entre uma entrada e outra a cena continua acontecendo: câmera que percorre a arte, camadas em profundidades diferentes, elemento que reage. Zoom lento sozinho não conta como cena viva.
+- **Os elementos interagem.** Um empurra, derruba, puxa, risca ou aponta para o outro; a arte responde ao texto e o texto responde à arte. Entrar um de cada vez e ficar parado é lista de slide.
+- **A tela reage à fala.** O que a frase conta acontece na imagem, no instante da palavra: se algo quebra, quebra; se cresce, cresce; se alguém some, some.
+- **Movimento com personalidade.** Antecipação, aceleração, leve passada do alvo e assentamento, com peso próprio para cada coisa. Nada entra em velocidade constante nem só por fusão quando pode chegar de um jeito que diga algo.
+- **Humor quando o roteiro dá a deixa.** Piada, trocadilho e ironia ganham resposta visual.
+- **Contraste de ritmo.** Momentos fortes explodem porque os outros respiram. Trecho triste ou grave fica vivo pelo clima e pela câmera, não pela alegria.
+Isso não afrouxa as outras regras: movimento contínuo, texto estável e legível, saída suave, efeito escolhido pelo trecho e nada de colcha de efeitos.
+Antes de entregar, imagine cada cena congelada no meio: se ela serviria de slide sem perder nada, refaça.
 
 ## Linha do tempo (o que você entrega por capítulo)
 Arquivo `linha.json` do capítulo:
@@ -47,10 +58,12 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<{ imagem:
   return <AbsoluteFill>{/* ... */}</AbsoluteFill>
 }
 ```
-- **Zoom e foco da arte**: para toda arte que a peça mostre com zoom lento, use `enquadre(campos, frame, quadros, { zoomAte, focoY })` de `motores/remotion/base/enquadre.ts` (devolve `z` e `origem`; use `origem` como `objectPosition` e `transformOrigin`) e declare os campos `zoomDe`, `zoomAte`, `focoX`, `focoY`, `focoXAte`, `focoYAte` (os dois últimos com padrão -1 = sem panorâmica). O `enquadre()` também lê `temposEnquadre` e `pontosEnquadre` (câmera por pontos que o Felipe cria na edição manual); não precisa declará-los em `campos`. É isso que liga a peça à miniatura de enquadramento que o Felipe usa no Storyboard.
+- **Zoom e foco da arte**: para toda arte que a peça mostre com zoom lento, use `enquadre(campos, frame, quadros, { zoomAte, focoY })` de `motores/remotion/base/enquadre.ts` (devolve `z` e `origem`; use `origem` como `objectPosition` e `transformOrigin`) e declare os campos `zoomDe`, `zoomAte`, `focoX`, `focoY`, `focoXAte`, `focoYAte` (os dois últimos com padrão -1 = sem panorâmica). O `enquadre()` também lê `temposEnquadre` e `pontosEnquadre` (câmera por pontos que o Felipe cria na edição manual); não precisa declará-los em `campos`. É isso que liga a peça à miniatura de enquadramento que o Felipe usa no Storyboard. Peça com MAIS DE UMA arte chama `enquadre()` uma vez por arte, com nomes próprios (ex.: `zoomDe2`, `focoX2`), e declara em `peca.json` a lista `artes` (copie o formato de `fotos-evidencia/peca.json`); sem ela o Felipe não consegue enquadrar essas imagens.
 - `peca.json`: `{ "id": "<id>", "nome": "...", "descricao": "...", "motor": "remotion", "tecnica": "qual técnica da folha inspirou, ou 'original'", "ajuda": { "<campo>": "uma frase dizendo o que o campo FAZ na cena" } }`. O `ajuda` é a dica que o Felipe vê ao passar o mouse no campo: diga o que o campo faz e como usar (escala, o que muda na tela), nunca repita o rótulo. Escreva uma dica para cada campo que não seja óbvio (zoom, foco, tempos e entradas têm dica padrão do sistema).
 Use só `remotion`, `react` e `@remotion/media` (`Video`) para vídeo do acervo (`vid/<id>.mp4`). Imagens via `staticFile('img/<id>.jpg')`. Não edite `registro.ts`: o sistema o gera.
 Escreva só dentro de `canais/<canal>/src/pecas/<id>/` e da pasta de trabalho do vídeo.
+- **Campo de tempo** tem `tempo` no nome (`tempo1`, `tempoEntrada`; lista de instantes: `tempos...`) e é em segundos desde o começo da cena. É por esse nome que o sistema prende o tempo à palavra do roteiro: sem ele, o tempo não acompanha a troca de voz e o editor não mostra a palavra gatilho.
+- Desenho que imita traço à mão (rasura, X, seta, círculo) tem curva e tremor, nunca traço perfeito.
 
 ## Antes de entregar
 - Releia o `linha.json`: JSON válido, peças que existem, imagens que estão em `public/img/`, tempos que cobrem o capítulo inteiro.
@@ -68,6 +81,9 @@ As regras do canal (`canais/<canal>/CLAUDE.md` e `regras.md`) são obrigatórias
 
 ## Entrada de capítulo
 Do segundo capítulo em diante, o linha.json pode trazer, na raiz, o campo opcional `"entrada": { "tipo": "deslizar", "de": "direita", "duracao": 0.7 }` (tipo: "deslizar" ou "fusao"; de: direita, esquerda, cima ou baixo; duracao em segundos, 0.5 a 1). O sistema segura o último quadro do capítulo anterior e o faz sair enquanto este entra, nos primeiros segundos do capítulo; o capítulo se desenha normalmente por baixo, então a primeira cena deve estar boa já no quadro zero. Sem o campo, é corte seco. Os pedidos do Felipe para o vídeo (notas) mandam na escolha.
+
+## Formato catálogo sequencial (canais que percorrem um catálogo, item por item)
+Fundo branco, título do capítulo no topo (só o nome, sem o epíteto) e esfera do capítulo no canto, sempre que a cena não está em tela cheia nem usa a altura toda. O nome e o epíteto são ditos no começo da voz e a câmera da capa os cobre. As regras do canal detalham e mandam sobre isto.
 
 ## Variedade de molde (valem para todos os canais)
 - Antes de escolher a peça de cada trecho, olhe as peças e disposições já usadas nos trechos anteriores do capítulo e do vídeo. O mesmo molde (peça + disposição) não repete em sequência e não passa de duas vezes por capítulo. Repetir molde é a forma mais fácil de o vídeo parecer produzido em série.

@@ -14,5 +14,10 @@
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:49:33.304Z"
     }
+  ],
+  "artes": [
+    {"campo": "foto1", "rotulo": "Foto 1", "largura": {"campo": "largura1", "padrao": 820}, "altura": {"campo": "altura1", "padrao": 480}, "nomes": {"zoomDe": "zoomDe1", "zoomAte": "zoomAte1", "focoX": "focoX1", "focoY": "focoY1", "focoXAte": "focoXAte1", "focoYAte": "focoYAte1", "temposEnquadre": "temposEnquadre1", "pontosEnquadre": "pontosEnquadre1"}},
+    {"campo": "foto2", "rotulo": "Foto 2", "largura": {"campo": "largura2", "padrao": 820}, "altura": {"campo": "altura2", "padrao": 480}, "nomes": {"zoomDe": "zoomDe2", "zoomAte": "zoomAte2", "focoX": "focoX2", "focoY": "focoY2", "focoXAte": "focoXAte2", "focoYAte": "focoYAte2", "temposEnquadre": "temposEnquadre2", "pontosEnquadre": "pontosEnquadre2"}},
+    {"campo": "foto3", "rotulo": "Foto 3", "largura": {"campo": "largura3", "padrao": 820}, "altura": {"campo": "altura3", "padrao": 480}, "nomes": {"zoomDe": "zoomDe3", "zoomAte": "zoomAte3", "focoX": "focoX3", "focoY": "focoY3", "focoXAte": "focoXAte3", "focoYAte": "focoYAte3", "temposEnquadre": "temposEnquadre3", "pontosEnquadre": "pontosEnquadre3"}}
   ]
 }

@@ -1,5 +1,6 @@
 import React from 'react'
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
+import { enquadre } from '../../../../../motores/remotion/base/enquadre'
 import type { MetaDaPeca, PropsDaPeca } from '../../../../../motores/remotion/base/tipos'
 
 const direcoes = ['nenhuma', 'esquerda', 'direita', 'baixo', 'cima']
@@ -74,8 +75,13 @@ function oposto(dir: Dir | undefined): Dir {
   return dir === 'esquerda' ? 'direita' : dir === 'direita' ? 'esquerda' : dir === 'baixo' ? 'cima' : dir === 'cima' ? 'baixo' : 'nenhuma'
 }
 
-function Arte({ src, fx, fy, z }: { src: string; fx?: number; fy?: number; z: number }) {
-  const origem = `${(fx ?? 0.5) * 100}% ${(fy ?? 0.4) * 100}%`
+// Enquadramento de cada arte: os campos dela (A ou B) no formato que a base comum lê.
+const camposDaArte = (c: Record<string, unknown>, L: 'A' | 'B') => ({
+  zoomDe: c[`zoom${L}De`], zoomAte: c[`zoom${L}Ate`], focoX: c[`foco${L}X`], focoY: c[`foco${L}Y`], focoXAte: c[`foco${L}XAte`], focoYAte: c[`foco${L}YAte`],
+  temposEnquadre: c[`temposEnquadre${L}`], pontosEnquadre: c[`pontosEnquadre${L}`],
+}) as Parameters<typeof enquadre>[0]
+
+function Arte({ src, origem, z }: { src: string; origem: string; z: number }) {
   return <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: origem, transform: `scale(${Math.max(1, z)})`, transformOrigin: origem }} />
 }
 
@@ -108,11 +114,11 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<Campos>) 
   const caixaB = { left: X0 + wa, top: Y0, width: W - wa, height: H }
 
   const pA = campos.entradaA && campos.entradaA !== 'nenhuma' ? prog(0, 0.26) : 1
-  const zA = interpolate(frame, [0, quadros], [campos.zoomADe ?? 1, campos.zoomAAte ?? 1.03], { extrapolateRight: 'clamp' })
+  const arteA = enquadre(camposDaArte(campos, 'A'), frame, quadros, { zoomAte: 1.03, focoY: 0.4 })
   const qB = s(campos.tempoB)
   const pB = campos.entradaB && campos.entradaB !== 'nenhuma' ? prog(qB, 0.25) : frame >= qB ? 1 : 0
   const preenchido = frame >= qB
-  const zB = interpolate(frame, [qB, quadros], [campos.zoomBDe ?? 1, campos.zoomBAte ?? 1.03], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+  const arteB = enquadre(camposDaArte(campos, 'B'), frame, quadros, { zoomAte: 1.03, focoY: 0.4 }, qB)
   const pEsf = campos.esferaEntra ? prog(0, 0.25) : 1
 
   const linhas = [
@@ -145,9 +151,9 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<Campos>) 
   }
 
   // Conteúdo do slot B (arte ou linhas de texto) e o que estava antes nele.
-  const conteudoB = campos.imagemB ? <Arte src={campos.imagemB} fx={campos.focoBX} fy={campos.focoBY} z={zB} /> : blocoTexto(linhas, tam, true)
+  const conteudoB = campos.imagemB ? <Arte src={campos.imagemB} origem={arteB.origem} z={arteB.z} /> : blocoTexto(linhas, tam, true)
   const antesLinhas = (campos.antesTextoB ?? '').split('|').filter(Boolean).map((t) => ({ t, q: 0 }))
-  const antesB = campos.antesImagemB ? <Arte src={campos.antesImagemB} fx={campos.focoBX} fy={campos.focoBY} z={1} /> : antesLinhas.length ? blocoTexto(antesLinhas, tam, false) : null
+  const antesB = campos.antesImagemB ? <Arte src={campos.antesImagemB} origem={`${(campos.focoBX ?? 0.5) * 100}% ${(campos.focoBY ?? 0.4) * 100}%`} z={1} /> : antesLinhas.length ? blocoTexto(antesLinhas, tam, false) : null
 
   return (
     <AbsoluteFill style={{ background: fundo, overflow: 'hidden' }}>
@@ -155,7 +161,7 @@ export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<Campos>) 
       {layout !== 'texto' && campos.imagemA ? (
         <div style={{ position: 'absolute', ...caixaA, transform: desloc(campos.entradaA, pA, caixaA.left + caixaA.width, 1080) }}>
           <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 10, background: '#ddd' }}>
-            <Arte src={campos.imagemA} fx={campos.focoAX} fy={campos.focoAY} z={zA} />
+            <Arte src={campos.imagemA} origem={arteA.origem} z={arteA.z} />
           </div>
           <div style={{ position: 'absolute', inset: 0, border: `3px solid ${cor}`, borderRadius: 10, pointerEvents: 'none' }} />
         </div>

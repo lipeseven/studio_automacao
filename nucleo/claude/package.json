@@ -1,0 +1,6 @@
+{
+  "name": "@studio/claude",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs"
+}

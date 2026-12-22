@@ -21,5 +21,9 @@
     "antesImagemB": "Arte que ocupava o espaço do segundo item e sai empurrada quando ele entra.",
     "antesTextoB": "Texto que ocupava o espaço do segundo item e sai empurrado quando ele entra. Use | para quebrar linhas.",
     "destaque": "Parte exata da citação que fica em vermelho, no ritmo da fala."
-  }
+  },
+  "artes": [
+    {"campo": "imagemA", "rotulo": "Arte principal", "largura": {"total": 1580, "fatia": "divisao", "padrao": 0.52, "resto": false, "quando": {"layout": "dupla"}}, "altura": 780, "nomes": {"zoomDe": "zoomADe", "zoomAte": "zoomAAte", "focoX": "focoAX", "focoY": "focoAY", "focoXAte": "focoAXAte", "focoYAte": "focoAYAte", "temposEnquadre": "temposEnquadreA", "pontosEnquadre": "pontosEnquadreA"}},
+    {"campo": "imagemB", "rotulo": "Arte do slot", "largura": {"total": 1580, "fatia": "divisao", "padrao": 0.52, "resto": true, "quando": {"layout": "dupla"}}, "altura": 780, "nomes": {"zoomDe": "zoomBDe", "zoomAte": "zoomBAte", "focoX": "focoBX", "focoY": "focoBY", "focoXAte": "focoBXAte", "focoYAte": "focoBYAte", "temposEnquadre": "temposEnquadreB", "pontosEnquadre": "pontosEnquadreB"}}
+  ]
 }

@@ -2,6 +2,6 @@
   "name": "@studio/edicao",
   "private": true,
   "type": "module",
-  "exports": "./index.mjs",
-  "dependencies": { "@studio/acervo": "*", "@studio/canais": "*", "@studio/capa": "*", "@studio/direcao": "*", "@studio/fila": "*", "@studio/roteiro": "*", "@studio/videos": "*", "@studio/voz": "*", "esbuild": "*", "sharp": "*" }
+  "exports": { ".": "./index.mjs", "./ancoras": "./ancoras.mjs" },
+  "dependencies": { "@studio/base": "*", "@studio/claude": "*", "@studio/acervo": "*", "@studio/canais": "*", "@studio/capa": "*", "@studio/direcao": "*", "@studio/fila": "*", "@studio/roteiro": "*", "@studio/videos": "*", "@studio/voz": "*", "esbuild": "*", "sharp": "*" }
 }

@@ -6,6 +6,7 @@
     "@studio/canais": "*",
     "@studio/fila": "*",
     "@studio/maquina": "*",
+    "@studio/publicacao": "*",
     "@studio/referencias": "*",
     "@studio/regras": "*",
     "@studio/roteiro": "*",

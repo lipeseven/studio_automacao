@@ -322,6 +322,8 @@ function Detalhe({ canal, item, grupos, fechar, trocou, sumiu }) {
   const [nova, setNova] = useState('')
   const [descricao, setDescricao] = useState(item.descricao ?? '')
   const [excluindo, setExcluindo] = useState(false)
+  const [nome, setNome] = useState(item.nome)
+  const [renomeado, setRenomeado] = useState(false)
   const sugestoes = grupos.flatMap((g) => g.etiquetas.map((t) => t.nome))
 
   useEffect(() => {
@@ -333,6 +335,20 @@ function Detalhe({ canal, item, grupos, fechar, trocou, sumiu }) {
   const salvar = async (dados) => {
     try {
       trocou({ id: item.id, ...(await editarItemDoAcervo(canal, item.id, dados)) })
+      setErro('')
+    } catch (e) {
+      setErro(e.message)
+    }
+  }
+  const renomear = async () => {
+    const novo = nome.trim()
+    if (!novo || novo === item.nome) return setNome(item.nome)
+    setRenomeado(false)
+    try {
+      const feito = await editarItemDoAcervo(canal, item.id, { nome: novo })
+      trocou({ id: item.id, ...feito })
+      setNome(feito.nome)
+      setRenomeado(true)
       setErro('')
     } catch (e) {
       setErro(e.message)
@@ -368,6 +384,10 @@ function Detalhe({ canal, item, grupos, fechar, trocou, sumiu }) {
           </p>
           {item.link && <p className="apagado origem-link">{item.link}</p>}
           <p className="apagado caminho">{item.arquivo}</p>
+          <label className="acervo-rotulo">Nome do arquivo
+            <input value={nome} maxLength={100} onChange={(e) => (setNome(e.target.value), setRenomeado(false))} onBlur={renomear} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+          </label>
+          {renomeado && <p className="ac-renomeado" role="status">✓ Arquivo renomeado.</p>}
           <label className="acervo-rotulo">Descrição
             <input value={descricao} maxLength={200} onChange={(e) => setDescricao(e.target.value)} onBlur={() => descricao !== (item.descricao ?? '') && salvar({ descricao })} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
           </label>

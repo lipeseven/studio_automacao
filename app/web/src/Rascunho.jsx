@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { gerarRascunho, miniaturaDoItem } from './api.js'
+import { gerarRascunho } from './api.js'
 import { Escolher } from './Capa.jsx'
 import { EdicaoManual } from './EdicaoManual.jsx'
 import { Gatilho } from './Gatilho.jsx'
@@ -86,7 +86,7 @@ function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, ocupado }) {
   )
 }
 
-export function EditorDeCena({ pedidos = [], pedir, aprovarPedido, descartarPedido, soDiretor = [], rotulos = {}, ajuda = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
+export function EditorDeCena({ artes = [], pedidos = [], pedir, aprovarPedido, descartarPedido, soDiretor = [], rotulos = {}, ajuda = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
   const [convertendo, setConvertendo] = useState(null)
   const [nomeSem, setNomeSem] = useState(cena.props.nome ?? '')
   const [rascunho, setRascunho] = useState({})
@@ -98,6 +98,19 @@ export function EditorDeCena({ pedidos = [], pedir, aprovarPedido, descartarPedi
   const [manual, setManual] = useState(false)
   const arte = Object.values(cena.props).map((x) => typeof x === 'string' && MIDIA.exec(x)).find((m) => m && m[1] === 'img')
   const temEnquadre = !!arte && ('zoomDe' in cena.props || 'focoX' in cena.props)
+  // Peça com várias artes: uma entrada por imagem presente, com a moldura e os nomes de campo dela.
+  const numero = (d) => (typeof d === 'number' ? d : typeof cena.props[d?.campo] === 'number' ? cena.props[d.campo] : d?.padrao)
+  const largura = (d) => {
+    if (!d?.total) return numero(d)
+    if (!Object.entries(d.quando ?? {}).every(([k, v]) => cena.props[k] === v)) return d.total
+    const fatia = typeof cena.props[d.fatia] === 'number' ? cena.props[d.fatia] : d.padrao
+    return d.total * (d.resto ? 1 - fatia : fatia)
+  }
+  const varias = artes.map((a) => {
+    const m = typeof cena.props[a.campo] === 'string' && MIDIA.exec(cena.props[a.campo])
+    return m && m[1] === 'img' ? { rotulo: a.rotulo, item: m[2], nomes: a.nomes, aspecto: largura(a.largura) / numero(a.altura) || undefined } : null
+  }).filter(Boolean)
+  const nomesDeArte = artes.flatMap((a) => Object.values(a.nomes))
   const aspectoDaMoldura = typeof cena.props.largura === 'number' && typeof cena.props.altura === 'number' && cena.props.largura > 2 && cena.props.altura > 2 ? cena.props.largura / cena.props.altura : undefined
   const mudou = Object.keys(rascunho).length > 0 || Number(inicio) !== cena.inicio || Number(fim) !== cena.fim
   const aoSalvar = () => {
@@ -133,7 +146,7 @@ export function EditorDeCena({ pedidos = [], pedir, aprovarPedido, descartarPedi
         )}
         <button type="button" className="rs-ed-manual" disabled={ocupado} title="Ajustes feitos à mão, sem Claude: enquadramento da arte e o que vier depois." onClick={() => setManual(true)}>Abrir edição manual</button>
       </div>
-      {Object.entries(cena.props).filter(([k, orig]) => !soDiretor.includes(k) && !CAMPOS_MANUAIS.includes(k) && !(typeof orig === 'string' && MIDIA.test(orig))).map(([k, orig]) => {
+      {Object.entries(cena.props).filter(([k, orig]) => !soDiretor.includes(k) && !CAMPOS_MANUAIS.includes(k) && !nomesDeArte.includes(k) && !(typeof orig === 'string' && MIDIA.test(orig))).map(([k, orig]) => {
         const v = valor(k)
         return (
           <Fragment key={k}>
@@ -165,7 +178,7 @@ export function EditorDeCena({ pedidos = [], pedir, aprovarPedido, descartarPedi
       </div>
       {pedir && <PedidoAoClaude pedidos={pedidos} pedir={pedir} aprovar={aprovarPedido} descartar={descartarPedido} ocupado={ocupado} />}
       {convertendo && <Escolher canal={canal} nome="" tipo={convertendo} atual={null} fechar={() => setConvertendo(null)} escolheu={(item) => { setConvertendo(null); converter({ para: convertendo, item }) }} />}
-      {manual && <EdicaoManual canal={canal} cena={cena} palavras={palavras} arte={temEnquadre ? arte : null} aspecto={aspectoDaMoldura} salvar={salvar} fechar={() => setManual(false)} ocupado={ocupado} />}
+      {manual && <EdicaoManual canal={canal} cena={cena} palavras={palavras} arte={temEnquadre ? arte : null} aspecto={aspectoDaMoldura} artes={varias} salvar={salvar} fechar={() => setManual(false)} ocupado={ocupado} />}
       {erroJson && <p className="ruim">{erroJson}</p>}
       <div className="rs-ed-acoes">
         <button className="principal" disabled={!mudou || ocupado} onClick={aoSalvar}>Salvar cena</button>

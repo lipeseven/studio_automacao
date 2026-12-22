@@ -8,6 +8,7 @@ import { basename, extname, join, relative, sep } from 'node:path'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { fileURLToPath } from 'node:url'
+import { criarTranca, trocar } from '@studio/base'
 import { ErroDeCanal, ler, listar as listarCanais, PASTA_CANAIS } from '@studio/canais'
 import { buscar, contarEtiquetas, norm } from './busca.mjs'
 import { acompanhar } from '@studio/fila'
@@ -25,22 +26,7 @@ async function canalDe(id, pasta) {
   return { canal, raiz: join(pasta, id, 'acervo') }
 }
 
-const trancas = new Map()
-const exclusivo = (chave, tarefa) => {
-  const vez = (trancas.get(chave) ?? Promise.resolve()).then(tarefa)
-  trancas.set(chave, vez.catch(() => {}))
-  return vez
-}
-
-async function trocar(de, para, tentativa = 1) {
-  try {
-    await rename(de, para)
-  } catch (e) {
-    if (tentativa > 5) throw e
-    await new Promise((ok) => setTimeout(ok, 40 * tentativa))
-    await trocar(de, para, tentativa + 1)
-  }
-}
+const exclusivo = criarTranca()
 
 async function lerIndice(raiz) {
   try {
@@ -140,7 +126,8 @@ async function juntar(raiz, indice, novo, resumo, marcar) {
   }
   resumo.repetidas++
   const exata = par.hash === novo.hash
-  const novoVence = !exata && (pixels(novo) > pixels(par) || (pixels(novo) === pixels(par) && novo.bytes > par.bytes))
+  if (novo.origem !== 'baixado') par.aConfirmar = false // o Felipe pôs a mesma imagem: aprovada
+  const novoVence = !(novo.aConfirmar && !par.aConfirmar) && !exata && (pixels(novo) > pixels(par) || (pixels(novo) === pixels(par) && novo.bytes > par.bytes))
   if (novoVence) {
     marcar(novo.arquivo, { situacao: 'novo', nota: `Substituiu "${par.nome}", que tinha qualidade menor.` })
     marcar(par.arquivo, { situacao: 'repetida', nota: `Trocada por "${novo.nome}", de qualidade melhor.` })
@@ -156,7 +143,7 @@ async function juntar(raiz, indice, novo, resumo, marcar) {
       link: novo.link ?? par.link,
     })
   } else {
-    marcar(novo.arquivo, { situacao: 'repetida', nota: exata ? `Idêntica a "${par.nome}", que já está no acervo.` : `Já existe "${par.nome}" com qualidade igual ou melhor.` })
+    marcar(novo.arquivo, { situacao: 'repetida', item: par.id, nota: exata ? `Idêntica a "${par.nome}", que já está no acervo.` : `Já existe "${par.nome}" com qualidade igual ou melhor.` })
     await recusar(raiz, novo.arquivo)
     if (!exata) await limparCache(raiz, novo.id)
     if (novo.link && !par.link) par.link = novo.link
@@ -192,7 +179,9 @@ async function sincronizar(raiz, estado, id) {
   const tarefa = acompanhar({ nome: `Acervo: lendo ${novos.length} arquivo(s) novo(s)`, canal: id, tipo: 'acervo' })
   await emParalelo(novos, 3, async (a) => {
     try {
-      analisados.push(await analisar(raiz, a, origens))
+      const lido = await analisar(raiz, a, origens)
+      if (estado.daInternet.delete(a.rel)) lido.aConfirmar = true
+      analisados.push(lido)
     } catch (e) {
       console.error(`acervo ${a.rel}: ${e.message}`)
       estado.defeituosos.add(a.rel) // arquivo que não abre não trava as próximas rodadas
@@ -206,8 +195,15 @@ async function sincronizar(raiz, estado, id) {
   const resumo = { novos: 0, repetidas: 0 }
   await exclusivo(raiz, async () => {
     const atual = await lerIndice(raiz)
-    for (const s of sumiram) await limparCache(raiz, s.id)
     const sumidos = new Set(sumiram.map((s) => s.arquivo))
+    // Renomeado ou mudado de pasta (mesmo conteúdo): é o mesmo item. Mantém etiquetas e a miniatura, que tem o mesmo nome (o id vem do conteúdo).
+    for (const novo of analisados) {
+      const velho = atual.itens.find((i) => sumidos.has(i.arquivo) && i.hash === novo.hash)
+      if (!velho) continue
+      for (const k of ['etiquetas', 'descricao', 'etiquetado', 'tentativas', 'entrada', 'link', 'aConfirmar']) if (velho[k] !== undefined) novo[k] = velho[k]
+    }
+    const voltaram = new Set(analisados.map((n) => n.id))
+    for (const s of sumiram) if (!voltaram.has(s.id)) await limparCache(raiz, s.id)
     atual.itens = atual.itens.filter((i) => !sumidos.has(i.arquivo))
     for (const novo of analisados.sort((a, b) => a.arquivo.localeCompare(b.arquivo))) await juntar(raiz, atual, novo, resumo, marcar)
     await gravarIndice(raiz, atual)
@@ -227,7 +223,7 @@ async function etiquetarPendentes(raiz, canal, id, estado) {
   for (;;) {
     if (estado.deNovo) return // chegou arquivo novo: indexa primeiro, depois volta a etiquetar
     const indice = await lerIndice(raiz)
-    const pendentes = indice.itens.filter((i) => !i.etiquetado)
+    const pendentes = indice.itens.filter((i) => !i.etiquetado && !i.aConfirmar)
     if (!pendentes.length) return
     estado.fase = 'etiquetando'
     estado.total = pendentes.length
@@ -263,7 +259,7 @@ async function etiquetarPendentes(raiz, canal, id, estado) {
 // ---------------------------------------------------------------- andamento
 const estados = new Map()
 const estadoDe = (raiz) => {
-  if (!estados.has(raiz)) estados.set(raiz, { fase: 'ocioso', feitos: 0, total: 0, aviso: '', ultimo: null, baixando: 0, falhas: [], defeituosos: new Set(), prontos: new Set(), recentes: new Map(), falhasTotal: 0, rodando: null, deNovo: false, checadoEm: 0, falhouEm: 0 })
+  if (!estados.has(raiz)) estados.set(raiz, { fase: 'ocioso', feitos: 0, total: 0, aviso: '', ultimo: null, baixando: 0, falhas: [], defeituosos: new Set(), prontos: new Set(), recentes: new Map(), falhasTotal: 0, rodando: null, daInternet: new Set(), deNovo: false, checadoEm: 0, falhouEm: 0 })
   return estados.get(raiz)
 }
 
@@ -304,29 +300,30 @@ export async function listarAcervo(id, params = {}, pasta = PASTA_CANAIS) {
   await mkdir(join(raiz, 'baixados'), { recursive: true })
   agendar(raiz, canal, id)
   const indice = await lerIndice(raiz)
-  const achados = buscar(indice.itens, params)
-  return { itens: achados.itens.map(publico), total: achados.total, geral: indice.itens.length, versao: indice.versao, etiquetavel: Object.keys(vocabularioDe(canal)).length > 0, andamento: andamento(raiz) }
+  const aprovados = indice.itens.filter((i) => !i.aConfirmar)
+  const achados = buscar(aprovados, params)
+  return { itens: achados.itens.map(publico), total: achados.total, geral: aprovados.length, versao: indice.versao, etiquetavel: Object.keys(vocabularioDe(canal)).length > 0, andamento: andamento(raiz) }
 }
 
 // Todos os itens, sem busca nem limite (índice que o Claude consulta); também dispara a indexação do que entrou na pasta.
 export async function acervoCompleto(id, pasta = PASTA_CANAIS) {
   const { canal, raiz } = await canalDe(id, pasta)
   agendar(raiz, canal, id)
-  return (await lerIndice(raiz)).itens.map(publico)
+  return (await lerIndice(raiz)).itens.filter((i) => !i.aConfirmar).map(publico)
 }
 
 export async function estadoDoAcervo(id, pasta = PASTA_CANAIS) {
   const { canal, raiz } = await canalDe(id, pasta)
   agendar(raiz, canal, id)
   const indice = await lerIndice(raiz)
-  return { geral: indice.itens.length, versao: indice.versao, andamento: andamento(raiz) }
+  return { geral: indice.itens.filter((i) => !i.aConfirmar).length, versao: indice.versao, andamento: andamento(raiz) }
 }
 
 // Grupos do vocabulário do canal com a quantidade de itens de cada etiqueta; nomes fora dele vão para o grupo aberto.
 export async function etiquetasDoAcervo(id, pasta = PASTA_CANAIS) {
   const { canal, raiz } = await canalDe(id, pasta)
   const vocabulario = vocabularioDe(canal)
-  const contagem = contarEtiquetas((await lerIndice(raiz)).itens)
+  const contagem = contarEtiquetas((await lerIndice(raiz)).itens.filter((i) => !i.aConfirmar))
   const fechadas = new Set(Object.values(vocabulario).flat().map(norm))
   const soltas = [...contagem].filter(([t]) => !fechadas.has(norm(t))).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
   const grupos = Object.entries(vocabulario).map(([nome, lista]) => ({
@@ -411,7 +408,7 @@ function ytdlp(dir, link) {
   })
 }
 
-async function baixarUm(raiz, link) {
+async function baixarUm(raiz, link, { soImagem = false, aConfirmar = false } = {}) {
   const dir = join(raiz, 'baixados')
   await mkdir(dir, { recursive: true })
   const resposta = await fetch(link, { redirect: 'follow', signal: AbortSignal.timeout(60_000), headers: { 'user-agent': 'Mozilla/5.0' } }).catch(() => null)
@@ -434,20 +431,23 @@ async function baixarUm(raiz, link) {
     caminho = join(dir, nome)
   } else {
     await resposta?.body?.cancel().catch(() => {})
+    if (soImagem) throw new Error('o endereço não é de uma imagem')
     caminho = await ytdlp(dir, link)
   }
   await exclusivo(raiz, async () => {
     const origens = await lerOrigens(raiz)
     const rel = relative(raiz, caminho).split(sep).join('/')
     origens[rel] = link
+    estadoDe(raiz).recentes.delete(rel) // um nome reaproveitado não herda a situação do arquivo anterior
+    if (aConfirmar) estadoDe(raiz).daInternet.add(rel)
     estadoDe(raiz).prontos.add(rel)
     await writeFile(join(raiz, '.origens.json'), JSON.stringify(origens, null, 1))
   })
+  return relative(raiz, caminho).split(sep).join('/')
 }
 
 // Baixa em segundo plano (download roda em paralelo, fora da fila de tarefas pesadas) e devolve na hora.
-export async function baixarLink(id, link, pasta = PASTA_CANAIS) {
-  const { canal, raiz } = await canalDe(id, pasta)
+function conferirLink(link) {
   let url
   try {
     url = new URL(String(link ?? '').trim())
@@ -455,6 +455,12 @@ export async function baixarLink(id, link, pasta = PASTA_CANAIS) {
     throw new ErroDeCanal('Cole um link completo (começando com https://).')
   }
   if (!/^https?:$/.test(url.protocol) || privado(url.hostname)) throw new ErroDeCanal('Esse endereço não pode ser baixado.')
+  return url
+}
+
+export async function baixarLink(id, link, pasta = PASTA_CANAIS) {
+  const { canal, raiz } = await canalDe(id, pasta)
+  const url = conferirLink(link)
   const estado = estadoDe(raiz)
   estado.baixando++
   const tarefa = acompanhar({ nome: `Acervo: baixando ${url.hostname}`, canal: id, tipo: 'download' })
@@ -466,19 +472,77 @@ export async function baixarLink(id, link, pasta = PASTA_CANAIS) {
   return { ok: true }
 }
 
+// Baixa e só responde quando o item está no acervo, para quem vai usá-lo na hora. Se for imagem repetida, devolve a que ficou.
+export async function baixarParaUso(id, link, pasta = PASTA_CANAIS, opcoes = {}) {
+  const { canal, raiz } = await canalDe(id, pasta)
+  const url = conferirLink(link)
+  const estado = estadoDe(raiz)
+  estado.baixando++
+  const tarefa = acompanhar({ nome: `Acervo: baixando ${url.hostname}`, canal: id, tipo: 'download' })
+  let erro = ''
+  try {
+    const rel = await baixarUm(raiz, url.href, opcoes).catch((e) => Promise.reject(new ErroDeCanal(`Não consegui baixar: ${e.message}`)))
+    tarefa.etapa('Lendo o arquivo')
+    agendar(raiz, canal, id, { forcar: true })
+    for (const limite = Date.now() + 5 * 60_000; Date.now() < limite; await new Promise((r) => setTimeout(r, 500))) {
+      const situacao = estado.recentes.get(rel)
+      if (situacao?.situacao === 'erro') throw new ErroDeCanal(situacao.nota)
+      const indice = await lerIndice(raiz)
+      const achado = indice.itens.find((i) => i.arquivo === rel) ?? (situacao?.situacao === 'repetida' && indice.itens.find((i) => i.id === situacao.item))
+      if (achado) return publico(achado)
+    }
+    throw new ErroDeCanal('O arquivo baixou, mas o acervo não terminou de ler. Ele vai aparecer na tela Acervo.')
+  } catch (e) {
+    erro = e.message
+    throw e
+  } finally {
+    estado.baixando--
+    tarefa.fim(erro)
+  }
+}
+
 // ---------------------------------------------------------------- um item
+// Item da internet fica escondido (`aConfirmar`) até o Felipe confirmar; aí entra no acervo de vez e é etiquetado.
+export async function aprovarItens(id, ids, pasta = PASTA_CANAIS) {
+  const { canal, raiz } = await canalDe(id, pasta)
+  let mudou = false
+  await exclusivo(raiz, async () => {
+    const indice = await lerIndice(raiz)
+    for (const item of indice.itens) if (ids.includes(item.id) && item.aConfirmar) (item.aConfirmar = false), (mudou = true)
+    if (mudou) await gravarIndice(raiz, indice)
+  })
+  if (mudou) agendar(raiz, canal, id, { forcar: true })
+}
+
+// Recusado some de vez. Só alcança o que nunca foi aprovado: item do acervo não é tocado.
+export async function apagarNaoAprovados(id, ids, pasta = PASTA_CANAIS) {
+  const { raiz } = await canalDe(id, pasta)
+  await exclusivo(raiz, async () => {
+    const indice = await lerIndice(raiz)
+    const alvos = indice.itens.filter((i) => ids.includes(i.id) && i.aConfirmar)
+    if (!alvos.length) return
+    for (const item of alvos) {
+      await rm(join(raiz, item.arquivo), { force: true })
+      await limparCache(raiz, item.id)
+    }
+    indice.itens = indice.itens.filter((i) => !alvos.includes(i))
+    await gravarIndice(raiz, indice)
+  })
+}
+
 const acharItem = (indice, item) => {
   const achado = indice.itens.find((i) => i.id === item)
   if (!achado) throw new ErroDeCanal('Esse item não está mais no acervo.')
   return achado
 }
 
-export async function editarItem(id, item, { etiquetas, descricao, reetiquetar } = {}, pasta = PASTA_CANAIS) {
+export async function editarItem(id, item, { nome, etiquetas, descricao, reetiquetar } = {}, pasta = PASTA_CANAIS) {
   const { canal, raiz } = await canalDe(id, pasta)
   const vocabulario = vocabularioDe(canal)
   const feito = await exclusivo(raiz, async () => {
     const indice = await lerIndice(raiz)
     const achado = acharItem(indice, item)
+    if (typeof nome === 'string') await renomear(raiz, achado, nome)
     if (Array.isArray(etiquetas)) {
       const lista = []
       for (const t of etiquetas) {
@@ -498,6 +562,18 @@ export async function editarItem(id, item, { etiquetas, descricao, reetiquetar }
     agendar(raiz, canal, id, { forcar: true })
   }
   return feito
+}
+
+// Renomeia o arquivo na pasta onde ele está (a extensão não muda). O id vem do conteúdo, então miniatura e vídeos não mudam.
+async function renomear(raiz, item, nome) {
+  const limpo = nome.replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100).replace(/[. ]+$/, '')
+  if (!limpo || /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(limpo)) throw new ErroDeCanal('Esse nome não serve para um arquivo.')
+  if (limpo === item.nome) return
+  const destino = [...item.arquivo.split('/').slice(0, -1), `${limpo}${extname(item.arquivo)}`].join('/')
+  const soCaixa = destino.toLowerCase() === item.arquivo.toLowerCase()
+  if (!soCaixa && (await stat(join(raiz, destino)).then(() => true, () => false))) throw new ErroDeCanal(`Já existe um arquivo chamado "${limpo}" nessa pasta.`)
+  await rename(join(raiz, item.arquivo), join(raiz, destino))
+  Object.assign(item, { nome: limpo, arquivo: destino })
 }
 
 // Vai para a lixeira do acervo (recuperável), não é apagado de vez.

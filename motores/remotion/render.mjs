@@ -11,6 +11,7 @@ import { freemem } from "node:os";
 import { execSync, spawn } from "node:child_process";
 import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
+import { pipeline } from "node:stream";
 import { pathToFileURL } from "node:url";
 import * as esbuild from "esbuild";
 import puppeteer from "puppeteer-core";
@@ -110,7 +111,7 @@ async function abrirRapido(canal, obra, publico = join(canal, "public")) {
     const arq = [join(obra, caminho), join(publico, caminho)].find((a) => existsSync(a) && statSync(a).isFile());
     if (!arq) return void res.writeHead(404).end();
     if (TIPOS[extname(arq)]) res.setHeader("content-type", TIPOS[extname(arq)]);
-    createReadStream(arq).pipe(res);
+    pipeline(createReadStream(arq), res, () => {}); // fecha o arquivo mesmo se o navegador desistir no meio
   });
   await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
   const base = `http://127.0.0.1:${servidor.address().port}`;
@@ -154,8 +155,10 @@ const ssim = async (a, quadroA, imagemB) => {
 /**
  * Renderiza os quadros [de, ate] de uma composição para "saida", já no padrão de bloco.
  * modo: "auto" (decide por amostra), "rapido" ou "normal".
+ * assinatura: identifica o código que desenha o bloco. Blocos com a mesma assinatura usam a mesma decisão: a amostra (que custa mais que um
+ * bloco curto) só é feita uma vez para cada conjunto de peças. Sem ela, a decisão vale só para esta faixa de quadros.
  */
-export async function renderBloco({ canal, composicao, de, ate, saida, props, modo = "auto", concorrencia, gl = "angle", publico: pastaPublica }) {
+export async function renderBloco({ canal, composicao, de, ate, saida, props, modo = "auto", concorrencia, gl = "angle", publico: pastaPublica, assinatura = "" }) {
   canal = resolve(canal);
   // public/ do canal por padrão; um vídeo pode trazer a dele (imagens e fonte só do que ele usa).
   const pastaDoPublico = resolve(pastaPublica ?? join(canal, "public"));
@@ -194,11 +197,15 @@ export async function renderBloco({ canal, composicao, de, ate, saida, props, mo
   ];
   const memoriaArq = join(canal, "dados/render/caminhos.json");
   const memoria = existsSync(memoriaArq) ? JSON.parse(readFileSync(memoriaArq, "utf8")) : {};
-  const chave = `${composicao}:${de}-${ate}`;
-  const lembrar = (dados) => {
+  const chaveDoBloco = `${composicao}:${assinatura ? `${assinatura}:` : ""}${de}-${ate}`;
+  const chave = assinatura ? `${composicao}:${assinatura}` : chaveDoBloco;
+  const lembrar = (dados, chave) => {
     if (ramNoInicio < RAM_PARA_ANOTAR) return; // decide de novo numa hora mais calma
     mkdirSync(dirname(memoriaArq), { recursive: true });
-    memoria[chave] = { ...dados, chrome: versaoChrome };
+    memoria[chave] = { ...dados, chrome: versaoChrome, em: new Date().toISOString().slice(0, 10) };
+    // Peça que muda ganha assinatura nova: só as decisões mais recentes interessam.
+    const chaves = Object.keys(memoria);
+    for (const velha of chaves.slice(0, Math.max(0, chaves.length - 400))) delete memoria[velha];
     writeFileSync(memoriaArq, JSON.stringify(memoria, null, 2));
   };
 
@@ -219,18 +226,18 @@ export async function renderBloco({ canal, composicao, de, ate, saida, props, mo
     const meio = Math.floor(n / 2);
     await cli(["still", pacote, composicao, ref, `--frame=${ini + meio}`, `--gl=${gl}`, "--log=error", publico, ...flagsProps], canal);
     const nota = await ssim(amostra, meio, ref);
-    if (nota < LIMITES.ssimMinimo) throw new Error(`imagem diferente do normal (SSIM ${nota.toFixed(3)})`);
+    if (nota < LIMITES.ssimMinimo) throw Object.assign(new Error(`imagem diferente do normal (SSIM ${nota.toFixed(3)})`), { daPeca: true });
     return { ganho: Number(ganho.toFixed(2)), msPorQuadroNormal: Math.round(msNormal / n) };
   };
 
   let motivo = "pedido";
   let rapido = null;
   try {
-    const lembrado = memoria[chave]?.chrome === versaoChrome ? memoria[chave] : null;
+    const lembrado = [memoria[chaveDoBloco], memoria[chave]].find((m) => m?.chrome === versaoChrome) ?? null;
     if (modo === "rapido" || (modo === "auto" && lembrado?.caminho !== "normal")) {
       try {
         rapido = await abrirRapido(canal, obra, pastaDoPublico);
-        if (modo === "auto" && !lembrado) lembrar({ caminho: "rapido", ...(await escolher(rapido)) });
+        if (modo === "auto" && !lembrado) lembrar({ caminho: "rapido", ...(await escolher(rapido)) }, chave);
         // prazo: se o bloco inteiro passar do que o normal levaria, desiste e volta para o normal
         const msNormal = memoria[chave]?.msPorQuadroNormal;
         const partes = [];
@@ -246,12 +253,13 @@ export async function renderBloco({ canal, composicao, de, ate, saida, props, mo
           writeFileSync(lista, partes.map((p) => `file '${p.replace(/\\/g, "/")}'`).join("\n"));
           await rodar(`ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "${lista}" -c copy "${bruto}"`, undefined, 10 * 60_000);
         }
-        normalizar(bruto, saida, quadros);
+        await normalizar(bruto, saida, quadros);
         return { saida, caminho: "rapido", quadros };
       } catch (e) {
         if (modo === "rapido") throw e;
         motivo = e.message.split("\n")[0].slice(0, 200);
-        lembrar({ caminho: "normal", motivo });
+        // Imagem diferente é do código da peça (vale para todos os blocos dela); prazo ou queda é deste bloco.
+        lembrar({ caminho: "normal", motivo }, e.daPeca ? chave : chaveDoBloco);
       } finally {
         await rapido?.fechar();
       }
@@ -268,7 +276,7 @@ export async function renderBloco({ canal, composicao, de, ate, saida, props, mo
         if (i === cargas.length - 1) throw e;
       }
     }
-    normalizar(bruto, saida, quadros);
+    await normalizar(bruto, saida, quadros);
     return { saida, caminho: "normal", quadros, motivo };
   } finally {
     rmSync(obra, { recursive: true, force: true });

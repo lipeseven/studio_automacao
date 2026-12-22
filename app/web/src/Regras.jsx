@@ -39,6 +39,8 @@ export function Regras({ canal, formato, mudou }) {
               <li key={p.id} className="regra">
                 <div>
                   <strong>{p.regra}</strong>
+                  {p.tipo === 'ajustar' && <p className="rg-tipo">No lugar de: {p.de}</p>}
+                  {p.tipo === 'revogar' && <p className="rg-tipo">Aprovar tira esta regra das que estão valendo.</p>}
                   {p.motivo && <p>{p.motivo}</p>}
                 </div>
                 <button className="aprovar" disabled={enviando === p.id} onClick={() => decidir(p.id, true)}>

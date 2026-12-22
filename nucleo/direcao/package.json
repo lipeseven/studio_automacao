@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "exports": "./index.mjs",
-  "dependencies": { "@studio/acervo": "*", "@studio/canais": "*", "@studio/fila": "*", "@studio/maquina": "*", "@studio/roteiro": "*", "@studio/videos": "*", "@studio/voz": "*" }
+  "dependencies": { "@studio/base": "*", "@studio/claude": "*", "@studio/acervo": "*", "@studio/canais": "*", "@studio/fila": "*", "@studio/maquina": "*", "@studio/roteiro": "*", "@studio/videos": "*", "@studio/voz": "*" }
 }

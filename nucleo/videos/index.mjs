@@ -4,8 +4,11 @@
 import { randomUUID } from 'node:crypto'
 import { appendFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { gravarJson } from '@studio/base'
 import { apelido, ErroDeCanal, exigirCanal, PASTA_CANAIS } from '@studio/canais'
 import { PASSOS } from './passos.mjs'
+
+export { PASSOS }
 
 async function pastaDosVideos(id, formato, pasta) {
   await exigirCanal(id, formato, pasta)
@@ -45,7 +48,7 @@ export function limparRodando(canal, video, texto) {
 const ganchos = new Map()
 export const aoEntrarNoPasso = (passo, fazer) => ganchos.set(passo, fazer)
 function dispararGancho(id, formato, video, pasta, antes, depois) {
-  if (depois.atual === antes || depois.atual === null) return depois
+  if (depois.atual === antes || depois.atual === null || depois.travado) return depois // travado: começa ao destravar (ver travarVideo)
   Promise.resolve(ganchos.get(PASSOS[depois.atual]?.id)?.(id, formato, video, pasta)).catch((e) => console.error(`passo ${PASSOS[depois.atual]?.id}: ${e.message}`))
   return depois
 }
@@ -110,17 +113,6 @@ const emFila = (tarefa) => {
   return vez
 }
 
-// No Windows a troca do arquivo falha se ele estiver sendo lido bem na hora: tenta de novo.
-async function trocar(de, para, tentativa = 1) {
-  try {
-    await rename(de, para)
-  } catch (e) {
-    if (tentativa > 5 || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e
-    await new Promise((ok) => setTimeout(ok, 40 * tentativa))
-    await trocar(de, para, tentativa + 1)
-  }
-}
-
 const alterar = (id, formato, video, pasta, mudar) =>
   emFila(async () => {
     const atual = await achar(id, formato, video, pasta)
@@ -129,8 +121,7 @@ const alterar = (id, formato, video, pasta, mudar) =>
       const raiz = await pastaDosVideos(id, formato, pasta)
       const arquivo = join(raiz, atual.id, 'video.json')
       const dados = { ...(await lerDados(raiz, atual.id)), ...mudanca, atualizado: new Date().toISOString() }
-      await writeFile(`${arquivo}.novo`, JSON.stringify(dados, null, 2) + '\n')
-      await trocar(`${arquivo}.novo`, arquivo)
+      await gravarJson(arquivo, dados)
     }
     return achar(id, formato, video, pasta)
   })
@@ -138,16 +129,17 @@ const alterar = (id, formato, video, pasta, mudar) =>
 // Arrastar no quadro: começa o vídeo ou volta para refazer. Nada do que foi feito é apagado.
 export const moverVideo = async (id, formato, video, coluna, pasta = PASTA_CANAIS) => {
   let antes = null
-  const depois = await alterar(id, formato, video, pasta, ({ etapa, alcancado, atual }) => {
+  const depois = await alterar(id, formato, video, pasta, ({ etapa, alcancado, atual, travado }) => {
     antes = atual
     if (coluna === etapa) return null
+    if (coluna === 'publicado') throw new ErroDeCanal('Para publicar, abra o vídeo e use o botão "Vídeo publicado".')
     const aviso = () => registrarAtividade(id, formato, video, `Movido para "${NOMES_DE_COLUNA[coluna]}"`, 'info', pasta)
-    if (coluna === 'ideia') return aviso(), { atual: null }
-    const passo = coluna === 'publicado' ? PASSOS.length : PASSOS.findIndex((p) => p.coluna === coluna)
+    if (coluna === 'ideia') return aviso(), { atual: null, espera: null }
+    const passo = PASSOS.findIndex((p) => p.coluna === coluna)
     if (passo < 0) throw new ErroDeCanal('Coluna desconhecida.')
     if (passo > Math.max(alcancado, 0)) throw new ErroDeCanal('O vídeo ainda não chegou nessa etapa.')
     aviso()
-    return { atual: passo, alcancado: Math.max(alcancado, passo) }
+    return { atual: passo, alcancado: Math.max(alcancado, passo), espera: travado ? passo : null }
   })
   return dispararGancho(id, formato, video, pasta, antes, depois)
 }
@@ -155,25 +147,45 @@ export const moverVideo = async (id, formato, video, coluna, pasta = PASTA_CANAI
 // Termina um passo e segue para o próximo, só se o vídeo ainda está nele (o roteiro aprovado leva o card para a Montagem).
 export const avancarVideo = async (id, formato, video, passo, pasta = PASTA_CANAIS) => {
   let antes = null
-  const depois = await alterar(id, formato, video, pasta, ({ atual, alcancado }) => {
+  const depois = await alterar(id, formato, video, pasta, ({ atual, alcancado, travado }) => {
     antes = atual
     const i = PASSOS.findIndex((p) => p.id === passo)
     if (i < 0 || atual !== i) return null
     registrarAtividade(id, formato, video, `Passo "${PASSOS[i].nome}" concluído${PASSOS[i + 1] ? `; segue para "${PASSOS[i + 1].nome}"` : ''}`, 'ok', pasta)
-    return { atual: i + 1, alcancado: Math.max(alcancado, i + 1) }
+    return { atual: i + 1, alcancado: Math.max(alcancado, i + 1), espera: travado ? i + 1 : null }
   })
   return dispararGancho(id, formato, video, pasta, antes, depois)
 }
 
-export const travarVideo = (id, formato, video, travado, pasta = PASTA_CANAIS) =>
-  alterar(id, formato, video, pasta, () => {
+// Travado, o passo em andamento termina e o próximo não começa. `espera` guarda o passo que ficou por começar: destravar começa ele
+// (e só ele: destravar um vídeo que não estava esperando nada não refaz nada).
+export const travarVideo = async (id, formato, video, travado, pasta = PASTA_CANAIS) => {
+  let esperava = false
+  const depois = await alterar(id, formato, video, pasta, ({ atual, espera }) => {
     registrarAtividade(id, formato, video, travado === true ? 'Vídeo travado' : 'Vídeo destravado', 'aviso', pasta)
-    return { travado: travado === true }
+    if (travado === true) return { travado: true }
+    esperava = Number.isInteger(espera) && espera === atual
+    return { travado: false, espera: null }
   })
+  return esperava ? dispararGancho(id, formato, video, pasta, null, depois) : depois
+}
 
 export const excluirVideo = (id, formato, video, pasta = PASTA_CANAIS) =>
   emFila(async () => {
     const achado = await achar(id, formato, video, pasta)
+    const agora = rodando.get(`${id}/${video}`)
+    if (agora) throw new ErroDeCanal(`Esse vídeo tem trabalho rodando agora (${agora.texto}). Espere terminar para excluir.`)
     const raiz = await pastaDosVideos(id, formato, pasta)
-    await rm(join(raiz, achado.id), { recursive: true, maxRetries: 5 })
+    // Primeiro sai de cena inteira, trocando de nome; só então é apagada. Com um arquivo aberto (o vídeo tocando no navegador) a troca falha
+    // e a pasta fica como estava, em vez de apagada pela metade.
+    const saindo = join(raiz, `.apagando-${achado.id}`)
+    await rm(saindo, { recursive: true, force: true, maxRetries: 5 })
+    for (let tentativa = 1; ; tentativa++) {
+      try { await rename(join(raiz, achado.id), saindo); break } catch (e) {
+        if (!['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e
+        if (tentativa >= 12) throw new ErroDeCanal('A pasta do vídeo está em uso (algum arquivo aberto, como o vídeo tocando). Feche e tente de novo.')
+        await new Promise((ok) => setTimeout(ok, 500))
+      }
+    }
+    await rm(saindo, { recursive: true, force: true, maxRetries: 5 }).catch((e) => console.error(`${saindo}: ${e.message}`)) // o que sobrar sai ao ligar a Oficina
   })

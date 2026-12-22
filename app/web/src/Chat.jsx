@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-// Botão flutuante do chat do estúdio. A conversa (Sonnet 5.5, esforço médio) ainda não está ligada.
+// Botão flutuante do chat do estúdio. A conversa (Sonnet 5.6, esforço médio) ainda não está ligada.
 export function Chat() {
   const [aberto, setAberto] = useState(false)
   return (

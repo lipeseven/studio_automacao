@@ -124,6 +124,9 @@ export async function excluir(id, pasta = PASTA_CANAIS) {
   return { id }
 }
 
+// Onde ficam CLAUDE.md, regras.md e referencias/ do formato: na raiz do canal, ou na pasta do formato quando há mais de um.
+export const pastaDoEstilo = (canal, formato, pasta = PASTA_CANAIS) => (canal.formatos?.length > 1 ? join(pasta, canal.id, formato) : join(pasta, canal.id))
+
 // Para quem recebe canal e formato de fora (URL): só um canal válido que tenha esse formato.
 export async function exigirCanal(id, formato, pasta = PASTA_CANAIS) {
   const canal = /^[a-z0-9-]+$/.test(id) ? await ler(id, pasta) : null

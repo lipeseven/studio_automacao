@@ -26,6 +26,7 @@
   },
   "scripts": {
     "studio": "node app/servidor/index.mjs",
+    "teste": "node --test \"testes/*.test.mjs\"",
     "painel": "vite build app/web",
     "painel:dev": "vite app/web"
   }

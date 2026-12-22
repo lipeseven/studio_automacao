@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "exports": "./index.mjs",
-  "dependencies": { "@studio/canais": "*", "@studio/fila": "*" }
+  "dependencies": { "@studio/base": "*", "@studio/claude": "*", "@studio/canais": "*", "@studio/fila": "*" }
 }

@@ -14,7 +14,8 @@ export function CameraCapa({ camera, fps }: { camera: CameraDaCapa; fps: number 
   if (frame >= total) return null
   const movimento = Math.max(1, total - fusao)
   const abertura = !camera.de
-  const fim = abertura ? movimento : Math.max(1, Math.round(movimento * 0.8))
+  // `chega`: segundos até o enquadramento final; dali até a fusão a câmera fica parada.
+  const fim = camera.chega ? Math.max(1, Math.min(movimento, Math.round(camera.chega * fps))) : abertura ? movimento : Math.max(1, Math.round(movimento * 0.8))
   const t = Easing.inOut(Easing.cubic)(interpolate(frame, [0, fim], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }))
   const de = camera.de ?? { x: 0.5, y: 0.5, zoom: 1 }
   const x = de.x + (camera.para.x - de.x) * t

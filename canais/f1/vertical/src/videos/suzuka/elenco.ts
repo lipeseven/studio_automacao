@@ -1,8 +1,8 @@
 // Gente e objetos de cena: pista de testes dos anos 60 (galpão, caminhão, técnicos com cronômetro), bandeirada, luzes de
 // largada, paddock e o piloto ao lado do carro parado. Bonecos articulados da biblioteca, sem marcas.
 import * as THREE from "three";
-import { criarPiloto } from "../../../../comum/remotion/modelos/extras";
-import { acenar, andar, animar, apontar, carregar as segurar, faseDoPasso, neutro, olhar } from "../../../../comum/remotion/modelos/boneco";
+import { criarPiloto } from "../../../../comum/codigo3d/extras";
+import { acenar, andar, animar, apontar, carregar as segurar, faseDoPasso, neutro, olhar } from "../../../../comum/codigo3d/boneco";
 import type { Dados } from "./dados";
 import { U, junta, material, pinta } from "./mundo_suzuka";
 

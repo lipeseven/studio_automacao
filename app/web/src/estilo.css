@@ -686,16 +686,16 @@ button.link:hover { box-shadow: none; color: var(--texto); }
 .cp-barra i { position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, hsl(185 95% 55% / 0.7), transparent); animation: cp-corre 1.1s linear infinite; }
 .cp-barra span { position: relative; display: block; padding: 0 12px; font-size: 12px; line-height: 20px; color: #9bf3ff; }
 @keyframes cp-corre { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
-.cp-escolher { border: 1px solid var(--borda); border-radius: 12px; padding: 10px; background: rgb(0 0 0 / 0.25); display: grid; gap: 8px; }
+.cp-escolher { border: 1px solid var(--borda); border-radius: 12px; padding: 10px; background: rgb(0 0 0 / 0.25); display: grid; gap: 8px; min-width: 0; }
 .cp-escolher-topo { display: flex; gap: 8px; }
 .cp-escolher-topo { align-items: center; }
 .cp-escolher-topo input { flex: 1; min-width: 0; background: #0b0d14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a93a6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center; color: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 12px 6px 38px; font: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
 .cp-escolher-topo input::placeholder { color: #6f788c; }
 .cp-escolher-topo input:focus { outline: none; border-color: hsl(var(--h, 265) 100% 65% / 0.85); box-shadow: 0 0 14px hsl(var(--h, 265) 100% 60% / 0.3); }
 .cp-escolher-topo button { border-radius: 8px; }
-.cp-escolher ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; max-height: 320px; overflow: auto; }
+.cp-escolher ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 420px; overflow: auto; scrollbar-width: thin; }
 .cp-escolher li button { width: 100%; display: grid; gap: 4px; padding: 4px; text-align: left; font-size: 11px; }
-.cp-escolher li img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #000; }
+.cp-escolher li img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 8px; background: #05060a; }
 .cp-escolher li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--apagado); }
 .cp-escolher li button.cp-atual { border-color: hsl(150 90% 55%); box-shadow: 0 0 12px hsl(150 90% 55% / 0.5); }
 .cp-lado-a-lado { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
@@ -786,7 +786,9 @@ button.link:hover { box-shadow: none; color: var(--texto); }
 .rs-versao { display: inline-block; margin-left: 12px; padding: 1px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--h, #8b7cff) 70%, transparent); color: var(--h, #b6a8ff); font-size: 0.62em; font-weight: 700; letter-spacing: 0.02em; vertical-align: middle; box-shadow: 0 0 14px color-mix(in srgb, var(--h, #8b7cff) 35%, transparent); }
 
 /* Storyboard (prefixo sb-): o vídeo fixo à esquerda; as cenas, com a direção junto, à direita */
-main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24px; }
+main:has(.sb-pagina) { max-width: none; padding: 18px 92px 24px clamp(12px, 2vw, 28px); }
+/* No storyboard a lista vai até o fim da tela: os botões flutuantes ficam numa faixa só deles, e o da conta vira só o ponto (o nome segue na dica). */
+body:has(.sb-pagina) .ct-botao { right: 31px; bottom: 88px; width: 36px; height: 36px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
 .sb-pagina { display: grid; gap: 14px; }
 .sb-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .sb-topo h1 { font-size: 24px; background: linear-gradient(90deg, #fff 30%, #9b7bff, #00d4ff); background-clip: text; color: transparent; }
@@ -801,7 +803,7 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 .sb-menu-lista button small { color: var(--apagado); font-size: 11px; font-weight: 400; }
 .sb-menu-lista button.sb-confirma { border-color: rgb(255 122 122 / 0.7); color: #ffb0b0; }
 .sb-corpo { display: grid; grid-template-columns: minmax(380px, 46%) minmax(0, 1fr); gap: 16px; align-items: start; }
-.sb-esquerda { position: sticky; top: 12px; display: grid; gap: 10px; align-self: start; }
+.sb-esquerda { position: sticky; top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-self: start; min-width: 0; }
 .sb-player { position: relative; border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 26px hsl(var(--h, 265) 90% 60% / 0.12); }
 .sb-player video, .sb-sem-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .sb-sem-video { display: grid; place-items: center; color: var(--apagado); font-size: 14px; }
@@ -832,6 +834,9 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 .sb-linha.sb-meio { border-color: hsl(36 100% 55% / 0.8); }
 .sb-linha.sb-sem { border-color: rgb(255 122 122 / 0.8); }
 .sb-linha.sb-ok { border-color: hsl(145 70% 50% / 0.8); }
+.sb-linha.sb-abertura { border: 1px dashed hsl(var(--h) 80% 65% / 0.55); background: hsl(var(--h) 80% 55% / 0.06); }
+.sb-divisor { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--apagado); }
+.sb-divisor::before, .sb-divisor::after { content: ''; flex: 1; height: 1px; background: var(--borda); }
 .sb-linha.sb-brilho { animation: cp-brilho-item 1.6s ease-out; }
 .sb-linha-topo { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 7px 10px; cursor: pointer; }
 .sb-mini { width: 88px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #14161f; display: grid; place-items: center; color: var(--apagado); font-size: 12px; text-transform: uppercase; }
@@ -855,7 +860,7 @@ main:has(.sb-pagina) { max-width: none; padding: 18px clamp(12px, 2vw, 28px) 24p
 
 .sb-topo { padding-right: 320px; }
 .sb-tempo { position: relative; display: flex; gap: 1px; height: 22px; padding: 3px; border: 1px solid var(--borda); border-radius: 10px; background: rgb(255 255 255 / 0.03); }
-.sb-tempo button { flex-basis: 0; min-width: 2px; padding: 0; border: 0; border-radius: 2px; background: hsl(150 60% 45% / 0.55); }
+.sb-tempo button { flex-basis: 0; min-width: 0; padding: 0; border: 0; border-radius: 2px; background: hsl(150 60% 45% / 0.55); }
 .sb-tempo button.sb-meio { background: hsl(36 95% 55% / 0.75); }
 .sb-tempo button.sb-sem { background: hsl(0 85% 62% / 0.8); }
 .sb-tempo button:hover { filter: brightness(1.4); }

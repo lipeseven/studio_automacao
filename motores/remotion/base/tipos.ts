@@ -27,7 +27,7 @@ export type Capitulo = {
 }
 
 // Câmera da capa (dada pelo sistema): abertura ou transição de capítulo sobre a capa inteira.
-export type CameraDaCapa = { imagem: string; fundo?: string; zoom: number; para: { x: number; y: number }; de: { x: number; y: number; zoom: number } | null; duracao: number }
+export type CameraDaCapa = { imagem: string; fundo?: string; zoom: number; para: { x: number; y: number }; de: { x: number; y: number; zoom: number } | null; duracao: number; chega?: number }
 
 export type PropsDoCapitulo = { capitulo: Capitulo; identidade: Identidade; fps: number; anterior?: string; camera?: CameraDaCapa } // anterior: último quadro do capítulo anterior (dentro de public/), dado pelo sistema
 

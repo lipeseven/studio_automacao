@@ -43,7 +43,7 @@ export function layout(n, { largura = 1920, altura = 1080, maxColunas = 5, nomes
     }
     y += d + folga + blocoNome + entreLinhas
   }
-  return { linhas, colunas, d, fonte, blocoNome, folga, celula: Math.floor(celula), posicoes }
+  return { linhas, colunas, d, fonte, blocoNome, folga, entreLinhas, celula: Math.floor(celula), posicoes }
 }
 
 // Recorta a arte em quadrado: sem ajuste manual usa o ponto de maior destaque da imagem; com ajuste, centro (x,y de 0 a 1) e zoom.

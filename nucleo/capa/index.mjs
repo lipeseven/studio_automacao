@@ -210,10 +210,12 @@ export async function cameraDaCapa(id, video, pasta = PASTA_CANAIS) {
     await writeFile(arquivo, png)
   }
   // Mede o que está de fato desenhado (do topo do círculo ao pé das letras do nome): a câmera enquadra isso, com 8 px de margem em cima e embaixo.
-  const folgaDeMedida = Math.round(alto * 0.15)
+  // Com mais de uma linha, a janela não passa da metade do vão entre elas: pedaço da linha vizinha contava como parte do ícone e o zoom saía menor.
+  const variasLinhas = new Set(g.posicoes.map((p) => p.y)).size > 1
+  const folgaDeMedida = variasLinhas ? Math.floor(g.entreLinhas / 2) : Math.round(alto * 0.15)
   const medidas = await Promise.all(g.posicoes.map(async (p) => {
     const top = Math.max(0, p.y - folgaDeMedida)
-    const altura = Math.min(A * escala - top, alto + folgaDeMedida * 2)
+    const altura = Math.min(A * escala, p.y + alto + folgaDeMedida) - top
     const esq = Math.max(0, Math.round(p.cx - g.celula / 2))
     const { data, info } = await sharp(arquivo).extract({ left: esq, top, width: Math.min(g.celula, L * escala - esq), height: altura }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
     let primeira = -1

@@ -53,7 +53,7 @@ export function Contas() {
 
   return (
     <>
-      <button className="ct-botao" title="Conta do Claude" onClick={() => setAberto(true)}>
+      <button className="ct-botao" title={`Conta do Claude: ${nome(ativa)}`} aria-label={`Conta do Claude: ${nome(ativa)}`} onClick={() => setAberto(true)}>
         <i className={ativa?.logada ? 'ct-ponto ligado' : 'ct-ponto'} />
         {nome(ativa)}
       </button>

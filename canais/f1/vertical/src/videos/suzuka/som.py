@@ -3,11 +3,11 @@ python som.py mixar <video mudo> <saida.mp4>   (voz na frente; efeitos discretos
 import subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
-AQUI = Path(__file__).resolve().parent; F1 = AQUI.parents[2]; RAIZ = F1.parents[1]; SAI = F1 / "dados/testes_arte/suzuka"; AUD = SAI / "audio"; AUD.mkdir(exist_ok=True)
-SFX = RAIZ / "dados/comum/sfx"; KIT = F1 / "horizontal/kit/sfx/banco"; SR = 48000; DUR = 138.6
+AQUI = Path(__file__).resolve().parent; V = AQUI.parents[2]; SAI = V / "dados/videos" / AQUI.name; AUD = SAI / "audio"; AUD.mkdir(parents=True, exist_ok=True)
+KIT = V / "sfx/banco"; SR = 48000; DUR = 138.6
 if sys.argv[1] == "gerar":
-    sys.path[:0] = [str(RAIZ / "Sistema/ferramentas/audio"), str(RAIZ / "Sistema/ferramentas")]
-    from sfx import Gerador
+    sys.path.insert(0, str(V / "ferramentas"))
+    from gerador import Gerador
     g = Gerador(); neg = "vocals, voice, speech, singing, harsh treble, hiss, distorted, noise, low quality"
     try:
         for nome, prompt, seg, sem in (

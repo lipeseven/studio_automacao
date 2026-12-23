@@ -2,10 +2,10 @@
 // Todos no mesmo espaço (frente -z, chão y = 0) e com o mesmo "traje" de shader: contorno de luz na própria pintura, corte
 // (um carro vira outro ao longo do comprimento) e fantasma (trama que some na média dos subquadros).
 import * as THREE from "three";
-import { carro, casco } from "../../../../comum/remotion/modelos/Carro3D";
-import { estercar, rolarRodas, rodasRapidas } from "../../../../comum/remotion/modelos/efeitos3d";
-import { poePilotoNoCarro } from "../../../../comum/remotion/modelos/freio_cena";
-import type { Mundo } from "../../../../comum/remotion/modelos/mundo";
+import { carro, casco } from "../../../../comum/codigo3d/Carro3D";
+import { estercar, rolarRodas, rodasRapidas } from "../../../../comum/codigo3d/efeitos3d";
+import { poePilotoNoCarro } from "../../../../comum/codigo3d/freio_cena";
+import type { Mundo } from "../../../../comum/codigo3d/mundo";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Dados } from "./dados";
 

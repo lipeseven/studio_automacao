@@ -14,7 +14,7 @@ import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoEstilo } from '@studio/c
 import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
-import { secoesDoRoteiro } from '@studio/roteiro'
+import { orientacaoDoBriefing, secoesDoRoteiro } from '@studio/roteiro'
 import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
 import { vozesDoVideo } from '@studio/voz'
 import { alinhar, frases } from './alinhar.mjs'
@@ -102,7 +102,7 @@ async function alinharCapitulos(dir, pendentes, fila) {
 }
 
 // ---------------------------------------------------------------- 2. diretor
-function promptDoDiretor({ canal, capitulo, frasesDoCap, nomesNoAcervo }) {
+function promptDoDiretor({ canal, capitulo, frasesDoCap, nomesNoAcervo, orientacao = '' }) {
   const lista = frasesDoCap.map((f, i) => `[${i}] (${f.inicio.toFixed(1)}s a ${f.fim.toFixed(1)}s, ${(f.fim - f.inicio).toFixed(1)}s) ${f.texto}`).join('\n')
   return `Você é o Diretor de um vídeo do canal "${canal.nome}" (assunto: ${canal.roteiro?.assunto ?? 'não informado'}).
 Sua tarefa: para o capítulo "${capitulo}", dizer o que deve APARECER na tela enquanto cada trecho da narração é falado. Você só decide o que aparece; outra parte do sistema procura a imagem ou o vídeo no acervo do canal.
@@ -120,6 +120,7 @@ Regras:
 - "tipo": "imagem", "video" ou "qualquer". Peça "video" quando a frase é AÇÃO ou movimento que um vídeo mostra muito melhor que uma imagem parada (luta, ataque, transformação, explosão, perseguição, cena de cinemática); "qualquer" quando os dois servem; "imagem" para retrato, lugar parado, objeto e ideia.
 - "intencao": uma frase curta sobre o que esse trecho mostra e por quê.
 ${nomesNoAcervo.length ? `\nNomes de personagem que o acervo usa (só para escrever os nomes do mesmo jeito; NÃO limite sua direção a eles): ${nomesNoAcervo.join(', ')}.\n` : ''}
+${orientacao ? `\nBriefing do dono do canal para este vídeo (vale mais que o repertório; siga o que ele pede para cada fala e o que manda evitar):\n${orientacao}\n` : ''}
 Frases do capítulo "${capitulo}":
 ${lista}
 
@@ -323,6 +324,7 @@ export function manterEscolhas(novos, atuais, refeitos = new Set()) {
 }
 
 async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, chave }) {
+  const orientacao = orientacaoDoBriefing(await readFile(join(dirVideo(id, video, pasta), 'roteiro', 'briefing.md'), 'utf8').catch(() => ''))
   let marca = ''
   const tarefa = acompanhar({ nome: `Direção do vídeo: ${video}`, canal: id, tipo: 'direcao' })
   let erroFinal = ''
@@ -373,7 +375,7 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
           const { mantidos, buracos } = velho ? reaproveitarTrechos(velho.takes, al.palavras, fr) : { mantidos: [], buracos: [fr] }
           const novos = []
           for (const buraco of buracos) {
-            const bruto = await pedirAoClaude(promptDoDiretor({ canal, capitulo: p.c.titulo, frasesDoCap: buraco, nomesNoAcervo }), { tarefa: 'direcao', contexto, simples: true, aoEsperar: (volta) => marcar(`Cota do Claude esgotada: retomo sozinho às ${volta}`) })
+            const bruto = await pedirAoClaude(promptDoDiretor({ canal, capitulo: p.c.titulo, frasesDoCap: buraco, nomesNoAcervo, orientacao }), { tarefa: 'direcao', contexto, simples: true, aoEsperar: (volta) => marcar(`Cota do Claude esgotada: retomo sozinho às ${volta}`) })
             novos.push(...montarTrechos(lerResposta(bruto), buraco, al.palavras))
           }
           const takes = juntarTrechos(mantidos, novos)

@@ -1,7 +1,7 @@
 // O MESMO trecho no estilo atual, para comparar: o componente Vertical de produção, sem mudança, com a cena que o diretor
 // escreveria hoje (criarCircuito com cenário + filmar). Suzuka ainda não existe em circuitos.json/CENARIOS: aqui ela entra
 // só neste teste, pelo protótipo (assim nenhum arquivo da biblioteca é tocado).
-import { Vertical, type PropsVertical } from "../../../video/src/Vertical";
+import { Vertical, type PropsVertical } from "../../video/Vertical";
 import TRACADO from "./suzuka_tracado.json";
 
 const suzuka = {

@@ -1,7 +1,7 @@
 // O palco: monta mundo, carros, luzes e o estado de cada quadro (época, clima, sombra, câmera). As tomadas (cenas.ts) só dizem
 // onde está cada coisa no instante t; nada depende do quadro anterior.
 import * as THREE from "three";
-import { definirTempo } from "../../../../comum/remotion/modelos/efeitos3d";
+import { definirTempo } from "../../../../comum/codigo3d/efeitos3d";
 import { carregar, type Dados } from "./dados";
 import { PALETA, Revelador, duasSombras } from "./luz";
 import { CX, U, montarSuzuka, type Vivos } from "./mundo_suzuka";

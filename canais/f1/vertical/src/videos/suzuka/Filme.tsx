@@ -1,11 +1,11 @@
 // O vídeo: escolhe a tomada pelo tempo, soma os subquadros e põe por cima só o texto (legenda no padrão do vertical, títulos de época e nomes).
 import { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
-import { FONTE, Legenda, entra, type Palavra } from "../../../../comum/remotion/kit";
+import { FONTE, Legenda, entra, type Palavra } from "../../comum/kit";
 import { TOMADAS, esconderLetras, etiquetas } from "./cenas";
 import { aplicar, limpar, montar, semSombra, type Palco } from "./palco";
 import { naTela } from "./rig";
-import PALAVRAS from "../../../../dados/testes_arte/suzuka/tempos_voz.json";
+import PALAVRAS from "./tempos_voz.json";
 
 export const DURACAO = 138.6;
 const FUSAO = { de: 32.55, ate: 33.15 }; // prancheta → circuito visto de cima, linha sobre linha

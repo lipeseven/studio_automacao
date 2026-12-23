@@ -3,6 +3,7 @@
 // Fica em canais/<canal>/dados/videos/<video>/roteiro/: roteiro.md (atual), original.md (como chegou),
 // achados.json (conferência) e estado.json.
 import { createHash } from 'node:crypto'
+import { lerBriefing } from './briefing.mjs'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -107,6 +108,10 @@ async function desfazerAprovacao(id, formato, video, pasta) {
 async function guardarEConferir(id, formato, video, texto, origem, pasta, { aposGerar = false, ultimaAlteracao = null } = {}) {
   await verVideo(id, formato, video, pasta)
   texto = String(texto ?? '').replace(/\r\n/g, '\n').trim()
+  // Briefing de produção: só o texto falado vira roteiro (voz, conferência, capítulos); o arquivo inteiro fica guardado.
+  const inteiro = texto
+  const briefing = lerBriefing(texto)
+  if (briefing) texto = briefing.roteiro
   if (texto.length < 200) throw new ErroDeCanal('Esse roteiro está curto demais (mínimo de 200 caracteres).')
   if (texto.length > LIMITE) throw new ErroDeCanal(`Roteiro grande demais (máximo ${LIMITE.toLocaleString('pt-BR')} caracteres).`)
   const dir = dirDe(id, video, pasta)
@@ -127,6 +132,9 @@ async function guardarEConferir(id, formato, video, texto, origem, pasta, { apos
     }
     await writeFile(join(dir, 'original.md'), texto + '\n')
     await writeFile(join(dir, 'roteiro.md'), texto + '\n')
+    // Editar, restaurar ou alterar o texto falado mantém o briefing; um roteiro novo sem briefing descarta o antigo.
+    if (briefing) await writeFile(join(dir, 'briefing.md'), inteiro + '\n')
+    else if (['colado', 'arquivo', 'gerado'].includes(origem) || /\.txt$/i.test(origem)) await rm(join(dir, 'briefing.md'), { force: true })
     await gravarEstado(dir, { modo: origem === 'gerado' ? 'tema' : 'pronto', etapa: 'conferindo', erro: '', erroEm: null, alvo: null, instrucao: null, etapaAntes: null, ultimaAlteracao })
   })
   if (eraAprovado) await desfazerAprovacao(id, formato, video, pasta)
@@ -557,6 +565,8 @@ async function conferirInterno(id, formato, video, pasta) {
   const fontes = Array.isArray(canal.roteiro?.fontes) ? canal.roteiro.fontes.map(String) : []
   const assunto = String(canal.roteiro?.assunto ?? '').trim()
   const original = await readFile(join(dir, 'original.md'), 'utf8')
+  const briefing = lerBriefing(await readFile(join(dir, 'briefing.md'), 'utf8').catch(() => ''))
+  const apoio = [briefing?.fatos && `Fatos que o autor levantou (confira também contra eles, mas não os tome como prova):\n${briefing.fatos}`, briefing?.fontes && `Fontes que o autor usou (comece por elas):\n${briefing.fontes}`].filter(Boolean).join('\n\n')
   const paras = paragrafosDe(original)
   const cache = await lerJson(join(dir, 'conferidos.json'), {})
   const pend = paras.map((p, i) => i).filter((i) => !(chaveDe(paras[i]) in cache))
@@ -575,7 +585,7 @@ async function conferirInterno(id, formato, video, pasta) {
 Leia ${rel}/paragrafos.md: o roteiro em parágrafos numerados, como [1], [2]. Confira SOMENTE os parágrafos ${alvo}; os demais servem só de contexto e você NÃO deve listar afirmações deles.
 ${fontes.length ? `Fontes para conferir (as oficiais valem mais; as complementares servem de apoio):\n${fontes.map((f) => `- ${f}`).join('\n')}` : 'Escolha as melhores fontes oficiais e complementares do assunto.'}
 Use WebSearch e WebFetch.
-
+${apoio ? `\n${apoio}\n` : ''}
 Método: percorra os parágrafos a conferir e liste cada AFIRMAÇÃO DE FATO verificável (nomes, lugares, datas, quem fez o quê, causas, relações, etimologias, números). Confira cada uma nas fontes. Uma afirmação por fato, curta. Cobertura completa: toda frase desses parágrafos que afirma um fato gera pelo menos uma afirmação; não pule nenhum.
 Classifique cada uma em "situacao":
 - "confere": as fontes sustentam, mesmo que com outras palavras, resumida, ou como consequência óbvia da história. Paráfrase, resumo narrativo, ordem dos fatos e detalhe implícito NÃO são problema: é "confere".
@@ -689,3 +699,5 @@ export async function retomarRoteiros(pasta = PASTA_CANAIS) {
     }
   }
 }
+
+export { lerBriefing, orientacaoDoBriefing } from './briefing.mjs'

@@ -29,6 +29,7 @@ import { encadear, encadearVizinhas, sequencia } from './encadear.mjs'
 import { dicasDasPecas } from './ajuda.mjs'
 import { CAMPOS_DE_ENQUADRE, CAMPOS_DE_ENQUADRE_TEXTO, MAX_PONTOS_DE_CAMERA, enquadreAutomatico, limitesDoCampoDeEnquadre } from './enquadre.mjs'
 import { caminhoDoAudio } from '@studio/voz'
+import { orientacaoDoBriefing } from '@studio/roteiro'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const VERSAO_DO_DIRETOR = 3 // muda quando o prompt muda: refaz o que foi guardado
@@ -260,8 +261,12 @@ async function prepararMaterial(id, video, pasta, dir, direcao, config) {
       // A câmera cobre o trecho de abertura (nome + epíteto) e some em fusão até o começo do trecho seguinte.
       const abertura = c.takes[0]?.situacao === 'capa' ? c.takes[0] : null
       const ate = abertura ? (c.takes[1]?.inicio ?? abertura.fim + 0.3) : 0
-      const movimento = Math.min(8, Math.max(anterior ? 1.0 : 1.2, ate - 0.35))
-      cameras[c.n] = { imagem: 'capa/capa.png', fundo: cam.fundo, zoom: cam.zoom, para: { x: it.x, y: it.y }, de: anterior ? { x: anterior.x, y: anterior.y, zoom: cam.zoom } : null, duracao: Math.round((movimento + 0.35) * 100) / 100 }
+      // A câmera chega cedo e fica parada no capítulo apresentado até o fim do epíteto; só então some.
+      const movimento = Math.min(8, Math.max(anterior ? 1.0 : 1.2, ate - 0.35, abertura?.fim ?? 0))
+      const chega = Math.round(Math.min(1, movimento * 0.55) * 100) / 100
+      // A chave da montagem segue a conta antiga: mexer no tempo da câmera é só render, nunca Claude.
+      const duracaoBase = Math.round((Math.min(8, Math.max(anterior ? 1.0 : 1.2, ate - 0.35)) + 0.35) * 100) / 100
+      cameras[c.n] = { imagem: 'capa/capa.png', fundo: cam.fundo, zoom: cam.zoom, para: { x: it.x, y: it.y }, de: anterior ? { x: anterior.x, y: anterior.y, zoom: cam.zoom } : null, duracao: Math.round((movimento + 0.35) * 100) / 100, chega, duracaoBase }
       anterior = it
     }
   }
@@ -720,11 +725,14 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
     const historicoTexto = await resumoDoHistorico(id, pasta)
     let notas = ''
     try { notas = (await readFile(join(dir, 'notas.txt'), 'utf8')).trim() } catch { /* sem pedidos */ }
+    // Briefing de produção (destaques por trecho, estilo, evitar): vai junto dos pedidos do Felipe.
+    const orientacao = orientacaoDoBriefing(await readFile(join(dirVideo(id, video, pasta), 'roteiro', 'briefing.md'), 'utf8').catch(() => ''))
+    notas = [notas, orientacao].filter(Boolean).join('\n\n')
     let vez = Promise.resolve()
     const umDeCada = (tarefa) => { const r = vez.then(tarefa); vez = r.catch(() => {}); return r }
     const montarCapitulo = async (c) => {
       const dirCap = join(dir, `cap-${nome2(c.n)}`)
-      const resto = `${hIdentidade}|${VERSAO_DO_DIRETOR}|${notas}|${cameras[c.n] ? cameras[c.n].duracao : 0}`
+      const resto = `${hIdentidade}|${VERSAO_DO_DIRETOR}|${notas}|${cameras[c.n] ? cameras[c.n].duracaoBase : 0}`
       // `base` não depende de qual imagem foi escolhida nem de ter imagem: trocar asset nunca refaz o capítulo no Diretor (aplicarTrocas cuida). `hash` é a fórmula antiga, só para migrar o que já foi montado.
       const base = sha(`${JSON.stringify(c.takes.map((t) => [t.inicio, t.fim, t.situacao === 'capa' ? 'capa' : 's', t.texto]))}|${resto}`)
       const hash = sha(`${JSON.stringify(c.takes.map((t) => [t.item ? 1 : 0, t.inicio, t.fim, t.situacao === 'capa' ? 'capa' : t.situacao === 'nao_encontrado' ? 'n' : 's', t.texto]))}|${resto}`)
@@ -886,14 +894,17 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
           const dirPedacos = join(dir, 'blocos', `cap-${nome2(c.n)}`)
           await mkdir(dirPedacos, { recursive: true })
           const guardados = await lerJson(join(dirPedacos, 'pedacos.json'), {})
-          const comum = `${JSON.stringify({ ...linha, cenas: undefined, ancoras: undefined, duracao: undefined })}|${hIdentidade}|${JSON.stringify(cameras[c.n] ?? null)}|${cameras[c.n] ? versaoCapa + ':' + quadros : 0}`
+          const comum = `${JSON.stringify({ ...linha, cenas: undefined, ancoras: undefined, duracao: undefined })}|${hIdentidade}`
+          // A câmera da capa só entra na chave dos trechos em que aparece: ajustar o zoom dela não refaz o capítulo inteiro.
+          const daCamera = cameras[c.n] ? `${JSON.stringify(cameras[c.n])}|${versaoCapa}:${quadros}` : ''
+          const temCamera = (p) => !!cameras[c.n] && p.de < Math.ceil(cameras[c.n].duracao * fps)
           const pngAnterior = anteriorPng && existsSync(join(pub, anteriorPng)) ? sha(await readFile(join(pub, anteriorPng))) : ''
           const chaves = []
           for (const p of pedacos) {
             const cs = cenasDoPedaco(linha, p, fps)
             // a entrada deslizante (imagem do fim do capítulo anterior) só aparece no começo do capítulo
-            const pecasDoPedaco = await hashDasPecas(id, pasta, { cenas: cs }, !!cameras[c.n])
-            const h = sha(`${comum}|${JSON.stringify(cs)}|${pecasDoPedaco}|${p.de < 4 * fps ? pngAnterior : ''}|${p.de}-${p.ate}`)
+            const pecasDoPedaco = await hashDasPecas(id, pasta, { cenas: cs }, temCamera(p))
+            const h = sha(`${comum}|${temCamera(p) ? daCamera : ''}|${JSON.stringify(cs)}|${pecasDoPedaco}|${p.de < 4 * fps ? pngAnterior : ''}|${p.de}-${p.ate}`)
             chaves.push({ ...p, h, pecas: pecasDoPedaco, arq: join(dirPedacos, `p-${p.de}-${p.ate}.mp4`) })
           }
           const refazer = chaves.filter((p) => guardados[`${p.de}-${p.ate}`] !== p.h || !existsSync(p.arq))

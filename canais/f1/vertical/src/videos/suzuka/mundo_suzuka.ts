@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { FontLoader, type FontData } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import FONTE_3D from "three/examples/fonts/helvetiker_bold.typeface.json";
+import FONTE_3D from "../../comum/fontes3d/helvetiker_bold.typeface.json";
 import type { Dados } from "./dados";
 import { PALETA } from "./luz";
 
@@ -185,7 +185,7 @@ export function montarSuzuka(d: Dados, sol: THREE.Vector3): Vivos {
       transformed.y += festa * (0.22 + 0.26 * pulo);
       transformed.x += 0.07 * sin(t * 2.4 + est.x * 6.28) * (0.4 + festa);`,
     frag: `
-      vec3 camisa = vColor;
+      vec3 camisa = vColor.rgb;
       if (vParte < 0.5) diffuseColor.rgb = pow(vec3(0.17, 0.20, 0.31), vec3(2.2));
       else if (vParte > 1.5 && vParte < 2.5) diffuseColor.rgb = pow(vec3(0.93, 0.74, 0.58), vec3(2.2));
       else if (vParte > 2.5) diffuseColor.rgb = vBone < 0.4 ? pow(vec3(0.98), vec3(2.2)) : vBone < 0.65 ? pow(vec3(1.0, 0.80, 0.12), vec3(2.2)) : pow(vec3(0.11, 0.21, 0.52), vec3(2.2));`,

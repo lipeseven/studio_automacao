@@ -1,0 +1,188 @@
+{"n_cortes": 97, "n_suaves": 88, "dur_media_cena": 8.78, "dur_mediana_cena": 5.44, "corte_ate_batida_mediana": 0.21, "acaso_ate_batida_mediana": 0.13, "cortes_<=50ms_da_batida_%": 19.6, "acaso_<=50ms_da_batida_%": 24.1, "cortes_com_sfx_<=150ms_%": 4.1, "acaso_com_sfx_<=150ms_%": 3.5, "cortes_<=150ms_de_inicio_de_frase_%": 53.6, "cortes_<=150ms_de_qualquer_palavra_%": 71.1, "sfx_por_tipo": {"musica": 185, "beep_ui": 17, "bass_drop": 53, "vazamento_voz": 14, "whoosh": 3, "pop_clique": 3, "dinheiro": 6, "camera": 1, "glitch": 4, "reverso": 3}, "tempos_bpm": [{"t": 0.0, "bpm": 65.9, "forca": 0.25}, {"t": 30.0, "bpm": 171.4, "forca": 0.04}, {"t": 60.0, "bpm": 171.4, "forca": 0.03}, {"t": 90.0, "bpm": 157.9, "forca": 0.02}, {"t": 120.0, "bpm": 153.8, "forca": 0.11}, {"t": 150.0, "bpm": 69.0, "forca": 0.23}, {"t": 180.0, "bpm": 70.6, "forca": 0.09}, {"t": 210.0, "bpm": 142.9, "forca": 0.58}, {"t": 240.0, "bpm": 142.9, "forca": 0.55}, {"t": 270.0, "bpm": 69.8, "forca": 0.24}, {"t": 300.0, "bpm": 171.4, "forca": 0.09}, {"t": 330.0, "bpm": 146.3, "forca": 0.04}, {"t": 360.0, "bpm": 70.6, "forca": 0.07}, {"t": 390.0, "bpm": 60.6, "forca": 0.14}, {"t": 420.0, "bpm": 142.9, "forca": 0.21}, {"t": 450.0, "bpm": 153.8, "forca": 0.33}, {"t": 480.0, "bpm": 133.3, "forca": 0.2}, {"t": 510.0, "bpm": 65.9, "forca": 0.05}, {"t": 540.0, "bpm": 150.0, "forca": 0.13}, {"t": 570.0, "bpm": 171.4, "forca": 0.12}, {"t": 600.0, "bpm": 90.9, "forca": 0.06}, {"t": 630.0, "bpm": 98.4, "forca": 0.06}, {"t": 660.0, "bpm": 130.4, "forca": 0.09}, {"t": 690.0, "bpm": 103.4, "forca": 0.13}, {"t": 720.0, "bpm": 176.5, "forca": 0.17}, {"t": 750.0, "bpm": 146.3, "forca": 0.13}, {"t": 780.0, "bpm": 142.9, "forca": 0.4}, {"t": 810.0, "bpm": 75.9, "forca": 0.21}, {"t": 840.0, "bpm": 111.1, "forca": 0.11}]}
+  1 00:00.00-00:04.54  4.54s mov 17.7 br   69 bat0.06 sfx=None pal=Why(0.11) | Why would a company pay millions to put its logo on a Formula One car?
+  2 00:04.54-00:09.54  5.00s mov 19.0 br  134 bat0.05 sfx=None pal=When(0.01) | When it's flying past at 300 kilometers an hour, you don't even see the logo. So
+  3 00:09.54-00:16.08  6.54s mov  0.6 br   67 bat0.09 sfx=beep_ui(-0.26) pal=as(0.07) | as you know, Formula One teams run two cars. For two cars, you need two drivers with an ad
+  4 00:16.08-00:19.38  3.29s mov  0.8 br   63 bat0.05 sfx=None pal=change(0.01) | change the tyres during the race weekend, you need 20 more people. To
+  5 00:19.38-00:48.29 28.92s mov  0.6 br   67 bat-0.05 sfx=None pal=complete(0.04) | complete the race weekend, you need 40 more trackside staff. When you add PR, social media
+  6 00:48.29-01:37.33 49.04s mov  0.2 br  103 bat-0.06 sfx=bass_drop(-0.12) pal=this(0.14) | this is where the team's partners come in. Their money helps fund the team. In return, the
+  7 01:37.33-01:40.50  3.17s mov  1.1 br  172 bat0.08 sfx=None pal=So(0.02) | So how much are these sponsors actually paying?
+  8 01:40.50-01:46.71  6.21s mov  6.6 br  128 bat0.48 sfx=None pal=For(0.21) | For 2026, industry estimates put a smaller partnership at around $2 million a year. That
+  9 01:46.71-01:51.75  5.04s mov  3.4 br  151 bat0.23 sfx=None pal=That(-0.22) | would include showing the sponsor's brand and letting it use the partnership in its own ma
+ 10 01:51.75-01:57.88  6.12s mov  5.4 br  133 bat0.22 sfx=None pal=At(0.08) | At the other end, the biggest title deal has been reported at around $110 million a year. 
+ 11 01:57.88-02:13.38 15.50s mov  1.5 br  112 bat0.25 sfx=None pal=Now,(-0.03) | a company spending that kind of money has plenty of other places it could put it. So why c
+ 12 02:13.38-02:26.12 12.75s mov 11.2 br   59 bat0.29 sfx=None pal=The(-0.15) | same team carrying your name in Britain also races in Japan, Brazil, and the United States
+ 13 02:26.12-02:55.75 29.62s mov  0.1 br  110 bat0.4 sfx=None pal=Very(0.25) | Very few major sports can offer one partnership with a team that brings your brand physica
+ 14 02:55.75-03:11.21 15.46s mov  0.8 br   28 bat0.38 sfx=None pal=In(0.12) | In 2025, Formula One reported around 70 million television viewers per race weekend worldw
+ 15 03:11.21-03:54.62 43.42s mov  0.1 br   44 bat0.04 sfx=None pal=Now,(0.04) | Now, that Indian figure is the estimated number of fans. It doesn't mean they all watched 
+ 16 03:54.62-04:09.42 14.79s mov  0.1 br  101 bat0.24 sfx=None pal=Obviously,(0.38) | Obviously, F1 starts with far fewer fans. But if a sponsor is signing for several seasons,
+ 17 04:09.42-04:24.17 14.75s mov  1.1 br   54 bat0.33 sfx=bass_drop(+0.11) pal=Research(0.23) | Research published by Brand Finance found that 27 % of high -income Europeans followed For
+ 18 04:24.17-04:30.12  5.96s mov  0.8 br   87 bat0.31 sfx=None pal=Someone(0.16) | Someone could watch every race, but if you don't sell anything where they live, they may n
+ 19 04:30.12-04:41.96 11.83s mov  0.2 br   91 bat-0.0 sfx=None pal=A(-0.01) | smaller audience can be more useful if it includes more people who could actually buy your
+ 20 04:41.96-04:48.08  6.12s mov 16.4 br  104 bat0.43 sfx=None pal=Watching(0.11) | Watching a race doesn't mean someone sees every sponsor. Some logos are clear in a shot, o
+ 21 04:48.08-04:49.21  1.12s mov 12.9 br   70 bat-0.29 sfx=None pal=are(-0.05) | partly hidden.
+ 22 04:49.21-05:23.08 33.88s mov  0.3 br  100 bat0.2 sfx=None pal=So(0.04) | So teams track how often each brand appears, how long it stays on screen, and how clearly 
+ 23 05:23.08-05:37.04 13.96s mov  1.0 br  100 bat0.35 sfx=None pal=But(-0.19) | a sponsor can also use the team in its own advertising. The deal can give it permission to
+ 24 05:37.04-05:45.46  8.42s mov  1.4 br  107 bat0.37 sfx=None pal=Imagine(0.07) | Imagine a company launching a product in a new country. A fan sees its name on the car. La
+ 25 05:45.46-05:50.42  4.96s mov  0.2 br  104 bat0.25 sfx=None pal=That(0.01) | That advert can show the product, explain what it does, and tell them where to find it.
+ 26 05:50.42-05:56.00  5.58s mov  0.6 br  107 bat0.27 sfx=None pal=Those(0.13) | Those steps need to work together. The logo alone can't explain the whole business. And
+ 27 05:56.00-06:20.12 24.12s mov  0.1 br   99 bat0.1 sfx=bass_drop(+0.21) pal=for(0.19) | for some partners, the product itself can be part of the deal. Take a technology company. 
+ 28 06:20.12-06:26.62  6.50s mov  1.7 br  138 bat0.26 sfx=None pal=And(0.17) | And if the agreement allows it, the technology partner can show potential customers how th
+ 29 06:26.62-06:30.71  4.08s mov  1.4 br  133 bat0.39 sfx=None pal=It(-0.06) | has a real example of what its product does and who uses it.
+ 30 06:30.71-06:52.54 21.83s mov  0.2 br  135 bat0.25 sfx=None pal=That(0.0) | That gives it something to explain in its advertising, beyond putting its name on the car.
+ 31 06:52.54-06:59.42  6.88s mov  0.4 br  108 bat-0.01 sfx=None pal=A(-0.09) | sponsor might be allowed to use the team in an advert. It still needs to make that advert 
+ 32 06:59.42-07:04.92  5.50s mov  0.3 br   57 bat0.22 sfx=None pal=If(-0.01) | it wants to host clients, it needs people to organise the event and look after the guests.
+ 33 07:04.92-07:22.79 17.88s mov  0.1 br   50 bat0.12 sfx=None pal=the(-0.07) | sponsorship fee doesn't necessarily tell you the full amount spent on F1. Two sponsors cou
+ 34 07:22.79-07:30.71  7.92s mov  0.2 br   46 bat0.43 sfx=None pal=it.(-0.12) | So there is work to do after signing the agreement. Make the advertising, organise the eve
+ 35 07:30.71-07:42.75 12.04s mov  6.2 br   72 bat0.13 sfx=None pal=And(0.0) | And even this is only the tip of the iceberg. There's a whole side of F1 partnerships that
+ 36 07:42.75-07:44.04  1.29s mov  1.0 br   48 bat0.34 sfx=None pal=thanks(0.14) | thanks to Nexo.
+ 37 07:44.04-07:48.42  4.38s mov  0.2 br   19 bat0.23 sfx=None pal=Nexo(0.23) | Nexo is a wealth platform for digital assets, such as cryptocurrencies,
+ 38 07:48.42-07:52.67  4.25s mov  4.1 br  102 bat0.13 sfx=None pal=and(0.03) | and the official digital asset partner of the Audi Revolut F1 team. One
+ 39 07:52.67-07:58.96  6.29s mov  1.2 br  195 bat0.16 sfx=None pal=One(-0.22) | of its services is the Nexo Credit Line. For eligible clients in the US and other supporte
+ 40 07:58.96-08:16.00 17.04s mov  0.2 br   61 bat-0.01 sfx=bass_drop(-0.05) pal=it(-0.09) | lets them access funds against their crypto holdings instead of selling them. Availability
+ 41 08:16.00-08:37.29 21.29s mov  0.3 br   30 bat0.2 sfx=None pal=So(0.03) | So Nexo is driving the next generation of wealth. And in Formula One, we found shared valu
+ 42 08:37.29-08:43.92  6.62s mov  0.4 br  100 bat-0.3 sfx=None pal=why(0.32) | why choose the Audi Revolut F1 team? Neil described Nexo and the team as premium brands.
+ 43 08:43.92-08:50.71  6.79s mov  0.2 br   29 bat0.42 sfx=None pal=So(0.05) | So Audi and Nexo are both premium brands, and I think we cater to the same audience, so th
+ 44 08:50.71-09:01.42 10.71s mov  4.1 br   28 bat0.19 sfx=None pal=And(-0.14) | tonight, Nexo is hosting a private event here in Las Vegas, and we're getting a chance to 
+ 45 09:01.42-09:13.50 12.08s mov  0.2 br   64 bat0.38 sfx=None pal=The(-0.25) | guests were U .S. business clients of Nexo Private, Nexo's service for private clients. Th
+ 46 09:13.50-09:22.67  9.17s mov  0.2 br   29 bat0.82 sfx=None pal=We(-0.19) | put a high value on client trust, so being able to host them, being able to interact with 
+ 47 09:22.67-09:54.88 32.21s mov  0.1 br   92 bat0.27 sfx=None pal=I(-0.16) | asked Neil how they decide whether the partnership is working. Just because someone is a c
+ 48 09:54.88-09:58.62  3.75s mov  1.6 br  104 bat0.21 sfx=None pal=But(0.01) | But Nexo could arrange a meeting without sponsoring a Formula One team. So
+ 49 09:58.62-10:01.25  2.62s mov  2.6 br   27 bat0.23 sfx=None pal=So(-0.22) | what does bringing them to a race add? The
+ 50 10:01.25-10:03.75  2.50s mov  1.3 br   44 bat-0.26 sfx=None pal=The(-0.14) | guests could also meet executives from
+ 51 10:03.75-10:05.71  1.96s mov  1.5 br   37 bat0.25 sfx=None pal=the(0.06) | the Audi Revolut F1 team.
+ 52 10:05.71-10:28.17 22.46s mov  0.3 br   29 bat-0.42 sfx=None pal=Neil(0.16) | Neil explained what else Nexo had planned for them. So being able to host Nexo private cli
+ 53 10:28.17-10:30.29  2.12s mov  1.1 br   74 bat1.19 sfx=None pal=a(0.3) | a client who follows Formula One,
+ 54 10:30.29-10:33.38  3.08s mov  2.9 br   58 bat0.21 sfx=None pal=that(0.06) | that gives them a reason to make time for the invitation. A
+ 55 10:33.38-10:36.58  3.21s mov  2.2 br   58 bat0.29 sfx=None pal=A(-0.07) | normal race ticket doesn't give them all of that access.
+ 56 10:36.58-10:43.88  7.29s mov  0.3 br   41 bat0.27 sfx=None pal=At(0.03) | At the Vinyl Room, Neil appeared on stage with Aziz Rajab, the Audi Revolut F1 team's dire
+ 57 10:43.88-10:48.38  4.50s mov  6.2 br   97 bat0.24 sfx=None pal=Alan(0.13) | Alan McNish, the team's racing director, also joined the guests on stage.
+ 58 10:48.38-10:51.29  2.92s mov  0.8 br   50 bat0.24 sfx=None pal=And(0.1) | And there is another group of people the guests can meet. Each
+ 59 10:51.29-10:54.88  3.58s mov  2.8 br   66 bat0.46 sfx=None pal=Each(-0.04) | other. One guest could be facing a problem another has
+ 60 10:54.88-10:57.21  2.33s mov  7.4 br   72 bat0.04 sfx=None pal=already(0.1) | already dealt with in their own business. They
+ 61 10:57.21-11:00.83  3.62s mov  0.8 br   86 bat0.2 sfx=None pal=could(0.26) | could share ideas, introduce each other to useful contacts, or
+ 62 11:00.83-11:03.71  2.88s mov  3.4 br   90 bat-0.21 sfx=None pal=or(-0.08) | meet someone they might work with after the weekend.
+ 63 11:03.71-11:07.25  3.54s mov  2.3 br   60 bat0.43 sfx=None pal=For(0.16) | For Nexo, this is also a way to recognize the people who already
+ 64 11:07.25-11:07.75  0.50s mov  1.7 br   73 bat-0.74 sfx=None pal=already(-0.06) | use
+ 65 11:07.75-11:08.04  0.29s mov  2.0 br   71 bat0.46 sfx=None pal=use(-0.1) | its
+ 66 11:08.04-11:08.67  0.62s mov  2.6 br   77 bat0.17 sfx=None pal=its(-0.01) | services.
+ 67 11:08.67-11:09.08  0.42s mov  3.7 br   81 bat-0.11 sfx=None pal=These(0.3) | These
+ 68 11:09.08-11:12.88  3.79s mov  1.6 br   70 bat0.32 sfx=None pal=These(-0.11) | clients get something beyond the service they originally came for,
+ 69 11:12.88-11:16.42  3.54s mov  1.5 br   48 bat0.23 sfx=None pal=and(0.08) | and Nexo is the business making that experience possible. An
+ 70 11:16.42-11:19.54  3.12s mov  1.8 br   35 bat0.2 sfx=None pal=An(-0.01) | invitation like this can make someone feel valued, and
+ 71 11:19.54-11:20.17  0.62s mov  2.4 br   67 bat0.05 sfx=None pal=and(-0.13) | that
+ 72 11:20.17-11:20.71  0.54s mov  3.7 br   64 bat0.1 sfx=None pal=can(0.04) | can become part
+ 73 11:20.71-11:23.33  2.62s mov  3.1 br   64 bat0.11 sfx=None pal=part(-0.02) | of why they want to keep that relationship. It
+ 74 11:23.33-11:26.67  3.33s mov  1.4 br  113 bat0.16 sfx=None pal=can(0.26) | can also change what they associate with Nexo's name.
+ 75 11:26.67-11:28.25  1.58s mov  0.3 br   16 bat-0.03 sfx=None pal=The(0.26) | The next time they see it, they
+ 76 11:28.25-11:30.50  2.25s mov  4.1 br   59 bat-0.55 sfx=None pal=might(0.14) | might remember meeting someone from the team,
+ 77 11:30.50-11:32.50  2.00s mov  3.6 br   53 bat0.14 sfx=None pal=speaking(0.11) | speaking with Nexo's executives, or
+ 78 11:32.50-11:34.25  1.75s mov  2.1 br   64 bat-0.01 sfx=None pal=or(-0.09) | making a useful contact.
+ 79 11:34.25-11:39.08  4.83s mov  1.4 br   56 bat0.29 sfx=None pal=Nexo(0.04) | Nexo becomes part of that memory because it helped make the experience happen. So
+ 80 11:39.08-11:48.58  9.50s mov  0.3 br   29 bat0.16 sfx=None pal=So(-0.11) | obviously it's about the experience. So the ability to be here, to host the clients, to gi
+ 81 11:48.58-11:53.96  5.38s mov  4.8 br  132 bat0.32 sfx=None pal=Another(-0.01) | benefit of sponsoring an F1 team is getting to meet the other businesses backing that team
+ 82 11:53.96-12:09.96 16.00s mov  0.1 br   64 bat-0.02 sfx=None pal=Imagine,(-0.13) | one partner sells software for managing stock. Another runs a chain of shops that needs ex
+ 83 12:09.96-12:13.17  3.21s mov  0.7 br   74 bat-0.03 sfx=bass_drop(-0.08) pal=and(0.17) | and eventually a deal between the two sponsors. So
+ 84 12:13.17-12:19.75  6.58s mov  5.0 br  136 bat0.12 sfx=None pal=So(-0.22) | the other names on the car can matter too. They could be future customers, suppliers, or b
+ 85 12:19.75-12:29.00  9.25s mov  0.1 br  114 bat0.0 sfx=None pal=a(0.18) | a software provider, the person choosing a system for a whole chain of shops could be far 
+ 86 12:29.00-12:34.96  5.96s mov 12.4 br   40 bat0.19 sfx=glitch(-0.19) pal=It(-0.01) | also gives you something else to look at when choosing a team. You can see who its partner
+ 87 12:34.96-12:43.08  8.12s mov 12.3 br   79 bat-0.45 sfx=None pal=and(-0.15) | think about who you might want to work with. That lets you consider the business opportuni
+ 88 12:43.08-13:00.46 17.38s mov  0.1 br   98 bat0.05 sfx=None pal=But(-0.15) | there is something a sponsor can't know when it signs for several years, how well the team
+ 89 13:00.46-13:18.33 17.88s mov  0.5 br   11 bat0.2 sfx=None pal=Because(-0.05) | it is a journey, there's no question. We'll have good days, we'll have more difficult days
+ 90 13:18.33-13:20.88  2.54s mov  0.5 br  112 bat-0.05 sfx=None pal=Now,(0.02) | Now, wanting to fight for a championship doesn't
+ 91 13:20.88-13:44.67 23.79s mov  0.1 br   77 bat0.09 sfx=None pal=mean(0.27) | mean it will happen. A sponsor has to decide whether the partnership is worth doing while 
+ 92 13:44.67-13:47.33  2.67s mov  0.6 br   26 bat0.07 sfx=None pal=The(-0.14) | logo is the part you see on TV.
+ 93 13:47.33-13:48.33  1.00s mov  1.0 br  100 bat-0.03 sfx=None pal=In(0.08) | In Vegas, Nexo
+ 94 13:48.33-13:50.00  1.67s mov  2.6 br   70 bat-0.0 sfx=None pal=Nexo(-0.02) | was using the partnership to
+ 95 13:50.00-13:52.71  2.71s mov  3.5 br   90 bat-0.03 sfx=None pal=bring(0.13) | bring its clients together with its own executives and
+ 96 13:52.71-13:54.50  1.79s mov  6.3 br   99 bat-0.07 sfx=None pal=and(-0.14) | the people running the team. So
+ 97 13:54.50-14:06.46 11.96s mov  0.2 br   27 bat-0.09 sfx=None pal=So(-0.13) | this year's been tremendous. You know, it's been a learning experience with communication 
+ 98 14:06.46-14:20.33 13.88s mov  0.1 br  113 bat0.14 sfx=None pal=That's(0.29) | That's why brands are willing to spend millions on Formula One. A single partnership can t
+--- suaves
+00:48.79-00:49.29 0.5s en64.5 br83.8->102.5 sfx=None bat0.05 pal=is
+00:56.75-00:58.12 1.38s en277.2 br104.8->102.6 sfx=None bat0.67 pal=One.
+01:01.33-01:04.79 3.46s en651.9 br102.9->105.2 sfx=None bat0.04 pal=money
+01:05.54-01:06.46 0.92s en133.1 br105.5->104.5 sfx=bass_drop(+0.08) bat-0.03 pal=It
+01:07.83-01:08.79 0.96s en120.9 br103.3->99.9 sfx=None bat-0.05 pal=but
+01:14.46-01:15.50 1.04s en217.4 br94.2->115.7 sfx=None bat0.15 pal=Now,
+01:20.79-01:22.04 1.25s en288.6 br117.4->104.8 sfx=bass_drop(+0.30) bat0.36 pal=Driver
+01:26.62-01:27.04 0.42s en92.7 br104.4->91.5 sfx=None bat-0.5 pal=them.
+01:27.62-01:28.46 0.83s en86.6 br86.7->82.4 sfx=None bat-0.08 pal=partnerships
+01:30.04-01:30.54 0.5s en63.0 br82.0->98.7 sfx=None bat-0.0 pal=gives
+01:33.08-01:34.54 1.46s en336.8 br98.9->91.9 sfx=bass_drop(+0.13) bat0.58 pal=in,
+01:40.88-01:42.62 1.75s en230.8 br124.7->102.2 sfx=None bat0.11 pal=2026,
+01:49.54-01:51.58 2.04s en296.3 br151.4->146.4 sfx=None bat0.32 pal=use
+02:26.54-02:27.50 0.96s en144.3 br94.8->100.4 sfx=None bat-0.02 pal=few
+02:30.29-02:30.54 0.25s en28.3 br97.6->108.8 sfx=None bat-0.1 pal=your
+02:33.83-02:35.04 1.21s en315.7 br113.8->113.4 sfx=bass_drop(+0.09) bat0.07 pal=And
+02:39.29-02:40.25 0.96s en207.1 br114.5->105.4 sfx=pop_clique(+0.13) bat0.12 pal=One
+02:47.46-02:48.71 1.25s en322.1 br107.1->109.1 sfx=dinheiro(+0.16) bat0.39 pal=But
+02:52.67-02:53.50 0.83s en133.6 br111.1->120.5 sfx=None bat0.04 pal=those
+03:17.88-03:18.17 0.29s en37.1 br46.2->39.4 sfx=bass_drop(+0.16) bat0.06 pal=a
+03:39.25-03:39.50 0.25s en31.5 br54.8->40.4 sfx=beep_ui(+0.01) bat-0.13 pal=Between
+03:50.62-03:52.38 1.75s en149.7 br44.9->49.7 sfx=None bat0.03 pal=Formula
+03:58.38-03:58.75 0.38s en42.2 br89.1->107.6 sfx=None bat0.16 pal=But
+04:04.79-04:05.96 1.17s en149.4 br107.3->102.8 sfx=None bat0.21 pal=And
+04:11.96-04:14.00 2.04s en249.4 br41.0->50.4 sfx=None bat-0.02 pal=that
+04:16.08-04:16.79 0.71s en101.3 br49.9->49.8 sfx=None bat0.57 pal=For
+04:17.96-04:18.88 0.92s en160.2 br53.8->53.4 sfx=None bat-0.06 pal=For
+04:26.46-04:27.25 0.79s en83.0 br87.7->84.1 sfx=None bat-0.28 pal=if
+04:35.71-04:36.21 0.5s en96.2 br94.4->1.2 sfx=None bat-0.02 pal=products.
+04:36.62-04:37.71 1.08s en153.8 br9.3->86.2 sfx=None bat0.27 pal=knowing
+04:56.21-04:56.54 0.33s en47.6 br87.0->94.3 sfx=beep_ui(+0.00) bat0.2 pal=And
+05:05.50-05:06.33 0.83s en100.2 br107.2->111.3 sfx=None bat0.16 pal=job.
+05:08.88-05:09.46 0.58s en58.2 br114.4->111.8 sfx=bass_drop(+0.00) bat0.08 pal=It
+05:12.17-05:13.50 1.33s en241.0 br111.6->108.2 sfx=bass_drop(+0.21) bat0.07 pal=So
+05:19.96-05:20.17 0.21s en21.5 br83.7->92.1 sfx=beep_ui(+0.11) bat0.19 pal=doesn't
+05:28.62-05:31.83 3.21s en288.6 br105.4->89.2 sfx=None bat0.15 pal=the
+05:56.62-05:57.21 0.58s en58.5 br85.1->85.9 sfx=None bat-0.0 pal=partners,
+06:00.46-06:00.71 0.25s en22.8 br93.1->105.0 sfx=None bat-0.37 pal=company.
+06:07.29-06:07.79 0.5s en62.2 br108.1->92.8 sfx=None bat0.12 pal=Those
+06:10.21-06:11.62 1.42s en286.0 br87.8->86.4 sfx=None bat0.05 pal=So
+06:13.75-06:14.46 0.71s en144.0 br87.2->113.4 sfx=None bat0.15 pal=whole
+06:17.50-06:17.96 0.46s en86.5 br103.6->107.1 sfx=None bat-0.09 pal=of
+06:31.12-06:32.12 1.0s en154.0 br92.3->100.4 sfx=None bat-0.17 pal=gives
+06:33.46-06:34.33 0.88s en108.1 br104.0->105.4 sfx=None bat0.28 pal=beyond
+06:35.25-06:35.75 0.5s en58.4 br104.9->125.6 sfx=None bat0.49 pal=But
+06:39.71-06:40.12 0.42s en37.0 br131.7->127.9 sfx=None bat-0.11 pal=there's
+06:42.46-06:42.83 0.38s en35.0 br137.9->144.6 sfx=None bat0.52 pal=You
+06:48.79-06:49.12 0.33s en31.7 br155.5->162.8 sfx=None bat0.08 pal=And
+07:09.00-07:09.58 0.58s en154.8 br51.3->38.4 sfx=bass_drop(+0.17) bat0.14 pal=F1.
+07:31.17-07:37.79 6.62s en1991.9 br133.0->0.7 sfx=None bat0.31 pal=this
+07:38.46-07:39.00 0.54s en47.9 br28.4->65.8 sfx=None bat0.14 pal=Vegas,
+07:55.33-07:55.62 0.29s en31.1 br178.6->203.3 sfx=None bat0.15 pal=For
+08:02.62-08:03.08 0.46s en56.2 br99.8->60.0 sfx=pop_clique(-0.00) bat0.17 pal=them.
+08:05.92-08:06.79 0.88s en92.3 br54.7->47.7 sfx=None bat0.0 pal=spoke
+08:11.96-08:12.42 0.46s en84.5 br46.3->35.8 sfx=whoosh(+0.21) bat0.22 pal=One.
+08:42.08-08:42.79 0.71s en136.7 br101.8->121.3 sfx=None bat-0.06 pal=team
+09:23.08-09:23.92 0.83s en101.4 br89.0->88.6 sfx=None bat0.01 pal=asked
+09:26.00-09:26.38 0.38s en80.2 br89.3->90.0 sfx=None bat0.11 pal=working.
+09:40.04-09:40.42 0.38s en45.8 br95.8->90.9 sfx=bass_drop(+0.25) bat0.22 pal=Having
+10:00.38-10:01.00 0.62s en43.7 br26.0->26.6 sfx=None bat0.16 pal=race
+10:08.42-10:08.71 0.29s en35.1 br30.8->29.5 sfx=None bat-1.0 pal=them.
+10:32.54-10:32.75 0.21s en17.7 br60.0->60.4 sfx=None bat0.22 pal=invitation.
+11:01.50-11:03.25 1.75s en163.7 br93.0->85.1 sfx=None bat-0.03 pal=someone
+11:05.83-11:06.38 0.54s en56.1 br60.4->60.3 sfx=None bat0.03 pal=to
+11:15.88-11:16.08 0.21s en20.4 br46.2->45.5 sfx=None bat0.05 pal=possible.
+11:21.29-11:21.58 0.29s en30.7 br63.4->62.5 sfx=None bat-0.19 pal=why
+11:22.21-11:22.54 0.33s en35.4 br63.2->62.0 sfx=None bat0.03 pal=that
+11:28.54-11:29.04 0.5s en45.9 br58.6->60.5 sfx=None bat0.74 pal=remember
+11:29.12-11:29.88 0.75s en84.7 br60.8->61.3 sfx=None bat0.15 pal=meeting
+11:31.04-11:31.54 0.5s en55.8 br53.2->52.7 sfx=None bat-0.11 pal=with
+11:55.08-11:55.67 0.58s en51.9 br44.0->52.7 sfx=bass_drop(-0.12) bat-0.13 pal=partner
+11:57.92-11:58.42 0.5s en42.4 br60.9->68.2 sfx=None bat-0.05 pal=runs
+12:06.88-12:07.75 0.88s en135.6 br68.6->69.8 sfx=bass_drop(+0.08) bat0.03 pal=That
+12:10.67-12:11.33 0.67s en131.8 br72.4->76.0 sfx=bass_drop(-0.04) bat-0.02 pal=a
+12:15.38-12:16.50 1.12s en176.2 br143.9->136.0 sfx=None bat-0.17 pal=too.
+12:16.54-12:16.75 0.21s en24.6 br136.1->133.1 sfx=None bat-0.09 pal=customers,
+12:16.88-12:17.17 0.29s en42.7 br131.4->127.9 sfx=None bat-0.11 pal=customers,
+12:20.21-12:20.54 0.33s en39.9 br89.6->110.0 sfx=None bat-0.17 pal=software
+12:43.54-12:44.33 0.79s en81.1 br87.7->85.9 sfx=None bat-0.02 pal=is
+12:44.54-12:44.75 0.21s en18.8 br87.4->92.0 sfx=None bat-0.17 pal=can't
+12:55.96-12:57.12 1.17s en281.9 br105.9->99.6 sfx=bass_drop(+0.12) bat0.05 pal=and
+13:18.75-13:19.42 0.67s en93.8 br92.6->118.9 sfx=bass_drop(-0.02) bat-0.06 pal=wanting
+13:27.88-13:28.71 0.83s en162.8 br89.1->120.1 sfx=None bat0.48 pal=there.
+13:34.12-13:35.12 1.0s en143.3 br114.3->96.2 sfx=None bat-0.17 pal=year.
+13:38.38-13:38.83 0.46s en85.8 br83.5->1.2 sfx=None bat-0.05 pal=promise.
+13:50.38-13:50.58 0.21s en20.2 br92.6->92.8 sfx=None bat0.12 pal=its
+13:50.62-13:52.33 1.71s en162.6 br92.8->84.9 sfx=None bat-0.01 pal=clients
+14:06.88-14:07.92 1.04s en162.3 br88.4->113.4 sfx=dinheiro(+0.00) bat-0.02 pal=That's

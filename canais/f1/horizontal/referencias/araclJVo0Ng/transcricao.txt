@@ -1,0 +1,189 @@
+[00:00.00] Cadillac are struggling. The team that entered the grid with the biggest ambitions
+[00:04.46] has retired nine times out of 13 races. Cars catching fire. Both drivers out of the same race
+[00:11.38] inside four laps, firing their team principal in August. And at the time of recording this,
+[00:17.10] they are yet to score a single point. Which would all make sense if this was a team on a small
+[00:23.38] budget. But they're backed by General Motors. They've invested a billion dollars to essentially
+[00:29.24] be at the back of the grid in their first season. We are here to uncover the reasons behind it.
+[00:34.94] There's an independent analysis this season that took all 22 drivers across 114 corners
+[00:40.68] and measured the apex speed of the corner. Cadillac came out second to last, marginally
+[00:46.80] ahead of Aston Martin and 4.5kmh slower through the apex than the median. But it's not entirely
+[00:53.78] same at every circuit. Take Spa's first corner, for example. Cadillac are level with the field.
+[00:59.80] Some laps dare quicker through there. Same at the bus stop chicane. In the slow corners,
+[01:05.36] the car seems to be doing okay at times. But when you look at Cadillac's worst-performing corners,
+[01:11.62] Puhon, 16.5km down from the median. Degner II, 14km down from the median. Silverstone's
+[01:19.52] chapel corner 13 kilometers down from the median there's one common thing with all these corners
+[01:25.52] they're all fast and loaded and when we zoom out to the whole season f1 insights numbers show the
+[01:31.82] same staircase around eight tenths off in the slow corners 1.4 in the mediums 1.6 in the fast ones
+[01:39.42] the quicker the corner the bigger the gap both drivers have been vocal about this issue more
+[01:44.68] them once. The car has a very loose rear end, therefore when they're setting up the car,
+[01:49.62] they have to reduce the front end response so that it stays stable. If they want to add more
+[01:54.92] sharpness at the front, they have to deal with the rear. Bottas' own quote was that they were
+[02:00.12] boxed in with the setup. That costs them a lot on Saturday, but the bill for Sunday is even higher.
+[02:07.62] The car that's sliding due to its loose rear end eats tyres for breakfast. So Cadillac's races this
+[02:13.12] here have had a pretty similar story. They're fine at the start of the race, but somewhere in
+[02:18.40] the middle of the stint, when the degradation becomes a factor, they fall off a cliff. Sergio
+[02:23.56] Perez said that they could sometimes keep up with the midfield until the degradation obviously kicks
+[02:28.68] in. The setup, the downforce and the tyre problems are not actually separate items on the list.
+[02:34.22] They are all linked together, which could be a positive thing if Cadillac manages to find
+[02:38.40] solutions to them and they knew about these problems so their biggest upgrade was aimed
+[02:44.06] at solving these. We will get on to what happened to that upgrade later in the video. We go to the
+[02:49.30] Belgian Grand Prix to have a closer look at another problem that we haven't mentioned yet. Sergio
+[02:54.16] Perez was pointing at the car being too draggy down the straights at Spa. He claimed that they
+[02:59.26] are losing three tenths of a second on the straights alone, which should be problematic
+[03:04.12] when it comes to a track like Monza and it really did. When we look at the numbers at the Italian
+[03:10.00] Grand Prix, Cadillac weren't really losing time in the corners and losing so much on the straights.
+[03:16.28] But there was a reason behind both outcomes. They did something very strange at Monza. Usually the
+[03:22.26] teams bring special wings just for that circuit to make sure they're fast on the straights.
+[03:26.78] Cadillac was the only team that went the other way and brought parts to add load. Their team
+[03:32.54] One principle's explanation was that Monza's top speed emphasis doesn't play to their current
+[03:36.84] strengths.
+[03:37.50] They probably cannot afford to take more downforce off the car with its current state and they
+[03:42.58] probably thought of prioritising the corner exits.
+[03:45.64] Strangely out of all places, Monza was the closest they've ever been to the front of
+[03:49.70] the grid with 2.8 seconds of pole position.
+[03:53.20] It's still light years behind but considering their over 4 second gap at Australia, it is
+[03:58.92] a big improvement.
+[04:00.63] And to be fair to them, they've been working on it.
+[04:03.22] They've brought 34 upgrades this season, the Ford highest on the grid.
+[04:07.88] Andrea Stella at McLaren called the Cadillac the most significantly upgraded car of the year.
+[04:12.80] And unlike other teams on the grid, they're not facing major correlation issues from the wind tunnel to the track with the new parts.
+[04:19.76] And that sounds like good news, but it may actually be the more worrying answer.
+[04:25.64] If the wind tunnel was lying to them, you would fix the wind tunnel.
+[04:28.84] That's a known problem with a known solution and plenty of teams have been through it.
+[04:34.06] But if the tools are right and the parts do what they're supposed to do, which leaves
+[04:39.52] one explanation, and it's the worst one.
+[04:42.38] The car that they started the season was so far back that every good upgrade is just paying
+[04:48.00] off a debt instead of building a lead.
+[04:50.32] They're developing properly and still not gaining because everyone else is developing
+[04:54.88] too.
+[04:55.14] At the time of recording this, they're still yet to score a point.
+[04:59.20] And on top of all, there's still one massive roadblock they have to get past to be in an opportunity to score points.
+[05:06.16] And it is their endless reliability problems.
+[05:09.54] The MAC26's brakes have been the talking point.
+[05:13.34] They've retired five times because of brake problems and more than one of those involved actual fires.
+[05:19.50] On paper, it looks simple.
+[05:21.14] You make the inlet for the brakes bigger and the problem is solved.
+[05:25.42] But unfortunately, the brake ducts are now a tricky component to get right in an F1 car
+[05:30.10] since they've banned the air coming out of the rims in 2022.
+[05:34.02] The air that gets into the brakes have to get out from the other side now.
+[05:38.02] There's one important rule you have to follow.
+[05:40.46] The air follow high pressure to low pressure.
+[05:43.30] So you've got to make the outlet bigger than the inlet
+[05:46.52] and place it in an area that has even lower pressure than the inside of the
+[05:51.18] duct so that it could come out. It's a very tricky thing to get right and if
+[05:55.86] you can't get the air in and out properly, the brakes heat up. So after all
+[06:01.30] the issues, Cadillac brought their new brake duct update to Hungary and Bottas
+[06:07.04] retired due to brakes overheating. The brake ducts sit in one of the most
+[06:11.30] aerosensitive parts of the whole car, right in the messy air coming off the
+[06:15.64] front tyres. So every team keeps those openings as small as they possibly can, because the bigger the
+[06:22.28] hole, the more downforce you lose. Cadillac spent the whole season making those openings bigger.
+[06:28.16] They've been paying for reliability with downforce, which is the exact thing they don't have enough of
+[06:33.68] on both sides. Before Zandvoort, Bottas said he hoped they would have something new for the breaks,
+[06:39.66] but nothing performance related, just for cooling. These are signs of a team that are
+[06:44.42] trying to know how to work with one another. They've put together more than 650 people in 12
+[06:50.12] months and trying to get them to work in harmony. Nick Chester, their technical director, said that
+[06:55.78] when he joined the aerodynamics department was only six people. It's now over 100 engineers.
+[07:02.46] And you could see it in the small stuff too. At the season opener in Australia,
+[07:07.02] both cars had their mirrors fall off in practice. In China, their engine cover came off without
+[07:12.14] contact. As you may have guessed, those were not performance problems, they're just signs of a new
+[07:17.48] team. And remember the big update we were talking about earlier? It was brought in Austria. 10 new
+[07:23.46] components were fitted to the MAC26 and unfortunately when it hit the track, things didn't go
+[07:29.96] amazingly. On Friday, Perez's car kept shutting itself down with an electrical fault and they
+[07:35.56] ended up changing the ECU. And on the other side of the garage, Bottas's car caught fire in second
+[07:41.24] practice and the reason wasn't exotic at all. The floor was sitting too low and it was dragging
+[07:46.90] along the track. And to top it all off, both cars retired from the Austrian Grand Prix due to brake
+[07:53.00] failures caused by overheating. Bottas didn't hide what it actually cost them. If we had no warning
+[07:59.98] signs, if we don't finish the races, we can't really learn much out of the car and the package
+[08:05.82] either. The priority is pretty clear. We have to finish the race, that's when we can learn.
+[08:12.30] And this hurts Cadillac more than anyone else on the grid. An established team has
+[08:16.96] decades of information sitting on its servers. So when something looks strange on a Friday,
+[08:22.14] somebody goes and looks up the last time it happened. Cadillac servers are empty.
+[08:27.14] Budkowski said it himself, they're starting with an empty database. And there's only one way to
+[08:33.64] fill it you run the car the simulator and the wind tunnel obviously helps but the real conditions
+[08:39.46] only exist in one place which is the actual car on an actual sunday when we look back at the last
+[08:47.68] team that showed up from zero which was has 10 years ago the rules were a lot easier to help
+[08:53.14] you become competitive as you were allowed to buy lots of parts from other teams and has bought the
+[08:58.76] The Lara chassis, Ferrari power unit, Ferrari gearbox, Ferrari's front and rear suspension,
+[09:04.52] dampers, wheel hubs, steering system, hydraulics, electronics, rear crash structure and significant
+[09:10.96] parts of the braking system.
+[09:12.76] They were essentially running the 2015 Ferrari car in 2016.
+[09:16.78] In comparison, Cadillac only has Ferrari engine and the gearbox.
+[09:20.52] And the short shopping was Cadillac's own choice.
+[09:23.50] They could have gone a lot further down the Haas route.
+[09:27.03] They chose to stop at the engine and the gearbox.
+[09:29.86] And the funny bit is that Cadillac designed their own rear suspension and the rear-end architecture.
+[09:35.10] While the rear of the car is also where Bottas says their biggest weakness is.
+[09:39.54] Pat Simmons has explained the thinking.
+[09:41.50] They see themselves as a works team.
+[09:43.66] And a works team controls its own destiny.
+[09:46.54] So they refuse to build their car out of another team's parts bin.
+[09:50.62] It's obvious that they've got a lot on their plate.
+[09:52.98] And there are some pretty ridiculous examples of this.
+[09:56.00] At Austria, where Cadillac brought their big update, Ferrari also actually had an engine
+[10:01.34] upgrade available for them. And Cadillac didn't fit it because they had already had too much work
+[10:06.48] getting their aero package onto both cars. Additionally, their simulator was still being
+[10:11.56] installed halfway through the season, and before their entry was officially approved, Pirelli
+[10:16.50] wouldn't even give them proper scale tyres for their wind tunnel, so they had to make their own.
+[10:21.38] You can have the money and hire people, but some of these stuff just takes time to settle in.
+[10:27.06] So it's very natural at the moment that they're a few steps behind in their first year.
+[10:31.34] And the timeline they're working wasn't exactly normal either.
+[10:35.36] The project originally started around the 2025 entry and that was rejected.
+[10:40.34] Everything got redirected towards 2026 and the final approval only came in March 2025,
+[10:46.28] roughly a year before their first race.
+[10:48.54] Jerome Loudon, who was the leader of this project before it even got started, said it the best.
+[10:54.86] Around 2,500 years of Formula 1 experience in the building, about 11 months of experience in working together.
+[11:01.72] Talking of Loudon, things took a very surprising turn when he was suddenly fired this year in August by the CEO of Cadillac F1 team, Dan Torvis.
+[11:10.52] Torvis gave some reasons of his own.
+[11:12.42] He said that it wasn't about performance, that it was about having a clear vision of
+[11:17.46] what they're building and their rate of progress.
+[11:20.60] The news around the leadership suggested that Cadillac higher-ups were on the lookout for
+[11:24.92] leadership change for some time.
+[11:26.76] Loudon is a businessman with a skill of building an organization from nothing, like how he
+[11:31.64] did it with Virgin Racing back in the day.
+[11:33.70] His replacement, Marcin Budkowski, is an aerodynamicist, Prost, Ferrari and McLaren, then head of
+[11:41.14] FIS technical department, then an executive director at Alpine. Budkowski's first public
+[11:47.42] assessment was blunt. There had been mistakes, in design and in materials. And on the brake failures,
+[11:54.04] his description was a cascade. You fix one thing and something else goes wrong.
+[11:58.98] So some of what's gone wrong is really the cost of being new, but Budkowski has already said,
+[12:04.52] in public, that some of it was mistakes. And a mistake, by definition, is the thing you could
+[12:10.66] have avoided.
+[12:11.64] The changes in Cadillac don't stop there. There's reportedly a massive controversial
+[12:16.38] change happening around the team at the moment. Right now, Cadillac is one team spread across
+[12:21.48] five sites in three countries. Silverstone is where the car is designed. The race team
+[12:27.46] spread across six buildings on an industrial estate opposite the Silverstone circuit. Fishers
+[12:33.74] Indiana is what comes next. A 200 million dollar site still being built, that becomes
+[12:39.46] the global headquarters and eventually the place the cars get manufactured.
+[12:44.16] Concord, North Carolina is a different company altogether. GM Performance Power Units building
+[12:51.36] the 2029 engine next door to Hendrick Motorsports. Warren, Michigan is the GM technical center,
+[12:58.02] feeding the hybrid and the battery work into the engine project. And they don't even own a wind
+[13:03.76] tunnel. They rent Toyotas in Cologne in Germany. The same wind tunnel McLaren used for years.
+[13:10.54] And this is where having the team spread across different countries can become a problem.
+[13:15.28] Imagine they want to make one relatively simple air update. The part could be designed in the UK,
+[13:20.92] the manufacturing information sent to the US, the finished part or the model get tested in Germany,
+[13:27.42] the results sent back to the UK where they make another revision, send it back from manufacturing
+[13:33.08] and test it again. That's potentially multiple countries involved just to complete one development
+[13:38.90] loop, and we could see it becoming a potential problem. And about their controversial change,
+[13:44.02] according to Kim Ilman, the workers are allegedly being given a choice,
+[13:48.42] move to the States from the Silverstone factory or lose their jobs. That ultimatum has ruffled
+[13:54.10] some feathers within the Cadillac F1 team. Allegedly, employees are choosing to leave
+[13:58.36] the team rather than moving overseas. Although, I should say, after a lot of looking, we cannot
+[14:03.88] point a single-named person who actually left over this. And Cadillac's own behaviour points
+[14:09.16] to the other way. They signed a 10-year lease on a building at Silverstone. They opened a new
+[14:14.48] factory there in August. They even hired Red Bull's chief engineer into it. And at the end of August,
+[14:20.08] they had 24 jobs advertised, 22 of which were in England. There's a large F1 talent pool in England
+[14:26.98] where a lot of sports engineers come from. The United States may not have that advantage yet.
+[14:32.92] Cadillac aren't the first manufacturer to try to do F1 outside of England. Toyota spent eight
+[14:38.56] seasons and somewhere between two and a half and three billion dollars and in 139 races they haven't
+[14:46.16] even won a Grand Prix. They based themselves in Germany which made recruiting very hard as people
+[14:52.46] didn't want to move. Decisions had to go back to Japan for approval, so everything took longer,
+[14:58.16] and the corporate culture ended up sitting on top of the racing operation instead of underneath it.
+[15:03.52] So you can loosely see a few parallels between the two projects, but we believe Cadillac is more
+[15:08.92] prepared than what people give credit for. Nobody has ever built a top level works team with its
+[15:14.00] technical centre in America. Haas is American owned, but its European operation is the one
+[15:19.34] running the team. It is most likely going to be around the power unit, which will be
+[15:23.54] based out of the United States, as they are planning to switch to their own built power
+[15:28.10] units from 2029 onwards, which will come out of USA.
+[15:32.32] So going back to the initial question, why is Cadillac so slow? Apart from the aero
+[15:38.00] and the reliability problems, the bigger issue is that the whole team is still learning how
+[15:43.38] to work together. And that's why so much of what they're doing points towards 2029,
+[15:49.34] when their own American engine finally arrives.

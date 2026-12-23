@@ -1,0 +1,173 @@
+[00:00.00] Ferrari are building a new engine for 2027, and they have to. They've won races in 2026,
+[00:06.72] but when FIA compared the combustion engines, Ferrari ended up in the lowest performance
+[00:11.82] group alongside Audi and Honda. That's a worrying position for a team chasing their
+[00:16.66] first championship after 20 years. And according to reports, the new engine could force Ferrari
+[00:22.76] to redesign other parts of the car as well. So how much could Ferrari fix before 2027?
+[00:30.26] Ferrari started 2026 with some of the most unusual engineering solutions on the grid.
+[00:35.80] They went with a smaller turbocharger approach, allowing the engine to respond more quickly out
+[00:40.84] of corners, as well as both Ferrari drivers flying off the line at race starts early on in the season.
+[00:46.64] The innovations didn't stop at the engine. Ferrari introduced their 180-degree rotating
+[00:52.42] spectacular rear wing that caught attention during the pre-season testing, an innovation that made
+[00:58.02] to get more uplift on the rear wheels in hopes of generating more straight-line speed. And just
+[01:03.32] below that, there was another unusual solution. A small wing was placed above the exhaust,
+[01:08.58] helped direct hot exhaust gases underneath the rear wing, while improving airflow from the
+[01:13.52] diffuser to generate more downforce. All these impressive outside-the-box approaches made Ferrari
+[01:19.58] look like they might be onto something. On top of that, at certain points of the 2026 season,
+[01:25.02] Ferrari looked like they had the fastest car, especially showing signs of being highly
+[01:30.06] competitive at the Spanish GP, with Hamilton qualifying only 64,000s behind Russell and
+[01:36.26] later winning the race with conveniently called safety car. Then, two races later,
+[01:41.74] Leclerc winning in Silverstone made it seem like Ferrari really turned a corner,
+[01:45.80] and the Barcelona win wasn't isolated success. What's particularly interesting was seeing where
+[01:51.52] Ferrari finding performance. Looking at the pole lap comparison between Leclerc and Antonelli at
+[01:57.96] Silverstone, in the medium and high speed corners of sector one, Leclerc is actually quicker than
+[02:03.44] Antonelli. Through that section, Ferrari builds a lead of almost a tenth, which really highlights
+[02:08.92] Ferrari's strength on other cars when it comes to fast corners. But once they hit the Wellington
+[02:13.64] straight, the picture changes drastically. Kimi Antonelli's Mercedes power kicks in and gains
+[02:19.46] over one and a half tenth over the Ferrari by the time they get to turn six. Leclerc manages to fight
+[02:25.16] back and makes up ground through some of Silverstone's fastest corners. But once again, when both cars
+[02:30.60] reach the hangar straight, Antonelli's Mercedes gains another two tenths of a second before turn
+[02:35.94] 13. The pattern starts to become pretty clear here, and it wasn't the only example. A race earlier,
+[02:43.48] at the Austrian GP, Hamilton reported that Ferrari had been losing six tenths of a second on the
+[02:48.82] straights alone during the practice session. More interestingly, he explained that the car was
+[02:53.58] feeling very strong out of the corners, and the real problem was further down the straight,
+[02:58.58] where Ferrari's power delivery started fading compared to others. When FIA released its own
+[03:03.82] assessments of the combustion engines, Ferrari was more than 4% behind the Red Bull engine,
+[03:09.14] which was deemed the fastest. Now, these numbers don't measure the entire power unit, of course,
+[03:14.08] but they do confirm that Ferrari had a measurable deficit in its combustion engine.
+[03:18.98] And that brings us back to one of Ferrari's more unusual decisions from the start of the season,
+[03:23.90] which was their small turbocharger.
+[03:27.00] During pre-season testing, Ferrari were consistently getting off the line much quicker than their rivals.
+[03:33.00] Without the MGU-H in 2026, the teams had to rely on exhaust gases to get their turbochargers spinning fast enough before the start,
+[03:41.02] and Ferrari's smaller turbo was much easier to get up to speed.
+[03:44.90] But other teams were struggling to prepare their turbos in time,
+[03:48.54] raising concerns about cars getting away slowly and creating dangerous situations on the grid.
+[03:53.72] So before the first race in Australia,
+[03:56.08] the FIA introduced an additional five-second warning before the normal starting lights.
+[04:01.04] This gave the other teams more time to get their turbos up to speed,
+[04:04.74] reducing one of Ferrari's biggest advantages.
+[04:07.52] Now, Ferrari still made some incredible starts early in the season.
+[04:11.64] In Australia alone, Hamilton and Leclerc gained a combined seven positions by the first corner.
+[04:17.20] But as the season progressed, the other teams began catching up.
+[04:20.96] This left Ferrari with a rather frustrating problem.
+[04:24.20] They had committed to a smaller turbocharger,
+[04:26.72] only for one of its biggest advantages to become much less significant.
+[04:30.68] And Ferrari knew there was a trade-off from the beginning.
+[04:33.56] A smaller turbo can build boost more quickly,
+[04:35.96] but it also has limits on how much air it can deliver at higher engine speeds,
+[04:40.58] potentially restricting the engine's maximum power. Ferrari had accepted that compromise in
+[04:45.74] return for better acceleration and race starts. They did try to address the deficit during 2026.
+[04:51.90] The FIA granted them two additional opportunities to upgrade their power unit, which they used at
+[04:57.28] Austria and Monza. But even after the second upgrade, Fred Vasseur admitted Ferrari were
+[05:02.82] still missing pure power. They were using more electrical energy to compensate on one straight,
+[05:08.56] but that would leave them with less energy available for the next one. And this was
+[05:12.28] particularly concerning heading into 2027, because the regulations were about to put
+[05:17.24] even more emphasis on the combustion engine. In 2026, Formula One's power units had an almost
+[05:24.02] 50-50 split between combustion and electrical power. But for 2027, the FIA is changing that
+[05:31.14] balance to roughly 60% combustion and 40% electric, meaning the combustion engine is
+[05:36.80] going to play a bigger role in powering the car. And for Ferrari, whose combustion engine was
+[05:41.60] already behind its main rivals, that makes recovering the deficit even more important.
+[05:46.88] But Ferrari have already been preparing for this. Vasseur confirmed that the team is developing a
+[05:52.04] new engine for 2027, and according to Motorsport Italia, one of the biggest changes is a larger
+[05:58.06] turbocharger. The change is also intended to improve the performance of the hybrid system.
+[06:03.18] After prioritising quicker response with a smaller turbo in 2026, Ferrari are now reportedly moving
+[06:09.66] towards a larger one, hoping to recover some of the outright power they had been missing.
+[06:14.08] But the turbo is only part of the plan. Ferrari are reportedly developing the combustion chamber
+[06:19.64] and other internal components, alongside further work on the fuel. But perhaps the most interesting
+[06:24.84] part of these reported changes is what they could allow Ferrari to do with the rest of the car.
+[06:29.44] An F1 engine produces an enormous amount of heat, which needs to be managed through
+[06:34.26] radiators and cooling systems. But all of that takes up space inside the car and affects how the
+[06:39.98] bodywork can be designed around it. And according to Motorsport Italia again, Ferrari might actually
+[06:45.64] have an opportunity here. Reports suggest their cooling system was larger than necessary at certain
+[06:51.12] races in 2026, giving them room to reduce the size of the radiators for 2027. That could allow
+[06:57.66] Ferrari to design tighter bodywork around the engine, potentially reducing aerodynamic drag
+[07:02.72] and improving straight-line performance even further, essentially allowing them to attack
+[07:07.26] that disadvantage from two directions. But there's another change they have to deal with.
+[07:13.18] Remember that small wing Ferrari placed above the exhaust? Well, the FIA has banned that solution
+[07:18.96] for 2027. And what's particularly interesting is that Ferrari had actually designed parts of the
+[07:24.68] rear of the car around making that wing possible, including the position of the differential.
+[07:29.64] With the wing no longer permitted, Ferrari are reportedly redesigning the gearbox casing,
+[07:34.74] giving them more freedom to rethink the entire rear end layout. It is going to be very interesting
+[07:40.22] to see how these major changes are going to play out. But even if Ferrari manage to recover the
+[07:45.22] missing engine power, that's not necessarily going to solve all their problems. Take the Dutch Grand
+[07:50.40] Prix for example. The team looked very competitive during the sprint, with Leclerc finishing second,
+[07:56.10] but just a few hours later, things looked quite different. As temperatures dropped for qualifying,
+[08:02.14] both drivers were struggling to get their tyres into the right operating window. They even needed
+[08:07.04] two warm-up laps before their flying laps, but despite that, Hamilton could only qualify fifth,
+[08:12.52] with Leclerc 6th. What's interesting is that their race pace was actually much stronger the
+[08:17.64] following day. Hamilton finished 4th, while Leclerc was just 1.3 seconds away from a podium.
+[08:23.52] So the cars clearly had the pace to fight further up the grid, but they were struggling to get that
+[08:28.42] performance out of the car consistently. And these are the kinds of problems that simply
+[08:32.66] having a more powerful engine won't necessarily fix. But Ferrari's problems in 2026 haven't all
+[08:38.94] been related to the car. Throughout the season, there have been several occasions where decisions
+[08:43.36] between the pitwall and the drivers have cost the team valuable opportunities. And these
+[08:48.10] haven't always been straightforward strategy mistakes. Sometimes the team hasn't communicated
+[08:52.86] its intentions clearly enough. Other times, the drivers have disagreed with the decisions being
+[08:57.72] made or failed to execute them. At Zandvoort, for example, Ferrari deliberately kept part of
+[09:03.16] Hamilton's strategy secret from him because they didn't want rival teams hearing their plans over
+[09:07.78] the radio. But in Singapore, the situation was reversed. The pit wall called both drivers into
+[09:12.98] the pits, and Hamilton missed the entry before deciding to stay out. So the problem isn't
+[09:18.02] necessarily that Ferrari don't know what decisions to make. It's getting everyone working towards the
+[09:23.10] same decision quickly enough to act on it. And this is something we actually explored in our
+[09:27.72] video about Cadillac. Because building a successful Formula One team isn't just about having a fast
+[09:33.00] car. It's also about having the right people, communication and processes working together.
+[09:38.68] Cadillac are having to build much of that from scratch. Ferrari, on the other hand,
+[09:43.26] have decades of experience. But sometimes changing the way an established team operates can be even
+[09:50.02] harder than building one from scratch, because the Italian giant's operational problems aren't
+[09:55.02] exactly new. Across different drivers, team principles and management structures, we've
+[10:00.18] seen communication issues, questionable decisions and missed opportunities for much of the last
+[10:05.12] decade. And when a team goes that long without winning a championship, there's a risk that those
+[10:09.96] experiences start affecting the way people make decisions. The pressure of getting things wrong
+[10:14.84] can lead to hesitation, second guessing or a lack of confidence when difficult calls need to be made.
+[10:20.26] And over time, those habits can become part of how an organisation operates, making them much
+[10:25.42] harder to change. It's something Vasseur himself has been trying to address since taking over
+[10:30.00] Ferrari. He's spoken about changing the team's mentality, encouraging people to take more risks
+[10:35.22] without being afraid of making mistakes. And Leclerc has also acknowledged how the enormous
+[10:39.90] passion and pressure surrounding Ferrari can make difficult moments affect the people inside the
+[10:44.96] team even more. Now, that doesn't mean every mistake Ferrari make comes from the same underlying
+[10:50.30] problem.
+[10:51.06] And Vasseur has already made changes to the organisation, but the communication and decision
+[10:55.86] making issues we've seen in 2026 suggest there's still work to do.
+[11:00.22] Especially when Ferrari are trying to manage Hamilton and Leclerc, two drivers who both
+[11:04.98] expect to win.
+[11:06.22] And Ferrari's commitment to treating Hamilton and Leclerc equally only adds to that challenge.
+[11:11.02] Because if they do manage to build a championship contending car for 2027, decisions that might
+[11:16.36] cost a few positions today, could end up deciding the championship. And even if Ferrari manage to
+[11:21.94] improve all of this, they're going into 2027 against some incredibly strong competition.
+[11:27.56] Just look at who's been winning championships. Red Bull won the Constructors Championship in
+[11:32.58] 22 and 23, McLaren followed with back-to-back titles in 24 and 2025, and Mercedes are on course
+[11:40.50] to win it in 2026. That would leave Ferrari as the only team among the current top four
+[11:46.00] without a Constructors' Championship in the last five seasons, and all three of their rivals have
+[11:51.34] strong reasons to be confident heading into 2027. Mercedes have been the most consistent package
+[11:56.80] throughout 2026, and despite their advantage narrowing in recent races, they're still in a
+[12:02.12] very strong position to enter next season as defending champions. McLaren, meanwhile, have won
+[12:07.16] the previous two Constructors' titles and are still capable of winning races, and importantly,
+[12:11.96] they have the same Mercedes power unit that has helped Mercedes perform so strongly this season.
+[12:17.16] But perhaps the biggest warning for everyone is Red Bull. Because at the beginning of 2026,
+[12:22.94] Red Bull was struggling so much that we actually made a video explaining what had gone wrong.
+[12:27.94] Remember, this was the team whose combustion engine the FIA identified as the strongest.
+[12:33.08] Yet after the first three races, Verstappen hadn't finished higher than sixth. But Red Bull have
+[12:38.38] managed to turn things around remarkably. After gradually recovering performance throughout the
+[12:43.12] season, Verstappen won in Malaysia and then again in Singapore. And we've already seen what Verstappen
+[12:48.62] is capable of when Red Bull give him a competitive car. So Ferrari aren't just trying to close the
+[12:53.60] gap to Mercedes. They're competing against three teams that have all won championships in recent
+[12:58.54] years, each with a realistic opportunity to fight for another in 2027. And that puts even more
+[13:04.84] importance on the changes Ferrari are reportedly preparing for next season.
+[13:08.96] Vasseur has said that around 80% of Ferrari's current development work can carry over into
+[13:13.92] 2027, so they're not starting from scratch, but the parts they're reportedly changing
+[13:18.80] are some of the most crucial components of the entire car.
+[13:22.22] And Ferrari do have one major advantage that shouldn't be overlooked.
+[13:26.66] Lewis Hamilton, arguably the greatest driver of all time, and someone who spent over a
+[13:32.02] decade working inside one of the most successful teams in Formula 1 history. He knows what it takes
+[13:37.48] to win championships, and we've already seen him pushing Ferrari to change the way they operate.
+[13:42.80] Vassur himself has acknowledged the influence Hamilton has had on the team, and we saw how
+[13:47.42] effectively they could work together during his victory in Barcelona. So, can Ferrari win the
+[13:53.00] championship in 2027? We think they have a genuine opportunity to fight for it, but based on what we
+[13:59.28] know today, we wouldn't make them the favourites. Because even if Ferrari manage to recover the
+[14:04.42] engine performance they're missing, they still have to consistently outperform Mercedes,
+[14:09.22] Red Bull and McLaren across an entire season. And given the operational problems we've discussed,
+[14:14.88] that's far from guaranteed. Ferrari have already proved they can win races. In 2027,
+[14:21.10] they'll have to prove they can win a championship. And while Ferrari are trying to change a team
+[14:25.80] that's been around for decades, Cadillac are attempting to build one from scratch.
+[14:30.30] We investigated why they've been struggling so much in their first season,
+[14:34.32] and what it would actually take to turn things around.
+[14:37.02] Click the video on your screen to watch that video.

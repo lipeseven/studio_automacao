@@ -1,0 +1,169 @@
+{"n_cortes": 81, "n_suaves": 85, "dur_media_cena": 11.64, "dur_mediana_cena": 8.09, "corte_ate_batida_mediana": 0.17, "acaso_ate_batida_mediana": 0.12, "cortes_<=50ms_da_batida_%": 9.9, "acaso_<=50ms_da_batida_%": 25.0, "cortes_com_sfx_<=150ms_%": 7.4, "acaso_com_sfx_<=150ms_%": 4.3, "cortes_<=150ms_de_inicio_de_frase_%": 51.9, "cortes_<=150ms_de_qualquer_palavra_%": 70.4, "sfx_por_tipo": {"bass_drop": 93, "musica": 167, "riser": 3, "vazamento_voz": 23, "dinheiro": 9, "glitch": 4, "beep_ui": 13, "pop_clique": 17, "whoosh": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 105.3, "forca": 0.16}, {"t": 30.0, "bpm": 120.0, "forca": 0.16}, {"t": 60.0, "bpm": 72.3, "forca": 0.05}, {"t": 90.0, "bpm": 171.4, "forca": 0.11}, {"t": 120.0, "bpm": 142.9, "forca": 0.16}, {"t": 150.0, "bpm": 67.4, "forca": 0.21}, {"t": 180.0, "bpm": 125.0, "forca": 0.06}, {"t": 210.0, "bpm": 70.6, "forca": 0.03}, {"t": 240.0, "bpm": 171.4, "forca": 0.21}, {"t": 270.0, "bpm": 113.2, "forca": 0.07}, {"t": 300.0, "bpm": 171.4, "forca": 0.12}, {"t": 330.0, "bpm": 142.9, "forca": 0.25}, {"t": 360.0, "bpm": 171.4, "forca": 0.2}, {"t": 390.0, "bpm": 85.7, "forca": 0.18}, {"t": 420.0, "bpm": 70.6, "forca": 0.16}, {"t": 450.0, "bpm": 171.4, "forca": 0.14}, {"t": 480.0, "bpm": 96.8, "forca": 0.03}, {"t": 510.0, "bpm": 153.8, "forca": 0.24}, {"t": 540.0, "bpm": 153.8, "forca": 0.46}, {"t": 570.0, "bpm": 166.7, "forca": 0.23}, {"t": 600.0, "bpm": 130.4, "forca": 0.12}, {"t": 630.0, "bpm": 87.0, "forca": 0.08}, {"t": 660.0, "bpm": 150.0, "forca": 0.15}, {"t": 690.0, "bpm": 171.4, "forca": 0.1}, {"t": 720.0, "bpm": 146.3, "forca": 0.09}, {"t": 750.0, "bpm": 176.5, "forca": 0.25}, {"t": 780.0, "bpm": 142.9, "forca": 0.21}, {"t": 810.0, "bpm": 61.9, "forca": 0.09}, {"t": 840.0, "bpm": 171.4, "forca": 0.19}, {"t": 870.0, "bpm": 166.7, "forca": 0.25}, {"t": 900.0, "bpm": 64.5, "forca": 0.1}, {"t": 930.0, "bpm": 105.3, "forca": 0.27}]}
+  1 00:00.00-00:01.21  1.21s mov  7.1 br   87 bat0.27 sfx=None pal=Cadillac(0.0) | Cadillac are struggling.
+  2 00:01.21-00:26.62 25.42s mov  0.2 br  192 bat-0.07 sfx=bass_drop(+0.16) pal=struggling.(-0.05) | The team that entered the grid with the biggest ambitions has retired nine times out of 13
+  3 00:26.62-00:31.88  5.25s mov  0.4 br  194 bat0.07 sfx=None pal=invested(0.21) | invested a billion dollars to essentially be at the back of the grid in their first season
+  4 00:31.88-00:34.54  2.67s mov  9.4 br  158 bat0.09 sfx=None pal=We(-0.09) | are here to uncover the reasons behind it.
+  5 00:34.54-00:35.25  0.71s mov  0.0 br    1 bat-0.17 sfx=riser(-0.28) pal=There's(0.4) | There's
+  6 00:35.25-00:52.50 17.25s mov  0.3 br   19 bat0.16 sfx=None pal=There's(-0.31) | an independent analysis this season that took all 22 drivers across 114 corners and measur
+  7 00:52.50-00:54.71  2.21s mov  4.0 br   64 bat-0.13 sfx=None pal=But(-0.02) | it's not entirely same at every circuit.
+  8 00:54.71-01:01.88  7.17s mov  5.2 br   81 bat-0.22 sfx=None pal=circuit.(-0.05) | Take Spa's first corner, for example. Cadillac are level with the field. Some laps dare qu
+  9 01:01.88-01:08.29  6.42s mov  2.5 br   66 bat0.49 sfx=None pal=there.(-0.3) | Same at the bus stop chicane. In the slow corners, the car seems to be doing okay at times
+ 10 01:08.29-01:14.92  6.62s mov  6.2 br   82 bat0.31 sfx=glitch(+0.17) pal=But(-0.17) | when you look at Cadillac's worst -performing corners, Puhon, 16 .5km down from the median
+ 11 01:14.92-01:18.71  3.79s mov  0.3 br  105 bat-0.26 sfx=None pal=Degner(0.4) | Degner II, 14km down from the median.
+ 12 01:18.71-01:23.04  4.33s mov  3.2 br  136 bat0.17 sfx=None pal=Silverstone's(0.19) | Silverstone's chapel corner 13 kilometers down from the median there's
+ 13 01:23.04-01:33.12 10.08s mov  5.2 br   81 bat0.27 sfx=None pal=there's(-0.24) | one common thing with all these corners they're all fast and loaded and when we zoom out t
+ 14 01:33.12-01:42.71  9.58s mov  0.3 br   17 bat0.14 sfx=None pal=eight(0.31) | eight tenths off in the slow corners 1 .4 in the mediums 1 .6 in the fast ones the quicker
+ 15 01:42.71-02:02.08 19.38s mov  0.1 br  200 bat-0.18 sfx=None pal=drivers(-0.09) | have been vocal about this issue more them once. The car has a very loose rear end, theref
+ 16 02:02.08-02:07.54  5.46s mov  0.0 br  188 bat-0.18 sfx=None pal=That(-0.06) | costs them a lot on Saturday, but the bill for Sunday is even higher.
+ 17 02:07.54-02:29.29 21.75s mov  3.8 br   52 bat0.18 sfx=None pal=The(0.08) | The car that's sliding due to its loose rear end eats tyres for breakfast. So Cadillac's r
+ 18 02:29.29-02:39.46 10.17s mov  0.0 br  195 bat0.29 sfx=None pal=The(0.13) | The setup, the downforce and the tyre problems are not actually separate items on the list
+ 19 02:39.46-02:48.29  8.83s mov 11.1 br  165 bat0.38 sfx=None pal=and(-0.22) | they knew about these problems so their biggest upgrade was aimed at solving these. We wil
+ 20 02:48.29-02:53.71  5.42s mov 11.7 br   70 bat0.09 sfx=None pal=We(0.09) | We go to the Belgian Grand Prix to have a closer look at another problem that we haven't m
+ 21 02:53.71-02:54.58  0.88s mov  3.3 br   66 bat0.17 sfx=None pal=Sergio(0.17) | Sergio Perez was
+ 22 02:54.58-02:58.46  3.88s mov  3.8 br   65 bat-0.07 sfx=None pal=was(-0.08) | pointing at the car being too draggy down the straights at Spa. He
+ 23 02:58.46-03:21.58 23.12s mov  2.9 br   60 bat0.05 sfx=None pal=He(-0.08) | claimed that they are losing three tenths of a second on the straights alone, which should
+ 24 03:21.58-03:32.00 10.42s mov  0.0 br  202 bat0.3 sfx=bass_drop(+0.33) pal=Usually(0.14) | Usually the teams bring special wings just for that circuit to make sure they're fast on t
+ 25 03:32.00-03:41.04  9.04s mov  6.8 br   81 bat0.23 sfx=None pal=Their(0.12) | Their team One principle's explanation was that Monza's top speed emphasis doesn't play to
+ 26 03:41.04-03:45.54  4.50s mov  5.3 br   99 bat0.13 sfx=None pal=its(0.1) | its current state and they probably thought of prioritising the corner exits.
+ 27 03:45.54-03:47.71  2.17s mov  5.1 br  137 bat-0.24 sfx=None pal=Strangely(0.1) | Strangely out of all places, Monza was
+ 28 03:47.71-03:53.00  5.29s mov  3.5 br   41 bat0.03 sfx=None pal=was(-0.07) | the closest they've ever been to the front of the grid with 2 .8 seconds of pole position.
+ 29 03:53.00-04:03.17 10.17s mov  3.7 br   63 bat-0.4 sfx=None pal=It's(0.2) | It's still light years behind but considering their over 4 second gap at Australia, it is 
+ 30 04:03.17-04:12.88  9.71s mov  0.1 br  211 bat-0.02 sfx=None pal=They've(0.05) | They've brought 34 upgrades this season, the Ford highest on the grid. Andrea Stella at Mc
+ 31 04:12.88-04:25.75 12.88s mov  5.7 br  174 bat-0.12 sfx=None pal=And(-0.07) | unlike other teams on the grid, they're not facing major correlation issues from the wind 
+ 32 04:25.75-04:34.88  9.12s mov  5.2 br   50 bat0.13 sfx=None pal=If(-0.11) | the wind tunnel was lying to them, you would fix the wind tunnel. That's a known problem w
+ 33 04:34.88-04:42.29  7.42s mov  5.0 br   48 bat0.25 sfx=None pal=the(0.26) | the tools are right and the parts do what they're supposed to do, which leaves one explana
+ 34 04:42.29-04:55.50 13.21s mov  5.4 br   90 bat0.16 sfx=None pal=The(0.09) | The car that they started the season was so far back that every good upgrade is just payin
+ 35 04:55.50-05:09.62 14.12s mov  0.2 br  168 bat0.28 sfx=bass_drop(+0.04) pal=the(0.28) | the time of recording this, they're still yet to score a point. And on top of all, there's
+ 36 05:09.62-05:16.42  6.79s mov  1.9 br  117 bat0.48 sfx=None pal=The(-0.08) | MAC26's brakes have been the talking point. They've retired five times because of brake pr
+ 37 05:16.42-05:21.29  4.88s mov  2.3 br  144 bat0.1 sfx=None pal=more(0.2) | more than one of those involved actual fires. On paper, it looks simple. You
+ 38 05:21.29-05:25.50  4.21s mov  6.4 br  145 bat0.26 sfx=None pal=You(-0.15) | make the inlet for the brakes bigger and the problem is solved. But
+ 39 05:25.50-05:30.21  4.71s mov  0.4 br   37 bat0.09 sfx=None pal=But(-0.08) | unfortunately, the brake ducts are now a tricky component to get right in an F1 car since
+ 40 05:30.21-06:00.00 29.79s mov  0.3 br   19 bat-0.23 sfx=None pal=since(-0.11) | they've banned the air coming out of the rims in 2022. The air that gets into the brakes h
+ 41 06:00.00-06:24.58 24.58s mov  0.1 br  208 bat-0.13 sfx=bass_drop(+0.39) pal=So(0.0) | So after all the issues, Cadillac brought their new brake duct update to Hungary and Botta
+ 42 06:24.58-06:29.62  5.04s mov  9.9 br   55 bat0.07 sfx=None pal=Cadillac(0.02) | Cadillac spent the whole season making those openings bigger. They've been paying for reli
+ 43 06:29.62-06:35.12  5.50s mov  8.9 br   70 bat0.18 sfx=None pal=with(0.07) | with downforce, which is the exact thing they don't have enough of on both sides. Before
+ 44 06:35.12-06:42.50  7.38s mov  0.1 br  213 bat0.25 sfx=None pal=Before(-0.11) | Zandvoort, Bottas said he hoped they would have something new for the breaks, but nothing 
+ 45 06:42.50-06:52.96 10.46s mov  7.6 br  168 bat-0.59 sfx=None pal=These(0.34) | These are signs of a team that are trying to know how to work with one another. They've pu
+ 46 06:52.96-07:18.17 25.21s mov  0.1 br  186 bat-0.13 sfx=None pal=Nick(0.04) | Nick Chester, their technical director, said that when he joined the aerodynamics departme
+ 47 07:18.17-07:48.17 30.00s mov  0.1 br  198 bat0.08 sfx=pop_clique(+0.00) pal=And(-0.01) | remember the big update we were talking about earlier? It was brought in Austria. 10 new c
+ 48 07:48.17-07:48.54  0.38s mov 17.4 br  195 bat-0.07 sfx=None pal=And(-0.01) | to top
+ 49 07:48.54-07:48.92  0.38s mov 14.5 br  191 bat-0.07 sfx=None pal=top(-0.12) | it all
+ 50 07:48.92-07:56.12  7.21s mov  0.2 br  185 bat-0.14 sfx=None pal=all(-0.02) | off, both cars retired from the Austrian Grand Prix due to brake failures caused by overhe
+ 51 07:56.12-08:12.42 16.29s mov  0.0 br  208 bat0.02 sfx=bass_drop(+0.05) pal=Bottas(-0.0) | didn't hide what it actually cost them. If we had no warning signs, if we don't finish the
+ 52 08:12.42-08:34.17 21.75s mov  4.0 br  114 bat0.11 sfx=bass_drop(-0.17) pal=And(-0.12) | this hurts Cadillac more than anyone else on the grid. An established team has decades of 
+ 53 08:34.17-08:35.75  1.58s mov  6.5 br   66 bat0.35 sfx=None pal=you(-0.15) | run the car the
+ 54 08:35.75-09:16.58 40.83s mov  0.5 br   40 bat0.27 sfx=beep_ui(-0.19) pal=simulator(0.29) | simulator and the wind tunnel obviously helps but the real conditions only exist in one pl
+ 55 09:16.58-09:26.79 10.21s mov  2.9 br  175 bat0.5 sfx=None pal=In(0.2) | In comparison, Cadillac only has Ferrari engine and the gearbox. And the short shopping wa
+ 56 09:26.79-09:35.29  8.50s mov 11.9 br  110 bat-0.13 sfx=None pal=They(0.24) | They chose to stop at the engine and the gearbox. And the funny bit is that Cadillac desig
+ 57 09:35.29-09:39.42  4.12s mov  8.1 br   57 bat-0.13 sfx=bass_drop(+0.18) pal=While(-0.19) | the rear of the car is also where Bottas says their biggest weakness is.
+ 58 09:39.42-09:46.62  7.21s mov  0.1 br  206 bat0.19 sfx=None pal=Pat(0.12) | Pat Simmons has explained the thinking. They see themselves as a works team. And a works t
+ 59 09:46.62-10:09.21 22.58s mov  0.1 br  205 bat-0.0 sfx=bass_drop(-0.03) pal=So(-0.09) | they refuse to build their car out of another team's parts bin. It's obvious that they've 
+ 60 10:09.21-10:16.17  6.96s mov  6.4 br   43 bat-0.08 sfx=None pal=Additionally,(0.13) | Additionally, their simulator was still being installed halfway through the season, and be
+ 61 10:16.17-10:21.71  5.54s mov  4.0 br   46 bat0.0 sfx=None pal=Pirelli(0.05) | Pirelli wouldn't even give them proper scale tyres for their wind tunnel, so they had to m
+ 62 10:21.71-10:31.46  9.75s mov 11.7 br   56 bat0.14 sfx=None pal=You(-0.33) | can have the money and hire people, but some of these stuff just takes time to settle in. 
+ 63 10:31.46-10:35.46  4.00s mov  4.5 br   49 bat0.22 sfx=None pal=And(-0.12) | the timeline they're working wasn't exactly normal either. The
+ 64 10:35.46-11:10.38 34.92s mov  0.0 br  202 bat-0.01 sfx=None pal=The(-0.1) | project originally started around the 2025 entry and that was rejected. Everything got red
+ 65 11:10.38-11:19.42  9.04s mov  4.1 br  176 bat0.43 sfx=beep_ui(-0.12) pal=Torvis(0.14) | Torvis gave some reasons of his own. He said that it wasn't about performance, that it was
+ 66 11:19.42-11:20.75  1.33s mov  3.8 br  195 bat-0.35 sfx=None pal=rate(-0.14) | of progress. The
+ 67 11:20.75-11:33.54 12.79s mov  0.1 br  196 bat-0.13 sfx=None pal=The(-0.15) | news around the leadership suggested that Cadillac higher -ups were on the lookout for lea
+ 68 11:33.54-11:58.96 25.42s mov  0.1 br  205 bat0.32 sfx=bass_drop(+0.06) pal=His(0.16) | His replacement, Marcin Budkowski, is an aerodynamicist, Prost, Ferrari and McLaren, then 
+ 69 11:58.96-12:14.04 15.08s mov  8.8 br  137 bat0.36 sfx=None pal=So(0.02) | So some of what's gone wrong is really the cost of being new, but Budkowski has already sa
+ 70 12:14.04-12:18.71  4.67s mov  0.3 br   99 bat-0.17 sfx=None pal=There's(0.08) | There's reportedly a massive controversial change happening around the team at the moment.
+ 71 12:18.71-13:42.04 83.33s mov  0.4 br   24 bat-0.09 sfx=None pal=Right(0.19) | Right now, Cadillac is one team spread across five sites in three countries. Silverstone i
+ 72 13:42.04-14:07.12 25.08s mov  0.1 br  215 bat0.37 sfx=None pal=And(0.06) | And about their controversial change, according to Kim Ilman, the workers are allegedly be
+ 73 14:07.12-14:07.50  0.38s mov 11.0 br  204 bat0.28 sfx=None pal=And(0.15) | And
+ 74 14:07.50-14:25.12 17.62s mov  0.2 br  173 bat-0.09 sfx=None pal=Cadillac's(0.02) | Cadillac's own behaviour points to the other way. They signed a 10 -year lease on a buildi
+ 75 14:25.12-14:32.79  7.67s mov  0.0 br  187 bat-0.02 sfx=None pal=a(-0.02) | large F1 talent pool in England where a lot of sports engineers come from. The United Stat
+ 76 14:32.79-15:03.46 30.67s mov  0.3 br  206 bat0.19 sfx=None pal=Cadillac(0.13) | Cadillac aren't the first manufacturer to try to do F1 outside of England. Toyota spent ei
+ 77 15:03.46-15:07.29  3.83s mov  0.1 br  195 bat0.32 sfx=whoosh(+0.16) pal=So(0.06) | So you can loosely see a few parallels between the two projects, but
+ 78 15:07.29-15:20.42 13.12s mov  8.0 br   63 bat0.54 sfx=None pal=but(-0.11) | we believe Cadillac is more prepared than what people give credit for. Nobody has ever bui
+ 79 15:20.42-15:25.92  5.50s mov  1.8 br   93 bat0.22 sfx=None pal=It(-0.16) | is most likely going to be around the power unit, which will be based out of the United St
+ 80 15:25.92-15:32.21  6.29s mov  4.2 br   97 bat0.12 sfx=None pal=planning(-0.06) | to switch to their own built power units from 2029 onwards, which will come out of USA.
+ 81 15:32.21-15:44.46 12.25s mov  7.5 br   83 bat0.22 sfx=None pal=So(0.11) | So going back to the initial question, why is Cadillac so slow? Apart from the aero and th
+ 82 15:44.46-15:54.75 10.29s mov  0.4 br  146 bat0.22 sfx=None pal=And(-0.08) | that's why so much of what they're doing points towards 2029, when their own American engi
+--- suaves
+00:00.21-00:00.96 0.75s en157.1 br20.1->147.4 sfx=None bat0.06 pal=Cadillac
+00:01.71-00:02.83 1.12s en415.8 br163.6->191.2 sfx=bass_drop(+0.08) bat-0.16 pal=The
+00:04.79-00:05.00 0.21s en32.7 br190.3->185.8 sfx=bass_drop(+0.05) bat0.15 pal=has
+00:07.79-00:08.38 0.58s en119.8 br181.5->177.7 sfx=bass_drop(+0.12) bat0.11 pal=Cars
+00:15.83-00:16.04 0.21s en37.2 br177.1->208.7 sfx=None bat-0.06 pal=at
+00:20.33-00:20.58 0.25s en36.0 br217.5->218.4 sfx=None bat0.06 pal=Which
+00:24.12-00:25.08 0.96s en292.7 br212.2->182.1 sfx=None bat-0.05 pal=they're
+01:17.21-01:18.46 1.25s en710.2 br114.6->98.2 sfx=None bat-1.35 pal=down
+01:19.38-01:19.62 0.25s en41.0 br142.5->138.2 sfx=None bat0.34 pal=chapel
+01:20.21-01:20.62 0.42s en61.2 br138.6->133.0 sfx=None bat-0.36 pal=13
+01:22.71-01:22.92 0.21s en29.5 br136.5->135.8 sfx=None bat0.6 pal=there's
+01:58.21-01:59.29 1.08s en212.1 br209.6->213.5 sfx=bass_drop(+0.09) bat0.01 pal=Bottas'
+02:08.38-02:08.92 0.54s en69.0 br42.5->44.6 sfx=None bat0.07 pal=sliding
+02:09.38-02:09.58 0.21s en25.9 br44.5->42.3 sfx=None bat0.88 pal=rear
+02:10.62-02:11.46 0.83s en135.5 br40.0->44.5 sfx=None bat-0.37 pal=for
+02:13.21-02:16.42 3.21s en508.4 br44.7->42.3 sfx=None bat-0.12 pal=here
+02:17.21-02:20.08 2.88s en727.1 br46.1->80.4 sfx=None bat0.59 pal=but
+02:56.88-02:57.08 0.21s en34.4 br67.0->65.0 sfx=None bat0.07 pal=the
+03:03.42-03:03.96 0.54s en92.2 br65.7->76.0 sfx=None bat-0.28 pal=be
+03:05.08-03:05.33 0.25s en32.5 br78.7->82.8 sfx=None bat-0.1 pal=a
+03:05.58-03:07.08 1.5s en353.9 br76.4->51.1 sfx=None bat0.45 pal=Monza
+03:22.08-03:22.88 0.79s en155.6 br215.2->201.4 sfx=bass_drop(-0.17) bat0.09 pal=the
+03:48.71-03:49.42 0.71s en122.4 br61.3->26.1 sfx=None bat-0.07 pal=ever
+03:50.46-03:50.75 0.29s en45.7 br27.1->27.6 sfx=bass_drop(-0.33) bat0.21 pal=2
+03:55.08-03:56.29 1.21s en150.7 br80.7->49.4 sfx=None bat0.27 pal=considering
+04:00.58-04:02.62 2.04s en266.5 br54.6->75.6 sfx=None bat-0.03 pal=And
+04:08.12-04:08.33 0.21s en26.6 br212.7->209.5 sfx=None bat0.03 pal=Stella
+04:43.12-04:43.83 0.71s en112.6 br99.8->92.3 sfx=None bat0.13 pal=started
+04:45.12-04:45.83 0.71s en91.9 br85.3->86.8 sfx=None bat-0.25 pal=that
+04:46.12-04:46.75 0.62s en86.9 br92.5->91.5 sfx=None bat-0.06 pal=good
+04:46.96-04:47.75 0.79s en117.2 br90.4->92.9 sfx=None bat-0.35 pal=is
+04:47.88-04:49.00 1.12s en174.7 br93.5->86.4 sfx=None bat0.31 pal=off
+04:49.29-04:49.71 0.42s en46.5 br84.8->83.3 sfx=None bat0.16 pal=building
+04:49.96-04:53.88 3.92s en570.3 br84.1->91.5 sfx=None bat0.0 pal=lead.
+04:59.46-05:00.04 0.58s en134.9 br179.3->175.7 sfx=None bat-0.02 pal=on
+06:05.25-06:06.62 1.38s en243.6 br206.3->203.6 sfx=bass_drop(+0.14) bat-0.01 pal=and
+06:09.12-06:09.71 0.58s en66.5 br203.6->209.0 sfx=None bat-0.04 pal=The
+06:57.25-06:57.62 0.38s en50.2 br207.9->207.5 sfx=None bat-0.05 pal=aerodynamics
+07:00.25-07:01.17 0.92s en173.1 br205.4->198.8 sfx=bass_drop(-0.26) bat0.35 pal=It's
+07:02.88-07:04.04 1.17s en223.0 br199.0->179.8 sfx=bass_drop(+0.12) bat0.11 pal=you
+07:09.88-07:10.92 1.04s en218.3 br193.0->168.9 sfx=bass_drop(-0.19) bat0.1 pal=In
+07:12.88-07:13.46 0.58s en143.8 br166.9->160.4 sfx=bass_drop(-0.12) bat0.05 pal=As
+07:18.71-07:19.42 0.71s en118.9 br201.7->195.7 sfx=None bat-0.02 pal=the
+07:31.08-07:31.42 0.33s en46.4 br196.1->204.3 sfx=bass_drop(+0.20) bat-0.11 pal=Friday,
+07:37.62-07:38.75 1.12s en360.8 br200.5->202.3 sfx=bass_drop(+0.18) bat0.29 pal=And
+07:44.00-07:45.00 1.0s en167.9 br191.8->184.4 sfx=pop_clique(-0.11) bat-0.01 pal=The
+07:49.88-07:50.88 1.0s en147.1 br196.2->182.7 sfx=None bat0.02 pal=cars
+08:14.75-08:17.04 2.29s en375.6 br132.3->122.9 sfx=None bat1.28 pal=on
+08:17.25-08:20.54 3.29s en515.6 br123.7->122.3 sfx=bass_drop(+0.12) bat-0.15 pal=of
+08:21.08-08:21.67 0.58s en85.7 br120.7->129.8 sfx=None bat-0.91 pal=a
+08:25.75-08:26.12 0.38s en59.4 br129.5->130.6 sfx=None bat-0.43 pal=are
+08:28.62-08:28.96 0.33s en53.8 br118.7->83.7 sfx=None bat0.14 pal=they're
+08:36.08-08:38.79 2.71s en699.2 br73.5->68.4 sfx=None bat-0.06 pal=simulator
+08:39.42-08:41.62 2.21s en666.7 br73.9->93.2 sfx=None bat-0.08 pal=only
+08:42.38-08:44.29 1.92s en448.1 br95.0->92.7 sfx=None bat0.01 pal=actual
+08:45.42-08:46.04 0.62s en76.7 br73.4->9.8 sfx=None bat-0.79 pal=when
+09:42.67-09:43.38 0.71s en103.2 br209.8->199.0 sfx=bass_drop(-0.13) bat0.04 pal=a
+09:46.92-09:47.71 0.79s en116.7 br219.2->188.0 sfx=bass_drop(-0.13) bat0.14 pal=they
+09:50.42-09:51.67 1.25s en335.2 br187.5->211.0 sfx=bass_drop(+0.31) bat0.21 pal=It's
+09:55.88-09:57.17 1.29s en339.1 br208.6->207.4 sfx=bass_drop(+0.03) bat0.17 pal=this.
+10:36.08-10:36.71 0.62s en88.9 br214.8->212.2 sfx=None bat-0.1 pal=originally
+10:40.00-10:41.17 1.17s en200.9 br211.2->213.1 sfx=None bat0.14 pal=Everything
+10:53.46-10:53.92 0.46s en67.2 br196.1->195.8 sfx=bass_drop(+0.29) bat0.04 pal=said
+11:03.08-11:03.58 0.5s en82.1 br193.7->195.5 sfx=None bat0.03 pal=took
+11:26.54-11:26.83 0.29s en41.6 br199.3->199.9 sfx=None bat-0.1 pal=Loudon
+11:30.83-11:31.75 0.92s en143.9 br197.4->175.8 sfx=None bat0.17 pal=like
+11:34.17-11:34.54 0.38s en46.9 br208.7->208.5 sfx=None bat0.02 pal=replacement,
+11:36.62-11:36.88 0.25s en31.9 br207.7->207.4 sfx=bass_drop(+0.01) bat-0.0 pal=aerodynamicist,
+11:45.75-11:47.08 1.33s en298.1 br205.0->203.1 sfx=bass_drop(+0.23) bat0.14 pal=Alpine.
+11:52.83-11:53.25 0.42s en186.0 br202.0->216.7 sfx=None bat0.08 pal=on
+11:53.33-11:54.12 0.79s en139.8 br212.6->204.5 sfx=None bat-0.01 pal=brake
+12:14.79-12:16.04 1.25s en710.3 br114.6->98.1 sfx=None bat-0.08 pal=reportedly
+13:45.25-13:45.92 0.67s en108.9 br209.4->213.8 sfx=pop_clique(+0.10) bat0.25 pal=the
+13:52.67-13:53.12 0.46s en101.8 br211.4->222.7 sfx=bass_drop(+0.20) bat0.17 pal=That
+14:10.17-14:10.62 0.46s en81.7 br168.1->170.2 sfx=None bat-0.18 pal=They
+14:33.46-14:34.29 0.83s en128.1 br213.6->203.1 sfx=riser(-0.03) bat-0.08 pal=the
+14:36.96-14:38.08 1.12s en286.6 br201.0->192.6 sfx=None bat0.01 pal=Toyota
+14:43.33-14:43.88 0.54s en133.5 br199.5->214.4 sfx=None bat0.02 pal=in
+14:44.33-14:44.71 0.38s en50.3 br212.1->210.0 sfx=None bat0.19 pal=races
+14:47.17-14:47.62 0.46s en195.2 br204.5->222.2 sfx=None bat-0.62 pal=Prix.
+14:47.71-14:48.62 0.92s en195.9 br216.5->199.2 sfx=None bat0.15 pal=based
+14:53.54-14:54.33 0.79s en221.1 br198.5->218.7 sfx=None bat0.15 pal=Decisions
+15:03.92-15:04.83 0.92s en211.4 br216.0->188.1 sfx=bass_drop(+0.27) bat-0.14 pal=you
+15:26.92-15:30.38 3.46s en439.8 br110.5->89.5 sfx=None bat-0.31 pal=their
+15:35.17-15:35.42 0.25s en30.0 br67.0->68.4 sfx=None bat-0.09 pal=why

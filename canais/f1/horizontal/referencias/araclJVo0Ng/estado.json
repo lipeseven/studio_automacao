@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=araclJVo0Ng",
+  "foco": "roteiro, visual incrível, 3D, motion graphics, ícones, texto de apoio, transições, plano sequencia, uso do próprio 3D para navegar na cena",
+  "etapa": "pronto",
+  "criado": "2026-12-22T21:52:03.680Z",
+  "tempos": {
+    "baixar": 52.1,
+    "transcrever": 44.2,
+    "separar": 41.2,
+    "sons": 36.6,
+    "batida": 4.5,
+    "diferencas": 0,
+    "alinhar": 0.1,
+    "quadros": 36.7,
+    "ocr": 40.6,
+    "folhas": 16.6,
+    "analisar": 792.2
+  },
+  "atualizado": "2026-12-22T22:48:32.916Z",
+  "passo": null,
+  "titulo": "Why is Cadillac SO Slow?",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Formula Addict",
+    "duracao_s": 955,
+    "fps": 24,
+    "resolucao": "1920x1080",
+    "publicado": "20261006",
+    "views": 1281113,
+    "inscritos": 649000,
+    "lido_em": "2026-12-22T22:31:37.418Z"
+  },
+  "lufs": -21.6,
+  "erro": ""
+}

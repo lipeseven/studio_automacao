@@ -1,0 +1,182 @@
+[00:00.00] Aston Martin have already turned their attention to 2027, and after the season they've had,
+[00:05.56] there's a lot to fix. The FIA placed Honda's combustion engine in the lowest performance
+[00:10.72] group. Adrian Newey admitted that his chassis was overweight, and its development had started
+[00:15.72] months late. Honda also discovered a strange problem with its engine. The vibration became
+[00:21.40] significantly worse once it was installed in the Aston Martin. Yet despite all of this,
+[00:26.34] Fernando Alonso and Lance Stroll are now very hopeful about next year.
+[00:30.46] So what went wrong at Aston Martin in 2026, and how much of it can they actually fix for 2027?
+[00:37.86] In November 2025, just a few months before the current season started,
+[00:42.94] Adrian Newey, Lawrence Stroll and Andy Cowell travelled to Tokyo.
+[00:47.02] They heard rumours that Honda might miss their original engine power targets for the first race of the season.
+[00:52.22] And according to Nui, unfortunately for them, it was during that meeting that they discovered
+[00:57.72] something else. It turns out many engineers that had worked on the championship winning engines
+[01:02.98] had not returned to the new 2026 engine program. Honda has officially left F1 at the end of the
+[01:09.74] 2021 season. Although they continued to support Red Bull with a much smaller team during the
+[01:14.86] engine freeze period of F1, a lot of their engineers were reassigned to other projects
+[01:19.38] within the wider company. Honda later disputed Newey's account, explaining that moving engineers
+[01:24.48] between departments was normal practice and that they'd been communicating regularly with Aston
+[01:28.92] Martin throughout the project. Well, judging by their different accounts, something clearly got
+[01:34.10] lost in communication along the way. When the AMR26 finally hit the track for the pre-season
+[01:39.54] testing in Bahrain, the nightmare scenario for the British team became reality. In the six days,
+[01:45.36] Aston Martin completed just 334 laps, being the fewest on the grid, almost a thousand laps
+[01:52.30] behind Mercedes. To no one's surprise, the problems didn't disappear at the first race
+[01:56.92] in Australia. In fact, they seemingly got worse. From the outside, Adrian Newey explained that
+[02:02.74] Fernando Alonso believed that he could only drive 25 consecutive laps before having the risk of
+[02:08.56] permanent nerve damage to his hands. Lance Stroll's estimate was only 15. From testing to
+[02:14.26] Australia, Honda had made progress in the areas of reducing the vibration that is reaching the
+[02:19.34] battery while having the vibration still present through the chassis, hence why the drivers couldn't
+[02:24.46] complete the full race distance. And there was another major roadblock in developing the Honda
+[02:29.22] engine for the AMR26. Newey has some very demanding requirements for how it would fit inside the car.
+[02:35.70] Let's have a look back at the timeline. In late 2021, despite Honda's exit, the initial research
+[02:41.92] and development began around technologies relevant to 2026. April 2022. Honda Racing
+[02:48.44] Corporation continues its studying of the new regulations with a reduced engineering workforce.
+[02:53.92] April 2023. Honda gets announced its return as Aston Martin's engine manufacturer from the
+[02:59.74] 2026 season onwards. And from 2023 onwards, Honda is working on the new engine at full speed.
+[03:06.48] In March 2025, Adrian Newey gets announced as the team principal at Aston Martin.
+[03:12.18] And at some point in between of March 2025 to November,
+[03:16.22] Newey makes the significant request of the power unit installation
+[03:19.36] to be short and compact to accommodate his aerodynamic design.
+[03:23.86] Honda's project leader, Tetsushi Kakuda, explained that while the basic engine structure stayed the same,
+[03:29.50] almost everything around it, including the mounting arrangements, had to be changed.
+[03:33.52] One example was the battery and control electronics. Instead of positioning them
+[03:38.20] one behind the other, Honda stacked them vertically to shorten the installation.
+[03:42.60] And according to Kakuda, some of Nui's requests came when they were already
+[03:46.54] running out of time to make changes. Which, as you could possibly imagine, did
+[03:50.90] not increase their chances of having the fastest engine on the grid. And to no
+[03:55.24] one's surprise, Aston Martin continued this rather aggressive approach with the
+[03:59.54] rest of the car. Let's have a look at the side pods first. They are very
+[04:03.48] very narrow, with huge undercuts underneath. And towards the rear, they don't extend all the way
+[04:09.34] down to the floor. Making side pods narrow brings a tiny problem, which is cooling. And already
+[04:15.10] during the first Bahrain test, the team had to open additional cooling slots in the bodywork
+[04:19.92] to help the hot air to escape. Obviously, those vents improve the cooling, but it comes at a cost
+[04:25.60] of aerodynamic efficiency. We move more towards the back of the car and looking at the rear
+[04:30.22] suspension. Normally, the upper wishbones are mounted to the gearbox, but Aston Martin placed
+[04:35.64] them incredibly high, right at the base of the rear wing supports. Technical analysts believe
+[04:40.92] the unusual position could allow the suspension arms to help manage the airflow between the
+[04:45.72] diffuser and the rear wing. To mount them there, the team extended the rear crash structure upwards,
+[04:51.26] creating a strong mounting point behind the gearbox, potentially doing part of the job that
+[04:56.24] the Beamwing used to do, before it was banned for 2026. It's safe to say AMR26 was certainly
+[05:02.76] one of the most ambitious designs on the grid. But ambitious design doesn't necessarily mean
+[05:07.92] a fast car. And as it turns out, Aston started their wind tunnel testing about four months
+[05:13.62] late compared to their rivals. Under the new regulations, teams were allowed to start testing
+[05:18.72] their 2026 aerodynamic designs in the wind tunnel from January 2025. The British team
+[05:24.70] began theirs in mid-April. Now, that was partly because their brand new wind tunnel wasn't fully
+[05:30.12] ready at the time, but unfortunately for them, there was a bigger problem. When Adrian Newey
+[05:35.14] was talking to the press at the United States Grand Prix, he said,
+[05:38.52] When I arrived, it was early March. Then almost no aerodynamic research had been done at that
+[05:43.88] point. And according to Newey, there were manufacturing deadlines approaching very
+[05:48.20] quickly, which meant Aston Martin didn't have the luxury of testing several different
+[05:52.54] aerodynamic concepts in detail. So the legendary designer decided to pursue a rather different
+[05:58.30] approach to others. He believed the new regulations could suit a car running with its rear noticeably
+[06:03.84] higher than its front, something called a high rake concept. This approach could be seen very
+[06:09.34] aggressively in a lot of Red Bull cars he designed in the past. And while he believed there were
+[06:14.10] advantages to this approach, Aston Martin would later discover that it also came with some problems
+[06:19.64] they hadn't anticipated. Both drivers were struggling with the car's consistency.
+[06:24.84] Fernando Alonso complained about a lack of front grip and a lack of response to the setup changes
+[06:30.00] the way the team expected. The diet of the AMR26 was something they also looked at,
+[06:35.32] because the car was considerably overweight. Newey partially blamed the difficulties of
+[06:40.04] integrating the Honda engine, but also acknowledged that Aston Martin's side hadn't
+[06:44.46] done a good enough job on their part to reduce weight themselves.
+[06:47.96] This most likely comes back to the rushed development,
+[06:50.80] where the engineers didn't have enough time to optimise every component to the condition they would want to have.
+[06:56.48] It's reasonable to assume that there was a lot to fix on the car.
+[06:59.90] Instead of bringing a few parts to every race,
+[07:02.62] they decided to hold back and prepare one massive upgrade package for the Hungarian Grand Prix.
+[07:08.12] When the car arrived, FIA listed 16 different areas that was changed.
+[07:12.72] One of the biggest changes was that Aston Martin had started moving away from their original
+[07:17.72] extreme high-rate concept, and as Nui later explained, they had found what he called a
+[07:23.26] middle ground. Now, it would be an hour-long video if we went into every single change,
+[07:28.38] but as you can see on the screen, there were major changes to the front, rear, underneath,
+[07:33.44] and sides of the car. AMR26's weight was also reduced by a good amount, both on the gearbox
+[07:39.38] and the chassis. The first result of the package was encouraging. The car's earlier unpredictability
+[07:45.08] was gone. Alonso said that it was more consistent and easier to drive. And finally, they were seeing
+[07:51.10] the car react to the setup changes. In the race, Aston Martin finished 13th and 14th, with both
+[07:57.64] cars finally able to fight some of the midfield runners, far away from where they want to be,
+[08:02.82] but showing progress. Around the same time, Honda was also preparing a rather important upgrade of
+[08:08.66] its own. A race later, Honda introduced the upgraded engine at the Dutch GP. Firstly,
+[08:14.62] Honda changed the shape of the pistons and the pre-chamber, where the combustion begins to make
+[08:19.16] the fuel burn faster. They also modified parts of the lubrication system to reduce the friction
+[08:24.36] inside the engine. All these changes were made to produce more power. And according to Honda
+[08:29.46] themselves, they had achieved their internal targets for the new engine. But when the new
+[08:33.96] engine finally hit the track at Zandvoort, things didn't exactly go to plan. During sprint qualifying,
+[08:40.34] Fernando Alonso was struggling with the engine's drivability, and according to him, sometimes he
+[08:45.30] was having difficulties even slowing the car down. Aston Martin cars ended up qualifying 18th and
+[08:51.32] 19th. Now, over the rest of the weekend, Aston Martin and Honda managed to improve some of these
+[08:56.86] issues, and Alonso actually finished the Grand Prix in 9th place, scoring two points for the team.
+[09:02.24] though a big part of that result came from Aston Martin's strategy, which allowed him to complete
+[09:07.34] the race with just one pit stop. And despite all the changes Honda had made, Alonso admitted that
+[09:13.24] it was difficult to tell how much more power the new engine was actually producing. So obviously
+[09:18.88] there was still work to do, and a few races later Honda introduced another upgrade. This time it was
+[09:25.58] the turbocharger. Now interestingly, the main target of this upgrade wasn't necessarily to
+[09:31.10] to produce more maximum horsepower.
+[09:33.10] They were trying to reduce something called turbo lag.
+[09:36.26] Essentially, when the driver presses the accelerator,
+[09:39.36] the turbocharger doesn't always respond immediately.
+[09:42.16] So there's a short delay before the combustion engine
+[09:45.32] produces the power the driver is asking for.
+[09:48.00] And on the 2026 cars,
+[09:49.96] the electric motor can help compensate
+[09:51.92] for some of that delay.
+[09:53.34] But obviously, that means using electrical energy
+[09:56.16] which could otherwise be available later in the lap.
+[09:58.78] So by making the turbocharger respond faster, Honda were hoping to make the engine more predictable
+[10:04.40] and improve their energy management at the same time. And according to their engineers,
+[10:09.14] the upgrade did bring some improvements. But unfortunately for them, the problem wasn't
+[10:14.52] completely solved. At the Singapore Grand Prix, Honda discovered that the turbo lag was still
+[10:19.76] causing problems with the way the car accelerated out of corners. And by the time Adrian Newey spoke
+[10:25.30] to the press at the United States Grand Prix, he admitted that Honda themselves were disappointed
+[10:30.28] with how much progress they'd managed to make throughout the season. And with both the chassis
+[10:34.82] and the engine having so many problems throughout 2026, it brings us back to the question from the
+[10:40.42] beginning. How much of this can they actually fix for 2027? Obviously, with the new additional
+[10:46.72] development and upgrade opportunities, Honda's been granted two additional engine homologation
+[10:51.96] upgrades for 2027, alongside extra development and testing allowances, as they were more than
+[10:57.62] 4% behind the best engine. But what makes this particularly interesting is that the Japanese
+[11:03.32] giants have already revealed when they're planning to introduce their next major improvements.
+[11:08.38] For all the Fernando Alonso fans, unfortunately, Honda's chief engineer Shintaro Orihara hasn't
+[11:14.76] exactly set expectations very high for the beginning of 2027. Honda will bring their first
+[11:20.44] update at the very first race of 2027. They admitted the first upgrade won't be enough to
+[11:26.42] catch the leading manufacturers, with the combustion engine remaining its biggest weakness.
+[11:31.24] Which is another blow to their hopes as the 2027 regulations increase the amount of importance to
+[11:36.86] the combustion engine. So they are planning a significant upgrade around the eighth race.
+[11:42.08] There's suggestions that that upgrade could be a make or break around the whole Aston Martin
+[11:47.18] Honda collaboration. According to BBC F1 correspondent Andrew Benson, Lawrence Stroll
+[11:52.78] had already explored the possibility of moving away from Honda earlier in the season, with
+[11:57.70] Mercedes and Red Bull powertrains being mentioned as potential alternatives for 2028. Now, Honda
+[12:03.72] have denied that Stroll has given them any sort of ultimatum, and Red Bull themselves have said
+[12:08.64] they're not currently looking to supply another team. So, there's no confirmation that Aston
+[12:13.26] Martin are actually planning to make the switch. In fact, Aston Martin are still insisting that
+[12:18.68] Honda is their long-term partner. But the fact that the possibility is already being discussed
+[12:23.84] tells you just how important Honda's progress in 2027 could be. Now, looking at the Aston Martin
+[12:30.20] side of things, their plans are as interesting as Honda's. As indicated by their chief technical
+[12:35.52] officer, Enrico Cardile, every single part of the 2027 car will be new. Although that doesn't
+[12:42.14] necessarily mean they're completely abandoning the current concept.
+[12:45.76] Cardille explained that they're planning to build on the direction they took with
+[12:49.30] the Hungary upgrades, but without forcing themselves to keep any particular component.
+[12:53.92] And this is actually where the optimism from Fernando Alonso and Lance Stroll
+[12:58.26] starts to make a bit more sense. In an interview with Spanish newspaper AS,
+[13:03.40] Alonso explained that since the Hungary upgrades,
+[13:06.18] the atmosphere inside the factory had completely changed.
+[13:09.30] According to him, the team now had a clear direction and everyone was looking towards
+[13:14.32] 2027 with a different level of optimism. And Lance Stroll was also rather confident about
+[13:19.98] the car. He said, I think the car is going to get a lot better. Although he admitted that Honda's
+[13:25.86] engine was still the biggest question mark. And Adrian Newey has already revealed some of the
+[13:30.98] areas they're looking at, including where the Honda engine sits within the car, the shape of
+[13:35.68] the gearbox and the design of both the front and rear suspension. Now, these might not sound like
+[13:41.18] particularly big changes, but moving the engine even slightly forwards or backwards changes the
+[13:46.74] amount of space available for the gearbox, fuel tank and other components, which also affects
+[13:52.10] the car's weight distribution and the aerodynamics around it. And there's another rather important
+[13:57.18] difference compared to 2026. Newey wants to get the new car into production much earlier, which
+[14:03.32] would give the engineers more time to optimise the weight and stiffness of the components
+[14:07.52] before they're manufactured, something they didn't have the luxury of doing with the AMR-26.
+[14:12.88] But they're also having to account for some changes to the regulations. For 2027, the FIA
+[14:18.62] is shortening the front section of the plank by around 300mm. According to Newey, this will allow
+[14:24.82] teams to run the front of their cars lower, changing how the aerodynamics behave underneath.
+[14:29.68] and there are also smaller changes to the rear wing and the floor fences. So even though we're
+[14:34.96] not getting another complete regulation overhaul, there are some significant aerodynamic opportunities
+[14:40.38] for the teams to explore. And unlike last year, Nui actually has the time to investigate different
+[14:46.18] approaches before committing to one. Obviously, none of this guarantees Aston Martin will suddenly
+[14:51.68] be fighting at the front. The bigger question still is whether Honda can make a similar amount
+[14:56.60] of progress with the engine. And Aston Martin aren't the only team with a lot riding on 2027,
+[15:02.52] because next year will mark 20 years since Ferrari last won a driver's championship.
+[15:07.94] So could 2027 finally be the year they end that drought?
+[15:12.10] Well, we've looked into their chances in this video.

@@ -1,0 +1,235 @@
+{"n_cortes": 99, "n_suaves": 133, "dur_media_cena": 8.83, "dur_mediana_cena": 6.94, "corte_ate_batida_mediana": 0.17, "acaso_ate_batida_mediana": 0.13, "cortes_<=50ms_da_batida_%": 19.2, "acaso_<=50ms_da_batida_%": 24.1, "cortes_com_sfx_<=150ms_%": 11.1, "acaso_com_sfx_<=150ms_%": 4.8, "cortes_<=150ms_de_inicio_de_frase_%": 59.6, "cortes_<=150ms_de_qualquer_palavra_%": 69.7, "sfx_por_tipo": {"musica": 123, "bass_drop": 123, "whoosh": 2, "vazamento_voz": 8, "beep_ui": 3, "glitch": 2, "pop_clique": 12, "riser": 2, "dinheiro": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 176.5, "forca": 0.42}, {"t": 30.0, "bpm": 87.0, "forca": 0.06}, {"t": 60.0, "bpm": 67.4, "forca": 0.06}, {"t": 90.0, "bpm": 93.8, "forca": 0.08}, {"t": 120.0, "bpm": 71.4, "forca": 0.05}, {"t": 150.0, "bpm": 65.2, "forca": 0.1}, {"t": 180.0, "bpm": 139.5, "forca": 0.26}, {"t": 210.0, "bpm": 171.4, "forca": 0.17}, {"t": 240.0, "bpm": 93.8, "forca": 0.06}, {"t": 270.0, "bpm": 166.7, "forca": 0.13}, {"t": 300.0, "bpm": 85.7, "forca": 0.12}, {"t": 330.0, "bpm": 176.5, "forca": 0.1}, {"t": 360.0, "bpm": 80.0, "forca": 0.16}, {"t": 390.0, "bpm": 60.0, "forca": 0.07}, {"t": 420.0, "bpm": 81.1, "forca": 0.03}, {"t": 450.0, "bpm": 166.7, "forca": 0.21}, {"t": 480.0, "bpm": 120.0, "forca": 0.21}, {"t": 510.0, "bpm": 77.9, "forca": 0.07}, {"t": 540.0, "bpm": 117.6, "forca": 0.05}, {"t": 570.0, "bpm": 171.4, "forca": 0.09}, {"t": 600.0, "bpm": 69.8, "forca": 0.14}, {"t": 630.0, "bpm": 130.4, "forca": 0.17}, {"t": 660.0, "bpm": 90.9, "forca": 0.04}, {"t": 690.0, "bpm": 171.4, "forca": 0.16}, {"t": 720.0, "bpm": 60.0, "forca": 0.04}, {"t": 750.0, "bpm": 78.9, "forca": 0.09}, {"t": 780.0, "bpm": 166.7, "forca": 0.06}, {"t": 810.0, "bpm": 157.9, "forca": 0.09}, {"t": 840.0, "bpm": 88.2, "forca": 0.06}, {"t": 870.0, "bpm": 125.0, "forca": 0.11}]}
+  1 00:00.00-00:03.33  3.33s mov 10.1 br   50 bat0.25 sfx=None pal=Ferrari(0.0) | Ferrari are building a new engine for 2027, and
+  2 00:03.33-00:04.58  1.25s mov  9.3 br  115 bat-0.07 sfx=whoosh(-0.16) pal=and(-0.15) | they have to. They've
+  3 00:04.58-00:06.67  2.08s mov  3.7 br  194 bat-0.06 sfx=None pal=They've(-0.12) | won races in 2026,
+  4 00:06.67-00:14.42  7.75s mov  0.1 br  200 bat-0.11 sfx=None pal=but(0.05) | but when FIA compared the combustion engines, Ferrari ended up in the lowest performance g
+  5 00:14.42-00:19.38  4.96s mov  0.1 br  158 bat0.02 sfx=None pal=a(0.08) | a worrying position for a team chasing their first championship after 20 years. And
+  6 00:19.38-00:25.71  6.33s mov  0.7 br  186 bat-0.04 sfx=None pal=And(-0.05) | according to reports, the new engine could force Ferrari to redesign other parts of the ca
+  7 00:25.71-00:36.00 10.29s mov  2.5 br   42 bat-0.04 sfx=None pal=how(0.13) | how much could Ferrari fix before 2027? Ferrari started 2026 with some of the most unusual
+  8 00:36.00-00:41.54  5.54s mov  7.5 br  109 bat0.02 sfx=None pal=went(0.16) | went with a smaller turbocharger approach, allowing the engine to respond more quickly out
+  9 00:41.54-00:46.58  5.04s mov  6.5 br   52 bat0.3 sfx=beep_ui(+0.05) pal=as(0.14) | as well as both Ferrari drivers flying off the line at race starts early on in the season.
+ 10 00:46.58-00:56.83 10.25s mov  5.4 br   79 bat0.33 sfx=None pal=The(0.06) | The innovations didn't stop at the engine. Ferrari introduced their 180 -degree rotating s
+ 11 00:56.83-01:05.83  9.00s mov  0.6 br   26 bat0.06 sfx=bass_drop(-0.35) pal=an(0.03) | an innovation that made to get more uplift on the rear wheels in hopes of generating more 
+ 12 01:05.83-01:15.96 10.12s mov  1.4 br   78 bat0.5 sfx=None pal=A(0.11) | A small wing was placed above the exhaust, helped direct hot exhaust gases underneath the 
+ 13 01:15.96-01:39.38 23.42s mov  0.1 br  163 bat0.06 sfx=None pal=All(-0.04) | these impressive outside -the -box approaches made Ferrari look like they might be onto so
+ 14 01:39.38-01:45.79  6.42s mov  0.1 br  141 bat0.53 sfx=None pal=car.(-0.25) | Then, two races later, Leclerc winning in Silverstone made it seem like Ferrari really tur
+ 15 01:45.79-01:49.04  3.25s mov  1.4 br  158 bat-0.0 sfx=None pal=and(0.01) | and the Barcelona win wasn't isolated success. What's
+ 16 01:49.04-01:54.12  5.08s mov  0.2 br  166 bat-0.05 sfx=None pal=What's(-0.14) | particularly interesting was seeing where Ferrari finding performance.
+ 17 01:54.12-02:28.79 34.67s mov  4.6 br   60 bat0.05 sfx=bass_drop(+0.20) pal=Looking(0.17) | Looking at the pole lap comparison between Leclerc and Antonelli at Silverstone, in the me
+ 18 02:28.79-02:32.29  3.50s mov  1.9 br   58 bat0.39 sfx=None pal=But(0.03) | But once again, when both cars reach the hangar straight, Antonelli's
+ 19 02:32.29-02:36.62  4.33s mov  1.5 br   57 bat-0.14 sfx=None pal=Mercedes(0.25) | Mercedes gains another two tenths of a second before turn 13. The
+ 20 02:36.62-03:01.92 25.29s mov  0.2 br  166 bat-0.41 sfx=None pal=The(-0.0) | pattern starts to become pretty clear here, and it wasn't the only example. A race earlier
+ 21 03:01.92-03:10.46  8.54s mov  0.0 br  211 bat0.03 sfx=bass_drop(+0.09) pal=When(0.3) | When FIA released its own assessments of the combustion engines, Ferrari was more than 4 %
+ 22 03:10.46-03:18.75  8.29s mov  0.2 br  172 bat0.32 sfx=None pal=Now,(0.2) | Now, these numbers don't measure the entire power unit, of course, but they do confirm tha
+ 23 03:18.75-03:26.79  8.04s mov  0.1 br  162 bat-0.1 sfx=bass_drop(+0.06) pal=And(0.23) | And that brings us back to one of Ferrari's more unusual decisions from the start of the s
+ 24 03:26.79-03:48.71 21.92s mov  0.8 br  192 bat0.33 sfx=bass_drop(+0.17) pal=During(0.21) | During pre -season testing, Ferrari were consistently getting off the line much quicker th
+ 25 03:48.71-03:51.08  2.38s mov  0.9 br  153 bat0.08 sfx=None pal=concerns(0.07) | concerns about cars getting away slowly and
+ 26 03:51.08-03:54.00  2.92s mov  0.1 br  150 bat0.08 sfx=None pal=and(-0.12) | creating dangerous situations on the grid. So
+ 27 03:54.00-03:54.38  0.38s mov 11.7 br  185 bat-0.01 sfx=None pal=before(0.08) | before the
+ 28 03:54.38-04:07.38 13.00s mov  0.0 br  186 bat0.16 sfx=None pal=the(-0.01) | first race in Australia, the FIA introduced an additional five -second warning before the 
+ 29 04:07.38-04:17.29  9.92s mov  4.7 br   54 bat0.38 sfx=None pal=Now,(0.15) | Now, Ferrari still made some incredible starts early in the season. In Australia alone, Ha
+ 30 04:17.29-04:30.79 13.50s mov  7.4 br   57 bat0.27 sfx=None pal=But(-0.09) | as the season progressed, the other teams began catching up. This left Ferrari with a rath
+ 31 04:30.79-04:33.38  2.58s mov  2.0 br  202 bat0.12 sfx=None pal=And(-0.11) | Ferrari knew there was a trade -off from the beginning.
+ 32 04:33.38-04:43.42 10.04s mov  0.3 br  201 bat0.24 sfx=pop_clique(-0.07) pal=A(0.19) | A smaller turbo can build boost more quickly, but it also has limits on how much air it ca
+ 33 04:43.42-04:48.50  5.08s mov  8.9 br   84 bat0.41 sfx=None pal=Ferrari(0.08) | Ferrari had accepted that compromise in return for better acceleration and race starts. Th
+ 34 04:48.50-04:51.83  3.33s mov  4.0 br  118 bat0.22 sfx=None pal=They(-0.08) | did try to address the deficit during 2026.
+ 35 04:51.83-05:04.88 13.04s mov  0.2 br  153 bat0.32 sfx=bass_drop(+0.37) pal=The(0.07) | The FIA granted them two additional opportunities to upgrade their power unit, which they 
+ 36 05:04.88-05:08.50  3.62s mov  3.4 br   77 bat0.08 sfx=None pal=They(-0.07) | were using more electrical energy to compensate on one straight,
+ 37 05:08.50-05:15.42  6.92s mov  2.4 br   66 bat0.35 sfx=None pal=but(0.06) | but that would leave them with less energy available for the next one. And this was partic
+ 38 05:15.42-05:19.96  4.54s mov  4.1 br   97 bat0.42 sfx=None pal=because(-0.14) | the regulations were about to put even more emphasis on the combustion engine.
+ 39 05:19.96-05:46.75 26.79s mov  0.0 br  200 bat0.45 sfx=None pal=In(0.26) | In 2026, Formula One's power units had an almost 50 -50 split between combustion and elect
+ 40 05:46.75-05:54.00  7.25s mov  1.4 br   74 bat0.58 sfx=None pal=But(0.13) | But Ferrari have already been preparing for this. Vasseur confirmed that the team is devel
+ 41 05:54.00-05:59.04  5.04s mov  1.6 br  164 bat0.29 sfx=None pal=and(-0.06) | according to Motorsport Italia, one of the biggest changes is a larger turbocharger.
+ 42 05:59.04-06:03.33  4.29s mov  0.3 br  162 bat0.35 sfx=None pal=The(0.04) | The change is also intended to improve the performance of the hybrid system. After
+ 43 06:03.33-06:47.38 44.04s mov  0.1 br  179 bat-0.12 sfx=bass_drop(+0.29) pal=After(-0.15) | prioritising quicker response with a smaller turbo in 2026, Ferrari are now reportedly mov
+ 44 06:47.38-06:56.75  9.38s mov  0.1 br  194 bat-0.0 sfx=bass_drop(+0.01) pal=Reports(-0.18) | suggest their cooling system was larger than necessary at certain races in 2026, giving th
+ 45 06:56.75-07:09.62 12.88s mov  6.4 br  133 bat0.21 sfx=None pal=That(0.01) | That could allow Ferrari to design tighter bodywork around the engine, potentially reducin
+ 46 07:09.62-07:13.33  3.71s mov  6.7 br  146 bat-0.68 sfx=None pal=But(0.57) | But there's another change they have to deal with. Remember
+ 47 07:13.33-07:20.29  6.96s mov  1.2 br   58 bat0.17 sfx=None pal=Remember(-0.15) | that small wing Ferrari placed above the exhaust? Well, the FIA has banned that solution f
+ 48 07:20.29-07:29.67  9.38s mov  4.2 br   65 bat-0.49 sfx=None pal=And(-0.09) | what's particularly interesting is that Ferrari had actually designed parts of the rear of
+ 49 07:29.67-07:34.58  4.92s mov  1.2 br  200 bat0.1 sfx=None pal=With(-0.03) | the wing no longer permitted, Ferrari are reportedly redesigning the gearbox casing,
+ 50 07:34.58-07:43.00  8.42s mov  0.2 br  176 bat0.08 sfx=None pal=giving(0.16) | giving them more freedom to rethink the entire rear end layout. It is going to be very int
+ 51 07:43.00-07:49.58  6.58s mov  7.8 br  115 bat0.27 sfx=None pal=But(-0.12) | even if Ferrari manage to recover the missing engine power, that's not necessarily going t
+ 52 07:49.58-07:56.17  6.58s mov  0.2 br  178 bat0.03 sfx=bass_drop(+0.34) pal=Take(-0.06) | the Dutch Grand Prix for example. The team looked very competitive during the sprint, with
+ 53 07:56.17-08:14.21 18.04s mov  7.0 br   74 bat0.26 sfx=beep_ui(+0.38) pal=but(-0.07) | just a few hours later, things looked quite different. As temperatures dropped for qualify
+ 54 08:14.21-08:23.58  9.38s mov  0.3 br  207 bat-0.25 sfx=bass_drop(+0.24) pal=What's(-0.21) | interesting is that their race pace was actually much stronger the following day. Hamilton
+ 55 08:23.58-08:36.08 12.50s mov  5.0 br  100 bat0.17 sfx=None pal=So(-0.06) | the cars clearly had the pace to fight further up the grid, but they were struggling to ge
+ 56 08:36.08-08:40.38  4.29s mov  6.0 br   80 bat0.13 sfx=None pal=Ferrari's(0.16) | Ferrari's problems in 2026 haven't all been related to the car. Throughout
+ 57 08:40.38-08:47.54  7.17s mov  2.8 br   62 bat0.3 sfx=None pal=Throughout(-0.13) | the season, there have been several occasions where decisions between the pitwall and the 
+ 58 08:47.54-08:54.54  7.00s mov  8.1 br   91 bat0.24 sfx=None pal=And(0.14) | And these haven't always been straightforward strategy mistakes. Sometimes the team hasn't
+ 59 08:54.54-08:59.58  5.04s mov  3.8 br  121 bat0.38 sfx=None pal=Other(0.26) | Other times, the drivers have disagreed with the decisions being made or failed to execute
+ 60 08:59.58-09:08.92  9.33s mov  0.1 br  169 bat0.46 sfx=whoosh(+0.22) pal=them.(-0.24) | At Zandvoort, for example, Ferrari deliberately kept part of Hamilton's strategy secret fr
+ 61 09:08.92-09:16.83  7.92s mov  0.1 br   90 bat0.0 sfx=bass_drop(+0.02) pal=Singapore,(0.02) | Singapore, the situation was reversed. The pit wall called both drivers into the pits, and
+ 62 09:16.83-09:25.54  8.71s mov  0.7 br   28 bat0.18 sfx=None pal=So(-0.07) | the problem isn't necessarily that Ferrari don't know what decisions to make. It's getting
+ 63 09:25.54-09:33.62  8.08s mov  5.2 br   90 bat0.24 sfx=None pal=And(-0.0) | this is something we actually explored in our video about Cadillac. Because building a suc
+ 64 09:33.62-09:38.50  4.88s mov  2.7 br   36 bat0.17 sfx=None pal=It's(-0.12) | also about having the right people, communication and processes working together.
+ 65 09:38.50-09:41.58  3.08s mov  5.8 br   59 bat0.13 sfx=None pal=Cadillac(0.18) | Cadillac are having to build much of that from scratch. Ferrari,
+ 66 09:41.58-09:52.46 10.88s mov  0.1 br  143 bat0.36 sfx=None pal=Ferrari,(-0.06) | on the other hand, have decades of experience. But sometimes changing the way an establish
+ 67 09:52.46-10:20.29 27.83s mov  0.5 br  151 bat0.04 sfx=bass_drop(+0.07) pal=the(0.12) | the Italian giant's operational problems aren't exactly new. Across different drivers, tea
+ 68 10:20.29-10:26.67  6.38s mov  3.8 br  153 bat-0.0 sfx=pop_clique(-0.13) pal=And(-0.03) | over time, those habits can become part of how an organisation operates, making them much 
+ 69 10:26.67-10:37.50 10.83s mov  0.1 br  200 bat0.16 sfx=pop_clique(+0.15) pal=It's(-0.13) | something Vasseur himself has been trying to address since taking over Ferrari. He's spoke
+ 70 10:37.50-10:46.29  8.79s mov  2.0 br   60 bat0.27 sfx=None pal=And(0.04) | And Leclerc has also acknowledged how the enormous passion and pressure surrounding Ferrar
+ 71 10:46.29-10:51.00  4.71s mov  7.8 br   99 bat0.18 sfx=None pal=Now,(-0.11) | that doesn't mean every mistake Ferrari make comes from the same underlying problem.
+ 72 10:51.00-10:59.92  8.92s mov  2.7 br  179 bat0.18 sfx=None pal=And(0.06) | And Vasseur has already made changes to the organisation, but the communication and decisi
+ 73 10:59.92-11:11.04 11.12s mov  1.4 br  123 bat0.48 sfx=None pal=do.(-0.26) | Especially when Ferrari are trying to manage Hamilton and Leclerc, two drivers who both ex
+ 74 11:11.04-11:20.29  9.25s mov  3.0 br  159 bat0.39 sfx=None pal=Because(-0.02) | if they do manage to build a championship contending car for 2027, decisions that might co
+ 75 11:20.29-11:54.71 34.42s mov  0.2 br  152 bat-0.13 sfx=None pal=And(-0.07) | even if Ferrari manage to improve all of this, they're going into 2027 against some incred
+ 76 11:54.71-12:05.92 11.21s mov  8.1 br  144 bat0.19 sfx=None pal=Mercedes(-0.01) | have been the most consistent package throughout 2026, and despite their advantage narrowi
+ 77 12:05.92-12:11.17  5.25s mov  9.9 br  105 bat-0.03 sfx=None pal=McLaren,(-0.16) | meanwhile, have won the previous two Constructors' titles and are still capable of winning
+ 78 12:11.17-12:17.33  6.17s mov  2.0 br  184 bat0.18 sfx=None pal=and(-0.07) | importantly, they have the same Mercedes power unit that has helped Mercedes perform so st
+ 79 12:17.33-12:27.58 10.25s mov  0.2 br  158 bat0.12 sfx=bass_drop(+0.17) pal=But(-0.17) | perhaps the biggest warning for everyone is Red Bull. Because at the beginning of 2026, Re
+ 80 12:27.58-12:32.62  5.04s mov  2.0 br  198 bat0.04 sfx=None pal=wrong.(-0.24) | Remember, this was the team whose combustion engine the FIA identified as the strongest.
+ 81 12:32.62-12:52.00 19.38s mov  3.7 br  199 bat0.12 sfx=bass_drop(+0.10) pal=strongest.(-0.4) | Yet after the first three races, Verstappen hadn't finished higher than sixth. But Red Bul
+ 82 12:52.00-12:59.12  7.12s mov  0.1 br  151 bat0.08 sfx=bass_drop(+0.06) pal=Ferrari(-0.12) | aren't just trying to close the gap to Mercedes. They're competing against three teams tha
+ 83 12:59.12-13:03.42  4.29s mov  1.2 br  138 bat0.35 sfx=None pal=each(0.08) | each with a realistic opportunity to fight for another in 2027. And
+ 84 13:03.42-13:08.71  5.29s mov  0.7 br   19 bat0.14 sfx=None pal=And(-0.18) | that puts even more importance on the changes Ferrari are reportedly preparing for next se
+ 85 13:08.71-13:15.08  6.38s mov  0.4 br   28 bat-0.31 sfx=None pal=Vasseur(0.25) | Vasseur has said that around 80 % of Ferrari's current development work can carry over int
+ 86 13:15.08-13:22.21  7.12s mov  3.6 br   62 bat0.18 sfx=None pal=they're(0.28) | they're not starting from scratch, but the parts they're reportedly changing are some of t
+ 87 13:22.21-13:26.46  4.25s mov  5.7 br   99 bat0.26 sfx=None pal=And(0.01) | And Ferrari do have one major advantage that shouldn't be overlooked.
+ 88 13:26.46-13:27.79  1.33s mov  4.3 br  117 bat-0.2 sfx=None pal=Lewis(0.2) | Lewis Hamilton,
+ 89 13:27.79-13:50.88 23.08s mov  0.2 br  182 bat0.19 sfx=bass_drop(+0.39) pal=arguably(0.13) | arguably the greatest driver of all time, and someone who spent over a decade working insi
+ 90 13:50.88-14:02.25 11.38s mov  8.3 br  101 bat0.37 sfx=bass_drop(+0.35) pal=So,(0.25) | So, can Ferrari win the championship in 2027? We think they have a genuine opportunity to 
+ 91 14:02.25-14:08.71  6.46s mov  1.4 br  155 bat0.1 sfx=bass_drop(+0.21) pal=even(0.11) | even if Ferrari manage to recover the engine performance they're missing, they still have 
+ 92 14:08.71-14:12.21  3.50s mov  0.6 br   58 bat-0.09 sfx=None pal=Mercedes,(-0.39) | Red Bull and McLaren across an entire season.
+ 93 14:12.21-14:14.71  2.50s mov  0.6 br  164 bat0.04 sfx=None pal=And(0.03) | And given the operational problems we've discussed,
+ 94 14:14.71-14:16.71  2.00s mov  0.5 br  161 bat0.04 sfx=None pal=that's(0.17) | that's far from guaranteed. Ferrari
+ 95 14:16.71-14:19.71  3.00s mov  4.5 br  133 bat0.09 sfx=None pal=Ferrari(-0.07) | have already proved they can win races. In
+ 96 14:19.71-14:27.54  7.83s mov  7.9 br  100 bat0.16 sfx=None pal=In(-0.11) | 2027, they'll have to prove they can win a championship. And while Ferrari are trying to c
+ 97 14:27.54-14:30.42  2.88s mov  8.4 br  111 bat0.02 sfx=None pal=Cadillac(0.06) | Cadillac are attempting to build one from scratch. We
+ 98 14:30.42-14:34.33  3.92s mov  3.6 br  135 bat0.22 sfx=None pal=We(-0.12) | investigated why they've been struggling so much in their first season, and
+ 99 14:34.33-14:37.00  2.67s mov 12.6 br   64 bat0.15 sfx=None pal=and(-0.01) | what it would actually take to turn things around.
+100 14:37.00-14:42.96  5.96s mov  4.1 br   55 bat0.24 sfx=None pal=Click(0.02) | Click the video on your screen to watch that video.
+--- suaves
+00:00.50-00:01.04 0.54s en115.1 br26.7->54.4 sfx=None bat0.09 pal=are
+00:04.88-00:05.62 0.75s en145.8 br213.7->184.1 sfx=None bat-0.05 pal=races
+00:36.29-00:39.83 3.54s en787.5 br98.4->106.4 sfx=None bat-0.04 pal=with
+00:40.75-00:41.33 0.58s en99.4 br115.9->112.9 sfx=None bat-0.26 pal=out
+00:42.54-00:46.00 3.46s en695.5 br52.5->56.4 sfx=None bat-0.16 pal=Ferrari
+00:47.29-00:48.50 1.21s en503.3 br68.3->72.5 sfx=None bat-0.02 pal=didn't
+00:48.96-00:50.42 1.46s en286.0 br72.3->79.1 sfx=None bat-0.37 pal=Ferrari
+00:51.04-00:51.50 0.46s en59.9 br74.8->84.2 sfx=None bat0.28 pal=-degree
+00:52.29-00:52.67 0.38s en75.8 br91.4->92.4 sfx=bass_drop(+0.27) bat0.08 pal=spectacular
+00:52.79-00:53.25 0.46s en88.7 br93.4->85.7 sfx=bass_drop(-0.23) bat-0.15 pal=spectacular
+00:55.04-00:56.00 0.96s en242.7 br83.0->65.7 sfx=bass_drop(+0.19) bat0.02 pal=attention
+01:16.46-01:17.17 0.71s en107.4 br206.9->193.9 sfx=None bat-0.02 pal=impressive
+01:28.29-01:29.00 0.71s en97.0 br154.8->153.6 sfx=None bat-0.12 pal=especially
+01:39.75-01:40.62 0.88s en187.6 br156.6->141.1 sfx=None bat0.15 pal=Then,
+01:46.38-01:46.92 0.54s en82.4 br153.8->156.8 sfx=None bat-0.06 pal=Barcelona
+01:56.50-01:57.75 1.25s en215.1 br59.6->53.6 sfx=None bat0.27 pal=Leclerc
+01:58.50-01:59.42 0.92s en110.2 br57.9->56.0 sfx=None bat0.46 pal=in
+02:00.50-02:00.83 0.33s en42.6 br58.1->56.2 sfx=None bat0.3 pal=of
+02:01.50-02:01.75 0.25s en28.8 br58.7->58.9 sfx=None bat0.47 pal=Leclerc
+02:02.92-02:05.29 2.38s en309.0 br58.8->58.2 sfx=None bat0.14 pal=quicker
+02:05.71-02:08.71 3.0s en502.1 br59.1->56.6 sfx=None bat0.22 pal=builds
+02:10.75-02:13.62 2.88s en523.9 br57.0->64.1 sfx=bass_drop(+0.09) bat0.22 pal=when
+02:16.79-02:17.21 0.42s en117.2 br50.8->59.3 sfx=None bat-0.11 pal=Antonelli's
+02:21.42-02:23.75 2.33s en283.4 br65.0->65.0 sfx=None bat0.21 pal=Ferrari
+02:23.88-02:25.12 1.25s en186.1 br69.6->65.3 sfx=None bat0.38 pal=Leclerc
+02:25.50-02:27.67 2.17s en296.6 br65.6->65.2 sfx=None bat-0.18 pal=and
+02:37.62-02:41.29 3.67s en784.9 br98.4->49.4 sfx=None bat-0.1 pal=to
+02:42.46-02:43.29 0.83s en219.2 br12.0->201.5 sfx=bass_drop(+0.24) bat0.25 pal=race
+02:56.00-02:56.58 0.58s en138.5 br190.1->202.4 sfx=bass_drop(+0.00) bat0.07 pal=and
+03:11.29-03:11.58 0.29s en45.8 br186.9->172.5 sfx=None bat-0.07 pal=numbers
+03:19.50-03:19.96 0.46s en57.9 br161.5->165.0 sfx=bass_drop(-0.33) bat0.06 pal=brings
+03:23.50-03:23.71 0.21s en26.3 br161.6->161.0 sfx=bass_drop(-0.13) bat0.06 pal=season,
+03:32.79-03:33.42 0.62s en129.3 br208.8->202.9 sfx=bass_drop(+0.17) bat0.2 pal=Without
+03:35.46-03:36.71 1.25s en258.8 br201.7->201.2 sfx=None bat0.15 pal=the
+03:40.92-03:42.08 1.17s en242.6 br202.1->205.2 sfx=bass_drop(+0.21) bat-0.09 pal=and
+03:45.12-03:45.92 0.79s en134.7 br169.2->130.9 sfx=None bat0.09 pal=other
+04:11.42-04:14.88 3.46s en696.3 br52.5->56.3 sfx=None bat-0.41 pal=In
+04:17.79-04:23.25 5.46s en778.6 br45.0->50.1 sfx=None bat0.02 pal=season
+04:40.29-04:40.79 0.5s en86.3 br200.7->190.6 sfx=None bat0.24 pal=potentially
+04:57.83-04:58.50 0.67s en102.1 br150.1->153.8 sfx=None bat0.04 pal=and
+05:00.79-05:01.21 0.42s en59.7 br153.3->147.6 sfx=None bat0.09 pal=Fred
+05:20.62-05:21.29 0.67s en104.1 br203.2->197.4 sfx=pop_clique(-0.25) bat-0.02 pal=2026,
+05:34.83-05:35.67 0.83s en206.3 br195.2->199.8 sfx=pop_clique(+0.28) bat0.26 pal=meaning
+05:38.96-05:39.96 1.0s en158.4 br201.2->202.7 sfx=bass_drop(+0.04) bat0.29 pal=And
+06:03.71-06:05.29 1.58s en375.5 br210.2->150.7 sfx=bass_drop(-0.09) bat-0.09 pal=prioritising
+06:05.62-06:06.21 0.58s en107.5 br150.2->160.8 sfx=None bat0.01 pal=smaller
+06:13.83-06:14.58 0.75s en185.0 br153.1->169.8 sfx=bass_drop(+0.15) bat0.07 pal=But
+06:16.38-06:17.83 1.46s en586.8 br169.1->160.2 sfx=None bat0.29 pal=plan.
+06:20.96-06:21.58 0.62s en125.4 br158.6->149.6 sfx=bass_drop(-0.04) bat-0.17 pal=components,
+06:23.38-06:24.71 1.33s en395.0 br147.0->178.4 sfx=bass_drop(+0.11) bat0.19 pal=But
+06:26.21-06:27.50 1.29s en386.1 br178.9->196.2 sfx=bass_drop(+0.25) bat0.14 pal=is
+06:57.38-06:57.67 0.29s en48.6 br149.0->147.0 sfx=None bat0.18 pal=allow
+06:58.67-07:00.21 1.54s en365.9 br136.3->147.5 sfx=None bat0.03 pal=tighter
+07:00.46-07:00.75 0.29s en40.0 br147.4->145.4 sfx=None bat-0.28 pal=potentially
+07:01.75-07:02.00 0.25s en39.2 br153.1->154.9 sfx=None bat-0.14 pal=aerodynamic
+07:02.67-07:04.67 2.0s en409.6 br152.8->106.7 sfx=None bat-0.11 pal=and
+07:04.79-07:06.33 1.54s en344.2 br105.1->137.3 sfx=None bat0.26 pal=further,
+07:10.00-07:11.62 1.62s en296.0 br161.6->145.1 sfx=None bat0.72 pal=But
+07:12.12-07:12.38 0.25s en31.7 br145.3->143.5 sfx=None bat-0.1 pal=have
+07:30.12-07:30.92 0.79s en150.1 br213.4->190.3 sfx=bass_drop(-0.02) bat-0.01 pal=no
+07:31.54-07:32.04 0.5s en122.1 br189.5->198.2 sfx=bass_drop(+0.19) bat0.11 pal=Ferrari
+07:37.83-07:39.08 1.25s en356.4 br163.3->183.7 sfx=None bat0.14 pal=layout.
+07:50.12-07:50.88 0.75s en107.3 br204.3->175.1 sfx=bass_drop(-0.20) bat0.05 pal=Grand
+07:59.21-08:03.92 4.71s en1044.8 br137.3->55.9 sfx=bass_drop(-0.17) bat0.49 pal=different.
+08:05.04-08:11.83 6.79s en1441.3 br57.2->40.1 sfx=bass_drop(-0.00) bat0.11 pal=operating
+08:28.79-08:35.71 6.92s en1448.7 br93.8->119.3 sfx=None bat0.1 pal=out
+09:00.00-09:00.96 0.96s en254.3 br205.5->165.1 sfx=whoosh(-0.20) bat0.04 pal=Zandvoort,
+09:26.38-09:27.08 0.71s en112.8 br99.8->92.3 sfx=None bat-0.24 pal=we
+09:28.38-09:29.29 0.92s en119.4 br85.3->90.7 sfx=None bat0.08 pal=Cadillac.
+09:29.38-09:30.00 0.62s en86.6 br92.4->91.4 sfx=None bat0.15 pal=building
+09:30.21-09:31.00 0.79s en116.9 br90.5->92.9 sfx=None bat-0.18 pal=Formula
+09:31.12-09:32.25 1.12s en174.6 br93.5->86.4 sfx=None bat-0.04 pal=team
+09:32.54-09:32.92 0.38s en42.8 br84.9->82.7 sfx=None bat0.48 pal=a
+09:37.12-09:37.33 0.21s en26.4 br33.6->39.9 sfx=None bat-0.0 pal=working
+09:38.88-09:39.08 0.21s en29.0 br57.6->57.6 sfx=None bat-0.1 pal=Cadillac
+09:42.08-09:42.92 0.83s en187.1 br159.5->140.5 sfx=None bat-0.0 pal=on
+09:46.46-09:46.71 0.25s en36.9 br141.2->142.0 sfx=None bat-0.04 pal=sometimes
+09:52.83-09:53.50 0.67s en112.1 br162.9->164.5 sfx=bass_drop(-0.30) bat-0.05 pal=Italian
+09:55.04-09:55.75 0.71s en123.0 br164.3->163.1 sfx=None bat-0.07 pal=exactly
+09:56.71-09:57.46 0.75s en134.3 br162.9->159.9 sfx=None bat0.06 pal=different
+09:58.38-09:59.08 0.71s en138.4 br159.6->158.0 sfx=None bat0.08 pal=and
+10:00.04-10:00.71 0.67s en138.1 br157.8->160.7 sfx=bass_drop(+0.14) bat-0.07 pal=seen
+10:05.50-10:06.58 1.08s en233.3 br160.3->145.6 sfx=bass_drop(+0.22) bat0.44 pal=And
+10:12.88-10:14.17 1.29s en265.5 br150.3->136.7 sfx=pop_clique(+0.34) bat-0.39 pal=The
+10:21.29-10:21.54 0.25s en32.2 br155.8->154.0 sfx=None bat0.06 pal=those
+10:23.29-10:23.58 0.29s en44.7 br150.4->150.8 sfx=None bat0.65 pal=organisation
+10:23.62-10:24.17 0.54s en63.9 br150.3->150.6 sfx=None bat0.32 pal=operates,
+10:24.29-10:24.67 0.38s en44.3 br151.9->154.8 sfx=None bat-0.17 pal=making
+10:47.17-10:47.58 0.42s en76.0 br107.3->121.8 sfx=None bat-0.14 pal=mean
+10:54.29-10:55.71 1.42s en504.6 br181.6->172.3 sfx=None bat0.24 pal=but
+11:14.42-11:14.67 0.25s en37.9 br155.9->154.6 sfx=None bat-0.23 pal=2027,
+11:15.08-11:15.42 0.33s en50.0 br156.2->157.1 sfx=None bat-0.16 pal=decisions
+11:15.54-11:15.75 0.21s en35.0 br156.9->156.7 sfx=None bat0.04 pal=decisions
+11:16.92-11:17.42 0.5s en92.6 br160.4->159.4 sfx=None bat0.16 pal=positions
+11:20.88-11:21.42 0.54s en71.2 br155.8->154.6 sfx=bass_drop(-0.15) bat-0.15 pal=Ferrari
+11:23.50-11:24.08 0.58s en97.1 br149.1->146.6 sfx=bass_drop(-0.03) bat0.01 pal=going
+11:27.33-11:28.67 1.33s en342.0 br144.7->154.4 sfx=pop_clique(+0.22) bat-0.55 pal=Just
+11:30.38-11:31.71 1.33s en297.5 br154.3->148.8 sfx=None bat0.22 pal=Red
+11:34.58-11:35.79 1.21s en256.1 br148.2->145.9 sfx=None bat0.18 pal=McLaren
+11:38.79-11:40.04 1.25s en303.0 br145.1->145.4 sfx=None bat-0.22 pal=and
+11:42.46-11:42.83 0.38s en134.9 br144.8->162.2 sfx=None bat0.35 pal=That
+11:43.17-11:43.67 0.5s en73.2 br160.6->159.5 sfx=None bat-0.13 pal=Ferrari
+11:49.42-11:50.17 0.75s en116.5 br159.1->153.1 sfx=None bat0.01 pal=and
+11:55.75-11:57.00 1.25s en279.1 br156.0->150.5 sfx=None bat0.09 pal=most
+11:57.71-11:58.33 0.62s en107.1 br147.4->150.2 sfx=None bat0.29 pal=2026,
+11:58.46-11:58.96 0.5s en80.6 br150.3->150.3 sfx=None bat0.18 pal=and
+11:59.42-12:01.79 2.38s en632.6 br145.6->146.3 sfx=None bat-0.23 pal=advantage
+12:02.00-12:03.50 1.5s en567.4 br145.4->153.2 sfx=None bat-0.26 pal=a
+12:03.62-12:05.50 1.88s en393.0 br150.7->130.7 sfx=None bat-0.12 pal=next
+12:06.50-12:09.88 3.38s en960.2 br119.6->107.8 sfx=None bat-0.44 pal=meanwhile,
+12:12.33-12:13.08 0.75s en225.1 br166.6->180.7 sfx=None bat0.24 pal=have
+12:17.75-12:18.42 0.67s en87.3 br206.6->194.9 sfx=bass_drop(-0.25) bat-0.02 pal=the
+12:20.92-12:22.17 1.25s en254.5 br174.0->132.9 sfx=bass_drop(+0.07) bat0.03 pal=at
+12:38.04-12:42.54 4.5s en645.6 br203.7->199.0 sfx=bass_drop(+0.30) bat0.11 pal=have
+12:44.79-12:46.04 1.25s en391.9 br186.5->185.8 sfx=None bat0.18 pal=Malaysia
+12:46.92-12:47.58 0.67s en208.0 br185.5->198.4 sfx=None bat0.1 pal=And
+12:48.62-12:50.29 1.67s en270.8 br199.9->197.3 sfx=bass_drop(+0.02) bat0.11 pal=is
+12:54.88-12:55.29 0.42s en57.1 br151.1->150.6 sfx=bass_drop(+0.09) bat0.01 pal=competing
+13:28.17-13:28.67 0.5s en69.2 br214.0->189.5 sfx=bass_drop(+0.01) bat0.04 pal=the
+13:31.00-13:31.83 0.83s en176.1 br180.0->175.2 sfx=None bat0.0 pal=someone
+13:36.00-13:37.29 1.29s en393.7 br177.4->193.6 sfx=None bat0.09 pal=history.
+13:38.67-13:39.62 0.96s en139.0 br195.4->174.4 sfx=bass_drop(-0.08) bat-0.15 pal=and
+13:42.42-13:43.50 1.08s en320.7 br170.3->172.7 sfx=pop_clique(+0.06) bat0.07 pal=Vassur
+13:46.50-13:47.33 0.83s en142.5 br177.3->190.5 sfx=pop_clique(+0.20) bat0.23 pal=and
+14:05.79-14:06.42 0.62s en145.1 br158.2->145.7 sfx=bass_drop(+0.10) bat0.13 pal=they
+14:21.71-14:26.83 5.12s en1062.0 br128.1->98.0 sfx=None bat-0.13 pal=to
+14:31.12-14:31.38 0.25s en35.9 br139.9->137.5 sfx=None bat-0.15 pal=why
+14:31.96-14:32.21 0.25s en40.9 br142.4->138.2 sfx=None bat0.14 pal=been
+14:32.79-14:33.21 0.42s en61.4 br138.7->133.0 sfx=None bat-0.1 pal=much
+14:37.83-14:38.38 0.54s en69.6 br53.7->55.8 sfx=None bat-0.12 pal=on
+14:38.83-14:39.04 0.21s en25.9 br55.8->53.7 sfx=None bat0.02 pal=watch
+14:40.08-14:40.92 0.83s en135.9 br52.4->56.9 sfx=None bat-0.78 pal=video.
+14:42.50-14:42.96 0.46s en65.3 br54.2->57.3 sfx=None bat-3.2 pal=video.

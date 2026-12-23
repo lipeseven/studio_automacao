@@ -1,0 +1,372 @@
+[
+  {
+    "secao": "3D",
+    "titulo": "Plano sequência que atravessa a carroceria até o mecanismo",
+    "texto": "Em um só plano de cerca de 10 s, o carro vem de frente e passa rente à câmera, a placa que cobre a peça fica transparente em 0,2 s e a câmera cola no mecanismo em funcionamento. No recuo a placa volta a ser opaca, e a pista nunca para de correr ao fundo.",
+    "momentos": [
+      { "inicio": 46.8, "fim": 52.8 },
+      { "inicio": 53.2, "fim": 56.7 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Peça que encolhe até o lugar dela no carro",
+    "texto": "A peça em destaque encolhe e perde a cor em cerca de 1 s, enquanto o carro inteiro ganha foco em volta dela. O gesto inverso também funciona: o carro se materializa ao redor da peça em cerca de 0,5 s, para lembrar que ela é parte de um todo.",
+    "momentos": [
+      { "inicio": 338.0, "fim": 342.0 },
+      { "inicio": 844.6, "fim": 848.4 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Túnel de vento com fumaça sobre o carro",
+    "texto": "O carro aparece em fundo preto com luz de contorno, e uma lâmina de fumaça corre sobre a carroceria enquanto a fala trata do desenvolvimento. São três planos seguidos em cerca de 19 s, um lateral, um de cima e um de detalhe.",
+    "momentos": [
+      { "inicio": 783.6, "fim": 788.6 },
+      { "inicio": 788.8, "fim": 794.8 },
+      { "inicio": 795.4, "fim": 801.4 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Figuras de luz no lugar de pessoas",
+    "texto": "Quando a fala trata de decisões de um grupo, silhuetas brancas luminosas ocupam os postos em um cenário 3D escuro. Elas representam a função sem mostrar pessoa real e sustentam cerca de 11 s em dois ângulos.",
+    "momentos": [
+      { "inicio": 516.2, "fim": 520.2 },
+      { "inicio": 520.6, "fim": 527.2 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Maquete escura com pessoas em miniatura",
+    "texto": "Em uma mesa preta quadriculada, a pessoa vira miniatura parada entre objetos enormes e desfocados. A diferença de escala mostra a pressão sem precisar de texto; o recurso aparece duas vezes, sempre em trechos sobre pessoas.",
+    "momentos": [
+      { "inicio": 557.0, "fim": 563.0 },
+      { "inicio": 637.6, "fim": 643.4 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Varredura de luz que troca o modelo do carro",
+    "texto": "Uma luz com pequenos blocos percorre o carro da frente para trás em cerca de 2 s e deixa no lugar a versão de outra época. O carro não sai da posição, então a comparação é imediata.",
+    "momentos": [
+      { "inicio": 767.8, "fim": 771.6 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Cena que aparece dentro da tela de um objeto",
+    "texto": "O plano em tela cheia encolhe com borrão e se revela a imagem de uma telinha dentro da cena seguinte. A passagem leva cerca de 0,17 s, com efeitos sonoros logo antes, e coloca o espectador em outro lugar sem corte aparente.",
+    "momentos": [
+      { "inicio": 1.4, "fim": 4.6 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Bancadas de trabalho que a câmera percorre e depois reúne",
+    "texto": "Cada etapa da explicação ocupa uma bancada com peças, desenho rasgado e palavra. A câmera corre de uma à outra em cerca de 0,6 s e depois recua em 1,3 s para mostrar as duas ligadas por linhas à mão, como partes do mesmo plano.",
+    "momentos": [
+      { "inicio": 363.4, "fim": 368.4 },
+      { "inicio": 376.0, "fim": 380.0 },
+      { "inicio": 383.0, "fim": 387.8 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Câmera que corre pela faixa de um objeto ao outro",
+    "texto": "Uma faixa colorida sai do primeiro objeto e serve de trilho para a câmera chegar ao segundo em cerca de 0,6 s. O segundo já está dentro do contorno tracejado do primeiro, e a transição vira comparação de tamanho.",
+    "momentos": [
+      { "inicio": 219.4, "fim": 224.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Estilhaços que abrem a pergunta",
+    "texto": "Polígonos com contornos concêntricos crescem e trocam uma cena clara por uma escura em cerca de 0,4 s. A pergunta central já se forma dentro deles, o que separa o gancho do resto do vídeo.",
+    "momentos": [
+      { "inicio": 25.0, "fim": 29.4 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Ruído de fita na troca de plano",
+    "texto": "Faixas horizontais de estática cobrem o quadro por 0,15 a 0,3 s e escondem a troca de cena. O vídeo usa isso ao menos cinco vezes com funções diferentes; na adaptação, convém reservar o efeito para um único sentido, como abrir uma investigação.",
+    "momentos": [
+      { "inicio": 55.8, "fim": 59.4 },
+      { "inicio": 724.6, "fim": 728.2 },
+      { "inicio": 841.0, "fim": 844.6 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Refletores que revelam os adversários",
+    "texto": "A página escurece, e um refletor acende sobre cada adversário, um por vez, em intervalos de cerca de 1 s. A luz volta de uma vez quando a fala muda para o problema seguinte.",
+    "momentos": [
+      { "inicio": 848.2, "fim": 853.4 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Cena em cinza que ganha cor quando a palavra sai",
+    "texto": "A palavra em branco aparece sobre a ação em tons de cinza, que já está em movimento. Em cerca de 1 s a palavra sobe para fora do quadro e a cor volta, passando do título do trecho para a ação sem corte.",
+    "momentos": [
+      { "inicio": 478.4, "fim": 482.4 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Telemetria que se desenha junto com os carros",
+    "texto": "A tela se divide entre dois carros vistos de cima e o gráfico de velocidade, que avançam juntos. A linha entre os carros assume a cor de quem lidera, e em cerca de 0,9 s o gráfico toma a tela com um retângulo no trecho citado. Só usar com dado real e fonte definida.",
+    "momentos": [
+      { "inicio": 114.4, "fim": 119.4 },
+      { "inicio": 125.4, "fim": 131.6 },
+      { "inicio": 149.0, "fim": 155.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Traçado da pista como base das anotações",
+    "texto": "O traçado se desenha na página e recebe as notas no lugar exato: riscos de marca-texto nas retas em cerca de 0,2 s cada, círculos nas curvas e tempos ao lado. O espectador vê onde o fato aconteceu, não só o número.",
+    "momentos": [
+      { "inicio": 88.0, "fim": 94.0 },
+      { "inicio": 162.4, "fim": 169.0 },
+      { "inicio": 175.6, "fim": 181.4 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Medidor que esvazia sobre a imagem em movimento",
+    "texto": "Um medidor simples fica ao lado da ação e esvazia enquanto a fala explica que gastar agora deixa menos para depois. No fim resta só o ícone, sem frase de apoio.",
+    "momentos": [
+      { "inicio": 305.2, "fim": 311.2 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Partes que mudam de tamanho com a porcentagem",
+    "texto": "Dois objetos ligados por um cabo representam as partes de um total, e os números gigantes contam até o valor atrás deles. Quando a divisão muda, o tamanho dos objetos muda junto, e a proporção se entende antes da leitura.",
+    "momentos": [
+      { "inicio": 320.4, "fim": 325.4 },
+      { "inicio": 329.6, "fim": 335.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Vitrine de anos com nichos vazios",
+    "texto": "Uma vitrine tem um nicho por ano, e quase todos estão vazios. A câmera chega a ela com um empurrão de cerca de 0,8 s, e a ausência conta a espera melhor do que um número.",
+    "momentos": [
+      { "inicio": 605.4, "fim": 611.4 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Esteira de nomes que freia na palavra certa",
+    "texto": "Nomes passam borrados atrás do objeto parado e desaceleram até parar no certo, em cerca de 4,5 s. Uma placa de resultado entra na frente, e a esteira volta a correr até o próximo nome.",
+    "momentos": [
+      { "inicio": 757.8, "fim": 763.0 },
+      { "inicio": 764.4, "fim": 768.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Faixa de veredito que atravessa o objeto",
+    "texto": "Uma faixa colorida cruza a peça em cerca de 0,3 s, acompanha o relevo dela e traz uma única palavra de veredito. No melhor caso, a palavra fica pronta junto com a fala, com diferença de menos de 0,1 s.",
+    "momentos": [
+      { "inicio": 279.8, "fim": 283.4 },
+      { "inicio": 437.0, "fim": 440.2 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Fala que acende palavra a palavra em um cartão",
+    "texto": "Um cartão de rádio se abre com a frase inteira apagada, e as palavras acendem uma a uma. Na adaptação é preciso aumentar o contraste, porque o texto original quase não se lê.",
+    "momentos": [
+      { "inicio": 540.0, "fim": 546.0 },
+      { "inicio": 549.2, "fim": 555.2 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Vantagem que se revela a causa do defeito",
+    "texto": "O roteiro elogia uma escolha técnica aos 36 s, prova com dado onde o carro perde e só então, a partir de 3:19, mostra que o defeito nasceu daquela mesma escolha. A virada fecha em 4:31, ao dizer que a troca era conhecida desde o início."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Peça plantada no começo e cobrada no meio",
+    "texto": "Uma peça aparece aos 33 s, é explicada em 1:03 e volta em 7:13 com um \"lembra dela?\" para revelar que foi proibida. O mesmo ângulo de câmera ajuda a reconhecer a peça cerca de seis minutos depois.",
+    "momentos": [
+      { "inicio": 31.6, "fim": 35.8 },
+      { "inicio": 433.4, "fim": 439.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Mesmo que conserte, ainda não basta",
+    "texto": "Cada solução abre um obstáculo maior com a mesma construção, \"mesmo que consigam\". Ela aparece em 7:43, 11:20 e 14:02 e leva da máquina para a pista, as pessoas e os rivais, sem abandonar a pergunta central."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Veredito direto com a ressalva logo depois",
+    "texto": "A pergunta do título volta inteira em 13:51 e a resposta vai de 13:55 a 14:01: há chance real, mas não favoritismo. A razão vem na frase seguinte, então o espectador sai com uma posição clara e o motivo dela.",
+    "momentos": [
+      { "inicio": 834.4, "fim": 842.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra gigante que se decifra atrás do objeto",
+    "texto": "Letras trocam até formar a palavra atrás do objeto em cerca de 0,8 s. Em oito casos medidos, ela fica pronta cerca de 0,5 s antes de ser dita, na mediana, e assim prepara a fala em vez de legendá-la.",
+    "momentos": [
+      { "inicio": 582.0, "fim": 586.0 },
+      { "inicio": 592.4, "fim": 596.4 },
+      { "inicio": 737.5, "fim": 740.6 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Seta e rótulo que se desenham à mão",
+    "texto": "Riscos, círculos e rótulos manuscritos aparecem sobre o ponto citado no momento da explicação. Cada risco leva cerca de 0,2 s, e o texto fica em uma ou duas palavras.",
+    "momentos": [
+      { "inicio": 175.6, "fim": 181.4 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Pergunta escrita sobre a cena desfocada",
+    "texto": "A pergunta central aparece aos 26 s sobre o carro escuro e desfocado e volta em 13:51 sobre outra imagem em movimento. A repetição do tratamento avisa que a resposta chegou.",
+    "momentos": [
+      { "inicio": 25.8, "fim": 30.4 },
+      { "inicio": 831.0, "fim": 836.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Página contínua com empurrão de câmera",
+    "texto": "A câmera empurra a página com borrão em cerca de 0,6 s, e o próximo bloco já entra em movimento. Uma única página chega a sustentar 44 s sem corte, porque sempre há um novo lugar para visitar.",
+    "momentos": [
+      { "inicio": 687.2, "fim": 691.8 },
+      { "inicio": 385.4, "fim": 389.4 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Recuo de câmera que revela a exceção",
+    "texto": "A câmera começa no carro do assunto e recua em cerca de 0,8 s, até os rivais surgirem da névoa colorida com rótulos. O recuo muda o sentido da cena: o que parecia sozinho está cercado.",
+    "momentos": [
+      { "inicio": 683.2, "fim": 687.2 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Elemento que sobrevive à troca de cena",
+    "texto": "O objeto fica no lugar enquanto número, texto e fundo trocam em cerca de 0,6 s. A variação inversa mantém a palavra e troca o objeto quatro vezes, uma a cada 1,7 s, para mostrar que o problema atravessa os anos.",
+    "momentos": [
+      { "inicio": 334.4, "fim": 338.4 },
+      { "inicio": 594.8, "fim": 601.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Volta ao mesmo lugar com a palavra trocada",
+    "texto": "O enquadramento fica idêntico, mas palavra, cor de fundo e texto do cartão trocam em cerca de 0,45 s. Serve para apresentar o caso oposto ao anterior sem explicar a comparação.",
+    "momentos": [
+      { "inicio": 546.6, "fim": 551.6 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Dado feito de objetos contáveis",
+    "texto": "Títulos viram troféus no chão, um por conquista, e cada rival ganha sua página. Depois os troféus encolhem e os carros crescem no lugar deles em cerca de 0,7 s, ligando o número a quem o conquistou.",
+    "momentos": [
+      { "inicio": 690.2, "fim": 694.6 },
+      { "inicio": 816.0, "fim": 820.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Contorno tracejado para o que falta",
+    "texto": "O tracejado mostra o tamanho da peça maior em volta da menor e, mais adiante, o troféu que o assunto não tem ao lado dos troféus reais dos rivais. O mesmo sinal vale para diferença e para ausência.",
+    "momentos": [
+      { "inicio": 220.6, "fim": 224.8 },
+      { "inicio": 703.4, "fim": 709.4 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Raio X que isola a peça citada",
+    "texto": "A carroceria ou o motor fica translúcido aos poucos, e só a peça citada continua sólida. O recurso aparece com turbo, fluxo de energia e unidade de potência, sempre com a câmera em movimento lento.",
+    "momentos": [
+      { "inicio": 354.0, "fim": 359.0 },
+      { "inicio": 359.2, "fim": 363.2 },
+      { "inicio": 732.2, "fim": 737.2 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Carro 3D em estúdio limpo com câmera lenta",
+    "texto": "A câmera percorre a lateral do carro em estúdio claro, devagar, e acelera por cerca de 0,3 s entre um ponto de interesse e outro. A mudança de velocidade substitui o corte e mantém o olhar guiado.",
+    "momentos": [
+      { "inicio": 419.0, "fim": 426.4 },
+      { "inicio": 726.2, "fim": 731.0 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Um mundo visual para cada função",
+    "texto": "Página clara explica, página colorida traz história e disputa, pista mostra ação, estúdio mostra a máquina e fundo preto traz tensão. A página gráfica ocupa 52% do tempo, a pista 22% e o estúdio 15%."
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Foto rasgada para apresentar pessoa ou fonte",
+    "texto": "A foto de papel entra girada, assenta quase reta em cerca de 0,6 s e recebe o nome à mão. O uso de foto de pessoa real depende de decisão sobre direitos e crédito.",
+    "momentos": [
+      { "inicio": 300.6, "fim": 304.8 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Plano de pista como respiro entre páginas densas",
+    "texto": "Planos de pista sem texto, de cerca de 6 a 7 s, separam blocos de explicação. A câmera aérea ou de beira de pista continua se movendo, então o respiro não parece pausa.",
+    "momentos": [
+      { "inicio": 257.6, "fim": 263.8 },
+      { "inicio": 508.8, "fim": 515.6 },
+      { "inicio": 861.2, "fim": 867.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Um golpe de som por item da lista",
+    "texto": "Cada item da lista entra com seu próprio golpe, a cerca de 0,8 s um do outro. O mesmo padrão marca a entrada de cada adversário e, em intervalos de 0,3 a 0,4 s, de cada miniatura.",
+    "momentos": [
+      { "inicio": 573.8, "fim": 578.4 },
+      { "inicio": 683.4, "fim": 687.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Resposta que abre a próxima camada",
+    "texto": "Quase todo bloco termina com uma frase que responde e já aponta a camada seguinte. Pela minha contagem são 30 puxões, um a cada 29 s em média, mas o intervalo sobe de 23 s para 42 s depois de 7:43, o que vale evitar."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Dado forte seguido da própria ressalva",
+    "texto": "Depois de afirmar uma diferença de mais de 4% em 3:02, o roteiro admite em 3:09 o que o número não mede e diz o que ele ainda confirma. A ressalva dura cerca de 10 s e protege o argumento."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fecho que devolve a imagem do começo com sentido novo",
+    "texto": "A cena da vitória vista aos 5 s volta em 13:47, agora como prova de que a parceria funciona. A imagem reaparece pouco antes do veredito e liga as duas pontas do vídeo.",
+    "momentos": [
+      { "inicio": 4.6, "fim": 7.6 },
+      { "inicio": 826.6, "fim": 830.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fecho que passa a mesma pergunta para outro caso",
+    "texto": "Depois do veredito, uma frase opõe quem tenta mudar uma estrutura antiga a quem constrói do zero, e o próximo vídeo vira continuação natural. A passagem ocupa os últimos 22 s e termina em uma moldura vazia para o vídeo indicado.",
+    "momentos": [
+      { "inicio": 877.0, "fim": 882.6 }
+    ]
+  }
+]

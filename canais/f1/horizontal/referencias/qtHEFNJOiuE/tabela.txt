@@ -1,0 +1,331 @@
+{"n_cortes": 86, "n_suaves": 242, "dur_media_cena": 10.55, "dur_mediana_cena": 6.36, "corte_ate_batida_mediana": 0.245, "acaso_ate_batida_mediana": 0.13, "cortes_<=50ms_da_batida_%": 10.5, "acaso_<=50ms_da_batida_%": 25.6, "cortes_com_sfx_<=150ms_%": 16.3, "acaso_com_sfx_<=150ms_%": 5.7, "cortes_<=150ms_de_inicio_de_frase_%": 40.7, "cortes_<=150ms_de_qualquer_palavra_%": 50.0, "sfx_por_tipo": {"dinheiro": 3, "bass_drop": 147, "vazamento_voz": 20, "musica": 222, "beep_ui": 13, "glitch": 2, "pop_clique": 15, "reverso": 1, "whoosh": 9, "riser": 3, "camera": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 142.9, "forca": 0.06}, {"t": 30.0, "bpm": 107.1, "forca": 0.24}, {"t": 60.0, "bpm": 107.1, "forca": 0.37}, {"t": 90.0, "bpm": 162.2, "forca": 0.15}, {"t": 120.0, "bpm": 83.3, "forca": 0.47}, {"t": 150.0, "bpm": 103.4, "forca": 0.06}, {"t": 180.0, "bpm": 63.8, "forca": 0.1}, {"t": 210.0, "bpm": 87.0, "forca": 0.16}, {"t": 240.0, "bpm": 130.4, "forca": 0.04}, {"t": 270.0, "bpm": 87.0, "forca": 0.07}, {"t": 300.0, "bpm": 146.3, "forca": 0.09}, {"t": 330.0, "bpm": 130.4, "forca": 0.07}, {"t": 360.0, "bpm": 76.9, "forca": 0.06}, {"t": 390.0, "bpm": 150.0, "forca": 0.22}, {"t": 420.0, "bpm": 125.0, "forca": 0.24}, {"t": 450.0, "bpm": 88.2, "forca": 0.12}, {"t": 480.0, "bpm": 130.4, "forca": 0.07}, {"t": 510.0, "bpm": 60.0, "forca": 0.05}, {"t": 540.0, "bpm": 166.7, "forca": 0.09}, {"t": 570.0, "bpm": 109.1, "forca": 0.06}, {"t": 600.0, "bpm": 85.7, "forca": 0.13}, {"t": 630.0, "bpm": 150.0, "forca": 0.55}, {"t": 660.0, "bpm": 63.8, "forca": 0.07}, {"t": 690.0, "bpm": 127.7, "forca": 0.15}, {"t": 720.0, "bpm": 176.5, "forca": 0.4}, {"t": 750.0, "bpm": 130.4, "forca": 0.22}, {"t": 780.0, "bpm": 78.9, "forca": 0.13}, {"t": 810.0, "bpm": 133.3, "forca": 0.34}, {"t": 840.0, "bpm": 171.4, "forca": 0.16}, {"t": 870.0, "bpm": 162.2, "forca": 0.04}, {"t": 900.0, "bpm": 109.1, "forca": 0.08}]}
+  1 00:00.00-00:03.76  3.76s mov  3.1 br  155 bat0.22 sfx=None pal=Aston(0.0) | Aston Martin have already turned their attention to 2027, and
+  2 00:03.76-00:07.20  3.44s mov  6.9 br   73 bat0.04 sfx=bass_drop(+0.33) pal=and(-0.06) | after the season they've had, there's a lot to fix. The
+  3 00:07.20-00:11.48  4.28s mov  0.3 br  204 bat0.06 sfx=bass_drop(+0.11) pal=The(-0.02) | FIA placed Honda's combustion engine in the lowest performance group. Adrian
+  4 00:11.48-00:16.92  5.44s mov  0.1 br  186 bat-0.01 sfx=None pal=Adrian(-0.04) | Newey admitted that his chassis was overweight, and its development had started months lat
+  5 00:16.92-00:20.28  3.36s mov  2.5 br  105 bat0.14 sfx=None pal=Honda(-0.02) | also discovered a strange problem with its engine.
+  6 00:20.28-00:24.84  4.56s mov  2.2 br   55 bat0.31 sfx=None pal=The(0.06) | The vibration became significantly worse once it was installed in the Aston Martin.
+  7 00:24.84-00:30.56  5.72s mov  0.3 br  167 bat0.29 sfx=None pal=Yet(0.14) | Yet despite all of this, Fernando Alonso and Lance Stroll are now very hopeful about next 
+  8 00:30.56-00:38.28  7.72s mov  4.7 br   99 bat0.23 sfx=None pal=So(-0.1) | what went wrong at Aston Martin in 2026, and how much of it can they actually fix for 2027
+  9 00:38.28-01:16.44 38.16s mov  0.1 br  173 bat-0.01 sfx=None pal=November(0.18) | November 2025, just a few months before the current season started, Adrian Newey, Lawrence
+ 10 01:16.44-01:30.56 14.12s mov  0.1 br  203 bat0.19 sfx=bass_drop(-0.04) pal=a(0.1) | a lot of their engineers were reassigned to other projects within the wider company. Honda
+ 11 01:30.56-01:36.00  5.44s mov  2.8 br   61 bat0.31 sfx=None pal=Well,(0.02) | Well, judging by their different accounts, something clearly got lost in communication alo
+ 12 01:36.00-01:45.20  9.20s mov 11.3 br  123 bat0.55 sfx=None pal=When(0.08) | When the AMR26 finally hit the track for the pre -season testing in Bahrain, the nightmare
+ 13 01:45.20-01:48.64  3.44s mov  7.1 br   99 bat-0.21 sfx=None pal=Aston(0.16) | Aston Martin completed just 334 laps,
+ 14 01:48.64-01:50.36  1.72s mov  7.6 br   86 bat0.21 sfx=bass_drop(+0.17) pal=laps,(-0.06) | being the fewest on the grid,
+ 15 01:50.36-01:52.56  2.20s mov  7.8 br   80 bat-0.36 sfx=None pal=grid,(-0.04) | almost a thousand laps behind
+ 16 01:52.56-01:56.44  3.88s mov  9.3 br  109 bat-0.08 sfx=whoosh(+0.08) pal=Mercedes.(0.06) | Mercedes. To no one's surprise, the problems didn't disappear at the first
+ 17 01:56.44-02:00.00  3.56s mov 11.6 br   81 bat0.22 sfx=bass_drop(-0.03) pal=first(-0.02) | race in Australia. In fact, they seemingly got worse.
+ 18 02:00.00-02:07.44  7.44s mov  1.4 br  183 bat0.32 sfx=None pal=From(0.28) | From the outside, Adrian Newey explained that Fernando Alonso believed that he could only 
+ 19 02:07.44-02:10.36  2.92s mov  0.1 br  155 bat0.11 sfx=None pal=before(-0.16) | having the risk of permanent nerve damage to his hands.
+ 20 02:10.36-02:13.04  2.68s mov  1.5 br  181 bat0.16 sfx=None pal=hands.(-0.32) | Lance Stroll's estimate was only 15.
+ 21 02:13.04-02:26.08 13.04s mov  4.8 br  130 bat0.67 sfx=None pal=From(0.08) | From testing to Australia, Honda had made progress in the areas of reducing the vibration 
+ 22 02:26.08-02:31.16  5.08s mov  5.3 br   81 bat0.34 sfx=None pal=And(0.04) | And there was another major roadblock in developing the Honda engine for the AMR26.
+ 23 02:31.16-02:35.64  4.48s mov  0.8 br  182 bat-0.39 sfx=None pal=Newey(0.38) | Newey has some very demanding requirements for how it would fit inside the car.
+ 24 02:35.64-03:23.44 47.80s mov  0.0 br  172 bat0.43 sfx=None pal=Let's(0.06) | Let's have a look back at the timeline. In late 2021, despite Honda's exit, the initial re
+ 25 03:23.44-03:48.36 24.92s mov  0.1 br  172 bat0.4 sfx=None pal=Honda's(0.42) | Honda's project leader, Tetsushi Kakuda, explained that while the basic engine structure s
+ 26 03:48.36-03:54.28  5.92s mov  4.2 br  101 bat-0.43 sfx=None pal=Which,(0.18) | Which, as you could possibly imagine, did not increase their chances of having the fastest
+ 27 03:54.28-04:02.20  7.92s mov  1.0 br  149 bat0.42 sfx=None pal=And(0.2) | And to no one's surprise, Aston Martin continued this rather aggressive approach with the 
+ 28 04:02.20-04:10.16  7.96s mov  6.8 br  107 bat-0.43 sfx=None pal=They(0.24) | They are very very narrow, with huge undercuts underneath. And towards the rear, they don'
+ 29 04:10.16-04:14.24  4.08s mov  0.5 br  108 bat0.52 sfx=None pal=floor.(-0.32) | Making side pods narrow brings a tiny problem, which is cooling.
+ 30 04:14.24-04:16.60  2.36s mov  0.5 br   80 bat0.13 sfx=None pal=And(0.22) | And already during the first Bahrain test,
+ 31 04:16.60-04:21.68  5.08s mov  3.0 br   76 bat-0.17 sfx=None pal=test,(-0.24) | the team had to open additional cooling slots in the bodywork to help the hot air to escap
+ 32 04:21.68-04:26.92  5.24s mov  1.8 br   86 bat-0.34 sfx=pop_clique(+0.19) pal=Obviously,(0.46) | Obviously, those vents improve the cooling, but it comes at a cost of aerodynamic efficien
+ 33 04:26.92-04:30.88  3.96s mov  3.7 br   44 bat0.0 sfx=None pal=We(0.32) | We move more towards the back of the car and looking at the rear suspension.
+ 34 04:30.88-04:34.40  3.52s mov  0.4 br  135 bat0.19 sfx=None pal=Normally,(0.24) | Normally, the upper wishbones are mounted to the gearbox, but
+ 35 04:34.40-04:47.32 12.92s mov  0.0 br  145 bat0.07 sfx=None pal=but(-0.1) | Aston Martin placed them incredibly high, right at the base of the rear wing supports. Tec
+ 36 04:47.32-04:51.16  3.84s mov  0.1 br  160 bat0.11 sfx=bass_drop(+0.04) pal=To(-0.12) | mount them there, the team extended the rear crash structure upwards,
+ 37 04:51.16-04:54.20  3.04s mov  0.3 br   77 bat0.01 sfx=None pal=creating(0.1) | creating a strong mounting point behind the gearbox,
+ 38 04:54.20-04:59.56  5.36s mov  0.1 br   52 bat0.16 sfx=None pal=potentially(0.08) | potentially doing part of the job that the Beamwing used to do, before it was banned for 2
+ 39 04:59.56-05:08.88  9.32s mov  2.0 br  165 bat-0.33 sfx=None pal=It's(0.32) | It's safe to say AMR26 was certainly one of the most ambitious designs on the grid. But am
+ 40 05:08.88-05:15.24  6.36s mov  4.0 br  123 bat0.49 sfx=bass_drop(-0.38) pal=And(0.34) | And as it turns out, Aston started their wind tunnel testing about four months late compar
+ 41 05:15.24-05:54.32 39.08s mov  0.1 br  156 bat0.42 sfx=None pal=Under(0.38) | Under the new regulations, teams were allowed to start testing their 2026 aerodynamic desi
+ 42 05:54.32-05:59.24  4.92s mov  0.3 br   36 bat-0.14 sfx=None pal=So(0.24) | So the legendary designer decided to pursue a rather different approach to others.
+ 43 05:59.24-06:12.48 13.24s mov  0.1 br  185 bat0.49 sfx=bass_drop(+0.33) pal=He(0.14) | He believed the new regulations could suit a car running with its rear noticeably higher t
+ 44 06:12.48-06:21.04  8.56s mov  7.1 br  107 bat0.25 sfx=None pal=And(0.3) | And while he believed there were advantages to this approach, Aston Martin would later dis
+ 45 06:21.04-06:31.32 10.28s mov  5.4 br   86 bat-0.45 sfx=None pal=Both(0.36) | Both drivers were struggling with the car's consistency. Fernando Alonso complained about 
+ 46 06:31.32-06:37.68  6.36s mov  9.1 br   84 bat-0.27 sfx=None pal=The(0.32) | The diet of the AMR26 was something they also looked at, because the car was considerably 
+ 47 06:37.68-06:50.52 12.84s mov  4.8 br  153 bat0.8 sfx=None pal=Newey(0.4) | Newey partially blamed the difficulties of integrating the Honda engine, but also acknowle
+ 48 06:50.52-06:56.12  5.60s mov  4.2 br  110 bat-0.23 sfx=None pal=where(0.28) | where the engineers didn't have enough time to optimise every component to the condition t
+ 49 06:56.12-07:07.96 11.84s mov  0.2 br  196 bat-0.16 sfx=None pal=have.(-0.06) | It's reasonable to assume that there was a lot to fix on the car. Instead of bringing a fe
+ 50 07:07.96-07:42.96 35.00s mov  0.1 br  200 bat-0.01 sfx=None pal=When(0.16) | When the car arrived, FIA listed 16 different areas that was changed. One of the biggest c
+ 51 07:42.96-07:53.20 10.24s mov  5.7 br   93 bat0.62 sfx=None pal=The(0.28) | The car's earlier unpredictability was gone. Alonso said that it was more consistent and e
+ 52 07:53.20-08:04.00 10.80s mov  0.1 br  200 bat0.43 sfx=None pal=In(0.26) | In the race, Aston Martin finished 13th and 14th, with both cars finally able to fight som
+ 53 08:04.00-08:13.36  9.36s mov  2.1 br   98 bat0.5 sfx=None pal=Around(0.18) | Around the same time, Honda was also preparing a rather important upgrade of its own. A ra
+ 54 08:13.36-08:33.00 19.64s mov  0.1 br  172 bat-0.09 sfx=bass_drop(-0.14) pal=GP.(-0.38) | Firstly, Honda changed the shape of the pistons and the pre -chamber, where the combustion
+ 55 08:33.00-08:38.32  5.32s mov  4.3 br   51 bat-0.56 sfx=None pal=But(0.12) | But when the new engine finally hit the track at Zandvoort, things didn't exactly go to pl
+ 56 08:38.32-09:17.76 39.44s mov  0.3 br  136 bat0.07 sfx=bass_drop(+0.00) pal=plan.(-0.16) | During sprint qualifying, Fernando Alonso was struggling with the engine's drivability, an
+ 57 09:17.76-09:26.44  8.68s mov  4.0 br  123 bat-0.19 sfx=None pal=So(-0.12) | obviously there was still work to do, and a few races later Honda introduced another upgra
+ 58 09:26.44-09:32.80  6.36s mov  8.4 br   99 bat0.59 sfx=None pal=Now(0.44) | Now interestingly, the main target of this upgrade wasn't necessarily to to produce more m
+ 59 09:32.80-09:36.12  3.32s mov  7.4 br   95 bat0.52 sfx=None pal=They(0.3) | They were trying to reduce something called turbo lag.
+ 60 09:36.12-09:58.80 22.68s mov  6.0 br   78 bat0.34 sfx=None pal=Essentially,(0.14) | Essentially, when the driver presses the accelerator, the turbocharger doesn't always resp
+ 61 09:58.80-10:07.20  8.40s mov  4.0 br  112 bat-0.16 sfx=None pal=So(-0.02) | by making the turbocharger respond faster, Honda were hoping to make the engine more predi
+ 62 10:07.20-10:13.24  6.04s mov 10.1 br  137 bat0.41 sfx=None pal=And(0.22) | And according to their engineers, the upgrade did bring some improvements. But unfortunate
+ 63 10:13.24-10:15.52  2.28s mov  7.4 br   99 bat-0.17 sfx=None pal=them,(-0.28) | the problem wasn't completely solved.
+ 64 10:15.52-10:40.72 25.20s mov  0.5 br  140 bat0.45 sfx=None pal=At(0.26) | At the Singapore Grand Prix, Honda discovered that the turbo lag was still causing problem
+ 65 10:40.72-10:45.36  4.64s mov 13.2 br   74 bat0.31 sfx=None pal=How(0.22) | How much of this can they actually fix for 2027? Obviously,
+ 66 10:45.36-11:00.00 14.64s mov  0.1 br  192 bat-0.02 sfx=bass_drop(-0.04) pal=Obviously,(-0.42) | with the new additional development and upgrade opportunities, Honda's been granted two ad
+ 67 11:00.00-11:19.20 19.20s mov  5.3 br  102 bat-0.65 sfx=None pal=But(-0.1) | what makes this particularly interesting is that the Japanese giants have already revealed
+ 68 11:19.20-11:19.56  0.36s mov 15.6 br   91 bat0.06 sfx=bass_drop(+0.14) pal=Honda(-0.1) | will
+ 69 11:19.56-11:23.24  3.68s mov  0.0 br  196 bat-0.16 sfx=bass_drop(+0.11) pal=bring(0.08) | bring their first update at the very first race of 2027.
+ 70 11:23.24-11:30.84  7.60s mov  0.0 br   81 bat0.62 sfx=pop_clique(-0.04) pal=They(0.24) | They admitted the first upgrade won't be enough to catch the leading manufacturers, with t
+ 71 11:30.84-11:31.16  0.32s mov 20.8 br  111 bat0.07 sfx=bass_drop(-0.08) pal=Which(0.4) | 
+ 72 11:31.16-11:37.68  6.52s mov  0.0 br  190 bat-0.25 sfx=None pal=Which(0.08) | Which is another blow to their hopes as the 2027 regulations increase the amount of import
+ 73 11:37.68-11:38.20  0.52s mov 18.2 br  165 bat-0.25 sfx=None pal=So(0.22) | So
+ 74 11:38.20-11:38.48  0.28s mov 14.1 br  125 bat0.07 sfx=None pal=they(0.22) | they
+ 75 11:38.48-12:15.72 37.24s mov  0.0 br  183 bat-0.04 sfx=None pal=they(-0.06) | are planning a significant upgrade around the eighth race. There's suggestions that that u
+ 76 12:15.72-12:20.64  4.92s mov  5.5 br   74 bat-0.48 sfx=None pal=In(0.0) | In fact, Aston Martin are still insisting that Honda is their long -term partner. But
+ 77 12:20.64-12:28.48  7.84s mov  2.7 br  125 bat0.38 sfx=bass_drop(+0.14) pal=But(-0.02) | the fact that the possibility is already being discussed tells you just how important Hond
+ 78 12:28.48-12:33.68  5.20s mov  2.3 br   34 bat0.24 sfx=None pal=Now,(0.04) | Now, looking at the Aston Martin side of things, their plans are as interesting as Honda's
+ 79 12:33.68-12:54.16 20.48s mov  0.1 br  182 bat0.13 sfx=None pal=As(-0.12) | indicated by their chief technical officer, Enrico Cardile, every single part of the 2027 
+ 80 12:54.16-13:09.36 15.20s mov  0.1 br  163 bat0.0 sfx=None pal=this(0.14) | this is actually where the optimism from Fernando Alonso and Lance Stroll starts to make a
+ 81 13:09.36-13:17.40  8.04s mov  8.7 br   90 bat-0.33 sfx=None pal=According(-0.06) | to him, the team now had a clear direction and everyone was looking towards 2027 with a di
+ 82 13:17.40-13:28.00 10.60s mov  6.2 br   80 bat0.18 sfx=None pal=And(0.06) | And Lance Stroll was also rather confident about the car. He said, I think the car is goin
+ 83 13:28.00-14:41.92 73.92s mov  0.1 br  171 bat0.26 sfx=bass_drop(+0.23) pal=And(0.34) | And Adrian Newey has already revealed some of the areas they're looking at, including wher
+ 84 14:41.92-14:48.28  6.36s mov  6.3 br  110 bat0.19 sfx=None pal=And(0.08) | And unlike last year, Nui actually has the time to investigate different approaches before
+ 85 14:48.28-14:53.08  4.80s mov  6.7 br   88 bat0.21 sfx=None pal=Obviously,(0.06) | Obviously, none of this guarantees Aston Martin will suddenly be fighting at the front.
+ 86 14:53.08-14:58.16  5.08s mov  4.9 br  129 bat-0.63 sfx=None pal=The(0.0) | The bigger question still is whether Honda can make a similar amount of progress with the 
+ 87 14:58.16-15:17.84 19.68s mov  7.8 br  111 bat0.13 sfx=beep_ui(-0.07) pal=And(0.0) | And Aston Martin aren't the only team with a lot riding on 2027, because next year will ma
+--- suaves
+00:00.88-00:01.28 0.4s en49.2 br154.5->155.5 sfx=dinheiro(+0.31) bat-0.26 pal=already
+00:04.88-00:05.56 0.68s en117.4 br73.0->70.2 sfx=None bat0.04 pal=they've
+00:05.60-00:06.56 0.96s en195.1 br70.1->78.3 sfx=None bat0.4 pal=there's
+00:24.12-00:24.44 0.32s en56.5 br66.1->55.6 sfx=None bat-0.12 pal=Martin.
+00:30.76-00:31.60 0.84s en197.9 br101.3->119.2 sfx=None bat0.03 pal=what
+00:31.64-00:32.60 0.96s en304.2 br117.1->116.4 sfx=bass_drop(+0.11) bat0.05 pal=wrong
+00:32.64-00:33.60 0.96s en272.5 br115.4->83.5 sfx=None bat-0.13 pal=in
+00:34.92-00:35.24 0.32s en41.6 br92.7->100.2 sfx=None bat-0.07 pal=can
+00:38.64-00:39.44 0.8s en147.3 br210.2->162.3 sfx=None bat0.07 pal=November
+00:42.56-00:43.36 0.8s en189.2 br161.2->197.9 sfx=bass_drop(+0.20) bat0.44 pal=Adrian
+00:45.96-00:46.52 0.56s en84.1 br177.7->180.9 sfx=None bat-0.03 pal=to
+00:52.56-00:53.28 0.72s en174.3 br182.2->190.9 sfx=bass_drop(+0.08) bat0.06 pal=according
+00:58.52-01:00.48 1.96s en526.8 br188.3->172.4 sfx=pop_clique(+0.21) bat0.49 pal=It
+01:11.56-01:12.68 1.12s en362.7 br193.1->126.7 sfx=None bat-0.1 pal=they
+01:17.04-01:17.64 0.6s en150.4 br215.8->196.6 sfx=None bat0.05 pal=their
+01:21.04-01:21.48 0.44s en78.2 br195.3->198.5 sfx=bass_drop(-0.05) bat-0.07 pal=later
+01:26.32-01:27.20 0.88s en173.5 br201.0->212.0 sfx=None bat0.13 pal=and
+01:33.24-01:33.60 0.36s en62.6 br81.8->80.0 sfx=None bat0.17 pal=clearly
+01:33.64-01:34.60 0.96s en168.1 br77.2->39.2 sfx=None bat-0.04 pal=got
+01:37.32-01:38.04 0.72s en140.2 br156.0->149.6 sfx=None bat0.07 pal=finally
+01:38.08-01:39.04 0.96s en281.4 br149.0->138.5 sfx=None bat-0.46 pal=hit
+01:39.08-01:40.04 0.96s en321.8 br138.3->137.6 sfx=None bat0.23 pal=pre
+01:40.08-01:41.04 0.96s en358.6 br138.2->121.6 sfx=None bat-0.27 pal=Bahrain,
+01:41.08-01:42.04 0.96s en267.6 br122.7->116.4 sfx=None bat0.07 pal=nightmare
+01:42.08-01:43.04 0.96s en260.7 br116.5->101.2 sfx=None bat0.52 pal=for
+01:43.08-01:44.04 0.96s en319.3 br99.6->71.0 sfx=None bat0.05 pal=became
+01:44.08-01:45.04 0.96s en210.7 br69.8->81.2 sfx=None bat-0.22 pal=In
+01:46.36-01:46.92 0.56s en123.7 br91.4->104.0 sfx=None bat-0.18 pal=completed
+01:46.96-01:47.92 0.96s en219.5 br104.4->118.8 sfx=None bat0.04 pal=334
+01:48.96-01:49.92 0.96s en247.3 br107.7->71.1 sfx=bass_drop(-0.15) bat-0.11 pal=being
+01:51.28-01:51.76 0.48s en104.6 br75.2->80.2 sfx=None bat0.04 pal=thousand
+01:52.80-01:53.76 0.96s en414.9 br105.9->115.3 sfx=whoosh(-0.16) bat-0.11 pal=Mercedes.
+01:53.80-01:54.76 0.96s en293.2 br115.8->114.5 sfx=None bat0.02 pal=no
+01:54.80-01:55.52 0.72s en111.7 br113.8->104.7 sfx=None bat-0.19 pal=the
+01:56.68-01:57.64 0.96s en296.8 br108.7->62.6 sfx=bass_drop(-0.27) bat-0.02 pal=race
+01:57.68-01:58.64 0.96s en297.6 br62.9->86.1 sfx=None bat0.44 pal=In
+01:58.68-01:59.64 0.96s en198.6 br85.8->75.9 sfx=None bat0.14 pal=seemingly
+02:02.52-02:02.76 0.24s en31.3 br186.9->179.7 sfx=pop_clique(-0.05) bat0.12 pal=that
+02:13.72-02:14.32 0.6s en93.9 br104.4->107.6 sfx=None bat-0.01 pal=testing
+02:14.36-02:15.00 0.64s en97.4 br107.9->111.6 sfx=None bat0.01 pal=Australia,
+02:25.08-02:25.56 0.48s en75.0 br129.4->126.3 sfx=None bat0.39 pal=full
+03:26.08-03:27.40 1.32s en310.0 br205.0->163.5 sfx=bass_drop(+0.08) bat0.19 pal=explained
+03:33.64-03:34.36 0.72s en179.9 br159.1->153.8 sfx=bass_drop(+0.01) bat0.09 pal=One
+03:42.56-03:43.96 1.4s en314.5 br148.8->202.7 sfx=riser(+0.30) bat0.05 pal=And
+04:03.20-04:04.16 0.96s en165.9 br119.8->112.2 sfx=None bat-0.02 pal=very
+04:04.20-04:05.16 0.96s en174.2 br112.1->105.4 sfx=None bat-0.19 pal=narrow,
+04:05.20-04:06.16 0.96s en160.0 br105.2->102.7 sfx=None bat0.21 pal=undercuts
+04:06.20-04:07.16 0.96s en147.2 br102.6->100.0 sfx=None bat0.73 pal=underneath.
+04:07.20-04:08.16 0.96s en156.1 br99.9->96.3 sfx=None bat-0.27 pal=the
+04:08.20-04:09.16 0.96s en170.5 br96.3->99.9 sfx=None bat-0.07 pal=don't
+04:12.96-04:14.00 1.04s en358.5 br98.6->144.3 sfx=None bat0.08 pal=problem,
+04:28.04-04:28.24 0.2s en26.4 br44.3->43.0 sfx=None bat0.09 pal=towards
+04:31.12-04:31.56 0.44s en77.7 br151.1->135.3 sfx=bass_drop(+0.19) bat-0.05 pal=Normally,
+04:34.52-04:34.84 0.32s en120.3 br223.7->128.0 sfx=None bat-0.05 pal=Aston
+04:39.40-04:40.36 0.96s en298.1 br127.7->154.7 sfx=bass_drop(+0.17) bat0.29 pal=Technical
+05:16.00-05:16.64 0.64s en89.1 br160.6->153.4 sfx=bass_drop(-0.13) bat-0.2 pal=new
+05:26.16-05:27.36 1.2s en242.5 br157.2->154.4 sfx=None bat-0.08 pal=-April.
+05:38.20-05:38.76 0.56s en100.2 br161.4->161.4 sfx=bass_drop(+0.06) bat-0.07 pal=said,
+05:48.68-05:49.52 0.84s en169.4 br158.8->142.4 sfx=pop_clique(+0.04) bat0.17 pal=which
+06:07.44-06:08.88 1.44s en427.3 br180.6->179.0 sfx=bass_drop(+0.21) bat0.47 pal=This
+06:12.72-06:13.52 0.8s en178.2 br94.2->117.1 sfx=None bat0.01 pal=And
+06:13.56-06:14.52 0.96s en222.5 br117.2->113.8 sfx=bass_drop(+0.03) bat-0.41 pal=there
+06:14.56-06:15.52 0.96s en158.6 br114.1->111.7 sfx=None bat-0.06 pal=to
+06:15.56-06:16.52 0.96s en139.5 br112.2->114.4 sfx=None bat0.37 pal=Aston
+06:16.72-06:17.52 0.8s en222.0 br113.8->105.6 sfx=None bat0.55 pal=later
+06:17.56-06:18.52 0.96s en182.0 br103.7->101.9 sfx=None bat-0.29 pal=that
+06:18.64-06:19.52 0.88s en216.6 br103.5->102.3 sfx=bass_drop(+0.13) bat-0.3 pal=with
+06:19.56-06:20.52 0.96s en225.3 br104.6->93.1 sfx=None bat0.24 pal=they
+06:22.48-06:23.08 0.6s en90.9 br83.2->82.2 sfx=None bat-0.05 pal=struggling
+06:23.20-06:24.08 0.88s en143.1 br82.5->79.0 sfx=None bat-0.45 pal=the
+06:26.36-06:26.84 0.48s en67.8 br85.0->86.7 sfx=None bat-0.06 pal=a
+06:28.60-06:29.08 0.48s en94.6 br85.5->86.8 sfx=None bat-0.03 pal=response
+06:29.12-06:30.08 0.96s en157.1 br87.3->95.7 sfx=None bat0.17 pal=the
+06:30.12-06:31.08 0.96s en146.9 br95.7->89.1 sfx=None bat-0.67 pal=way
+06:31.48-06:32.36 0.88s en202.2 br78.5->88.3 sfx=None bat-0.43 pal=The
+06:32.40-06:33.36 0.96s en174.3 br88.9->94.3 sfx=None bat-0.11 pal=the
+06:33.40-06:34.36 0.96s en225.2 br95.1->89.5 sfx=None bat-0.07 pal=was
+06:34.40-06:35.36 0.96s en395.1 br88.7->65.2 sfx=glitch(+0.30) bat0.16 pal=also
+06:35.40-06:36.36 0.96s en318.7 br67.5->90.1 sfx=None bat0.05 pal=because
+06:36.40-06:37.36 0.96s en201.3 br90.2->92.8 sfx=None bat0.0 pal=considerably
+06:44.32-06:44.60 0.28s en41.8 br158.5->157.7 sfx=None bat-0.08 pal=done
+06:44.68-06:45.60 0.92s en143.9 br157.2->154.2 sfx=None bat-0.44 pal=good
+06:45.64-06:46.60 0.96s en158.8 br153.7->144.8 sfx=None bat0.13 pal=their
+06:46.64-06:47.60 0.96s en149.2 br144.4->139.0 sfx=None bat-0.38 pal=weight
+06:47.64-06:48.60 0.96s en145.4 br138.8->128.3 sfx=None bat-0.38 pal=This
+06:56.64-06:57.40 0.76s en116.3 br206.9->195.2 sfx=None bat-0.09 pal=reasonable
+07:16.12-07:16.36 0.24s en37.2 br187.0->187.9 sfx=bass_drop(+0.13) bat0.16 pal=moving
+07:19.28-07:20.36 1.08s en264.7 br187.0->189.1 sfx=None bat0.13 pal=concept,
+07:23.68-07:25.04 1.36s en411.2 br183.7->209.5 sfx=None bat0.1 pal=ground.
+07:40.24-07:40.80 0.56s en92.1 br209.4->207.3 sfx=bass_drop(+0.16) bat-0.13 pal=chassis.
+07:43.36-07:44.00 0.64s en96.0 br78.7->77.4 sfx=None bat0.22 pal=car's
+07:44.08-07:44.56 0.48s en62.1 br80.8->84.2 sfx=None bat0.43 pal=unpredictability
+07:44.80-07:45.00 0.2s en37.1 br89.2->103.6 sfx=None bat0.02 pal=was
+07:46.48-07:47.00 0.52s en101.3 br107.9->104.4 sfx=None bat0.1 pal=said
+07:47.04-07:47.84 0.8s en91.6 br107.0->107.2 sfx=None bat-0.46 pal=was
+07:48.08-07:49.00 0.92s en212.6 br102.9->94.8 sfx=None bat-0.3 pal=easier
+07:49.04-07:49.48 0.44s en73.7 br91.1->92.0 sfx=None bat0.53 pal=drive.
+07:50.04-07:51.00 0.96s en155.8 br94.7->94.0 sfx=None bat-0.1 pal=they
+07:51.16-07:52.00 0.84s en160.0 br91.8->74.4 sfx=None bat-0.39 pal=the
+07:52.04-07:53.00 0.96s en175.3 br72.1->85.1 sfx=None bat-0.05 pal=to
+07:57.00-07:58.32 1.32s en268.6 br194.1->182.0 sfx=None bat-0.12 pal=with
+08:00.40-08:01.04 0.64s en153.2 br185.2->211.7 sfx=bass_drop(+0.37) bat0.45 pal=runners,
+08:33.92-08:34.44 0.52s en99.9 br47.5->51.8 sfx=None bat-0.36 pal=engine
+08:37.16-08:37.60 0.44s en77.7 br54.0->60.7 sfx=None bat0.41 pal=exactly
+08:37.72-08:37.96 0.24s en44.4 br56.9->59.7 sfx=None bat-0.15 pal=go
+08:47.60-08:48.96 1.36s en811.8 br85.4->168.7 sfx=bass_drop(+0.13) bat0.09 pal=down.
+08:51.96-08:53.32 1.36s en687.9 br169.3->85.2 sfx=bass_drop(+0.29) bat0.5 pal=Now,
+09:02.52-09:03.52 1.0s en236.3 br105.6->184.9 sfx=bass_drop(+0.01) bat0.11 pal=a
+09:08.80-09:10.16 1.36s en314.0 br185.6->195.6 sfx=None bat0.23 pal=pit
+09:27.40-09:28.20 0.8s en138.7 br106.1->91.4 sfx=None bat0.07 pal=interestingly,
+09:28.72-09:29.36 0.64s en147.4 br96.0->114.9 sfx=None bat-0.05 pal=target
+09:29.40-09:30.36 0.96s en382.7 br112.4->88.5 sfx=whoosh(+0.25) bat-0.09 pal=upgrade
+09:30.40-09:31.36 0.96s en348.4 br90.0->94.0 sfx=None bat0.22 pal=necessarily
+09:31.40-09:32.36 0.96s en188.1 br95.3->109.8 sfx=None bat0.53 pal=more
+09:34.24-09:34.80 0.56s en143.1 br96.7->90.7 sfx=None bat0.1 pal=something
+09:34.84-09:35.80 0.96s en238.7 br88.5->91.1 sfx=None bat-0.5 pal=called
+09:36.92-09:37.40 0.48s en77.6 br64.6->69.9 sfx=None bat-0.22 pal=when
+09:37.44-09:38.40 0.96s en145.7 br71.0->76.6 sfx=None bat-0.18 pal=driver
+09:38.44-09:39.40 0.96s en134.7 br76.9->81.5 sfx=None bat0.07 pal=accelerator,
+09:39.84-09:40.40 0.56s en87.2 br81.0->75.7 sfx=None bat0.08 pal=doesn't
+09:40.56-09:41.40 0.84s en144.9 br82.3->78.2 sfx=None bat-0.2 pal=always
+09:41.44-09:41.96 0.52s en109.7 br77.9->80.4 sfx=None bat-0.23 pal=immediately.
+09:42.52-09:43.40 0.88s en129.8 br84.8->77.6 sfx=None bat0.09 pal=there's
+09:43.76-09:44.04 0.28s en33.7 br77.2->76.4 sfx=None bat-0.03 pal=before
+09:44.72-09:45.40 0.68s en148.5 br73.9->64.7 sfx=None bat-0.99 pal=combustion
+09:45.44-09:46.40 0.96s en207.0 br63.4->70.4 sfx=None bat-1.71 pal=produces
+09:46.44-09:47.40 0.96s en175.4 br70.5->74.1 sfx=None bat0.94 pal=the
+09:47.44-09:48.40 0.96s en144.5 br74.4->70.7 sfx=None bat-0.06 pal=for.
+09:50.68-09:51.40 0.72s en118.2 br69.9->75.4 sfx=None bat-0.26 pal=can
+09:51.44-09:52.40 0.96s en136.8 br75.8->92.7 sfx=bass_drop(+0.36) bat0.42 pal=compensate
+09:52.64-09:53.40 0.76s en144.7 br91.5->81.2 sfx=None bat-0.34 pal=that
+09:53.44-09:54.40 0.96s en205.1 br81.3->89.8 sfx=None bat0.21 pal=But
+09:54.44-09:55.40 0.96s en155.5 br94.7->90.4 sfx=None bat-0.03 pal=means
+09:55.48-09:56.40 0.92s en162.5 br86.7->84.9 sfx=None bat0.05 pal=energy
+09:56.44-09:57.40 0.96s en138.5 br84.6->78.3 sfx=None bat0.37 pal=could
+09:57.44-09:58.40 0.96s en152.2 br76.9->80.5 sfx=None bat-0.63 pal=available
+09:59.00-09:59.76 0.76s en131.0 br92.3->86.1 sfx=None bat0.25 pal=So
+10:00.12-10:00.76 0.64s en241.0 br86.5->94.9 sfx=None bat-0.15 pal=turbocharger
+10:00.80-10:01.76 0.96s en362.4 br92.5->103.7 sfx=None bat0.1 pal=respond
+10:01.80-10:02.76 0.96s en394.9 br104.2->118.0 sfx=whoosh(-0.24) bat-0.25 pal=Honda
+10:02.80-10:03.40 0.6s en130.8 br117.9->124.0 sfx=None bat-0.69 pal=to
+10:08.16-10:09.12 0.96s en258.2 br120.3->122.4 sfx=None bat-0.05 pal=their
+10:09.16-10:10.12 0.96s en251.1 br121.8->137.3 sfx=None bat0.23 pal=the
+10:10.16-10:11.12 0.96s en266.0 br139.3->167.9 sfx=None bat0.49 pal=bring
+10:11.16-10:12.12 0.96s en202.4 br166.4->139.8 sfx=None bat-0.51 pal=improvements.
+10:12.16-10:13.12 0.96s en131.5 br138.6->139.7 sfx=None bat0.36 pal=unfortunately
+10:14.40-10:15.12 0.72s en149.2 br99.4->96.0 sfx=None bat-0.05 pal=completely
+10:16.08-10:16.64 0.56s en79.5 br206.5->206.0 sfx=None bat0.09 pal=the
+10:17.60-10:17.84 0.24s en30.7 br205.7->205.5 sfx=None bat-0.04 pal=Honda
+10:23.36-10:24.72 1.36s en375.6 br203.4->182.5 sfx=None bat0.33 pal=And
+10:27.56-10:28.44 0.88s en401.1 br175.0->75.7 sfx=None bat0.23 pal=he
+10:33.44-10:34.68 1.24s en204.2 br77.3->89.3 sfx=None bat-0.04 pal=And
+10:41.44-10:42.40 0.96s en290.9 br78.4->56.1 sfx=None bat-0.05 pal=of
+10:42.44-10:43.40 0.96s en616.0 br55.9->90.2 sfx=None bat-0.07 pal=actually
+10:43.44-10:44.40 0.96s en513.7 br87.4->76.7 sfx=None bat0.01 pal=2027?
+10:45.72-10:46.12 0.4s en87.5 br211.7->191.4 sfx=None bat0.03 pal=with
+10:56.44-10:56.76 0.32s en120.3 br192.7->221.9 sfx=bass_drop(+0.28) bat0.45 pal=as
+10:56.92-10:57.60 0.68s en99.8 br215.3->189.2 sfx=bass_drop(-0.20) bat-0.03 pal=they
+11:00.16-11:00.80 0.64s en101.8 br117.2->116.1 sfx=None bat0.55 pal=what
+11:01.32-11:01.88 0.56s en97.3 br117.1->109.4 sfx=None bat-0.14 pal=interesting
+11:02.12-11:03.04 0.92s en133.4 br115.5->105.3 sfx=None bat0.58 pal=is
+11:03.12-11:03.48 0.36s en48.9 br105.7->101.4 sfx=None bat-0.11 pal=giants
+11:04.44-11:04.80 0.36s en44.4 br95.7->95.3 sfx=None bat-0.96 pal=revealed
+11:05.16-11:05.44 0.28s en40.0 br94.3->98.1 sfx=None bat0.61 pal=when
+11:05.52-11:06.04 0.52s en82.5 br99.3->103.8 sfx=None bat0.25 pal=they're
+11:08.08-11:08.48 0.4s en57.4 br112.4->114.6 sfx=None bat-0.94 pal=For
+11:08.84-11:09.04 0.2s en34.1 br113.9->114.9 sfx=None bat0.39 pal=all
+11:09.08-11:10.04 0.96s en190.9 br114.6->132.2 sfx=None bat0.15 pal=Fernando
+11:10.08-11:10.48 0.4s en61.1 br132.5->132.6 sfx=bass_drop(-0.19) bat-0.35 pal=fans,
+11:10.52-11:11.04 0.52s en95.0 br133.9->128.8 sfx=None bat0.58 pal=unfortunately,
+11:11.76-11:12.04 0.28s en50.7 br130.2->127.5 sfx=None bat0.32 pal=Honda's
+11:12.20-11:13.04 0.84s en181.7 br123.0->101.0 sfx=None bat0.01 pal=chief
+11:13.08-11:14.04 0.96s en165.6 br100.9->97.1 sfx=None bat0.12 pal=Shintaro
+11:14.08-11:15.04 0.96s en161.6 br99.0->102.5 sfx=None bat-0.23 pal=hasn't
+11:15.08-11:16.04 0.96s en172.6 br103.4->108.9 sfx=None bat-0.02 pal=set
+11:16.68-11:16.96 0.28s en49.2 br107.5->88.7 sfx=None bat0.81 pal=high
+11:17.28-11:18.04 0.76s en90.0 br74.3->30.1 sfx=None bat0.21 pal=beginning
+11:28.52-11:28.72 0.2s en27.4 br82.0->88.8 sfx=None bat0.16 pal=combustion
+11:42.00-11:42.72 0.72s en164.0 br116.8->145.0 sfx=pop_clique(+0.05) bat0.41 pal=There's
+11:48.40-11:48.76 0.36s en56.3 br164.4->198.4 sfx=None bat0.04 pal=According
+11:57.28-11:57.60 0.32s en46.1 br201.8->201.1 sfx=pop_clique(+0.02) bat0.16 pal=with
+12:10.96-12:11.28 0.32s en50.3 br197.4->206.6 sfx=bass_drop(+0.24) bat0.41 pal=So,
+12:34.00-12:34.92 0.92s en237.9 br213.5->180.9 sfx=bass_drop(+0.15) bat-0.07 pal=indicated
+12:40.96-12:41.32 0.36s en64.5 br190.9->200.1 sfx=bass_drop(+0.36) bat-0.23 pal=Although
+12:42.00-12:42.24 0.24s en35.0 br193.7->186.1 sfx=None bat-0.13 pal=necessarily
+12:45.32-12:46.68 1.36s en584.1 br183.9->163.5 sfx=bass_drop(+0.37) bat-0.06 pal=concept.
+12:50.08-12:51.04 0.96s en287.4 br161.7->186.7 sfx=bass_drop(+0.36) bat0.28 pal=upgrades,
+13:00.04-13:00.48 0.44s en91.6 br162.6->162.2 sfx=beep_ui(-0.31) bat0.1 pal=sense.
+13:03.12-13:03.32 0.2s en26.1 br162.7->162.7 sfx=bass_drop(+0.10) bat0.23 pal=Alonso
+13:10.32-13:11.28 0.96s en175.0 br72.0->84.9 sfx=None bat0.0 pal=him,
+13:11.32-13:12.28 0.96s en262.1 br83.9->94.9 sfx=None bat-0.04 pal=had
+13:12.32-13:13.28 0.96s en260.4 br95.2->98.8 sfx=None bat0.01 pal=and
+13:13.32-13:14.28 0.96s en219.9 br97.8->95.5 sfx=None bat-0.2 pal=was
+13:14.32-13:15.28 0.96s en224.6 br95.1->97.5 sfx=None bat0.17 pal=2027
+13:15.32-13:16.28 0.96s en184.6 br95.6->92.1 sfx=None bat-0.27 pal=with
+13:16.36-13:16.96 0.6s en86.9 br90.8->90.6 sfx=None bat-0.43 pal=of
+13:19.92-13:20.28 0.36s en59.7 br90.1->87.3 sfx=None bat1.0 pal=the
+13:20.32-13:21.28 0.96s en224.4 br87.4->69.9 sfx=beep_ui(+0.25) bat0.6 pal=car.
+13:21.32-13:22.28 0.96s en239.1 br69.4->55.8 sfx=None bat0.06 pal=I
+13:22.32-13:23.28 0.96s en297.5 br46.3->78.5 sfx=None bat0.0 pal=going
+13:23.32-13:24.28 0.96s en294.4 br81.5->93.6 sfx=None bat0.93 pal=better.
+13:24.32-13:25.28 0.96s en201.0 br93.8->99.5 sfx=None bat-0.07 pal=he
+13:25.32-13:26.28 0.96s en140.8 br104.1->71.7 sfx=None bat-0.27 pal=Honda's
+13:28.40-13:29.16 0.76s en151.3 br210.0->193.4 sfx=bass_drop(-0.17) bat-0.02 pal=And
+13:31.92-13:32.40 0.48s en79.3 br193.0->191.7 sfx=bass_drop(+0.29) bat0.49 pal=at,
+13:39.88-13:40.12 0.24s en39.4 br191.2->192.1 sfx=whoosh(-0.08) bat-0.07 pal=Now,
+13:55.72-13:56.32 0.6s en72.1 br198.0->182.4 sfx=None bat0.09 pal=there's
+13:59.08-13:59.44 0.36s en161.4 br181.1->222.9 sfx=pop_clique(+0.21) bat0.15 pal=Newey
+13:59.52-14:00.32 0.8s en186.6 br215.4->186.4 sfx=pop_clique(-0.23) bat0.26 pal=Newey
+14:03.84-14:04.20 0.36s en56.8 br202.2->191.6 sfx=None bat-0.41 pal=engineers
+14:12.60-14:14.04 1.44s en458.3 br184.7->171.0 sfx=None bat-0.19 pal=But
+14:22.52-14:23.88 1.36s en630.4 br155.5->172.0 sfx=None bat0.18 pal=According
+14:27.00-14:27.28 0.28s en40.9 br171.6->171.7 sfx=None bat0.25 pal=changing
+14:29.88-14:30.88 1.0s en250.4 br159.5->100.3 sfx=None bat0.02 pal=and
+14:33.68-14:34.48 0.8s en186.8 br91.1->54.8 sfx=None bat-0.06 pal=So
+14:37.44-14:38.64 1.2s en422.4 br65.4->146.0 sfx=None bat0.31 pal=there
+14:43.48-14:43.96 0.48s en75.3 br120.9->113.5 sfx=None bat0.49 pal=Nui
+14:44.00-14:44.96 0.96s en167.3 br112.9->99.8 sfx=None bat-0.03 pal=actually
+14:45.00-14:45.96 0.96s en170.4 br99.7->96.3 sfx=None bat-0.22 pal=to
+14:46.00-14:46.96 0.96s en155.2 br96.5->100.0 sfx=None bat-0.39 pal=different
+14:47.00-14:47.96 0.96s en147.6 br100.1->102.8 sfx=None bat-0.53 pal=committing
+14:48.44-14:49.40 0.96s en241.2 br52.4->99.5 sfx=None bat0.05 pal=Obviously,
+14:49.44-14:50.40 0.96s en193.1 br99.9->89.9 sfx=None bat-0.14 pal=this
+14:50.44-14:51.28 0.84s en174.4 br89.3->90.6 sfx=None bat-0.02 pal=Martin
+14:58.48-14:59.44 0.96s en230.3 br90.7->89.8 sfx=beep_ui(-0.39) bat0.1 pal=Aston
+14:59.48-15:00.44 0.96s en256.7 br90.8->83.8 sfx=None bat0.13 pal=the
+15:00.48-15:01.44 0.96s en185.6 br83.8->80.2 sfx=None bat0.24 pal=a
+15:02.60-15:02.84 0.24s en30.4 br98.6->98.0 sfx=None bat-0.47 pal=because
+15:03.52-15:04.44 0.92s en237.0 br105.5->110.1 sfx=None bat-0.26 pal=will
+15:04.48-15:05.44 0.96s en259.2 br109.9->114.7 sfx=None bat0.01 pal=years
+15:05.48-15:06.44 0.96s en260.7 br114.2->114.7 sfx=None bat0.17 pal=Ferrari
+15:06.48-15:07.44 0.96s en163.2 br112.6->105.1 sfx=None bat0.81 pal=a
+15:07.48-15:08.44 0.96s en216.1 br105.2->115.7 sfx=None bat-0.19 pal=championship.
+15:08.48-15:09.44 0.96s en263.1 br117.1->119.8 sfx=None bat0.21 pal=2027
+15:09.48-15:10.44 0.96s en243.5 br115.8->100.1 sfx=None bat-0.15 pal=finally
+15:11.72-15:12.44 0.72s en113.2 br108.0->122.1 sfx=None bat0.66 pal=drought?
+15:12.48-15:13.44 0.96s en174.7 br120.6->131.7 sfx=None bat-0.1 pal=we've
+15:13.48-15:14.44 0.96s en223.0 br134.0->138.3 sfx=None bat0.0 pal=chances
+15:14.48-15:15.44 0.96s en178.5 br135.3->136.0 sfx=None bat0.13 pal=this
+15:15.48-15:16.44 0.96s en183.2 br134.8->138.2 sfx=None bat-0.87 pal=video.
+15:16.48-15:17.44 0.96s en189.7 br135.5->135.6 sfx=None bat-1.87 pal=video.
+15:17.48-15:17.84 0.36s en90.4 br132.4->123.6 sfx=None bat-2.87 pal=video.

@@ -1,0 +1,49 @@
+# Folha de estilo
+
+Repertório aprovado pelo Felipe, não regra. Daqui o diretor tira ideias; só o que ele promover vai para `regras.md`.
+Siga a intenção de cada técnica, não o detalhe: o diretor tem liberdade para variar (inverter a direção, trocar o efeito, combinar, criar algo novo) e deve variar, para o vídeo não ficar repetitivo nem previsível. A observação do Felipe em um item vale à risca.
+Cada item traz a etiqueta da referência de onde veio. A análise completa fica em `<id>/analise.md`.
+
+## Texto na tela
+- **Palavra gigante que se decifra atrás do objeto.** Letras escuras e erradas sobem atrás do objeto, trocam de glifo a cada poucos quadros, ganham contorno e acendem na cor de destaque em 0,5 a 0,7 s, enquanto o objeto entra e cobre parte da palavra. Em oito casos medidos, a palavra fica pronta cerca de 0,5 s antes de ser falada, na mediana. Usar cor e fonte próprias e só uma palavra por vez. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Palavra que vira outra no mesmo lugar.** Quando a fala troca um conceito por outro, os caracteres da palavra antiga se desfazem e formam a nova no mesmo lugar, sem mover o objeto da frente. Em 6:17, cinco cifrões viram a palavra do fornecimento em cerca de 0,65 s, e a troca é o próprio argumento. [REF 0nBGTjdmCcE, araclJVo0Ng]
+- **Citação gigante em branco e entre aspas.** A palavra de um terceiro usa a mesma animação da palavra gigante, mas em branco, sem brilho e entre aspas, para separar a opinião dele da voz do narrador. Em 8:42 ela se forma atrás do carro em cerca de 0,6 s, junto da fala. [REF 0nBGTjdmCcE]
+- **Seta e rótulo que se desenham à mão.** Uma seta curva e um rótulo curto manuscrito se desenham ao lado do objeto enquanto ele ainda está assentando, apontando a parte citada na fala. Em 6:11 o traço começa cerca de 0,6 s depois de o objeto surgir. Usar poucas palavras e letra grande, porque frase longa nessa fonte fica ilegível no celular. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Pergunta escrita sobre a cena desfocada.** Na virada de bloco, a imagem perde o foco e a pergunta se escreve por cima no ritmo da fala; a cena seguinte volta nítida e começa a responder. Em 1:37 a pergunta ocupa 3,2 s sobre o carro desfocado e o corte cai no detalhe nítido. [REF 0nBGTjdmCcE, iplqqfWecA4, araclJVo0Ng]
+
+## Transições
+- **Página contínua com empurrão de câmera.** As cenas de um mesmo bloco vivem em uma só página: o conjunto antigo sai pelo topo ou pelo lado com borrão em 0,3 a 0,5 s, e o novo entra pelo lado oposto e desacelera por 0,6 a 0,8 s. Um trecho de 49 s (0:48 a 1:37) tem pelo menos 8 composições sem corte seco. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Recuo de câmera que revela a exceção.** A câmera começa fechada no caso principal e recua cerca de 1 s para mostrar, fora do contorno desenhado, o que a regra não cobre. Em 1:21, a segunda pilha de dinheiro aparece fora do limite, e o enquadramento explica a frase. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Elemento que sobrevive à troca de cena.** Na transição tudo sai, menos um elemento, que muda de lugar ou de tamanho e vira a âncora da cena seguinte. Em 12:56, carro e palavra caem e a foto presa atrás deles sobe ao centro em cerca de 0,6 s; em 9:40, o boneco fica e a marca sai de lado. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Dissolução em blocos no fim do capítulo.** O quadro se apaga em blocos quadrados, de cima para baixo e em ordem irregular, até o preto em 0,65 a 0,75 s; depois a cena nova surge desfocada e a câmera recua. O vídeo reserva o efeito para fins de bloco e o usa em três pontos vistos (4:35, 7:37 e 13:38). [REF 0nBGTjdmCcE]
+
+## Gráficos e dados
+- **Dado feito de objetos contáveis.** Cada unidade do dado é um objeto do assunto, que chega de baixo com borrão e empilha em colunas, enquanto o número conta junto. Em 3:50, colunas de 21, 5 e 4 peças mostram a diferença antes da leitura, e a maior leva mais de 2 s para encher. Trocar a ficha de cassino por objeto do tema, como pneu ou capacete. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Recibo que soma os custos.** Um recibo de papel sobe no centro e ganha uma linha por custo citado; no fim, a câmera se aproxima e um traço de caneta sublinha os itens em cerca de 0,3 s cada. Em 6:35, ele transforma três custos falados em uma conta visível. [REF 0nBGTjdmCcE]
+- **Contorno tracejado para o que falta.** O que não existe, foi perdido ou não foi usado aparece como contorno branco tracejado, no lugar e no tamanho do objeto real. Em 4:26 o pano mostra um cifrão vazio, e em 7:17 três fichas tracejadas ficam ao lado das fichas reais. [REF 0nBGTjdmCcE, iplqqfWecA4]
+- **Duas cartas que encenam uma negociação.** Cada lado vira uma carta com nome e ícone, e a relação é contada pela distância: as cartas entram em rebaixos no fundo, se afastam para abrir espaço ao texto, se juntam e fecham o acordo. De 11:55 a 12:13, a mesma dupla conta a história inteira sem trocar de cenário. [REF 0nBGTjdmCcE]
+- **Contador mecânico seguido da consequência.** Os algarismos giram como em um hodômetro até o número da fala e, logo depois, entra no mesmo quadro a imagem do que ele causa. De 2:02 a 2:10 o contador vai de 01 a 25, e uma radiografia de mãos aparece 1,5 s antes de a fala citar o nervo. [REF qtHEFNJOiuE]
+
+## Mapas
+- **Globo que abre espaço e troca bonecos por pontos.** O globo sobe ao centro, depois cresce para um lado e libera metade da tela para texto e ícones. Os bonecos nascem um a um sobre os países, ligados por linhas, encolhem e viram pontos luminosos no mesmo lugar, que por fim se unem por tracejado (2:26 a 2:55). [REF 0nBGTjdmCcE]
+- **Foto recortada no formato do país.** O contorno do país vira a moldura de uma foto ligada ao assunto, com borda de papel e rótulo manuscrito, unindo lugar e tema em uma só peça. Aparece em 3:15 e volta em preto e branco em 4:24. [REF 0nBGTjdmCcE]
+
+## 3D
+- **Carro 3D em estúdio limpo com câmera lenta.** Carro preto fosco em fundo cinza-claro sem cenário, com câmera contínua e lenta que passa do detalhe ao conjunto; só as partes citadas têm cor. Em 7:31 a volta pela lateral dura cerca de 6 s, e em 1:49 o deslize revela os espaços de marca um a um. Depende de modelo 3D com licença, a confirmar em teste. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Número preso ao espaço do objeto 3D.** O valor falado aparece como texto 3D junto da carroceria, na mesma perspectiva, e se move com a câmera em vez de ficar colado na tela. Em 1:56 o número ocupa cerca de metade da largura, junto da palavra falada. [REF 0nBGTjdmCcE]
+- **Imagem real dentro de uma tela em cena 3D.** A imagem de arquivo passa em uma televisão de tubo, em sala 3D escura com objetos do tema ao redor, o que dá moldura e unidade a material de origens diferentes. O cenário surge em 2:56 e volta em 13:45, quando a fala cita a TV. O uso de imagem de corrida depende de direitos. [REF 0nBGTjdmCcE]
+- **Miniaturas que se acumulam sobre a mesa.** Para mostrar escala, o enquadramento quase não muda e as miniaturas se somam a cada número falado: 2 carros, 3 pilotos, 20 pessoas, até a mesa ficar tomada por centenas (0:11 a 0:48). O vídeo usa um apresentador atrás da mesa; a adaptação faz a cena inteira em 3D. [REF 0nBGTjdmCcE]
+
+## Estilo
+- **Um mundo visual para cada função.** Cada tipo de informação tem cenário e cor fixos: uma página para o argumento, uma mesa para números e acordos, um estúdio 3D para o objeto e uma sala escura para a TV. O corte seco troca de mundo, e o movimento de câmera liga as cenas dentro dele. A paleta deve ser própria do canal. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Foto rasgada para apresentar pessoa ou fonte.** A pessoa ou a fonte entra como objeto físico, em papel rasgado preto e branco ou fotograma antigo, com 2 a 3 graus de inclinação e a frase escrita por cima. Em 9:23 ela sobe de baixo e assenta em cerca de 0,7 s. [REF 0nBGTjdmCcE, qtHEFNJOiuE, iplqqfWecA4, araclJVo0Ng]
+- **Marca que se descola do objeto e acende.** Para tratar o nome separado do produto, ele sai da superfície, acende e cresce, enquanto o objeto perde o foco e os rótulos caem. Em 4:56 a passagem leva cerca de 0,5 s e marca a mudança de ver a marca para lembrar dela. [REF 0nBGTjdmCcE]
+
+## Som
+- **Um golpe de som por item da lista.** Cada item escrito na tela recebe um golpe curto e grave, junto da palavra falada, e o resto da lista fica sem efeito. Em 5:45 há três golpes, em 346,56, 347,89 e 349,27 s, um por item. O timbre veio de classificação automática e precisa ser ouvido antes do uso. [REF 0nBGTjdmCcE, iplqqfWecA4]
+
+## Roteiro
+- **Marca fictícia para explicar o mecanismo.** Um produto inventado mostra o processo passo a passo sem depender de marca real, e volta depois para tratar de outro ponto. O refrigerante criado em 5:23 aparece no carro, no cartaz e no anúncio, e retorna em 6:52 para falar de custo. [REF 0nBGTjdmCcE]
+- **Fecho que devolve a imagem do começo com sentido novo.** O final resume a resposta em três ganhos curtos e termina no mesmo objeto da abertura, agora com outro significado. De 14:06 a 14:20, a tela reúne o carro, o globo e o dinheiro já vistos, com a palavra gigante atrás. [REF 0nBGTjdmCcE, iplqqfWecA4]
+- **Rajada de problemas seguida de um fato que não combina.** Depois da primeira frase, o texto lista quatro problemas em 17 s e então mostra um fato que os contradiz, sem explicar. A esperança dos pilotos aparece em 0:24 e só é justificada em 12:54, o que deixa uma curiosidade aberta por quase todo o vídeo. [REF qtHEFNJOiuE, araclJVo0Ng]
+- **Duas versões do mesmo fato lado a lado.** Um lado conta a sua versão, o outro contesta, e o narrador só conclui o que as duas permitem. De 1:16 a 1:36, a tela mantém a primeira palavra e põe por cima uma tarja que diz que ela foi contestada, sem apagar nada. [REF qtHEFNJOiuE]

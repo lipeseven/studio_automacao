@@ -1,0 +1,332 @@
+[
+  {
+    "secao": "3D",
+    "titulo": "Mesma câmera a bordo em lugares diferentes",
+    "texto": "A câmera fica presa ao carro sempre no mesmo ponto, e cada corte troca só a pista em volta. De 0:52 a 1:33, carro e capacete não saem do lugar no quadro, então a diferença entre uma curva e outra aparece sem legenda.",
+    "momentos": [
+      { "inicio": 59.5, "fim": 65.0 },
+      { "inicio": 65.5, "fim": 72.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Câmera que desliza pela carroceria até a parte citada",
+    "texto": "Com o carro em movimento, a câmera sai de uma vista para a frente, corre rente à carroceria e termina virada para a roda e a asa traseiras. O percurso leva cerca de 1,8 s (2:17,2 a 2:19,0), sem corte, e a pista continua correndo ao fundo.",
+    "momentos": [
+      { "inicio": 136.6, "fim": 141.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Peça enorme que invade a página anterior",
+    "texto": "A peça citada entra pela lateral grande demais para o quadro, diminui e assenta em cerca de 1,2 s, enquanto a página antiga some por transparência atrás dela. Em 7:02,9 um retrovisor faz isso e leva da contagem de pessoas ao defeito sem corte.",
+    "momentos": [
+      { "inicio": 422.6, "fim": 426.6 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Objeto da frente que sai e revela o caso antigo",
+    "texto": "O caso antigo já está atrás do objeto principal, desfocado, desde o começo da frase. Em 14:36,9 o da frente sai de lado com borrão, e em cerca de 1 s o de trás ganha foco, nome gigante e a fileira de anos.",
+    "momentos": [
+      { "inicio": 873.3, "fim": 876.8 },
+      { "inicio": 876.6, "fim": 880.6 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Moldura que marca a peça no carro em movimento",
+    "texto": "Uma moldura fina na cor de destaque se desenha em cerca de 0,3 s em volta da parte citada, com o carro correndo, e o rótulo se escreve dentro dela. Em 9:35 ela prende o olhar na traseira por cerca de 4 s; na adaptação, o texto deve ser maior.",
+    "momentos": [
+      { "inicio": 575.2, "fim": 579.3 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Carro 3D em estúdio limpo com câmera lenta",
+    "texto": "O estúdio claro volta em 12% do vídeo, sempre com câmera lenta. De 5:09 a 5:25 só a peça do freio tem cor, um azul forte, e é vista por três ângulos seguidos; em 15:26 a câmera faz uma órbita lenta em volta do motor.",
+    "momentos": [
+      { "inicio": 309.7, "fim": 316.3 },
+      { "inicio": 926.0, "fim": 932.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Comparação no mesmo ângulo com a peça acesa",
+    "texto": "Os dois carros sobem juntos no mesmo ângulo e na mesma escala, e a diferença é escrita à mão sobre cada um. Em 3:22 as asas opostas ganham nota e círculo; em 9:56 a melhoria recusada aparece riscada sobre um dos carros.",
+    "momentos": [
+      { "inicio": 201.8, "fim": 207.8 },
+      { "inicio": 596.0, "fim": 602.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Faixas verticais que se encontram",
+    "texto": "A cena nova entra em quatro faixas verticais, duas descendo e duas subindo, em ordem alternada, até fechar o quadro. Em 1:42,7 a troca acontece em cerca de 0,4 s e passa do dado escuro para as pessoas em página clara.",
+    "momentos": [
+      { "inicio": 101.4, "fim": 105.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Página contínua com empurrão de câmera",
+    "texto": "De 0:01,7 a 0:26,6 há 25 s sem corte seco: nome, contagem, notas, foto, tabela e carros de rua passam pela mesma página. Cada conjunto sai com borrão e o seguinte chega em 0,4 a 0,8 s, por cima, por baixo ou pelo lado.",
+    "momentos": [
+      { "inicio": 7.6, "fim": 12.6 },
+      { "inicio": 586.6, "fim": 592.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Elemento que sobrevive à troca de cena",
+    "texto": "Em 4:59,4 a tabela e o número gigante correm para a direita com borrão, e só o carro fica, um pouco maior. Em 11:45,8 quem fica é o retrato, que encolhe e vira a origem das duas palavras seguintes.",
+    "momentos": [
+      { "inicio": 298.8, "fim": 302.8 },
+      { "inicio": 705.5, "fim": 709.5 },
+      { "inicio": 883.1, "fim": 887.1 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Recuo de câmera que revela a exceção",
+    "texto": "A câmera começa fechada em um país, com o carro ao lado, e recua em cerca de 0,9 s até mostrar o segundo país, longe. Em 14:53,5 o carro encolhe para dentro do contorno, e um tracejado liga os dois lugares na hora em que a fala explica a demora.",
+    "momentos": [
+      { "inicio": 893.2, "fim": 897.2 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Câmera que corre pela faixa de um objeto ao outro",
+    "texto": "Uma linha branca desce da peça nova, a câmera a acompanha por cerca de 1,2 s e chega à foto do fracasso, pendurada nela. Em 6:05 o fio liga a promessa ao resultado sem precisar de frase.",
+    "momentos": [
+      { "inicio": 364.6, "fim": 369.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Bancadas de trabalho que a câmera percorre e depois reúne",
+    "texto": "Cada caso ganha um palco próprio, sob um feixe de luz, e a câmera corre de um ao outro em cerca de 0,6 s. Depois ela sobe e mostra os dois juntos, com a mesma palavra atrás de cada um (7:31 a 7:51).",
+    "momentos": [
+      { "inicio": 457.3, "fim": 461.3 },
+      { "inicio": 468.0, "fim": 473.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Ruído de fita na troca de plano",
+    "texto": "O ruído cobre a troca em cerca de 0,2 s e foi visto nove vezes; em sete delas ele serve para entrar no monitor antigo ou sair dele. Esse é o uso a manter: o ruído como porta de um único cenário.",
+    "momentos": [
+      { "inicio": 324.4, "fim": 328.4 },
+      { "inicio": 358.4, "fim": 362.4 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Monitor antigo para dado e mecanismo",
+    "texto": "Dado, funcionamento da peça, lista e mapa aparecem em uma tela escura de tubo, em preto e branco, com brilho e pontos visíveis. O objeto 3D ganha contorno claro, gira para mostrar o outro lado e recebe linha de chamada (5:25 a 6:00). Soma 18% do vídeo; na adaptação é preciso subir o contraste.",
+    "momentos": [
+      { "inicio": 325.4, "fim": 330.4 },
+      { "inicio": 354.0, "fim": 359.9 },
+      { "inicio": 532.5, "fim": 538.5 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Réguas que se reordenam com o assunto aceso",
+    "texto": "Cada concorrente é uma régua horizontal com um ponto que corre até o valor, e só a linha do assunto fica acesa. De 1:33 a 1:42 as linhas trocam de ordem a cada condição, e a régua do assunto guarda as marcas anteriores, o que mostra a piora. Usar menos linhas e a mesma unidade da fala.",
+    "momentos": [
+      { "inicio": 35.3, "fim": 41.3 },
+      { "inicio": 93.1, "fim": 100.6 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Problemas soltos que se ligam em um só",
+    "texto": "Três problemas já explicados aparecem escritos em volta do nome do objeto, separados. Quando a fala diz que estão ligados (2:35), linhas à mão unem um ao outro até formar um triângulo, e o ato inteiro cabe em um desenho.",
+    "momentos": [
+      { "inicio": 152.0, "fim": 159.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Dado feito de objetos contáveis",
+    "texto": "A quantidade é desenhada marca por marca. Em 7:00 uma grade passa de 11 a mais de 100 sinais em cerca de 1 s e cruza a centena junto com a palavra falada; em 14:20, 24 emblemas representam vagas e dois perdem a cor para mostrar a parte que falta.",
+    "momentos": [
+      { "inicio": 417.0, "fim": 422.7 },
+      { "inicio": 860.0, "fim": 865.0 }
+    ]
+  },
+  {
+    "secao": "Mapas",
+    "titulo": "Mapa escuro que nomeia o problema",
+    "texto": "Cada sede vira um alfinete com nome e ícone de função em um mapa quase preto. No fim a câmera mostra todos, um tracejado cruza o oceano e a palavra do problema acende no meio do caminho (13:38). O original dura 83 s; limitar a cerca de 35 s.",
+    "momentos": [
+      { "inicio": 738.7, "fim": 743.7 },
+      { "inicio": 817.4, "fim": 821.9 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra gigante que se decifra atrás do objeto",
+    "texto": "Em doze casos medidos, oito palavras ficam prontas antes da fala, com mediana de cerca de 0,6 s de adiantamento. Em 7:44 a palavra se forma em cerca de 0,7 s enquanto o fundo muda de cor, o carro entra de lado e uma chave à mão se desenha embaixo.",
+    "momentos": [
+      { "inicio": 463.8, "fim": 467.8 },
+      { "inicio": 903.6, "fim": 907.2 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra que vira outra no mesmo lugar",
+    "texto": "Em 10:40 só o último algarismo do ano rola, em cerca de 1 s, enquanto um carro sai por um lado e o outro entra pelo oposto. Em 11:03 a tarja sobre a foto troca o cargo pela demissão com o mesmo rolar, e um X se desenha sobre o rosto.",
+    "momentos": [
+      { "inicio": 639.5, "fim": 643.0 },
+      { "inicio": 662.8, "fim": 666.3 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra que imita o próprio sentido",
+    "texto": "Em 0:04,7 as letras do nome viram X em contorno na hora em que a fala conta os abandonos, e a roda solta fumaça. Em 14:42 as letras do nome aparecem com maços de dinheiro empilhados, quando a fala dá o valor gasto.",
+    "momentos": [
+      { "inicio": 4.5, "fim": 7.7 },
+      { "inicio": 880.2, "fim": 883.3 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Correção à mão que piora a frase",
+    "texto": "Uma frase curta manuscrita é dada como pronta; depois um traço risca a palavra principal e outra mais grave entra por cima. De 2:02 a 2:07 o custo alto de um dia vira custo ainda maior no dia seguinte, junto com a fala.",
+    "momentos": [
+      { "inicio": 122.1, "fim": 127.4 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Dois exemplos que dividem a tela sob a mesma tarja",
+    "texto": "Depois de mostrar dois defeitos, um por vez, o primeiro volta pela esquerda e divide a tela com o segundo em cerca de 0,6 s. Uma tarja no meio dá a conclusão que serve aos dois (7:12,9 a 7:18,1).",
+    "momentos": [
+      { "inicio": 432.7, "fim": 438.1 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Seta e rótulo que se desenham à mão",
+    "texto": "O rótulo começa a se escrever enquanto a peça ainda está entrando, e a seta curva termina nela. Em 7:10 as duas primeiras palavras surgem em cerca de 0,6 s; quatro palavras é o limite de leitura confortável neste vídeo.",
+    "momentos": [
+      { "inicio": 429.6, "fim": 432.7 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Pergunta escrita sobre a cena desfocada",
+    "texto": "Aqui o recurso serve a uma afirmação que abre expectativa: a pista perde o foco e escurece em cerca de 0,4 s, e a frase entra palavra a palavra (8:28,5). O corte seguinte volta nítido e responde com quatro palavras grandes no chão da cena.",
+    "momentos": [
+      { "inicio": 508.3, "fim": 514.0 },
+      { "inicio": 513.6, "fim": 517.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Fala que acende palavra a palavra em um cartão",
+    "texto": "A citação inteira aparece em cinza-claro ao lado do retrato e escurece no ritmo da voz, sem cartão. Em 7:56 ela sustenta 16 s, e em 10:53 o retrato se desloca para abrir espaço antes de a frase começar.",
+    "momentos": [
+      { "inicio": 476.2, "fim": 484.0 },
+      { "inicio": 653.3, "fim": 660.3 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Foto rasgada para apresentar pessoa ou fonte",
+    "texto": "O retrato em preto e branco, com borda gasta, fica sobre um desenho técnico muito claro e traz o sobrenome em marca-texto. Em 1:58 ele sobe de baixo em cerca de 0,8 s com a citação já se formando ao lado.",
+    "momentos": [
+      { "inicio": 118.1, "fim": 122.0 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Metáfora desenhada sobre o objeto",
+    "texto": "Uma ideia abstrata vira um desenho simples que toca o objeto 3D. Em 14:59 uma mão em linha preta segura o carro por fios, como marionete, quando a fala trata de comando à distância; em 14:03 uma lupa 3D passa sobre bonecos de linha quando a fala diz que procurou e não achou.",
+    "momentos": [
+      { "inicio": 898.4, "fim": 903.4 },
+      { "inicio": 842.6, "fim": 847.1 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Um mundo visual para cada função",
+    "texto": "São cinco mundos fixos: página clara para argumento (42%), pista para ação (24%), monitor antigo para prova (18%), estúdio claro para a máquina (12%) e estúdio escuro com a parede correndo para dúvida e bastidor (3%). O espectador reconhece o tipo de informação antes de ler.",
+    "momentos": [
+      { "inicio": 265.8, "fim": 271.8 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Plano de pista como respiro entre páginas densas",
+    "texto": "Depois da frase mais forte do bloco, uma câmera de beira de pista acompanha uma curva inteira por cerca de 10 s, sem texto, até a imagem apagar (8:35,8 a 8:46). O silêncio visual dá peso ao que foi dito e prepara a troca de assunto.",
+    "momentos": [
+      { "inicio": 516.0, "fim": 523.5 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Golpe grave em cada troca de página",
+    "texto": "Cada empurrão grande de página recebe um golpe curto e grave no começo do movimento. Em 15 trocas conferidas, o som está a até 0,35 s do início, com valor de -3,8 a -7,4 dB na medição. O timbre veio de classificação automática e precisa ser ouvido; reservar aos movimentos maiores.",
+    "momentos": [
+      { "inicio": 449.6, "fim": 453.0 },
+      { "inicio": 589.4, "fim": 597.2 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Boa notícia que vira o pior sinal",
+    "texto": "O texto apresenta um fato positivo, avisa que ele pode ser a resposta mais preocupante e descarta a causa fácil de consertar. De 4:19 a 4:55, as melhorias funcionam, mas só pagam uma dívida enquanto os outros também avançam. Dar imagem própria a essa virada, que no original corre sem gráfico."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Exceção antes da regra",
+    "texto": "Depois do dado geral, o roteiro mostra primeiro onde ele não vale e só então apresenta os piores casos e o que têm em comum. De 0:52 a 1:27 a ordem dá crédito ao argumento e faz o espectador procurar o padrão antes da resposta."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Custo natural separado do erro evitável",
+    "texto": "Depois de muitas explicações que aliviam a culpa, o texto divide o problema em dois: o que era esperado de quem começa e o que os próprios responsáveis chamaram de erro. Em 11:58 bastam 13 s para dar uma posição clara sem exagerar a crítica."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Precedente que fracassou como espelho",
+    "texto": "Perto do fim entra um caso antigo com a mesma aposta, contado em três fatos: tempo, dinheiro e resultado zero. De 14:32 a 15:03 ele mostra o risco sem o narrador precisar prever nada; em seguida o texto deve dizer o que há de diferente agora, com prova.",
+    "momentos": [
+      { "inicio": 903.6, "fim": 908.6 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Rajada de problemas seguida de um fato que não combina",
+    "texto": "Em 23 s o texto soma abandonos, incêndios, demissão e zero ponto, oferece a explicação óbvia da falta de dinheiro e a derruba na frase seguinte. A pergunta do vídeo nasce dessa contradição, em 0:31.",
+    "momentos": [
+      { "inicio": 23.4, "fim": 29.4 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Peça plantada no começo e cobrada no meio",
+    "texto": "Em 2:41 o texto cita uma grande atualização e avisa que o resultado fica para depois. Ele volta em 7:17 com um \"lembra dela?\" e paga com uma sequência de falhas, cerca de quatro minutos e meio mais tarde.",
+    "momentos": [
+      { "inicio": 438.2, "fim": 443.2 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Conserto que cria o próximo problema",
+    "texto": "A solução parece simples em 5:19, mas o texto explica a regra, o risco e o preço dela. Em 6:28 fica claro que cada abertura maior compra confiabilidade com o desempenho que já faltava."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Boato com fonte que se recolhe no desmentido",
+    "texto": "O rumor entra com o retrato de quem publicou, vira duas escolhas ligadas por setas e recebe interrogações e uma lupa quando o narrador diz que não achou confirmação. De 13:42 a 14:25 vêm em seguida os sinais contrários; usar só com fonte nomeada e a ressalva na mesma sequência.",
+    "momentos": [
+      { "inicio": 825.0, "fim": 833.0 },
+      { "inicio": 842.0, "fim": 847.0 }
+    ]
+  }
+]

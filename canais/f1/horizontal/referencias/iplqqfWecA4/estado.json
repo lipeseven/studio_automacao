@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=iplqqfWecA4",
+  "foco": "roteiro, visual incrível, 3D, motion graphics, ícones, texto de apoio, transições, plano sequencia, uso do próprio 3D para navegar na cena",
+  "etapa": "pronto",
+  "criado": "2026-12-22T21:51:44.967Z",
+  "tempos": {
+    "baixar": 28.2,
+    "transcrever": 39.9,
+    "separar": 37.7,
+    "sons": 24.8,
+    "batida": 4,
+    "diferencas": 0,
+    "alinhar": 0.1,
+    "quadros": 34.7,
+    "ocr": 40.6,
+    "folhas": 23.5,
+    "analisar": 497.2
+  },
+  "atualizado": "2026-12-22T22:30:12.358Z",
+  "passo": null,
+  "titulo": "Can Ferrari Win the 2027 F1 Championship?",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Formula Addict",
+    "duracao_s": 883,
+    "fps": 24,
+    "resolucao": "1920x1080",
+    "publicado": "20261027",
+    "views": 1619232,
+    "inscritos": 649000,
+    "lido_em": "2026-12-22T22:18:27.537Z"
+  },
+  "lufs": -22.8,
+  "erro": ""
+}

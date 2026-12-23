@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=0nBGTjdmCcE",
+  "foco": "estilo, transições, animações, 3D bem trabalhado, motion graphics, ícones, desenhos em 2D, mapas, bonecos, roteiro com ganchos",
+  "etapa": "pronto",
+  "criado": "2026-12-22T21:49:31.259Z",
+  "tempos": {
+    "baixar": 20.6,
+    "transcrever": 45.6,
+    "separar": 43.2,
+    "sons": 41.2,
+    "batida": 4.4,
+    "diferencas": 0,
+    "alinhar": 0.1,
+    "quadros": 33.8,
+    "ocr": 51.8,
+    "folhas": 18.8,
+    "analisar": 492.8
+  },
+  "atualizado": "2026-12-22T22:02:03.532Z",
+  "passo": null,
+  "titulo": "Why do companies sponsor F1?",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Formula Addict",
+    "duracao_s": 860,
+    "fps": 24,
+    "resolucao": "1920x1080",
+    "publicado": "20261219",
+    "views": 53301,
+    "inscritos": 649000,
+    "lido_em": "2026-12-22T21:49:48.465Z"
+  },
+  "lufs": -22.8,
+  "erro": ""
+}

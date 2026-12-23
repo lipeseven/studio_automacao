@@ -1,0 +1,36 @@
+{
+  "id": "alcateia-c10",
+  "nome": "Alcateia",
+  "descricao": "Lobos cercam uma menina; o quadro da protetora despenca no meio, os lobos fogem e a menina sai correndo para escalar a montanha que se ergue ao lado. Para salvamentos e gente teimosa.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoSalva": "O quadro cai do alto ao lado da menina e o impacto põe os lobos para correr.",
+    "tempoEscala": "A menina passa pela frente do quadro e sobe a encosta até a hora de erguer os braços.",
+    "fonte": "Texto no alto que diz de onde vem a história; sai quando o quadro cai."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 440,
+      "altura": 516,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.086Z"
+  },
+  "usos": []
+}

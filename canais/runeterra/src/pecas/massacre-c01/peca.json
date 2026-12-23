@@ -1,0 +1,20 @@
+{
+  "id": "massacre-c01",
+  "nome": "Invasores varridos",
+  "descricao": "Cinemática em tela cheia com uma horda de machados que invade pelo pé da tela, trava ao ver o monstro e é varrida em dois golpes vermelhos. Para massacres e invasões que dão errado.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "quantos": "Tamanho da horda, de 2 a 10.",
+    "tempoTravam": "Eles param de correr e recuam de susto.",
+    "tempoGolpe1": "Um corte da esquerda para a direita leva metade da horda.",
+    "tempoGolpe2": "O corte de volta leva o resto."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.406Z"
+  },
+  "usos": []
+}

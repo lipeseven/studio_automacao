@@ -1,0 +1,21 @@
+{
+  "id": "livro-abre-c01",
+  "nome": "Livro que se abre",
+  "descricao": "Um livro fechado vira a capa e se abre, com a arte na página da direita; na da esquerda, uma seta de medida cresce ao lado de uma palavra.",
+  "motor": "remotion",
+  "tecnica": "Página da fonte quando a obra é citada + medida escrita com seta de cota",
+  "ajuda": {
+    "imagem": "Arte que aparece na página da direita quando o livro abre.",
+    "capa": "Texto branco na capa do livro fechado.",
+    "tempoAbre": "Quando a capa vira. Antes disso o livro fica fechado no centro.",
+    "palavra": "O que a seta mede, escrito na página da esquerda. Vazio = sem palavra.",
+    "tempoMedida": "Quando a seta de medida cresce de baixo para cima.",
+    "tempoPalavra": "Quando a palavra aparece ao lado da seta."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:14:16.755Z"
+  },
+  "usos": []
+}

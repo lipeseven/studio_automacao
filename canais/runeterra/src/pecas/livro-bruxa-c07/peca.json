@@ -1,0 +1,16 @@
+{
+  "id": "livro-bruxa-c07",
+  "nome": "Livro da bruxa",
+  "descricao": "Um livro salta do quadro, se abre como livro de dobrar e dele sobe uma bruxa de sombra que cresce e assombra as casas em volta.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "imagem": "A arte de quem pega o livro; ele salta de dentro deste quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.107Z"
+  },
+  "usos": []
+}

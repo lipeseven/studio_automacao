@@ -1,0 +1,20 @@
+{
+  "id": "cristal-c02",
+  "nome": "Cristal que revela",
+  "descricao": "Cristais descem sobre a arte escura; a etiqueta de uma palavra cai e os cristais se fecham em volta da palavra nova. Para defeitos que se revelam virtudes.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "palavra": "Palavra branca que desce do alto e fica até o fim.",
+    "etiqueta": "Rótulo branco colado torto sob a palavra (uma palavra curta).",
+    "tempoSolta": "Quando a etiqueta se solta e cai, e os cristais começam a fechar o círculo.",
+    "final": "Palavra maior que aparece no lugar da etiqueta.",
+    "centroX": "Posição horizontal do texto e do círculo de cristais: 0 é a esquerda da tela, 1 a direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.403Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "muralha-c03",
+  "nome": "Muralha de escudos",
+  "descricao": "Silhuetas com tochas invadem, a câmera acha a heroína e elas recuam; escudos sobem um a um e se travam numa muralha. Para defesas e linhas de frente.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "ajuda": {
+    "tempoRecuo": "Quando os saqueadores se assustam e correm de volta para a esquerda.",
+    "quantos": "Número de escudos na fileira; a largura de cada um se ajusta para ocupar a tela toda.",
+    "tempoEscudos": "Quando os escudos do meio sobem; os das pontas vêm em seguida.",
+    "tempoTrava": "Quando as folgas entre os escudos se fecham com um tranco."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.897Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "visor-cacada-c01",
+  "nome": "Visor do elmo e caçada",
+  "descricao": "A cena é vista de dentro de um elmo, com um homem preso no escuro; o visor se abre até a tela cheia, uma lança voa no alvo e uma espada de olho vermelho crava e suga a luz dele. Para posse, caçada e seres presos em armas.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura; serve para a lança acertar o ponto certo.",
+    "alvoX": "Ponto da arte onde a lança acerta: 0 é a esquerda, 1 a direita.",
+    "alvoY": "Ponto da arte onde a lança acerta: 0 é o topo, 1 a base.",
+    "preso": "Palavra no escuro, ao lado do homem preso dentro do elmo.",
+    "tempoAbre": "O visor cresce até sumir e o homem afunda para fora da tela.",
+    "nome": "Nome grande de quem está sendo caçado.",
+    "fecho": "Texto que entra quando a espada crava no chão.",
+    "tempoEspada": "Instante em que a espada bate no chão; depois ela suga a luz do alvo."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.436Z"
+  },
+  "usos": []
+}

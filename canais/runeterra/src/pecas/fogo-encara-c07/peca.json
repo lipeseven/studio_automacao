@@ -1,0 +1,19 @@
+{
+  "id": "fogo-encara-c07",
+  "nome": "Fogo embaixo, olhares em cima",
+  "descricao": "Bolas de fogo caem sobre uma cidade em silhueta; depois a câmera sobe, a cidade afunda e os olhares das duas rivais se chocam em faíscas.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "olho1X": "Posição dos olhos da personagem da esquerda na tela, na horizontal.",
+    "olho1Y": "Altura dos olhos da personagem da esquerda.",
+    "olho2X": "Posição dos olhos da personagem da direita na tela, na horizontal.",
+    "olho2Y": "Altura dos olhos da personagem da direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.095Z"
+  },
+  "usos": []
+}

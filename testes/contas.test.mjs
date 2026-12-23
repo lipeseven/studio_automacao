@@ -54,3 +54,13 @@ test('troca desligada espera o botão; desistir encerra com o erro da cota', asy
   c.desistir()
   await falha
 })
+
+test('sem conta livre, trabalho longo espera a cota voltar e refaz; desistir encerra', async () => {
+  let vezes = 0
+  const agora = new Date(); agora.setMinutes(agora.getMinutes() + 30)
+  const hora = `${agora.getHours() % 12 || 12}:${String(agora.getMinutes()).padStart(2, '0')}${agora.getHours() < 12 ? 'am' : 'pm'}`
+  const semCotaAte = async () => { if (++vezes < 3) throw new Error(`You've hit your 5-hour limit · resets ${hora}`); return 'foi' }
+  await c.definirAutomatica(true)
+  assert.equal(await c.comTrocaDeConta(semCotaAte, { olhar: todasLogadas, aoEsperar: () => setTimeout(() => c.definirAutomatica(true), 50) }), 'foi')
+  await assert.rejects(c.comTrocaDeConta(async () => { throw new Error(`hit your 5-hour limit · resets ${hora}`) }, { olhar: todasLogadas, aoEsperar: () => setTimeout(c.desistir, 50) }))
+})

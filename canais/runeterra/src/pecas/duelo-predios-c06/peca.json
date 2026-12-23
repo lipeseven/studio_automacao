@@ -1,0 +1,18 @@
+{
+  "id": "duelo-predios-c06",
+  "nome": "Duelo sobre a cidade",
+  "descricao": "Dois rastros de luz se chocam no céu e a cada choque um prédio tomba, até um grito congelar tudo. Para batalhas que custam caro.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "temposChoques": "Cada instante é um encontro dos dois rastros e um prédio que cai (até seis).",
+    "tempoGrito": "A ação freia, a tela perde a cor e ondas de som se abrem do chão.",
+    "gritoX": "De onde vem o grito, na largura da tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.910Z"
+  },
+  "usos": []
+}

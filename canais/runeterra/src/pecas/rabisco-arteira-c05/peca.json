@@ -1,0 +1,20 @@
+{
+  "id": "rabisco-arteira-c05",
+  "nome": "Rabiscos de arteira",
+  "descricao": "Arte em tela cheia que ganha desenhos de giz, balança a cabeça em \"não\" e termina rabiscada, com um bigode no rosto. Para apresentar crianças e encrenqueiros.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "palavra1": "Entra à esquerda enquanto borboleta, nuvem e coração são desenhados a giz.",
+    "palavra2": "Entra e a tela inteira balança de um lado para o outro.",
+    "palavra3": "Entra torta, junto com os rabiscos e o bigode.",
+    "bigodeX": "Posição do bigode na tela, da esquerda (0) à direita (1). Ajuste se mudar o foco da arte.",
+    "bigodeY": "Posição do bigode na tela, do topo (0) à base (1). Ajuste se mudar o foco da arte."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.153Z"
+  },
+  "usos": []
+}

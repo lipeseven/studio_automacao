@@ -1,0 +1,18 @@
+{
+  "id": "fio-solto-c08",
+  "nome": "Fio solto",
+  "descricao": "Um tricô escuro cobre a arte em tela cheia; alguém puxa o fio solto e ele se desmancha carreira por carreira, de baixo para cima, até revelar o rosto. Para pontas soltas de uma história.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "carreirasSoltas": "De 0 a 9: quanto maior, mais da arte já aparece embaixo quando a cena começa.",
+    "tempoPuxa": "Até aqui o tricô se desfaz devagar; daqui em diante, de uma vez.",
+    "duracaoPuxa": "Quanto menor, mais rápido o rosto aparece. Deixe terminar antes do fim da cena."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.093Z"
+  },
+  "usos": []
+}

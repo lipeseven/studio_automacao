@@ -1,0 +1,39 @@
+{
+  "id": "espeta-poderes-c01",
+  "nome": "Enfrenta quem vier",
+  "descricao": "Uma lança salta para fora do quadro e rebate os poderes que investem contra ele; no fim desce uma estrela coroada e a lança também se levanta para ela. Para juramentos teimosos ditos com ironia.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoLanca": "A lança sai de trás do quadro, apontada para a direita.",
+    "tempoPoder1": "Instante em que a bola de fogo bate na lança e voa longe.",
+    "tempoPoder2": "Instante em que a espada bate na lança e voa longe.",
+    "linha1": "Texto à direita, embaixo da briga.",
+    "linha2": "Texto maior, embaixo da primeira linha; entra com a estrela.",
+    "tempoMira": "A lança sobe para a estrela, que se assusta e recua."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 700,
+      "altura": 740,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.389Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "rumos-opostos-c07",
+  "nome": "Rumos opostos",
+  "descricao": "Arte de dupla em tela cheia: a câmera corre de um lado ao outro e duas setas à mão partem do mesmo ponto para lados contrários. Para conclusões opostas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "palavra": "Palavra branca que sobe entre as duas setas quando elas partem."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.955Z"
+  },
+  "usos": []
+}

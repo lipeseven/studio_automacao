@@ -1,0 +1,53 @@
+{
+  "id": "amigo-aspas-c05",
+  "nome": "Palavra entre aspas",
+  "descricao": "Meme de dois tempos ao lado de uma palavra: na ressalva, o meme desvia o olhar e aspas enormes caem na palavra, que entorta. Para elogios e amizades duvidosas.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com mascote (meme)",
+  "ajuda": {
+    "imagem2": "Vazio: usa a mesma imagem do primeiro tempo, com o enquadramento do segundo.",
+    "palavra": "Palavra grande que depois ganha as aspas (até 7 letras).",
+    "ressalva": "Frase curta que aparece embaixo quando o meme desvia o olhar.",
+    "tempoRessalva": "O meme troca de tempo e as aspas caem."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeiro tempo",
+      "largura": 640,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segundo tempo",
+      "largura": 640,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.083Z"
+  },
+  "usos": []
+}

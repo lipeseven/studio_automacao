@@ -1,0 +1,18 @@
+{
+  "id": "olhos-na-cidade-c06",
+  "nome": "Olhos na sombra",
+  "descricao": "Olhos se abrem nas sombras da arte e uma cúpula mágica cresce da personagem e os fecha. Para ameaças infiltradas e proteção.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "alvoX": "Centro da cúpula na largura da tela: ponha sobre quem protege.",
+    "alvoY": "Centro da cúpula na altura da tela.",
+    "tempoOlhos": "Os nove pares de olhos abrem em sequência a partir daqui."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.138Z"
+  },
+  "usos": []
+}

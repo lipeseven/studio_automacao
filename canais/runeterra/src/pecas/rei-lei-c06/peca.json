@@ -1,0 +1,18 @@
+{
+  "id": "rei-lei-c06",
+  "nome": "O rei que era a lei",
+  "descricao": "Um rei sobe num pedestal com uma palavra gravada, aponta, e um alçapão engole os idosos. Para tiranos de contos.",
+  "motor": "remotion",
+  "tecnica": "original (teatro de silhuetas)",
+  "ajuda": {
+    "palavra": "Palavra curta gravada no pedestal; até 5 letras.",
+    "tempoAponta": "O rei estica o braço na direção dos idosos.",
+    "tempoCaem": "O alçapão abre sob os idosos."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.952Z"
+  },
+  "usos": []
+}

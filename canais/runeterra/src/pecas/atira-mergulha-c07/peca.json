@@ -1,0 +1,16 @@
+{
+  "id": "atira-mergulha-c07",
+  "nome": "Atira e mergulha",
+  "descricao": "O quadro arremessa meia espada numa figura alada, mergulha até uma pilha de escombros e se curva sobre alguém caído, cuja luz vai embora.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem": "A arte de quem atira a espada e depois mergulha."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.062Z"
+  },
+  "usos": []
+}

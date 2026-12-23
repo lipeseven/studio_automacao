@@ -1,0 +1,278 @@
+[
+  {
+    "secao": "3D",
+    "titulo": "Raio X que isola a peça citada",
+    "texto": "A carroceria fica quase transparente e só a peça citada continua sólida. Em 0:36 a câmera passa ao rival, que também fica transparente e mostra o mesmo motor, em cerca de 1,5 s sem corte; em 2:22 a bateria acende em amarelo e joga luz no chão.",
+    "momentos": [
+      { "inicio": 34.0, "fim": 40.0 },
+      { "inicio": 134.0, "fim": 141.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Palavra que vira outra no mesmo lugar",
+    "texto": "Em 1:47,25 um corte seco mantém o enquadramento e troca três coisas de uma vez: o carro, a cor do fundo e a palavra gigante. A posição igual faz a segunda palavra soar como resposta à primeira.",
+    "momentos": [
+      { "inicio": 105.0, "fim": 110.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Elemento que sobrevive à troca de cena",
+    "texto": "Em 9:11 o cockpit some e o volante continua no mesmo ponto da tela, já como objeto da página seguinte. A foto de quem fala entra girando ao lado em cerca de 0,8 s.",
+    "momentos": [
+      { "inicio": 549.0, "fim": 555.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Dado feito de objetos contáveis",
+    "texto": "Cada peça nova declarada vira uma chave de boca, empilhada em coluna sob o carro de cada equipe: 40, 38, 38 e 24. A coluna curta mostra quem parou antes de a fala concluir (10:20 a 10:28).",
+    "momentos": [
+      { "inicio": 620.0, "fim": 627.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Correção à mão que piora a frase",
+    "texto": "O primeiro número é riscado à mão e o novo se escreve ao lado, cercado por aspas enormes. Em 6:16 o uso é inverso ao do título: a correção diminui o valor, de +0.15s para +0.015s, e o traço à mão serve do mesmo jeito.",
+    "momentos": [
+      { "inicio": 375.0, "fim": 379.3 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Metáfora desenhada sobre o objeto",
+    "texto": "O carro 3D chega dentro de uma vitrine desenhada à mão, com traço preto simples, para dizer que a novidade ainda está guardada. Em 12:26 a cena encolhe e a palavra do desfecho se decifra embaixo da vitrine.",
+    "momentos": [
+      { "inicio": 741.0, "fim": 748.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Duas versões do mesmo fato lado a lado",
+    "texto": "O retrato que ocupava a tela gira e encolhe para abrir espaço a um segundo, e cada pessoa fica com a própria explicação. A passagem leva cerca de 0,8 s em 13:12 e deixa a divergência visível antes de o texto julgar.",
+    "momentos": [
+      { "inicio": 791.5, "fim": 798.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Peça enorme que invade a página anterior",
+    "texto": "A lateral de um carro antigo entra pela esquerda, muito maior que o objeto da página, que some por transparência atrás dela. Em 2:59 o nome do modelo se forma deitado no chão, em perspectiva, em cerca de 1 s.",
+    "momentos": [
+      { "inicio": 179.0, "fim": 184.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Mesma câmera a bordo em lugares diferentes",
+    "texto": "A câmera fica presa ao carro, virada para o capacete, e só mudam a pista e o tom da imagem. De 4:41 a 4:54 isso mostra que o carro passou a andar bem em lugares diferentes, sem precisar de texto.",
+    "momentos": [
+      { "inicio": 282.0, "fim": 286.5 },
+      { "inicio": 291.0, "fim": 294.7 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Ruído de fita na troca de plano",
+    "texto": "Faixas horizontais de ruído cobrem a imagem por cerca de 0,25 s e levam do estúdio à página, que nasce vazia. O efeito marca a mudança de mundo visual, como em 5:14 e 7:14, e não a troca entre páginas iguais.",
+    "momentos": [
+      { "inicio": 313.0, "fim": 316.0 },
+      { "inicio": 434.0, "fim": 437.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Golpe grave em cada troca de página",
+    "texto": "Um som curto marca a passagem de página: em 26 trocas conferidas ele aparece a até 0,4 s do começo do movimento, de 2,7 a 9,4 dB abaixo da voz. O timbre precisa ser ouvido antes de escolher o nosso.",
+    "momentos": [
+      { "inicio": 482.0, "fim": 489.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Música que quase some na recaída",
+    "texto": "A música também recua quando o texto duvida ou opina: fica cerca de 42 dB abaixo da voz na dúvida de 7:10 e 43 dB na opinião própria de 14:00. Na revelação, de 10:10 a 11:40, ela sobe para 18 a 20 dB abaixo da voz.",
+    "momentos": [
+      { "inicio": 839.0, "fim": 845.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Câmera que corre pela faixa de um objeto ao outro",
+    "texto": "Uma faixa de pista colorida se abre sob o carro, segue para fora do quadro e continua na página seguinte, onde liga dois carros a três (7:57 a 8:03). Em 8:08 a cor da faixa cobre a tela inteira e vira o fundo da pergunta.",
+    "momentos": [
+      { "inicio": 477.0, "fim": 484.0 },
+      { "inicio": 484.0, "fim": 491.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Explicação óbvia montada com prova e derrubada",
+    "texto": "O texto apresenta a causa em que todos acreditavam e a derruba com um caso igual: um rival tinha a mesma peça e também estava oito décimos atrás. Entre 0:26 e 0:42 bastam 16 s para fechar a saída fácil e abrir a pergunta real."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Dado forte seguido da própria ressalva",
+    "texto": "Logo depois da contagem que acusa o líder, o texto avisa que contar peças não mede desempenho, e só então diz que o padrão combina com o que se viu na pista. De 10:28 a 10:37 a ressalva protege o argumento sem apagá-lo."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Hipótese declarada como leitura própria",
+    "texto": "Antes de discordar das versões oficiais, o texto avisa que aquilo é a visão do canal e admite que a outra leitura pode ser verdadeira. De 13:58 a 14:18 são cerca de 20 s, com a música quase sumida."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Vantagem que se revela a causa do defeito",
+    "texto": "O clímax usa uma única causa para os dois lados da história: estar um passo à frente explica a vantagem do começo, e estar um passo atrás explica a queda. A virada é plantada em 11:49 e fechada em uma frase dupla em 12:02."
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Carros sobrepostos com um cronômetro por piloto",
+    "texto": "Dois ou três carros correm sobrepostos na mesma pista, com retrato e cronômetro de cada piloto à esquerda, e a diferença aparece como distância. Em 14:31 os cronômetros somem, a câmera para na chegada e duas etiquetas acendem com +0.041 e +0.055. Só usar com dado real e fonte definida.",
+    "momentos": [
+      { "inicio": 492.8, "fim": 499.0 },
+      { "inicio": 870.8, "fim": 876.9 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Câmera que vai de um rival ao outro e volta",
+    "texto": "Dois carros ficam parados lado a lado em estúdio, e a câmera vai de um ao outro e retorna em um só plano, junto com o vaivém do argumento. O percurso leva cerca de 5,5 s em 14:10.",
+    "momentos": [
+      { "inicio": 849.9, "fim": 855.5 },
+      { "inicio": 35.5, "fim": 39.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Tela do volante que conta a história",
+    "texto": "A tela do volante do carro mostra o texto da explicação: primeiro a perda de tempo, depois a causa e por fim o conserto. De 9:08 a 9:21 o mesmo objeto conduz problema, resposta e solução. Fazer o texto da tela maior que o original.",
+    "momentos": [
+      { "inicio": 548.0, "fim": 553.0 },
+      { "inicio": 555.5, "fim": 560.5 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Metade da tela que troca e metade que fica",
+    "texto": "Uma linha vertical divide a tela: carro de um lado, motor do outro. Em 1:29 só a metade do carro sobe e é trocada, em cerca de 0,6 s, enquanto o motor fica imóvel; a imagem prova que a peça é a mesma e o resultado não.",
+    "momentos": [
+      { "inicio": 87.0, "fim": 93.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Carro metade pronto e metade desenho",
+    "texto": "A frente do carro é real, e a traseira é um desenho técnico em papel rasgado, separada por um raio preto. Em 5:28 a imagem explica, sem outra legenda, um projeto que largou inacabado.",
+    "momentos": [
+      { "inicio": 327.5, "fim": 333.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Duas metades de rivais em um só carro",
+    "texto": "Um carro visto de frente é dividido ao meio, com a pintura e as formas de uma equipe em cada lado e o nome escrito à mão. Em 2:50 a simetria deixa a diferença entre as peças visível no mesmo olhar. Os dois modelos precisam ter a mesma pose e a mesma escala.",
+    "momentos": [
+      { "inicio": 169.5, "fim": 175.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Linha de corte com a peça que ficou de fora",
+    "texto": "Duas peças reais ficam de um lado, uma linha tracejada se desenha e a terceira aparece do outro lado só como silhueta de cor cheia. Em 10:58 isso explica uma data-limite: o que veio antes entrou no carro, o que veio depois ficou para outra versão.",
+    "momentos": [
+      { "inicio": 657.5, "fim": 664.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Pirâmide de camadas que organiza a explicação",
+    "texto": "Uma pirâmide de quatro níveis aparece junto do objeto, e a base se abre para virar o primeiro capítulo (0:42 a 0:50). No nosso uso, nomear todas as camadas e voltar à pirâmide a cada etapa, porque o original a abandona depois da primeira.",
+    "momentos": [
+      { "inicio": 42.3, "fim": 50.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Barras de sequência que mudam de cor na virada",
+    "texto": "Cada etapa é uma barra igual que desce do alto, todas na cor do assunto, e só a última muda de cor. Em 7:40 são dez barras de uma cor e uma de outra, e a troca de domínio é entendida sem ler os rótulos.",
+    "momentos": [
+      { "inicio": 460.0, "fim": 467.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Marca-texto que percorre só a linha do assunto",
+    "texto": "O gráfico é desenhado à mão, com um tipo de traço para cada concorrente, e um marca-texto colorido percorre só a linha do assunto em cerca de 3 s (5:19 a 5:23). As outras linhas ficam em preto, como comparação.",
+    "momentos": [
+      { "inicio": 319.0, "fim": 324.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Espaço entre os carros como medida da vantagem",
+    "texto": "Um colchete à mão marca o espaço entre o carro da frente e o de trás, e um terceiro carro entra e avança nesse vão. De 12:09 a 12:12 a vantagem deixa de ser número e vira distância que encolhe.",
+    "momentos": [
+      { "inicio": 724.0, "fim": 731.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Cópias em desenho que mostram a antecipação",
+    "texto": "Atrás do carro real aparecem duas cópias dele em traço cinza, sobre um fundo que se cobre de blocos de cor. Em 11:41 as cópias representam as versões futuras já em preparo, e a palavra gigante dá a conclusão.",
+    "momentos": [
+      { "inicio": 701.0, "fim": 708.0 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Cenas já vistas que voltam correndo atrás da pessoa",
+    "texto": "O retrato de quem duvida fica parado, e as páginas anteriores passam correndo por trás dele, em ordem inversa, até parar no dado citado antes. A volta leva cerca de 1 s em 13:25, e uma seta liga a pessoa ao número.",
+    "momentos": [
+      { "inicio": 804.0, "fim": 808.6 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Cena que derrete na página vazia",
+    "texto": "A imagem de pista se deforma como líquido e vira página clara em cerca de 0,2 s, e o objeto entra em seguida. Em 0:10 o efeito separa o fato conhecido da pergunta que move o vídeo; usar uma vez, na passagem mais importante.",
+    "momentos": [
+      { "inicio": 8.5, "fim": 12.0 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fato conhecido dispensado em favor da pergunta difícil",
+    "texto": "O texto abre com o resultado que todos viram, diz que ele não precisa de explicação e põe ao lado um fato que não combina: cinco meses antes, o mesmo carro tinha oito décimos sobre todos. Em cerca de 15 s (0:00 a 0:15) o público que já conhece o assunto ganha um motivo para ficar."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Vantagem dividida em camadas que os rivais desmontam",
+    "texto": "A vantagem é apresentada em camadas (0:42), e cada rival tira uma parte por um caminho próprio (3:17), com o placar atualizado na fala: uma camada a menos (4:53). Manter a contagem até o fim, porque o original a abandona nesse ponto."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Personagem que volta com outra função",
+    "texto": "O rival entra em 0:35 só como comparação, para provar que a peça não explicava tudo, e volta em 5:04 como protagonista de um capítulo. O texto avisa da mudança de papel, e o público já conhece o ponto de partida dele."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Desculpas descontadas antes do julgamento",
+    "texto": "Antes de culpar o carro, o texto separa o que foi quebra, erro e problema já consertado. De 8:44 a 9:24 são 40 s de desconto, e o que sobra na conta vira a pergunta mais forte do vídeo: por que o líder não reagiu."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Resposta arrumada que uma segunda versão reabre",
+    "texto": "Quando a explicação parece completa, o texto a chama de arrumada e mostra que a própria equipe deu outra. A virada em 12:28 vem logo depois do clímax e sustenta mais 60 s de história com uma dúvida nova."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Gráfico já visto que abre o próximo vídeo",
+    "texto": "O fecho volta a um gráfico mostrado antes e aponta quem estava ali sem ser comentado. A tabela de 10:20 retorna em 14:58 com o nome circulado, e o convite nasce de algo que o público já viu.",
+    "momentos": [
+      { "inicio": 898.0, "fim": 904.0 }
+    ]
+  }
+]

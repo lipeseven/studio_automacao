@@ -1,0 +1,53 @@
+{
+  "id": "seis-objetos-c05",
+  "nome": "Seis objetos do céu",
+  "descricao": "Arte em tela cheia com seis bolhas que descem do céu em volta do personagem; quatro revelam o objeto na palavra e duas ficam em mistério. Para ofertas e escolhas.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "imagem2": "Foto quadrada de uma bola: só o círculo aparece dentro da bolha.",
+    "tempoLuz": "Uma luz de crepúsculo desce sobre a arte.",
+    "tempoBolhas": "As seis bolhas com interrogação começam a descer.",
+    "nome1": "Texto embaixo da bolha do ouro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte de fundo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Bola",
+      "largura": 192,
+      "altura": 192,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.158Z"
+  },
+  "usos": []
+}

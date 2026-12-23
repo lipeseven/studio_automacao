@@ -1,0 +1,55 @@
+{
+  "id": "dividida-c03",
+  "nome": "Puxada pelos dois lados",
+  "descricao": "O quadro da personagem é puxado por cordas entre dois deveres a cada palavra; no fim o poder do retrato da direita transborda e se acalma. Para dilemas.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "esquerda1": "Dever escrito sob o sol; a corda da esquerda puxa o quadro quando ele entra.",
+    "direita1": "Dever escrito sob o retrato; a corda da direita puxa o quadro quando ele entra.",
+    "esquerda2": "Motivo escrito abaixo do dever da esquerda, com novo puxão. Até umas 14 letras.",
+    "direita2": "Motivo escrito abaixo do dever da direita, com novo puxão. Até umas 14 letras.",
+    "tempoPoder": "Quando chamas azuis escapam em volta do retrato.",
+    "tempoCalma": "Quando essas chamas diminuem."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem está dividida",
+      "largura": 640,
+      "altura": 720,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Retrato da direita",
+      "largura": 260,
+      "altura": 260,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.873Z"
+  },
+  "usos": []
+}

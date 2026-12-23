@@ -1,0 +1,20 @@
+{
+  "id": "derruba-duas-c06",
+  "nome": "Derruba as duas e segue",
+  "descricao": "Duas figuras aladas mergulham sobre o inimigo, são rebatidas e despencam; portões se fecham e tremem com as pancadas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem": "Arte ou cinemática do inimigo, em tela cheia.",
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "pontoX": "Onde as duas são rebatidas: ponha sobre o inimigo.",
+    "pontoY": "Altura em que as duas são rebatidas.",
+    "tempoPortoes": "Os portões entram pelos lados e passam a levar pancadas."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.111Z"
+  },
+  "usos": []
+}

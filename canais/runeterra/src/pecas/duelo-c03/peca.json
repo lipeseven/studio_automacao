@@ -1,0 +1,52 @@
+{
+  "id": "duelo-c03",
+  "nome": "Duelo sem golpe final",
+  "descricao": "Dois quadros se chocam; uma lâmina erguida hesita, recua e vai embora com um deles, e quem sobra desliza para o centro. Para lutas que ninguém termina.",
+  "motor": "remotion",
+  "tecnica": "Recentralizar",
+  "ajuda": {
+    "tempoLuta": "Primeira batida entre os quadros; a segunda vem 0,36 s depois.",
+    "tempoVai": "Quando a lâmina recua e o quadro da direita sai da tela.",
+    "tempoSozinha": "Quando o quadro que ficou desliza até o centro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem fica",
+      "largura": 765,
+      "altura": 790,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem vai embora",
+      "largura": 765,
+      "altura": 790,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.879Z"
+  },
+  "usos": []
+}

@@ -69,7 +69,7 @@ function executar(args, pedido, minutos, env) {
 }
 
 // Devolve o texto da resposta final. Erro vem com o motivo (prazo, cota, login). Cota acabada troca de conta (contas.mjs).
-export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, contexto = '', ...opcoes } = {}) {
+export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, contexto = '', aoEsperar = null, ...opcoes } = {}) {
   let pasta = null
   try {
     if (contexto) {
@@ -96,7 +96,7 @@ export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, co
       } finally {
         await anotarUso(tarefa, opcoes.modelo ?? 'opus', conta, resultado, Math.round((Date.now() - inicio) / 1000), erro)
       }
-    })
+    }, { aoEsperar })
   } finally {
     if (pasta) await rm(pasta, { recursive: true, force: true }).catch(() => {})
   }

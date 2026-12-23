@@ -1,0 +1,70 @@
+{
+  "id": "visoes-c02",
+  "nome": "Visões que cercam",
+  "descricao": "A arte escurece enquanto visões translúcidas flutuam até ela e uma horda de lanças sobe do pé da tela. Para tormentos e presságios.",
+  "motor": "remotion",
+  "tecnica": "Mosaico flutuante sobre a arte",
+  "ajuda": {
+    "imagem2": "Visão fantasmagórica que chega pela esquerda.",
+    "imagem3": "Visão que chega pela direita e depois se apaga.",
+    "tempoApaga": "Quando a segunda visão perde a cor, escurece e afunda.",
+    "tempoHorda": "Quando as silhuetas com lanças sobem do pé da tela.",
+    "escuro": "0 deixa a arte clara; 1 a deixa preta. Perto de 0,6 as visões se destacam."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte em tela cheia",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Primeira visão",
+      "largura": 800,
+      "altura": 640,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Segunda visão",
+      "largura": 780,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.434Z"
+  },
+  "usos": []
+}

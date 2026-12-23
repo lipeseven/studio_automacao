@@ -1,0 +1,20 @@
+{
+  "id": "explosao-lunar-c04",
+  "nome": "Explosão lunar",
+  "descricao": "A luz da arte cresce até explodir em ondas que racham a tela; depois uma fila de sóis se apaga e tomba. Para perda de controle e suas vítimas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "luzX": "Centro da explosão, da esquerda (0) à direita (1): ponha num ponto de luz da arte.",
+    "luzY": "Centro da explosão, do topo (0) à base (1).",
+    "tempoExplode": "Instante do estouro; antes dele a luz pulsa e a tela treme cada vez mais.",
+    "tempoSois": "Instante em que a fila de sóis sobe na parte de baixo.",
+    "tempoRastro": "Instante em que o primeiro sol se apaga; os outros seguem em cadeia."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:24:22.827Z"
+  },
+  "usos": []
+}

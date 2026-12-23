@@ -1,0 +1,18 @@
+{
+  "id": "mural-c04",
+  "nome": "Mural na parede",
+  "descricao": "Um mural se desenha sobre a parede da arte: soldados de ouro, guerreiros de prata, sol e lua que se juntam. Para pinturas antigas e provas em pedra.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoOuro": "Instante em que a tela escurece e os três soldados de ouro se desenham à esquerda.",
+    "tempoPrata": "Instante em que os três guerreiros de prata se desenham à direita.",
+    "tempoJunta": "Instante em que as duas fileiras andam até ficarem lado a lado."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.896Z"
+  },
+  "usos": []
+}

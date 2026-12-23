@@ -1,0 +1,18 @@
+{
+  "id": "parte-pra-cima-c08",
+  "nome": "Parte pra cima",
+  "descricao": "Um guerreiro desenhado é cercado por fanáticos com tochas; o quadro do personagem observa, toma impulso e se joga no cerco, mandando todo mundo pelos ares. Para resgates no meio da briga.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoRaiva": "As tochas crescem e os inimigos avançam aos trancos até o ataque.",
+    "tempoAtaca": "O quadro toma impulso um pouco antes e sai voando neste instante; o choque vem logo depois.",
+    "cercado": "Escrito embaixo do guerreiro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.124Z"
+  },
+  "usos": []
+}

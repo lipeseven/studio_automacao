@@ -1,0 +1,40 @@
+{
+  "id": "olho-julga-c01",
+  "nome": "Olho que julga e toma",
+  "descricao": "Um olho celeste desce sobre o quadro e joga um facho lá dentro; riscos contam as derrotas, um carimbo dá a sentença e o olho mergulha na arte, cobrindo-a de estrelas. Para julgamento seguido de posse.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoDentro": "Um facho dourado sai do olho e entra no quadro.",
+    "riscos": "Quantidade de riscos na contagem, em grupos de cinco (até 10 cabem bem).",
+    "contagem": "Texto embaixo dos riscos, dizendo o que eles contam.",
+    "sentenca": "Palavra do carimbo à direita do quadro.",
+    "tempoToma": "O olho cai dentro da arte, que fica coberta de estrelas; riscos e carimbo saem.",
+    "alvoX": "Ponto do quadro onde o olho entra: 0 é a esquerda, 1 a direita.",
+    "alvoY": "Ponto do quadro onde o olho entra: 0 é o topo, 1 a base."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 780,
+      "altura": 560,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.413Z"
+  },
+  "usos": []
+}

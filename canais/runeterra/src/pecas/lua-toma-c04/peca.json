@@ -1,0 +1,21 @@
+{
+  "id": "lua-toma-c04",
+  "nome": "A Lua toma",
+  "descricao": "A lua desce, se dissolve no personagem e a arte acende; a câmera visita cada mudança enquanto as palavras se acumulam. Para posse por um Aspecto.",
+  "motor": "remotion",
+  "tecnica": "Encaixe de mortal e Aspecto",
+  "ajuda": {
+    "alvoX": "Ponto da tela onde a lua se dissolve, da esquerda (0) à direita (1).",
+    "alvoY": "Ponto da tela onde a lua se dissolve, do topo (0) à base (1).",
+    "tempoToma": "Instante em que a lua chega ao personagem e se espalha nele.",
+    "tempoDesperta": "Instante em que a arte sai do escuro com um clarão.",
+    "palavra1": "Primeira linha do texto branco que se acumula embaixo, à esquerda.",
+    "tempoCrescente": "Instante em que um risco de luz em crescente percorre a espada."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.890Z"
+  },
+  "usos": []
+}

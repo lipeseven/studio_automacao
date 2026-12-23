@@ -1,0 +1,21 @@
+{
+  "id": "mundo-muda-c05",
+  "nome": "O mundo muda de cor",
+  "descricao": "A câmera desce do céu até o rosto numa arte alta em tela cheia; um cometa cai e, no impacto, uma onda troca as cores do mundo inteiro. Para mensageiros e presságios de mudança.",
+  "motor": "remotion",
+  "tecnica": "Pan que revela a ameaça, com troca de estado",
+  "ajuda": {
+    "palavra": "Texto branco no canto de baixo, à esquerda.",
+    "tempoCometa": "O cometa grande entra pelo alto e cai até o ponto de impacto.",
+    "tempoOnda": "O cometa bate, a tela treme e as cores começam a trocar.",
+    "alvoX": "Onde o cometa bate: 0 é a esquerda da tela, 1 a direita.",
+    "alvoY": "Onde o cometa bate: 0 é o topo da tela, 1 a base.",
+    "matiz": "De 0 (nada muda) a 360; 150 leva o azul para o vermelho."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.135Z"
+  },
+  "usos": []
+}

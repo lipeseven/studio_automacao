@@ -1,0 +1,24 @@
+{
+  "id": "ponte-c08",
+  "nome": "Ponte de veneno",
+  "descricao": "Arte em tela cheia: fios de veneno descem de quem está no alto até quem está embaixo, os olhos dele acendem e uma luz cai na mão e vira arma. Para vínculos entre dois mundos.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "proporcao": "Largura da imagem dividida pela altura; mantém os fios e as luzes presos ao ponto certo da arte.",
+    "deX": "Ponto da arte de onde saem os fios: 0 é a borda esquerda, 1 a direita.",
+    "deY": "0 é o topo da arte, 1 a base.",
+    "ateX": "Ponto da arte em que os fios chegam: 0 esquerda, 1 direita.",
+    "ateY": "0 é o topo da arte, 1 a base.",
+    "olhosX": "Onde os olhos brilham na arte: 0 esquerda, 1 direita.",
+    "olhosY": "0 é o topo da arte, 1 a base.",
+    "maoX": "Onde a luz vira arma: 0 esquerda, 1 direita.",
+    "maoY": "0 é o topo da arte, 1 a base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.134Z"
+  },
+  "usos": []
+}

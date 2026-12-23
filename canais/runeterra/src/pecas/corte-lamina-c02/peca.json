@@ -1,0 +1,36 @@
+{
+  "id": "corte-lamina-c02",
+  "nome": "Corte de lâmina",
+  "descricao": "Carta em tela preta partida por um golpe de luz; a parte de cima escorrega pelo corte. Para sentença e ruptura.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "tempoCorte": "Instante em que o golpe de luz atravessa a carta.",
+    "corteEsquerda": "Onde o corte toca a borda esquerda: 0 é o topo da carta, 1 a base.",
+    "corteDireita": "Onde o corte toca a borda direita; menor que a esquerda, a parte de cima escorrega para a esquerda."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Carta",
+      "largura": 717,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.402Z"
+  },
+  "usos": []
+}

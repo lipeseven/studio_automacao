@@ -1,0 +1,19 @@
+{
+  "id": "capitulo-arrancado-c04",
+  "nome": "Capítulo arrancado",
+  "descricao": "Metade da foto do livro é rasgada e puxada embora, com o texto no vazio que sobra. Para provas destruídas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "tempoTensao": "Instante em que o rasgo aparece e o papel começa a tremer.",
+    "tempoArranca": "Instante em que a metade direita é puxada para fora e o texto aparece.",
+    "linha1": "Primeira linha do texto branco no vazio da direita.",
+    "linha2": "Segunda linha do texto branco no vazio da direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.865Z"
+  },
+  "usos": []
+}

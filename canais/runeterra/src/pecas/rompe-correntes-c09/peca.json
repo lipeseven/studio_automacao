@@ -1,0 +1,19 @@
+{
+  "id": "rompe-correntes-c09",
+  "nome": "Rompe as correntes",
+  "descricao": "O quadro força quatro correntes esticadas até elas arrebentarem e, na palavra, cresce até tomar a tela; a segunda palavra vem com um clarão. Para libertação e vingança.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia",
+  "ajuda": {
+    "tempoPalavra1": "As correntes arrebentam, o quadro cresce até a tela cheia e a palavra aparece.",
+    "tempoPalavra2": "A segunda palavra bate embaixo da primeira, com o clarão.",
+    "luzX": "Centro do clarão: 0 é a esquerda da tela, 1 a direita.",
+    "luzY": "Centro do clarão: 0 é o topo da tela, 1 a base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.212Z"
+  },
+  "usos": []
+}

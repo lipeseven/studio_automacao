@@ -1,0 +1,18 @@
+{
+  "id": "duas-luzes-c06",
+  "nome": "Duas luzes no ventre",
+  "descricao": "Duas luzes acendem no corpo da personagem, uma coluna celestial desce sobre ela e as luzes saem com um pedaço do poder. Para gravidez, herança e escolha divina.",
+  "motor": "remotion",
+  "tecnica": "Encaixe de mortal e Aspecto",
+  "ajuda": {
+    "pontoX": "Onde as luzes nascem na tela, da esquerda (0) à direita (1).",
+    "pontoY": "Onde as luzes nascem na tela, do topo (0) à base (1).",
+    "tempoSegue": "A partir daqui a tela dá trancos de passo, até a coluna de luz descer."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.114Z"
+  },
+  "usos": []
+}

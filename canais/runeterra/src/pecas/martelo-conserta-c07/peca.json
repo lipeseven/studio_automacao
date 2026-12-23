@@ -1,0 +1,16 @@
+{
+  "id": "martelo-conserta-c07",
+  "nome": "Martelo que conserta",
+  "descricao": "Ao lado do quadro, um martelo bate numa lâmina torta sobre a bigorna: a primeira pancada assusta, as seguintes endireitam até ela brilhar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "temposBatidas": "Um instante por pancada, em segundos; a lâmina endireita um pouco a cada uma e fica reta na última."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.114Z"
+  },
+  "usos": []
+}

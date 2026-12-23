@@ -1,0 +1,19 @@
+{
+  "id": "quadro-canhao-c09",
+  "nome": "Quadro usado como canhão",
+  "descricao": "Correntes prendem o quadro, puxam-no até ele mirar para o lado e o disparo sai dele com coice. Para quem é preso e usado como arma.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "tempoPrende": "As correntes entram pela esquerda e por baixo; depois duas cruzam o quadro.",
+    "tempoMira": "As correntes puxam o quadro para trás e ele aponta para a direita.",
+    "tempoDispara": "O raio sai do quadro, que recua com o coice."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.207Z"
+  },
+  "usos": []
+}

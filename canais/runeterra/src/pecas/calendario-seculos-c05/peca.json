@@ -1,0 +1,19 @@
+{
+  "id": "calendario-seculos-c05",
+  "nome": "Calendário que dispara",
+  "descricao": "Um calendário mostra o tempo que o personagem acha que passou; as folhas disparam, voam contra o quadro da arte, que envelhece e ganha teia, até cair o tempo de verdade. Para enganos sobre a passagem do tempo.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "antes": "O que está escrito na primeira folha do calendário.",
+    "achava": "Texto da segunda folha: o tempo errado (até 6 letras).",
+    "tempoDispara": "As folhas começam a voar sem parar e a arte envelhece.",
+    "verdade": "Texto final, que cai grande sobre o calendário (até 8 letras)."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.096Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cercada-c06",
+  "nome": "Cercada por lanças",
+  "descricao": "Lanças fecham o cerco em volta do quadro, que grita em ondas tortas. Para pedidos de socorro.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "tempoChama": "O quadro treme e as ondas de som saem dos dois lados.",
+    "grito": "Palavra gritada, em preto, embaixo do quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.101Z"
+  },
+  "usos": []
+}

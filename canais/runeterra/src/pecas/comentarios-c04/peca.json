@@ -1,0 +1,18 @@
+{
+  "id": "comentarios-c04",
+  "nome": "Chuva de comentários",
+  "descricao": "Caixas de comentário sobem e empurram as anteriores ao lado de uma reação; a última é digitada. Para pedir comentários no fim do capítulo.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação e texto que se acumula",
+  "ajuda": {
+    "comentarios": "Um comentário por caixa, separados por |; até três, com umas 25 letras cada.",
+    "temposComentarios": "Segundo em que cada caixa sobe, na mesma ordem dos comentários.",
+    "digitado": "Texto da última caixa, que aparece letra por letra (até umas 18 letras)."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:24:22.820Z"
+  },
+  "usos": []
+}

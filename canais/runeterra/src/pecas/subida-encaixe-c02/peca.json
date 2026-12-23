@@ -1,0 +1,55 @@
+{
+  "id": "subida-encaixe-c02",
+  "nome": "Subida e encaixe",
+  "descricao": "Um guia puxa outra ficha pela corda montanha acima; no cume, uma estrela desce e se encaixa nela. Para quando mortal e Aspecto se unem.",
+  "motor": "remotion",
+  "tecnica": "Encaixe de mortal e Aspecto (identidade do vídeo)",
+  "ajuda": {
+    "imagem2": "Retrato que aparece no círculo de quem guia; use o foco para centrar o rosto.",
+    "tempoTopo": "Quando a ficha guiada chega ao cume; a subida se divide em três patamares até aí.",
+    "nome": "Nome grande sob a arte.",
+    "linha1": "Linha menor logo abaixo do nome.",
+    "linha2": "Linha que fecha a frase; entra com a estrela.",
+    "tempoEstrela": "Instante da linha final; a estrela começa a descer um pouco antes e encaixa logo depois."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 800,
+      "altura": 420,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Retrato do guia",
+      "largura": 148,
+      "altura": 148,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.426Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "mira-cresce-c06",
+  "nome": "A mira cresce",
+  "descricao": "Uma mira fecha sobre uma pessoa, a câmera se afasta e a mira cresce até engolir a cidade. Para culpas que se espalham.",
+  "motor": "remotion",
+  "tecnica": "original (troca de escala)",
+  "ajuda": {
+    "tempoRaiva": "A arte do quadro ganha um tom avermelhado e treme.",
+    "tempoNega": "A mira larga a pessoa e fica procurando.",
+    "tempoCidade": "A cidade sobe em volta e a mira trava nela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.933Z"
+  },
+  "usos": []
+}

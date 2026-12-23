@@ -1,0 +1,69 @@
+{
+  "id": "subida-dupla-c01",
+  "nome": "Subida a dois",
+  "descricao": "A montanha num quadro largo e dois círculos com nome que a escalam por lados opostos, aos trancos, com trilha pontilhada; a luz do cume acende na palavra.",
+  "motor": "remotion",
+  "tecnica": "Ficha no mapa com câmera que segue, adaptada para a vertical",
+  "ajuda": {
+    "imagem": "Arte da montanha. Funciona melhor com arte larga, quase o dobro da altura.",
+    "imagem2": "Rosto que aparece dentro do primeiro círculo.",
+    "nome1": "Nome embaixo do primeiro círculo, que sobe pela esquerda.",
+    "nome2": "Nome do segundo círculo, que leva um escudo desenhado e sobe pela direita.",
+    "tempoSobe": "Quando os dois começam a escalar; chegam perto do cume no fim da cena.",
+    "cumeX": "Onde está o cume na arte (0 esquerda, 1 direita). As duas trilhas miram nele.",
+    "cumeY": "Altura do cume na arte (0 topo, 1 base).",
+    "tempoLuz": "Quando o clarão do cume acende."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Montanha",
+      "largura": {
+        "campo": "larguraQuadro",
+        "padrao": 1580
+      },
+      "altura": {
+        "campo": "alturaQuadro",
+        "padrao": 780
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Círculo",
+      "largura": {
+        "campo": "larguraCirculo",
+        "padrao": 176
+      },
+      "altura": {
+        "campo": "alturaCirculo",
+        "padrao": 176
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.425Z"
+  },
+  "usos": []
+}

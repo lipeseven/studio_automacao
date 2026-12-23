@@ -1,0 +1,32 @@
+{
+  "id": "arte-viva-c01",
+  "nome": "Arte viva: a tela cheia reage ao verbo",
+  "descricao": "Arte ou cinemática em tela cheia que sofre o que a frase conta: apaga, acende num ponto, leva um golpe, perde um pedaço cortado, tem a constelação arrancada do céu ou some numa explosão branca.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo e troca de estado no mesmo quadro",
+  "ajuda": {
+    "midia": "A arte ou o vídeo que ocupa a tela toda. O pedaço cortado só funciona com imagem.",
+    "videoInicio": "Segundo do vídeo em que a cena começa a tocar.",
+    "tempoApagar": "A partir daqui a arte perde a cor e escurece em 1 s, e a luz acesa morre junto. -1 desliga.",
+    "tempoAcender": "Um clarão quente nasce no ponto da luz e fica pulsando. -1 desliga.",
+    "escuroAntes": "Ligado, a arte fica escura e quase sem cor até a luz acender.",
+    "luzX": "Onde nasce a luz e a explosão, na horizontal: 0 é a esquerda, 1 a direita. Ponha na ponta da lança.",
+    "luzY": "Onde nasce a luz e a explosão, na vertical: 0 é o topo, 1 a base.",
+    "tempoGolpe": "Um risco vermelho cruza a tela e a imagem treme. -1 desliga.",
+    "golpeDeX": "Ponto em que o risco começa (0 esquerda, 1 direita). Com pedaço cortado, use 1 (borda direita).",
+    "golpeDeY": "Altura em que o risco começa (0 topo, 1 base).",
+    "golpeAteX": "Ponto em que o risco termina (0 esquerda, 1 direita).",
+    "golpeAteY": "Altura em que o risco termina. Com pedaço cortado, use 1 (borda de baixo).",
+    "tempoCorte": "O canto de baixo à direita, separado pela linha do golpe, despenca. -1 desliga.",
+    "tempoConstelacao": "Estrelas ligadas por linhas se desenham no alto à direita. -1 desliga.",
+    "tempoArranca": "As estrelas da constelação caem uma a uma. -1 desliga.",
+    "tempoExplosao": "Uma explosão branca cresce do ponto da luz e cobre a tela até o fim da cena. -1 desliga.",
+    "palavra": "Palavra branca com contorno preto por cima da arte. Vazio = sem palavra."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.398Z"
+  },
+  "usos": []
+}

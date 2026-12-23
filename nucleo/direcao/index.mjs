@@ -18,7 +18,8 @@ import { secoesDoRoteiro } from '@studio/roteiro'
 import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
 import { vozesDoVideo } from '@studio/voz'
 import { alinhar, frases } from './alinhar.mjs'
-import { imagemDaPagina, lerAchados, perguntarAoSonnet, promptDaBusca } from './internet.mjs'
+import { juntarTrechos, reaproveitarTrechos } from './reuso.mjs'
+import { imagemDaPagina, lerAchados, lerAchadosEmLote, perguntarAoSonnet, perguntarEmLote, promptDaBusca, promptDaBuscaEmLote } from './internet.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const PYTHON = join(RAIZ, '.venv', 'Scripts', 'python.exe')
@@ -325,7 +326,7 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
   let marca = ''
   const tarefa = acompanhar({ nome: `Direção do vídeo: ${video}`, canal: id, tipo: 'direcao' })
   let erroFinal = ''
-  const marcar = (texto, pct) => { if (marca) limparRodando(id, video, marca); marca = texto; marcarRodando(id, video, 'direcao', texto); tarefa.etapa(texto, pct) }
+  const marcar = (texto, pct) => { if (marca) limparRodando(id, video, marca); marca = texto; marcarRodando(id, video, 'rascunho', texto); tarefa.etapa(texto, pct) }
   try {
     marcar('Alinhando o áudio ao roteiro')
     await gravarEstado(dir, { etapa: 'alinhando', mensagem: 'Alinhando o áudio ao roteiro (Whisper)' })
@@ -367,8 +368,15 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
           if (!al) throw new Error(`Falta o alinhamento do capítulo "${p.c.titulo}".`)
           const abertura = tomadaDeCapa(al.palavras, p.c.nTitulo)
           const fr = frases(al.palavras).filter((f) => !abertura || f.a >= p.c.nTitulo)
-          const bruto = await pedirAoClaude(promptDoDiretor({ canal, capitulo: p.c.titulo, frasesDoCap: fr, nomesNoAcervo }), { tarefa: 'direcao', contexto, simples: true })
-          const takes = montarTrechos(lerResposta(bruto), fr, al.palavras)
+          // Texto alterado num capítulo já dirigido: o que continua igual é mantido e o Diretor só lê as frases que mudaram.
+          const velho = tudo || p.c.n === refazer ? null : antigo.capitulos.find((x) => x.titulo === p.c.titulo)
+          const { mantidos, buracos } = velho ? reaproveitarTrechos(velho.takes, al.palavras, fr) : { mantidos: [], buracos: [fr] }
+          const novos = []
+          for (const buraco of buracos) {
+            const bruto = await pedirAoClaude(promptDoDiretor({ canal, capitulo: p.c.titulo, frasesDoCap: buraco, nomesNoAcervo }), { tarefa: 'direcao', contexto, simples: true, aoEsperar: (volta) => marcar(`Cota do Claude esgotada: retomo sozinho às ${volta}`) })
+            novos.push(...montarTrechos(lerResposta(bruto), buraco, al.palavras))
+          }
+          const takes = juntarTrechos(mantidos, novos)
           if (abertura) takes.unshift(abertura)
           resultado[p.c.n] = { n: p.c.n, titulo: p.c.titulo, hash: p.hash, duracao: al.duracao, takes }
           feitos++
@@ -591,21 +599,41 @@ export async function buscarNaInternet(id, formato, video, capitulo, trechoId, p
 // Depois da direção: o que o acervo não tem é procurado na internet (uma vez por trecho; o botão repete quando o Felipe quiser).
 // Falha aqui nunca trava o vídeo: o trecho fica sem imagem.
 async function completarNaInternet(id, formato, video, capitulos, pasta, avisar) {
-  const fila = capitulos.flatMap((c) => c.takes.filter((t) => t.situacao === 'nao_encontrado' && !t.manual && !t.buscou).map((t) => [c.n, t.id]))
-  const total = fila.length
+  const pendentes = capitulos.flatMap((c) => c.takes.filter((t) => t.situacao === 'nao_encontrado' && !t.manual && !t.buscou).map((t) => ({ n: c.n, t })))
+  const total = pendentes.length
+  if (!total) return
+  // Uma pesquisa por personagem (até 6 trechos cada): as mesmas páginas servem a todos, em vez de pesquisar de novo a cada trecho.
+  const porPersonagem = new Map()
+  for (const p of pendentes) {
+    const chave = p.t.personagem ? sem(p.t.personagem) : `${p.n}/${p.t.id}`
+    porPersonagem.set(chave, [...(porPersonagem.get(chave) ?? []), p])
+  }
+  const fila = [...porPersonagem.values()].flatMap((g) => Array.from({ length: Math.ceil(g.length / 6) }, (_, k) => g.slice(k * 6, k * 6 + 6)))
+  const canal = await ler(id, pasta)
   let feitos = 0
   let falhas = 0
   const trabalhador = async () => {
-    for (let p = fila.shift(); p && falhas < 2; p = fila.shift()) {
+    for (let grupo = fila.shift(); grupo && falhas < 2; grupo = fila.shift()) {
       avisar(`Procurando na internet o que o acervo não tem (${feitos}/${total})`, Math.round((feitos / total) * 100))
-      await buscarNaInternet(id, formato, video, p[0], p[1], pasta).catch(async (e) => {
-        falhas++
-        await registrarAtividade(id, formato, video, e.message, 'erro', pasta)
-      })
-      feitos++
+      let lote = null
+      if (grupo.length > 1) {
+        const prompt = promptDaBuscaEmLote({ assunto: canal.roteiro?.assunto, trechos: grupo.map((p) => p.t) })
+        lote = await perguntarEmLote(prompt).then((r) => lerAchadosEmLote(r, grupo.length)).catch(() => null) // lote que falha cai na busca um a um
+      }
+      for (const [i, p] of grupo.entries()) {
+        let primeira = lote?.[i]?.length ? JSON.stringify(lote[i]) : null
+        // A primeira rodada usa o que o lote achou; se os sites recusarem, a segunda pesquisa só este trecho.
+        const perguntar = (prompt) => { const r = primeira; primeira = null; return r ?? perguntarAoSonnet(prompt) }
+        await buscarNaInternet(id, formato, video, p.n, p.t.id, pasta, { perguntar }).catch(async (e) => {
+          falhas++
+          await registrarAtividade(id, formato, video, e.message, 'erro', pasta)
+        })
+        feitos++
+        avisar(`Procurando na internet o que o acervo não tem (${feitos}/${total})`, Math.round((feitos / total) * 100))
+      }
     }
   }
-  await Promise.all([trabalhador(), trabalhador()])
+  await Promise.all([trabalhador(), trabalhador(), trabalhador()])
 }
 
 // O Felipe confirma que a imagem escolhida serve (trecho "Confirme"): um trecho, um capítulo ou todos. Não muda o vídeo, só a situação do trecho;

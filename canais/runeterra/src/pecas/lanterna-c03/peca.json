@@ -1,0 +1,20 @@
+{
+  "id": "lanterna-c03",
+  "nome": "Lanterna que encontra",
+  "descricao": "Arte em tela cheia no escuro, percorrida por uma luz que acha um ponto onde símbolos antigos se desenham e brilham. Para lugares secretos e descobertas.",
+  "motor": "remotion",
+  "tecnica": "Pan que revela",
+  "ajuda": {
+    "luzDeX": "Onde a luz começa na horizontal da arte: 0 é a esquerda, 1 a direita.",
+    "luzDeY": "Onde a luz começa na vertical da arte: 0 é o topo, 1 a base.",
+    "luzAteX": "Onde a luz para na horizontal; os símbolos aparecem em volta desse ponto.",
+    "luzAteY": "Onde a luz para na vertical; os símbolos aparecem em volta desse ponto.",
+    "tempoAcha": "Quando a lanterna sai do ponto inicial rumo ao achado."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.887Z"
+  },
+  "usos": []
+}

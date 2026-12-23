@@ -1,0 +1,20 @@
+{
+  "id": "regulamento-c02",
+  "nome": "Chuva de regulamento",
+  "descricao": "Folhas de regulamento chovem sobre a arte em tela cheia e a última recebe um carimbo grande. Para burocracia e ironia.",
+  "motor": "remotion",
+  "tecnica": "Pilha que se sobrepõe",
+  "ajuda": {
+    "cabecalho": "Palavra impressa no alto de todas as folhas.",
+    "tempoFolhas": "Quando a primeira folha pequena cai; as sete se espalham até a última.",
+    "tempoUltima": "Quando cai a folha grande, que recebe o carimbo.",
+    "carimbo": "Palavra carimbada na folha grande; até 13 letras cabem bem.",
+    "inclinacao": "Giro do carimbo: negativo sobe para a direita, positivo desce."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.423Z"
+  },
+  "usos": []
+}

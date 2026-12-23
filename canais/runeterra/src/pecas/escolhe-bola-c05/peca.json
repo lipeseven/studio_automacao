@@ -1,0 +1,19 @@
+{
+  "id": "escolhe-bola-c05",
+  "nome": "Escolhe a bola",
+  "descricao": "Fileira de seis objetos: cinco ganham visto à mão; na escolha, a bola salta para o centro, cresce e derruba todos os outros. Para a escolha inútil que vence.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome, desfeita pela escolha",
+  "ajuda": {
+    "imagem": "Foto quadrada de uma bola: só o círculo aparece.",
+    "texto": "Frase curta acima da fileira; some quando a bola salta.",
+    "tempoAjudam": "Os cinco objetos pulam um a um e recebem o visto.",
+    "tempoEscolhe": "A bola salta para o centro e joga os outros para fora."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.117Z"
+  },
+  "usos": []
+}

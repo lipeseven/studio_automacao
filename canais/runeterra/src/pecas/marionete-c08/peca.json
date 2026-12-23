@@ -1,0 +1,51 @@
+{
+  "id": "marionete-c08",
+  "nome": "Marionete",
+  "descricao": "O quadro de cima puxa o de baixo por fios, aos trancos, até um homem ajoelhado; a lâmina desce e o homem se apaga. Para quem é forçado a fazer o que não quer.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "temposPuxa": "Instante de cada tranco, separados por espaço; a cada um o quadro de baixo avança e tenta recuar.",
+    "tempoApaga": "O homem caído perde a cor aos poucos."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem controla",
+      "largura": 700,
+      "altura": 315,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem é controlado",
+      "largura": 430,
+      "altura": 410,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.112Z"
+  },
+  "usos": []
+}

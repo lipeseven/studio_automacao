@@ -1,0 +1,72 @@
+{
+  "id": "camera-ceu-chao-c01",
+  "nome": "Câmera do céu ao chão",
+  "descricao": "Duas artes em tela cheia empilhadas como um lugar só: a câmera sobe ao céu e volta ao chão, e um cometa pode cair de um até o outro.",
+  "motor": "remotion",
+  "tecnica": "Pan vertical (página contínua na vertical)",
+  "ajuda": {
+    "imagem": "Arte de baixo, onde a cena acontece no chão.",
+    "imagem2": "Arte de cima, o céu. A base dela se mistura com o topo da outra.",
+    "comeca": "Se a cena abre mostrando o chão ou o céu.",
+    "tempoSobe": "Quando a câmera levanta para o céu. -1 desliga.",
+    "tempoDesce": "Quando a câmera volta para o chão. -1 desliga.",
+    "tempoCometa": "Quando o cometa sai do céu. -1 deixa sem cometa.",
+    "tempoImpacto": "Quando o cometa chega ao chão, com clarão e tremor.",
+    "cometaX": "Ponto do céu de onde o cometa sai: 0 esquerda, 1 direita.",
+    "cometaY": "Altura de onde o cometa sai: 0 topo, 1 base do céu.",
+    "impactoX": "Onde o cometa bate no chão: 0 esquerda, 1 direita.",
+    "impactoY": "Altura do impacto na arte do chão: 0 topo, 1 base."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Chão",
+      "largura": {
+        "campo": "larguraTela",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaTela",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Céu",
+      "largura": {
+        "campo": "larguraTela",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaTela",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:14:16.745Z"
+  },
+  "usos": []
+}

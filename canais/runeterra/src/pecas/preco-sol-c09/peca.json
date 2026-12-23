@@ -1,0 +1,19 @@
+{
+  "id": "preco-sol-c09",
+  "nome": "Preço de um sol",
+  "descricao": "Uma etiqueta de preço é pendurada num sol, que se apaga, racha e despenca; do outro lado, uma luz puxa um soldado da fileira e um elmo desce sobre ele. Para castigos e substituições frias.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "etiqueta": "Texto curto escrito na etiqueta pendurada no sol.",
+    "tempoMorte": "O sol fica cinza, racha e, menos de um segundo depois, despenca.",
+    "tempoSepara": "O quadro, que estava no meio da fileira, sobe na luz.",
+    "tempoElmo": "Instante em que o elmo encosta no quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.203Z"
+  },
+  "usos": []
+}

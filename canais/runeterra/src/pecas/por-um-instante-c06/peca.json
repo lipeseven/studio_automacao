@@ -1,0 +1,51 @@
+{
+  "id": "por-um-instante-c06",
+  "nome": "Por um instante",
+  "descricao": "Dois quadros disparam rumo a uma linha riscada à mão; um bate nela primeiro e o outro logo em seguida. Para quem chega antes por um triz.",
+  "motor": "remotion",
+  "tecnica": "Dupla com o mesmo recorte e rótulo",
+  "ajuda": {
+    "nota": "Texto curto no vão entre os quadros, com a medida desenhada embaixo; quebre a linha se for longo.",
+    "tempoDepois": "Quanto mais perto do primeiro, mais apertada fica a chegada."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeiro",
+      "largura": 600,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segundo",
+      "largura": 600,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.148Z"
+  },
+  "usos": []
+}

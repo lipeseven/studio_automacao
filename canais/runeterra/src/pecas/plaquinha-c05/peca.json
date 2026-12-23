@@ -1,0 +1,55 @@
+{
+  "id": "plaquinha-c05",
+  "nome": "Plaquinha de cachorro",
+  "descricao": "Cinemática grandiosa em tela cheia que ganha uma plaquinha de coleira em forma de osso e uma bola jogada na direção da criatura; no fim, ela sacode tudo para fora. Para apelidos que diminuem algo imenso.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoDespreza": "A imagem estremece como um rosnado.",
+    "linha1": "Primeira linha da plaquinha (até 12 letras).",
+    "linha2": "Segunda linha, um pouco menor.",
+    "tempoPlaca": "A plaquinha desce pendurada na corrente e balança.",
+    "imagem2": "Foto quadrada de uma bola: só o círculo aparece. Vazio: sem bola.",
+    "tempoSacode": "A tela treme forte e a plaquinha e a bola voam para fora."
+  },
+  "artes": [
+    {
+      "campo": "midia",
+      "rotulo": "Cinemática",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Bola",
+      "largura": 190,
+      "altura": 190,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.145Z"
+  },
+  "usos": []
+}

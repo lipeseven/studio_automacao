@@ -87,22 +87,34 @@ function avisar(tipo, dados) {
   if (eventos.length > 20) eventos.shift()
 }
 
-const esperarTroca = (conta, motivo) => new Promise((ok) => {
+// Hora em que a cota volta, lida do aviso ("resets 5:10am", "resets 3pm"). Aviso com data (limite semanal) não entra.
+export function horaDaVolta(texto, agora = new Date()) {
+  const m = /resets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(String(texto ?? ''))
+  if (!m) return null
+  const volta = new Date(agora)
+  volta.setHours((Number(m[1]) % 12) + (m[3].toLowerCase() === 'pm' ? 12 : 0), Number(m[2] ?? 0), 0, 0)
+  if (volta <= agora) volta.setDate(volta.getDate() + 1)
+  return volta - agora <= 6 * 3600_000 ? volta : null
+}
+
+const esperarTroca = (conta, motivo, ms = ESPERA_MAXIMA, aoFim = false) => new Promise((ok) => {
   const espera = { conta, motivo, desde: Date.now() }
   espera.responder = (seguir) => {
     clearTimeout(espera.limite)
     esperas.delete(espera)
     ok(seguir)
   }
-  espera.limite = setTimeout(() => espera.responder(false), ESPERA_MAXIMA)
+  espera.limite = setTimeout(() => espera.responder(aoFim), ms)
   esperas.add(espera)
 })
 
 export const desistir = () => [...esperas].forEach((e) => e.responder(false))
 
 // Roda `tentar(conta, ambiente)` na conta ativa; se a cota acabar, passa para outra e refaz. Cada conta é tentada uma vez.
-export async function comTrocaDeConta(tentar, { olhar = situacao } = {}) {
+// `aoEsperar(hora)`: trabalho longo que, sem conta livre, espera a cota voltar e segue sozinho.
+export async function comTrocaDeConta(tentar, { olhar = situacao, aoEsperar = null } = {}) {
   const tentadas = new Set()
+  const voltas = []
   let conta = (await ler()).ativa
   for (;;) {
     try {
@@ -110,9 +122,25 @@ export async function comTrocaDeConta(tentar, { olhar = situacao } = {}) {
     } catch (e) {
       if (!acabouACota(e.message)) throw e
       tentadas.add(conta)
+      const volta = horaDaVolta(e.message)
+      if (volta) voltas.push({ volta, conta })
       const { contas, ativa, automatica } = await ler()
       const livres = []
       for (const c of contas) if (!tentadas.has(c) && (await olhar(c)).logada) livres.push(c)
+      if (!livres.length && aoEsperar && voltas.length) {
+        const { volta: quando, conta: primeira } = voltas.sort((a, b) => a.volta - b.volta)[0]
+        const hora = quando.toTimeString().slice(0, 5)
+        avisar('esperando-cota', { de: conta, ate: hora, motivo: e.message })
+        await aoEsperar(hora)
+        // O botão de trocar de conta também acorda a espera; "Desistir" encerra.
+        if (!(await esperarTroca(conta, `${e.message} (retomo sozinho às ${hora})`, quando - Date.now() + 60_000, true))) throw e
+        tentadas.clear()
+        voltas.length = 0
+        // Volta na conta cuja cota retorna primeiro; se o Felipe trocou de conta na espera, vale a escolha dele.
+        const agora = (await ler()).ativa
+        conta = agora !== ativa ? agora : primeira
+        continue
+      }
       if (!livres.length) {
         avisar('sem-conta', { de: conta, motivo: e.message })
         throw new ErroDeConta(`${e.message} (nenhuma outra conta disponível: veja "Conta do Claude")`)

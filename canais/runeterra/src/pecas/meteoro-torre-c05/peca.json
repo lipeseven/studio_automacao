@@ -1,0 +1,21 @@
+{
+  "id": "meteoro-torre-c05",
+  "nome": "Meteoro na torre",
+  "descricao": "Arte em tela cheia: um meteoro é puxado até a personagem, desviado por cima dela e jogado nos guardas em silhueta; a torre ao lado racha e tomba. Para poder usado sem noção do estrago.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoPuxa": "O meteoro entra pelo canto e vai até o ponto de puxada.",
+    "tempoDesvia": "O meteoro passa por cima dela em direção aos guardas.",
+    "tempoImpacto": "Bate nos guardas: clarão, tremor e pedras.",
+    "tempoTorre": "A torre rachada tomba; leva menos de 1 s para chegar ao chão.",
+    "maoX": "Onde o meteoro para antes de ser desviado: 0 esquerda, 1 direita da tela.",
+    "maoY": "Onde o meteoro para antes de ser desviado: 0 topo, 1 base da tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.133Z"
+  },
+  "usos": []
+}

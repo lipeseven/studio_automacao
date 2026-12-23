@@ -15,7 +15,7 @@ import { aprovarPedido, descartarPedido, pedirParaCena, converterCena, desfazerA
 import { escolherMomento, buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
 import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
 import { aprovarCapa, editarCapa, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
-import { aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
+import { alterarRoteiro, aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
 import { capaDoPublicado, listarPublicados, publicarVideo, resumoDoPublicado, retomarPublicacoes, verPublicacao } from '@studio/publicacao'
@@ -207,7 +207,7 @@ async function atender(req, res) {
       return json(res, 200, {})
     }
   }
-  const roteiro = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/roteiro\/([a-z]+)\/([a-z0-9-]+)(?:\/(achados|aprovar|conferir|versoes|gerar)(?:\/(\d{1,3}))?(?:\/(restaurar|link))?)?$/)
+  const roteiro = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/roteiro\/([a-z]+)\/([a-z0-9-]+)(?:\/(achados|aprovar|conferir|versoes|gerar|alterar)(?:\/(\d{1,3}))?(?:\/(restaurar|link))?)?$/)
   if (roteiro) {
     const [, id, formato, video, acao, numero, depois] = roteiro
     if (req.method === 'GET' && !acao) return json(res, 200, await verRoteiro(id, formato, video))
@@ -218,6 +218,7 @@ async function atender(req, res) {
       if (acao === 'versoes' && depois === 'restaurar' && numero !== undefined) return json(res, 200, await restaurarVersao(id, formato, video, Number(numero)))
       if (acao === 'achados' && numero !== undefined && depois === 'link') return json(res, 200, await verificarComLink(id, formato, video, Number(numero), corpo.url))
       if (acao === 'achados' && numero !== undefined) return json(res, 200, await decidirAchado(id, formato, video, Number(numero), corpo.decisao))
+      if (acao === 'alterar') return json(res, 200, await alterarRoteiro(id, formato, video, corpo.pedido))
       if (acao === 'gerar') return json(res, 200, await gerarRoteiro(id, formato, video, corpo.instrucao, corpo.estrutura))
       if (acao === 'aprovar') return json(res, 200, await aprovarRoteiro(id, formato, video))
       if (acao === 'conferir') return json(res, 200, await conferirDeNovo(id, formato, video, corpo.tudo === true))

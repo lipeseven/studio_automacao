@@ -1,0 +1,19 @@
+{
+  "id": "descida-mortos-c03",
+  "nome": "Descida até os mortos",
+  "descricao": "A câmera desce pela arte e encontra cajados e escudos em silhueta que tombam um grupo por vez, até a cor ir embora. Para massacres e perdas.",
+  "motor": "remotion",
+  "tecnica": "Pan que revela a ameaça",
+  "ajuda": {
+    "tempoDesce": "Quando a vista desce e o chão com os objetos aparece por baixo.",
+    "tempoGrupo1": "Quando os cajados com sol caem e as luzes deles se apagam.",
+    "tempoGrupo2": "Quando os escudos e as lanças caem.",
+    "tempoApaga": "Quando a arte perde a cor e escurece."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.872Z"
+  },
+  "usos": []
+}

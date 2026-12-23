@@ -1,0 +1,19 @@
+{
+  "id": "golpe-final-c01",
+  "nome": "Escudo contra o golpe final",
+  "descricao": "Tela cheia: uma guerreira ferida manca até o lado do herói, ergue o escudo e apara um raio; o escudo racha, ela se desfaz em luz e tudo termina em branco. Para sacrifícios.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoErgue": "Ela para de mancar e levanta o escudo na frente do rosto.",
+    "tempoGolpe": "A luz roxa se junta no canto antes e o raio bate no escudo aqui.",
+    "tempoSome": "O corpo dela vira pontos de luz que sobem.",
+    "tempoExplode": "O branco cresce a partir do escudo; a cena termina toda branca."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.397Z"
+  },
+  "usos": []
+}

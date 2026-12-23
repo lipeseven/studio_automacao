@@ -1,0 +1,38 @@
+{
+  "id": "coracao-inteiro-c10",
+  "nome": "Coração inteiro",
+  "descricao": "Constelações em forma de gente sobem do cume com um coração no peito; depois a seta da menina para a montanha murcha, a da montanha para a menina também, e a montanha se afasta. Para escolhas que não são de verdade.",
+  "motor": "remotion",
+  "tecnica": "Diagrama desenhado com setas à mão",
+  "ajuda": {
+    "tempoEstrelas": "Três constelações em forma de gente sobem do cume, uma depois da outra.",
+    "tempoSeta1": "Uma seta começa a sair da menina para a montanha.",
+    "tempoNega1": "A seta murcha e cai no chão, e a menina abaixa a cabeça.",
+    "tempoSeta2": "Uma seta começa a sair da montanha para a menina.",
+    "tempoNega2": "A seta cai, a montanha balança em negação e se afasta."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 610,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.105Z"
+  },
+  "usos": []
+}

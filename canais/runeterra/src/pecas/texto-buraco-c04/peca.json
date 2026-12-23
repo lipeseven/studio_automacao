@@ -1,0 +1,18 @@
+{
+  "id": "texto-buraco-c04",
+  "nome": "Buraco no texto",
+  "descricao": "Um pergaminho se escreve ao lado da arte e um buraco em forma de lua se abre no meio do texto. Para omissões descobertas na leitura.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoEscreve": "Instante em que as linhas começam a aparecer; elas terminam pouco antes do buraco.",
+    "tempoBuraco": "Instante em que o buraco se abre no papel e o quadro da arte se inclina para ele.",
+    "legenda": "Frase preta embaixo do pergaminho."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.902Z"
+  },
+  "usos": []
+}

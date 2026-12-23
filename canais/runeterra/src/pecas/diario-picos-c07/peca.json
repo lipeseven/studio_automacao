@@ -1,0 +1,18 @@
+{
+  "id": "diario-picos-c07",
+  "nome": "Diário dos picos",
+  "descricao": "Diário aberto com a arte colada na página esquerda e um esboço que se desenha na direita: uma sentinela vê algo alado subir a montanha. Depois as folhas viram em branco enquanto os anos contam.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "anos": "Até quanto o número sobe na página em branco.",
+    "prefixo": "Palavra pequena em cima do número, como \"quase\".",
+    "nada": "Palavra que sobra sozinha na outra página em branco."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.083Z"
+  },
+  "usos": []
+}

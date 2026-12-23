@@ -1,0 +1,21 @@
+{
+  "id": "diario-vela-c07",
+  "nome": "Última página à luz de vela",
+  "descricao": "A câmera sobe da escrita até a chama numa arte alta em tela cheia; a citação aparece palavra a palavra e, no fim, a vela apaga, sobra fumaça e o escuro.",
+  "motor": "remotion",
+  "tecnica": "Pan vertical em arte alta",
+  "ajuda": {
+    "frase": "A citação inteira, com as aspas.",
+    "temposFrase": "Um instante por palavra, em segundos; cada palavra aparece no seu.",
+    "destaques": "Palavras que ficam vermelhas ao serem ditas, separadas por espaço.",
+    "chamaX": "Posição da chama na tela no fim do movimento de câmera, na horizontal.",
+    "chamaY": "Altura da chama na tela no fim do movimento.",
+    "tamanho": "Tamanho da letra da citação, em pixels."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.084Z"
+  },
+  "usos": []
+}

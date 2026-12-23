@@ -1,0 +1,22 @@
+{
+  "id": "correntes-c06",
+  "nome": "Preso nas correntes",
+  "descricao": "Correntes roxas saem das mãos da personagem, enrolam um alvo em silhueta, ele se debate e cede. Para capturas e execuções.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo (corrente)",
+  "ajuda": {
+    "brilho": "Clareia (acima de 1) ou escurece a arte.",
+    "alvo": "Darkin = chifres e olhos em brasa; cavaleiro = elmo dourado de juiz.",
+    "alvoX": "Onde o alvo sobe, na largura da tela.",
+    "maoX1": "De onde sai a primeira corrente (e a espada, se cair).",
+    "maoX2": "De onde sai a segunda corrente.",
+    "tempoAperta": "As correntes esticam e o alvo para de se debater tanto.",
+    "tempoCede": "O alvo tomba e os olhos apagam; -1 = ele continua preso."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.106Z"
+  },
+  "usos": []
+}

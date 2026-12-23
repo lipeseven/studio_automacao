@@ -1,0 +1,18 @@
+{
+  "id": "voa-alto-c06",
+  "nome": "Voo rumo ao cume",
+  "descricao": "O quadro levanta voo soltando penas e para antes do lugar tracejado que o espera no cume. Para buscas que não se completam.",
+  "motor": "remotion",
+  "tecnica": "Painel viajante com o tracejado de espera",
+  "ajuda": {
+    "tempoVoa": "O quadro toma impulso e decola, deixando penas para trás.",
+    "tempoLugar": "Retângulo tracejado ao lado do cume: o lugar que ela procura.",
+    "nome": "Nome que desce sobre a luz do cume."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.961Z"
+  },
+  "usos": []
+}

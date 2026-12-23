@@ -1,0 +1,20 @@
+{
+  "id": "forja-c03",
+  "nome": "Forja do Aspecto",
+  "descricao": "A silhueta treme entre labaredas que quase a engolem; o fogo se abre, a figura acende, um sol nasce atrás e símbolos antigos orbitam. Para renascimentos.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "imagem": "Funciona só com recorte de fundo preto: o preto vira o escuro da cena.",
+    "tempoConsome": "Quando as labaredas dobram de altura e cobrem quase toda a figura.",
+    "tempoSai": "Quando o fogo se abre para os lados e o sol nasce atrás.",
+    "tempoArmadura": "Quando a cor volta à figura, de baixo para cima.",
+    "tempoSaber": "Quando os símbolos entram em órbita em volta dela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.885Z"
+  },
+  "usos": []
+}

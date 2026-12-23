@@ -1,0 +1,16 @@
+{
+  "id": "arredores-c07",
+  "nome": "Passeio fora dos muros",
+  "descricao": "Uma figura estuda em cima da muralha enquanto o quadro da personagem sai aos passos e é recebido por encapuzados que conversam com ele. Para quem anda com os rejeitados.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoOutros": "Instante em que chegam mais dois encapuzados, um de cada lado."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.894Z"
+  },
+  "usos": []
+}

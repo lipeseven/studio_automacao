@@ -1,0 +1,16 @@
+{
+  "id": "nega-bencao-c07",
+  "nome": "Bênção negada",
+  "descricao": "Grilhões descem da faixa de arte e prendem um rebelde; uma luz começa a descer até ele, recua na recusa e volta para o quadro, e a raiva dele pega fogo com uma palavra.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "O que ela enxerga nele; uma palavra só, que entra em chamas ao lado."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.118Z"
+  },
+  "usos": []
+}

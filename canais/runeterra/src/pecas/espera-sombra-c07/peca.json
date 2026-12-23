@@ -1,0 +1,16 @@
+{
+  "id": "espera-sombra-c07",
+  "nome": "Espera nas sombras",
+  "descricao": "A noite toma a arte em tela cheia, a cidade apaga janela por janela até sobrar uma acesa; então uma luz dourada nasce no alto e uma pena clara desce até ela.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "acesa": "Qual prédio continua aceso, contando da esquerda a partir de 0; a pena desce até ele."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:37:03.361Z"
+  },
+  "usos": []
+}

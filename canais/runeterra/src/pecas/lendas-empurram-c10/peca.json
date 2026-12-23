@@ -1,0 +1,68 @@
+{
+  "id": "lendas-empurram-c10",
+  "nome": "Lendas que se empurram",
+  "descricao": "Um painel largo é espremido por um segundo e depois por um terceiro; cada um ganha a cor e o clima de um lugar (neve, fumaça, pétalas) com o nome embaixo. Para a mesma pessoa contada de três jeitos.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome, com empurrão",
+  "ajuda": {
+    "tempoClima1": "A neve e o tom azul tomam o primeiro painel.",
+    "tempoPainel2": "O segundo painel entra pela direita e espreme o primeiro até a metade.",
+    "tempoPainel3": "O terceiro painel entra pela direita e os três ficam do mesmo tamanho."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Painel 1",
+      "largura": 540,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Painel 2",
+      "largura": 540,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Painel 3",
+      "largura": 540,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.128Z"
+  },
+  "usos": []
+}

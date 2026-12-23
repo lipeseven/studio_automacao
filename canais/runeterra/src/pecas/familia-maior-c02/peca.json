@@ -1,0 +1,35 @@
+{
+  "id": "familia-maior-c02",
+  "nome": "Família maior que a janela",
+  "descricao": "Círculos com constelações brotam de trás da janela, a apertam e transbordam a tela. Para grupos maiores do que o que se vê.",
+  "motor": "remotion",
+  "tecnica": "Círculos que brotam de trás",
+  "ajuda": {
+    "tempoBrota": "Quando os círculos saem de trás da janela e ela encolhe.",
+    "legenda": "Texto preto logo abaixo da janela."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte da janela",
+      "largura": 1000,
+      "altura": 640,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.406Z"
+  },
+  "usos": []
+}

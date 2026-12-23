@@ -1,0 +1,19 @@
+{
+  "id": "espera-ou-reza-c06",
+  "nome": "Uns esperam, outros rezam",
+  "descricao": "Um número cai, a cidade sobe e o povo se divide entre braços erguidos na luz e gente de joelhos na sombra. Para finais em aberto.",
+  "motor": "remotion",
+  "tecnica": "Dois lados com o mesmo recorte, disputando a tela",
+  "ajuda": {
+    "numero": "Número grande que cai quando a cidade sobe.",
+    "lugar": "Nome que some devagar antes de o povo se dividir.",
+    "lado1": "Texto do lado iluminado, à esquerda.",
+    "lado2": "Texto do lado escuro, à direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.915Z"
+  },
+  "usos": []
+}

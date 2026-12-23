@@ -1,0 +1,16 @@
+{
+  "id": "asas-acorrentadas-c07",
+  "nome": "Asas acorrentadas",
+  "descricao": "O quadro bate como asa no alto até correntes de ferro o enrolarem e um cadeado fechar; então ele desce ao chão e pessoas comuns se juntam em volta.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "imagem": "A arte que fica presa; funciona melhor com asas ou algo que voa."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.060Z"
+  },
+  "usos": []
+}

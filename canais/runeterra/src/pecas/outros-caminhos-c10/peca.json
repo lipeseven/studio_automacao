@@ -1,0 +1,19 @@
+{
+  "id": "outros-caminhos-c10",
+  "nome": "Outros caminhos",
+  "descricao": "Mapa em tela cheia: a câmera sai de perto de um lugar, abre para o mundo inteiro, e trilhas pontilhadas partem dele para todos os lados. Para mostrar que existem outras opções.",
+  "motor": "remotion",
+  "tecnica": "Ficha no mapa, com a câmera abrindo",
+  "ajuda": {
+    "proporcao": "Largura do mapa dividida pela altura. Mantém as trilhas presas às regiões.",
+    "deX": "Lugar do mapa de onde as trilhas partem e onde a menina fica (0 esquerda, 1 direita).",
+    "deY": "Lugar do mapa de onde as trilhas partem e onde a menina fica (0 topo, 1 base).",
+    "destinos": "Um par x,y para cada destino, de 0 a 1, separados por ponto e vírgula. Cada par vira uma trilha."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.145Z"
+  },
+  "usos": []
+}

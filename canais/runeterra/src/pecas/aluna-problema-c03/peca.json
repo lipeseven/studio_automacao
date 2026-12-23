@@ -1,0 +1,52 @@
+{
+  "id": "aluna-problema-c03",
+  "nome": "Aluna-problema",
+  "descricao": "Um quadro cede lugar a outro que chega e esbarra nele; interrogações quicam entre os dois até uma placa cair e entortar o segundo. Para duplas opostas.",
+  "motor": "remotion",
+  "tecnica": "Dupla fixa como âncora do par",
+  "ajuda": {
+    "tempoChega": "Quando o segundo quadro entra pela direita e empurra o primeiro.",
+    "tempoPerguntas": "Quando as interrogações começam a sair do segundo quadro e a quicar no primeiro.",
+    "placa": "Palavra na placa de madeira que cai pendurada sobre o segundo quadro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem já estava",
+      "largura": 600,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem chega",
+      "largura": 600,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.859Z"
+  },
+  "usos": []
+}

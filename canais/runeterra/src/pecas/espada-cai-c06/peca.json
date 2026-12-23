@@ -1,0 +1,18 @@
+{
+  "id": "espada-cai-c06",
+  "nome": "Espada que despenca e se parte",
+  "descricao": "Uma espada em chamas despenca do céu, crava no chão e se abre em duas metades. Para presságios e heranças partidas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem": "Arte ou cinemática que fica atrás da espada.",
+    "videoInicio": "Segundo do vídeo em que a cena começa (só vale para vídeo).",
+    "tempoBrilho": "Ponto de luz que cresce no céu, anunciando a queda."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.119Z"
+  },
+  "usos": []
+}

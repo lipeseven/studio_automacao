@@ -209,7 +209,7 @@ export function EditorDeEntrada({ cap, salvar, ocupado }) {
 
 // Rascunho na tela do card: só o resumo (estado, versão, andamento), a identidade e as peças novas.
 // O vídeo, as cenas e a direção moram no Storyboard.
-export function RascunhoNoCard({ canal, formato, video, rasc, recarregar, mudou, abrirStoryboard }) {
+export function RascunhoNoCard({ canal, formato, video, rasc, dir, recarregar, mudou, abrirStoryboard }) {
   const [ocupado, setOcupado] = useState(false)
   const [falha, setFalha] = useState('')
   const [aviso, setAviso] = useState(null)
@@ -249,6 +249,9 @@ export function RascunhoNoCard({ canal, formato, video, rasc, recarregar, mudou,
   }
   if (!rasc) return null
   const id = rasc.identidade
+  // A direção roda antes da montagem: para o Felipe, o vídeo já está sendo feito.
+  const gerando = rasc.gerando || !!dir?.gerando
+  const nascendo = gerando && !rasc.versao
   return (
     <section className="roteiro cartao-roteiro rs-painel" id="painel-rascunho" aria-label="Rascunho">
       <header className="rs-topo">
@@ -256,19 +259,19 @@ export function RascunhoNoCard({ canal, formato, video, rasc, recarregar, mudou,
           <h2>Rascunho{rasc.numero > 0 && <span className="rs-versao" title="Versão do vídeo que você está vendo">v{rasc.numero}</span>}</h2>
           <p>O vídeo montado pelo Diretor em 1080p a 60 fps. Assista, ajuste e aprove no Storyboard.</p>
         </div>
-        <span className={`rs-estado ${rasc.gerando ? 'roda' : rasc.pronta ? 'ok' : rasc.erro ? 'ruim' : ''}`}>{rasc.gerando ? 'Montando…' : rasc.pronta ? (rasc.aprovada ? '✓ Aprovado' : 'Pronto para assistir') : rasc.erro ? 'Falhou' : 'Pendente'}</span>
-        <button className="principal" onClick={abrirStoryboard}>Abrir storyboard</button>
+        <span className={`rs-estado ${gerando ? 'roda' : rasc.pronta ? 'ok' : rasc.erro ? 'ruim' : ''}`}>{gerando ? 'Montando…' : rasc.pronta ? (rasc.aprovada ? '✓ Aprovado' : 'Pronto para assistir') : rasc.erro ? 'Falhou' : 'Pendente'}</span>
+        <button className="principal" disabled={nascendo} title={nascendo ? 'O vídeo está nascendo: o storyboard abre quando ele ficar pronto' : 'Vídeo, cenas e direção'} onClick={abrirStoryboard}>Abrir storyboard</button>
       </header>
-      {rasc.gerando && (
+      {gerando && (
         <div className="rs-barra" role="progressbar" aria-label="Montando o rascunho">
-          <i style={rasc.total ? { width: `${Math.max(8, Math.round((rasc.feitos / rasc.total) * 100))}%`, animation: 'none' } : undefined} />
-          <span>{rasc.mensagem || 'Montando o rascunho'}</span>
+          <i style={rasc.gerando && rasc.total ? { width: `${Math.max(8, Math.round((rasc.feitos / rasc.total) * 100))}%`, animation: 'none' } : undefined} />
+          <span>{(rasc.gerando ? rasc.mensagem : dir?.mensagem) || 'Montando o rascunho'}</span>
         </div>
       )}
-      {(falha || rasc.erro) && !rasc.gerando && <p className="ruim">{falha || rasc.erro}</p>}
+      {(falha || rasc.erro) && !gerando && <p className="ruim">{falha || rasc.erro}</p>}
       <div className="dr-botoes">
-        {!rasc.gerando && !rasc.pronta && !rasc.capitulos.length && <button className="principal" disabled={ocupado} onClick={() => fazer('O Diretor começou a montar o rascunho', () => gerarRascunho(canal, formato, video))}>Montar rascunho</button>}
-        {rasc.erro && !rasc.gerando && <button disabled={ocupado} onClick={() => fazer('Continuando de onde parou', () => gerarRascunho(canal, formato, video))}>Tentar de novo</button>}
+        {!gerando && !rasc.pronta && !rasc.capitulos.length && <button className="principal" disabled={ocupado} onClick={() => fazer('O Diretor começou a montar o rascunho', () => gerarRascunho(canal, formato, video))}>Montar rascunho</button>}
+        {rasc.erro && !gerando && <button disabled={ocupado} onClick={() => fazer('Continuando de onde parou', () => gerarRascunho(canal, formato, video))}>Tentar de novo</button>}
       </div>
       {id && (
         <div className="rs-identidade">

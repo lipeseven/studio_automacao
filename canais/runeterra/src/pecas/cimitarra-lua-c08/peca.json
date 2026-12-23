@@ -1,0 +1,17 @@
+{
+  "id": "cimitarra-lua-c08",
+  "nome": "Cimitarra e lua",
+  "descricao": "Tela cheia: um homem ajoelhado ergue o rosto, uma cimitarra crava no chão ao lado dele e uma lua crescente desce do céu e se encaixa na curva da lâmina. Para revelar um detalhe que volta depois.",
+  "motor": "remotion",
+  "tecnica": "Encaixe do celestial no humano",
+  "ajuda": {
+    "tempoEncaixa": "A lua para exatamente sobre a lâmina e as duas brilham juntas.",
+    "homemX": "0 é a borda esquerda, 1 a direita; a cimitarra fica sempre à direita do homem. Desloque se cobrir um rosto da arte."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.073Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "elmo-chama-c06",
+  "nome": "Chama dentro do elmo",
+  "descricao": "Um elmo de pedra sobe ao lado do quadro e uma chama acende na fenda. Para sinais de vida duvidosos.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoOlha": "O elmo cresce devagar, como se alguém chegasse mais perto.",
+    "tempoApaga": "A chama enfraquece, deixando a dúvida; -1 = continua acesa."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.911Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "metades-juntam-c04",
+  "nome": "Metades que se juntam",
+  "descricao": "As duas metades da arte se fecham, espremem a palavra do meio para fora e se encaixam. Para rivalidades desfeitas.",
+  "motor": "remotion",
+  "tecnica": "Encaixe de dois lados",
+  "ajuda": {
+    "imagem": "Arte em que cada lado mostra um personagem: ela é cortada exatamente no meio.",
+    "palavra": "Palavra preta no vão branco, espremida para cima quando as metades se fecham.",
+    "tempoJunta": "Instante em que as metades começam a se fechar (0,4 s até o encaixe)."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.894Z"
+  },
+  "usos": []
+}

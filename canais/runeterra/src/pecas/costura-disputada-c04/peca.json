@@ -1,0 +1,53 @@
+{
+  "id": "costura-disputada-c04",
+  "nome": "Costura disputada",
+  "descricao": "A linha entre duas rivais vai e volta a cada argumento, até empatar no meio. Para discussões que ninguém vence.",
+  "motor": "remotion",
+  "tecnica": "Dupla fixa como âncora do par, com a costura em disputa",
+  "ajuda": {
+    "detalhe": "Frase menor sob o nome; some quando a rival entra.",
+    "tempoEntra": "Instante em que a segunda arte entra pela esquerda empurrando a primeira.",
+    "temposEmpurra": "Segundos de cada empurrão da linha; o lado que empurra se alterna.",
+    "tempoEmpate": "Instante em que a linha trava no meio da tela, tremendo."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte da direita",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte da esquerda",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.868Z"
+  },
+  "usos": []
+}

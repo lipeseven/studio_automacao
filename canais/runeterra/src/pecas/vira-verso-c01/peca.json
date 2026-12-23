@@ -1,0 +1,41 @@
+{
+  "id": "vira-verso-c01",
+  "nome": "Cartão que mostra o verso",
+  "descricao": "O personagem num cartão grande com dois detalhes circulados à mão; na negação, o cartão gira e o verso escuro traz a frase que o desmente. Para \"este que você conhece não é ele\".",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação",
+  "ajuda": {
+    "marca1": "Nome do detalhe, escrito acima do primeiro círculo.",
+    "x1": "Onde fica o primeiro círculo: 0 é a esquerda da arte, 1 a direita.",
+    "y1": "Onde fica o primeiro círculo: 0 é o topo da arte, 1 a base.",
+    "marca2": "Nome do detalhe, escrito acima do segundo círculo.",
+    "x2": "Onde fica o segundo círculo: 0 é a esquerda da arte, 1 a direita.",
+    "y2": "Onde fica o segundo círculo: 0 é o topo da arte, 1 a base.",
+    "verso": "Frase curta que aparece atrás do cartão depois do giro.",
+    "tempoVira": "O cartão recua um pouco antes e gira neste instante."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1260,
+      "altura": 744,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.434Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "continua-tentando-c10",
+  "nome": "Continua tentando",
+  "descricao": "Tela cheia: uma luz sai da mão da personagem até alguém, que vira as costas e vai embora; a luz se apaga, e ela manda outra, e outra, cada vez mais. Para quem insiste em ajudar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura. Mantém as luzes saindo da mão.",
+    "maoX": "Onde está a mão na arte (0 esquerda, 1 direita).",
+    "maoY": "Onde está a mão na arte (0 topo, 1 base).",
+    "tempoRecusa": "A pessoa vira as costas para a luz e sai pela esquerda.",
+    "temposTenta": "Cada instante solta mais luzes que o anterior e devolve a cor à arte."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.101Z"
+  },
+  "usos": []
+}

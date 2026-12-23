@@ -1,0 +1,19 @@
+{
+  "id": "lua-sangue-c04",
+  "nome": "Lua de sangue",
+  "descricao": "Uma lua desce sobre a arte e o vermelho escorre por ela e pinga. Para culpa assumida.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "luaX": "Centro da lua na tela, da esquerda (0) à direita (1).",
+    "luaY": "Centro da lua na tela, do topo (0) à base (1).",
+    "raio": "Tamanho da lua: metade da largura dela em pixels.",
+    "tempoSangue": "Instante em que o vermelho começa a escorrer (cerca de 1 s até cobrir)."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:24:22.831Z"
+  },
+  "usos": []
+}

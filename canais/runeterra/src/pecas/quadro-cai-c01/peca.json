@@ -1,0 +1,75 @@
+{
+  "id": "quadro-cai-c01",
+  "nome": "Quadro que apanha, cai e levanta",
+  "descricao": "O próprio quadro da arte leva o tranco, tomba, levanta ou deixa cair a arte da frente, revelando outra por baixo. Ao lado, palavras negadas são riscadas e caem.",
+  "motor": "remotion",
+  "tecnica": "original (o quadro encena o verbo) + definição pela negação",
+  "ajuda": {
+    "imagem": "Arte da frente. É ela que despenca quando se solta.",
+    "imagem2": "Arte que fica por baixo e aparece quando a da frente se solta. Vazio = sem revelação.",
+    "largura": "Largura do quadro em pixels.",
+    "altura": "Altura do quadro em pixels; ele fica apoiado perto da base da tela.",
+    "centroX": "Onde o quadro fica na página: 0.5 é o centro, 0.7 deixa a esquerda livre para o texto.",
+    "palavra1": "Primeira palavra que a frase nega; entra à esquerda e é riscada.",
+    "palavra2": "Segunda palavra negada, embaixo da primeira.",
+    "tempoSaem": "Quando as palavras riscadas caem e somem devagar.",
+    "tempoGolpe": "O quadro sacode como se levasse uma pancada. -1 desliga.",
+    "tempoCai": "O quadro tomba sobre a quina de baixo. -1 desliga.",
+    "angulo": "Quanto o quadro tomba: -80 deita para a esquerda, -7 só pende. Positivo tomba para a direita.",
+    "tempoLevanta": "O quadro se ergue de volta. -1 deixa caído.",
+    "tempoSolta": "A arte da frente se desprende e cai para fora da tela. -1 desliga.",
+    "fecho": "Palavra que fecha a cena: ao lado do quadro, ou embaixo dele quando está no centro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte da frente",
+      "largura": {
+        "campo": "largura",
+        "padrao": 620
+      },
+      "altura": {
+        "campo": "altura",
+        "padrao": 800
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte revelada",
+      "largura": {
+        "campo": "largura",
+        "padrao": 620
+      },
+      "altura": {
+        "campo": "altura",
+        "padrao": 800
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.420Z"
+  },
+  "usos": []
+}

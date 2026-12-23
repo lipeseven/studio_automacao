@@ -1,0 +1,16 @@
+{
+  "id": "nasce-depois-c07",
+  "nome": "Nasce logo depois",
+  "descricao": "Duas estrelas caem uma depois da outra e viram duas crianças; uma casa sobe em volta delas e uma luz só se divide entre as duas. Para gêmeos e origens divididas.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoPoder": "Instante em que a luz surge sobre a casa; logo depois ela vira duas, uma para cada criança."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.935Z"
+  },
+  "usos": []
+}

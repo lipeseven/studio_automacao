@@ -1,0 +1,53 @@
+{
+  "id": "treino-dupla-c08",
+  "nome": "Treino da dupla",
+  "descricao": "O primeiro quadro dá golpes num saco de pancada; o segundo desce flutuando do outro lado e desfaz o saco em estrelas com magia. Para dois irmãos ou parceiros com talentos diferentes.",
+  "motor": "remotion",
+  "tecnica": "Dupla fixa como âncora do par",
+  "ajuda": {
+    "temposGolpes": "Instante de cada soco do primeiro quadro, separados por espaço.",
+    "tempoMagia": "O saco de pancada some e vira estrelas que passam a girar em volta do segundo quadro.",
+    "palavra1": "Entra grande embaixo do primeiro nome.",
+    "palavra2": "Entra grande embaixo do segundo nome, junto com a magia."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeiro",
+      "largura": 660,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segundo",
+      "largura": 660,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.154Z"
+  },
+  "usos": []
+}

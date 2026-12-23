@@ -1,0 +1,37 @@
+{
+  "id": "viram-contra-c02",
+  "nome": "Viram contra",
+  "descricao": "Duas espadas se chocam sob a arte, param e giram juntas para apontar para ela. Para inimigos que se unem contra um terceiro.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "lado1": "Nome sob a espada da esquerda.",
+    "lado2": "Nome sob a espada da direita.",
+    "tempoPara": "Quando as espadas deixam de se chocar.",
+    "tempoVira": "Quando as duas giram e apontam para a arte."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 920,
+      "altura": 620,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.432Z"
+  },
+  "usos": []
+}

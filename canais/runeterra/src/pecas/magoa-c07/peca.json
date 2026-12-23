@@ -1,0 +1,16 @@
+{
+  "id": "magoa-c07",
+  "nome": "Mágoa que puxa",
+  "descricao": "Um coração pesado bate ao lado de outro, intacto, que vai embora; um fio sai dele, prende o quadro do culpado e o entorta enquanto o coração racha. Para ressentimentos.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "tempoOutro": "Instante em que o coração dourado, sem mágoa, aparece; pouco depois ele sai pela esquerda."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.928Z"
+  },
+  "usos": []
+}

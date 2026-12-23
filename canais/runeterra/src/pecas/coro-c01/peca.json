@@ -1,0 +1,23 @@
+{
+  "id": "coro-c01",
+  "nome": "Grito e coro",
+  "descricao": "Arte em tela cheia que se ergue; um nome é gritado em letras enormes, o coro o repete ao redor e uma luz acende num ponto da arte.",
+  "motor": "remotion",
+  "tecnica": "original (o texto como voz)",
+  "ajuda": {
+    "imagem": "Arte de fundo. A metade esquerda deve ser calma: é onde ficam as vozes.",
+    "doBranco": "Ligado, a cena nasce do branco, para emendar com uma explosão.",
+    "nome": "O que é gritado e repetido pelo coro.",
+    "tempoGrito": "Quando o grito principal aparece.",
+    "temposCoro": "Um instante por voz, em segundos separados por espaço (até 6). Cada um acrescenta uma repetição.",
+    "tempoLuz": "Quando o clarão acende no ponto escolhido. -1 desliga.",
+    "luzX": "Onde nasce a luz: 0 esquerda, 1 direita. Ponha na ponta da lança.",
+    "luzY": "Altura da luz: 0 topo, 1 base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:14:16.747Z"
+  },
+  "usos": []
+}

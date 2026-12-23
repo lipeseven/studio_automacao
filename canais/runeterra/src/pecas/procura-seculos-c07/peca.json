@@ -1,0 +1,16 @@
+{
+  "id": "procura-seculos-c07",
+  "nome": "Séculos de procura",
+  "descricao": "O quadro caminha enquanto a paisagem corre por baixo e sol e lua giram cada vez mais rápido; à frente, um contorno tracejado com asas sempre escapa.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "imagem": "A arte de quem procura."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.135Z"
+  },
+  "usos": []
+}

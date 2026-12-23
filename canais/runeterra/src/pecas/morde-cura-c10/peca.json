@@ -1,0 +1,36 @@
+{
+  "id": "morde-cura-c10",
+  "nome": "Morde e é curado",
+  "descricao": "O quadro se inclina para ajudar um lobo ferido, que crava os dentes nele; mesmo mordido, o quadro manda a cura e as feridas do lobo se fecham. Para bondade que não espera gratidão.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoVai": "O quadro se inclina na direção do lobo.",
+    "tempoMorde": "O lobo dá o bote e fica pendurado na borda do quadro, que sacode.",
+    "tempoCura": "Sinais verdes voam do quadro até o lobo, as feridas somem e ele larga a mordida."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 690,
+      "altura": 715,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.139Z"
+  },
+  "usos": []
+}

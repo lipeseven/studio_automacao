@@ -1,0 +1,16 @@
+{
+  "id": "estatua-some-c07",
+  "nome": "A estátua que some",
+  "descricao": "Duas estátuas aladas ladeiam o quadro; o vento dos séculos desfaz uma delas em pó, e o povo se ajoelha só para a que ficou.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "imagem": "A arte de quem continuou sendo lembrado."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.091Z"
+  },
+  "usos": []
+}

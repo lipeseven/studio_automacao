@@ -1,0 +1,18 @@
+{
+  "id": "ergue-disco-c09",
+  "nome": "Disco erguido",
+  "descricao": "A arte num disco: um raio do céu o alimenta, mortais o empurram para o alto e a luz dele cai sobre duas pessoas, que crescem em guerreiros dourados. Para poder canalizado e ascensão.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoErgue": "Os mortais levantam o disco em três trancos a partir daqui.",
+    "tempoLuz": "Dois feixes saem do disco e caem sobre as pessoas dos lados.",
+    "tempoCresce": "As duas pessoas crescem, ganham ouro, cabeça de fera e lança."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.167Z"
+  },
+  "usos": []
+}

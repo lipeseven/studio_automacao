@@ -1,0 +1,38 @@
+{
+  "id": "costura-corpo-c10",
+  "nome": "Costura e espeta",
+  "descricao": "Uma agulha costura a volta inteira do quadro, ponto por ponto; depois mira e espeta a arte, que se encolhe de dor. Para quem fez algo com as próprias mãos e sofre por isso.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoFim": "A agulha dá a volta no quadro até este instante; quanto mais perto do começo, mais rápida a costura.",
+    "tempoMira": "A agulha sai da borda e aponta para o lugar onde vai espetar.",
+    "tempoDoi": "A agulha espeta, o quadro se encolhe e um vermelho se espalha a partir do ponto.",
+    "alvoX": "Lugar do quadro que a agulha espeta (0 esquerda, 1 direita).",
+    "alvoY": "Lugar do quadro que a agulha espeta (0 topo, 1 base)."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1160,
+      "altura": 730,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.108Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,52 @@
+{
+  "id": "atras-dela-c03",
+  "nome": "Atrás dela na encosta",
+  "descricao": "Um círculo sobe a encosta desenhada, um quadro vem atrás aos saltos e abre uma cúpula de luz que rebate as pedras. Para seguir alguém para proteger.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoParte": "Quando o círculo da frente começa a subir, deixando pegadas.",
+    "tempoSegue": "Quando o quadro entra pela esquerda, atrás dele.",
+    "tempoProtege": "Quando a cúpula se abre e as pedras passam a quicar nela; as duas param de subir aqui."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem vai atrás",
+      "largura": 560,
+      "altura": 430,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem vai na frente",
+      "largura": 230,
+      "altura": 230,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.861Z"
+  },
+  "usos": []
+}

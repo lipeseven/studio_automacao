@@ -1,0 +1,54 @@
+{
+  "id": "flor-pisada-c02",
+  "nome": "Flor pisada",
+  "descricao": "Retrato entre dois exércitos de lanças; uma flor nasce, é pisada na lama e recebe um círculo à mão. Para o pequeno que importa no meio da guerra.",
+  "motor": "remotion",
+  "tecnica": "Empurrão vertical e sobreposição literal do verbo",
+  "ajuda": {
+    "legenda": "Texto preto sob a arte larga; sai junto com ela.",
+    "tempo2": "Quando o retrato sobe, empurra a arte larga e o exército da esquerda avança.",
+    "tempoLado2": "Quando o nome e as lanças da direita entram.",
+    "tempoPisada": "Instante em que a bota bate e amassa a flor.",
+    "tempoCirculo": "Quando o círculo vermelho é desenhado em volta da flor, com o texto ao lado."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte larga",
+      "largura": 1380,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Retrato central",
+      "largura": 420,
+      "altura": 650,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.409Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "destinos-nos-c10",
+  "nome": "Fios do destino",
+  "descricao": "Tela cheia: fios ligam uma constelação a pessoas no chão; elas se afastam, os fios se esticam e dão nó, até uma luz descer e desatar tudo. Para destinos que se embaraçam.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura. Mantém os fios presos às estrelas da arte enquanto a câmera anda.",
+    "tempoAfasta": "As quatro pessoas andam para longe umas das outras, puxando os fios.",
+    "tempoNos": "Cada fio ganha um nó, um depois do outro.",
+    "tempoDesata": "Os nós giram e se desfazem e os fios ficam dourados.",
+    "chegaX": "Ponto da arte onde a luz pousa: 0 é a borda esquerda, 1 a direita.",
+    "chegaY": "Ponto da arte onde a luz pousa: 0 é o topo, 1 a base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.162Z"
+  },
+  "usos": []
+}

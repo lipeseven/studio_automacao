@@ -1,0 +1,37 @@
+{
+  "id": "familia-dentro-c10",
+  "nome": "Família e grupo dentro dela",
+  "descricao": "Estrelas saltam do quadro e enchem um círculo grande à mão; algumas viram douradas e se juntam num círculo menor, dentro do primeiro. Para grupo e subgrupo.",
+  "motor": "remotion",
+  "tecnica": "Diagrama de relação em círculos",
+  "ajuda": {
+    "fonte": "Texto embaixo do quadro, dizendo de onde vem a classificação.",
+    "tempoEstrelas": "As estrelas pulam do quadro para dentro do círculo grande, uma atrás da outra.",
+    "tempoSubgrupo": "Cinco estrelas ficam douradas e se juntam enquanto o círculo de dentro é desenhado.",
+    "tempoDentro": "O círculo de dentro cresce e volta, para marcar a palavra."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 700,
+      "altura": 630,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.171Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sol-comum-c09",
+  "nome": "Só mais um da fila",
+  "descricao": "Sóis iguais caem do quadro e formam uma fila; um deles salta à frente com o nome dele e, no desdém, é empurrado de volta para o meio dos outros. Para o que parece único e é tratado como comum.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoNome": "O sol do meio cresce, salta à frente e o nome sobe embaixo dele.",
+    "tempoOlha": "O quadro se inclina para olhar o sol escolhido.",
+    "tempoDesdem": "O sol encolhe de volta para a fila e a palavra do desdém toma o lugar do nome."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.216Z"
+  },
+  "usos": []
+}

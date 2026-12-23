@@ -1,0 +1,23 @@
+{
+  "id": "apontado-negado-c01",
+  "nome": "Apontado e negado",
+  "descricao": "O personagem num quadro alto no centro da página, setas à mão apontando o que se reconhece nele e um X enorme que cruza o quadro na negação.",
+  "motor": "remotion",
+  "tecnica": "Rótulos e setas sobre o quadro + sobreposição literal do verbo (X)",
+  "ajuda": {
+    "largura": "Largura do quadro em pixels; a altura é fixa. Aproxime da proporção da arte para não cortar o corpo.",
+    "rotuloDireita": "Palavra à direita do quadro, de onde sai uma seta até o alvo.",
+    "alvoDireitaX": "Onde a seta da direita encosta no quadro: 0 é a esquerda dele, 1 a direita.",
+    "alvoDireitaY": "Altura em que a seta da direita encosta: 0 é o topo do quadro, 1 a base.",
+    "rotuloEsquerda": "Palavra à esquerda do quadro, com a seta dela.",
+    "alvoEsquerdaX": "Onde a seta da esquerda encosta no quadro: 0 é a esquerda dele, 1 a direita.",
+    "alvoEsquerdaY": "Altura em que a seta da esquerda encosta: 0 é o topo do quadro, 1 a base.",
+    "tempoX": "O X vermelho cruza o quadro, a arte perde a cor e o quadro balança. -1 desliga."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.396Z"
+  },
+  "usos": []
+}

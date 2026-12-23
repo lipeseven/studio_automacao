@@ -1,0 +1,17 @@
+{
+  "id": "hereges-c08",
+  "nome": "Hereges na montanha",
+  "descricao": "Tela cheia: adoradores do sol tomam a encosta com estandartes e empurram um grupo encapuzado para o canto, com o rótulo em cima; um dos expulsos ergue uma lua e derruba o rótulo. Para perseguição e gesto de afronta.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Cai em cima do grupo expulso e é jogada longe quando a lua sobe. Uma palavra curta.",
+    "tempoErgue": "Instante da virada: a lua sobe, o rótulo voa e os adoradores recuam."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.100Z"
+  },
+  "usos": []
+}

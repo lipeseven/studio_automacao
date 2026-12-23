@@ -1,0 +1,69 @@
+{
+  "id": "tres-portais-c05",
+  "nome": "Três portais",
+  "descricao": "Três janelas ovais de portal se abrem na página, uma por palavra, e uma estrela salta de uma para a outra. Para passeios entre lugares ou mundos.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "imagem2": "Vazio: usa a mesma arte do portal 1, com o enquadramento próprio.",
+    "imagem3": "Vazio: usa a mesma arte do portal 1, com o enquadramento próprio.",
+    "tempo2": "A estrela chega ao centro e o segundo portal se abre.",
+    "tempo3": "A estrela chega à direita e o terceiro portal se abre."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Portal 1",
+      "largura": 460,
+      "altura": 720,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Portal 2",
+      "largura": 460,
+      "altura": 720,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Portal 3",
+      "largura": 460,
+      "altura": 720,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.162Z"
+  },
+  "usos": []
+}

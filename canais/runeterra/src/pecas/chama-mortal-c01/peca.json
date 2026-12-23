@@ -1,0 +1,39 @@
+{
+  "id": "chama-mortal-c01",
+  "nome": "Chama que passa adiante",
+  "descricao": "De um escudo rachado no chão sobe uma chama que entra no quadro e acende a arma da arte; no fim, a dona do escudo aparece atrás dele. Para coragem que passa de uma pessoa a outra.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Texto acima do escudo, quando a chama nasce.",
+    "tempoAcende": "A chama voa um pouco antes e toca a arma aqui; a arte ganha cor.",
+    "alvoX": "Ponto do quadro que acende: 0 é a esquerda, 1 a direita.",
+    "alvoY": "Ponto do quadro que acende: 0 é o topo, 1 a base.",
+    "fecho": "Texto embaixo do escudo, dizendo de quem ele era.",
+    "tempoFecho": "A dona do escudo se levanta atrás dele."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 850,
+      "altura": 740,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.370Z"
+  },
+  "usos": []
+}

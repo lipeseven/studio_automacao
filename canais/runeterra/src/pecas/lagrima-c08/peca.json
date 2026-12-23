@@ -1,0 +1,21 @@
+{
+  "id": "lagrima-c08",
+  "nome": "Lágrima no silêncio",
+  "descricao": "Close em tela cheia que perde a cor: uma lágrima desce pelo rosto, cai e faz a linha reta do som ondular uma vez só antes de voltar ao silêncio. Para choro calado.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcao": "Largura da imagem dividida pela altura; mantém a lágrima presa ao rosto durante o zoom.",
+    "olhoX": "Onde a lágrima nasce na arte: 0 é a borda esquerda, 1 a direita.",
+    "olhoY": "0 é o topo da arte, 1 a base.",
+    "queixoX": "Onde a lágrima se solta do rosto: 0 esquerda, 1 direita.",
+    "queixoY": "0 é o topo da arte, 1 a base.",
+    "tempoCai": "A gota se solta do rosto e cai na linha do som."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.102Z"
+  },
+  "usos": []
+}

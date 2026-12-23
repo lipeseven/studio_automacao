@@ -1,0 +1,22 @@
+{
+  "id": "citacao-parte-c07",
+  "nome": "Citação que se parte",
+  "descricao": "Citação em duas tarjas encostadas sobre arte em tela cheia; no verbo, as tarjas se partem e se afastam tortas.",
+  "motor": "remotion",
+  "tecnica": "Palavra-chave em vermelho na citação",
+  "ajuda": {
+    "linha1": "Primeira metade da frase, com as aspas de abertura.",
+    "tempos1": "Um instante por palavra da primeira metade; cada palavra aparece no seu.",
+    "destaque1": "Palavras que ficam vermelhas ao serem ditas, separadas por espaço.",
+    "linha2": "Segunda metade da frase, com as aspas de fechamento.",
+    "tempos2": "Um instante por palavra da segunda metade.",
+    "destaque2": "Palavras vermelhas da segunda metade.",
+    "tamanho": "Tamanho da letra das duas tarjas, em pixels."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.074Z"
+  },
+  "usos": []
+}

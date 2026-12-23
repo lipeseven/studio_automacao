@@ -1,0 +1,52 @@
+{
+  "id": "noctum-c08",
+  "nome": "Flor venenosa",
+  "descricao": "O segundo quadro vai embora, uma linha sai do que ficou e se embaraça; da ponta dela nasce uma flor que pinga veneno no quadro e o enche de veias. Para quem se perde e toma algo perigoso.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoPerde": "A linha começa a se embaraçar e o quadro fica tonto até a flor nascer.",
+    "tempoVeneno": "Três gotas saem da flor; ao baterem no quadro, as veias roxas se espalham por ele.",
+    "nome": "Aparece embaixo da flor."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem fica",
+      "largura": 660,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem vai embora",
+      "largura": 660,
+      "altura": 660,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.119Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "acolhe-c07",
+  "nome": "Acolhe sob a asa",
+  "descricao": "Culpados chegam curvados pelo pé da tela, uma asa enorme se fecha sobre eles e, no arrependimento, largam as armas e se ajoelham. Para perdão e refúgio.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoArrepende": "Instante em que as espadas caem no chão e as figuras se ajoelham."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.054Z"
+  },
+  "usos": []
+}

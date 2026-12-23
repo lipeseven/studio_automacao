@@ -61,7 +61,7 @@ export function Contas() {
       {espera ? (
         <div className="aviso-flutuante erro" role="alert">
           <span>
-            <b>A cota de {nome(conta(espera.conta))} acabou.</b> {dados.esperando.length > 1 ? `${dados.esperando.length} tarefas paradas` : 'Uma tarefa parada'} esperando você.
+            <b>A cota de {nome(conta(espera.conta))} acabou.</b> {dados.esperando.length > 1 ? `${dados.esperando.length} tarefas paradas` : 'Uma tarefa parada'}{/retomo sozinho às (\d\d:\d\d)/.test(espera.motivo) ? `; retomo sozinho às ${/retomo sozinho às (\d\d:\d\d)/.exec(espera.motivo)[1]}.` : ' esperando você.'}
           </span>
           {outra && <button disabled={!!fazendo} onClick={() => fazer('ativar', { id: outra.id }, `Continuando em ${nome(outra)}.`)}>Trocar para {nome(outra)} e continuar</button>}
           <button disabled={!!fazendo} onClick={() => fazer('desistir', {}, 'Tarefa encerrada.')}>Desistir</button>

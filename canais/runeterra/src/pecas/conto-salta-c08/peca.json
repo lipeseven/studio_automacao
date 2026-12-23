@@ -1,0 +1,18 @@
+{
+  "id": "conto-salta-c08",
+  "nome": "Conto que salta do livro",
+  "descricao": "Um livro cai, se abre e a arte se ergue das páginas como livro de dobradura, soltando estrelas. Para citar um conto e entrar na ação dele.",
+  "motor": "remotion",
+  "tecnica": "Página da fonte quando a obra é citada",
+  "ajuda": {
+    "texto": "Escrito nas páginas abertas, embaixo da arte.",
+    "tempoErgue": "A arte começa a se levantar, ainda inclinada.",
+    "tempoSalta": "A arte fica de pé de uma vez."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.077Z"
+  },
+  "usos": []
+}

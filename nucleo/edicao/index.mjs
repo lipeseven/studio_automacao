@@ -6,6 +6,7 @@
 // Peças do canal: canais/<canal>/src/pecas/<id>/{peca.tsx,peca.json}. Peça criada num vídeo nasce "candidata" e vira "disponivel"
 // quando esse vídeo é publicado (promoverPecasDoVideo): assim a biblioteca cresce com o que foi ao ar.
 import { spawn } from 'node:child_process'
+import { freemem } from 'node:os'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
@@ -23,6 +24,7 @@ import { aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, registrarA
 import { garantirDirecao, restaurarTrecho, verDirecao } from '@studio/direcao'
 import { esperarMemoria } from '@studio/maquina'
 import { ancorar, reancorar } from './ancoras.mjs'
+import { ajustarLinha } from './ajuste.mjs'
 import { encadear, encadearVizinhas, sequencia } from './encadear.mjs'
 import { dicasDasPecas } from './ajuda.mjs'
 import { CAMPOS_DE_ENQUADRE, CAMPOS_DE_ENQUADRE_TEXTO, MAX_PONTOS_DE_CAMERA, enquadreAutomatico, limitesDoCampoDeEnquadre } from './enquadre.mjs'
@@ -40,8 +42,8 @@ const relativo = (p) => p.replace(/\\/g, '/').replace(RAIZ.replace(/\\/g, '/'), 
 const rodandoAgora = new Set()
 
 // O Opus com as ferramentas da edição: só lê, ou escreve só nas pastas dadas.
-const pedirAoDiretor = (pedido, { tarefa, escrever = [], minutos = 25, contexto = '' }) =>
-  pedirAoClaude(pedido, { tarefa, ferramentas: escrever.length ? ['Read', 'Glob', 'Grep', 'Write', 'Edit'] : ['Read', 'Glob', 'Grep'], escrever, minutos, contexto })
+const pedirAoDiretor = (pedido, { tarefa, escrever = [], minutos = 25, contexto = '', aoEsperar }) =>
+  pedirAoClaude(pedido, { tarefa, ferramentas: escrever.length ? ['Read', 'Glob', 'Grep', 'Write', 'Edit'] : ['Read', 'Glob', 'Grep'], escrever, minutos, contexto, aoEsperar })
 
 // O que toda conversa de edição precisa saber, junto: manual, regras do canal, tipos e o repertório. Vai no prompt de sistema
 // (igual para todos os capítulos, o cache o reaproveita), então ninguém gasta turnos lendo esses arquivos um a um.
@@ -117,8 +119,19 @@ async function midiaDasPecas(id, pasta, pecas) {
 }
 
 // O registro que o Remotion importa é gerado a partir das pastas: o subagente só cria a pasta.
+// Peça que um capítulo ainda está escrevendo (sufixo -cNN, mais nova que o começo dele) fica fora do registro: o render de outro
+// capítulo roda ao mesmo tempo e não pode quebrar por um arquivo pela metade.
+const emObra = new Map() // `${pasta}/${canal}/-cNN` → quando o capítulo começou
+async function pecaEmObra(id, pasta, peca) {
+  const desde = emObra.get(`${pasta}/${id}/${peca.slice(-4)}`)
+  if (!desde) return false
+  const st = await stat(join(dirPecas(id, pasta), peca, 'peca.tsx')).catch(() => null)
+  return !!st && st.birthtimeMs >= desde - 1000
+}
 async function regenerarRegistro(id, pasta) {
-  const pecas = await lerPecas(id, pasta)
+  const todas = await lerPecas(id, pasta)
+  const fora = await Promise.all(todas.map((p) => pecaEmObra(id, pasta, p.id)))
+  const pecas = todas.filter((_, i) => !fora[i])
   const linhas = pecas.map((p, i) => `import * as p${i} from './${p.id}/peca'`)
   const corpo = pecas.map((p, i) => `  '${p.id}': { Peca: p${i}.Peca, meta: p${i}.meta },`)
   await mkdir(dirPecas(id, pasta), { recursive: true })
@@ -375,7 +388,7 @@ async function resumoDoHistorico(id, pasta) {
   return h.length ? h.map((x) => `- ${x.video}: ${x.sequencia.join(' → ')}`).join('\n') : '(nenhum vídeo anterior: este é o primeiro)'
 }
 
-async function fazerIdentidade({ id, video, pasta, canal, direcao, pecas, contexto }) {
+async function fazerIdentidade({ id, video, pasta, canal, direcao, pecas, contexto, aoEsperar }) {
   const resumo = direcao.capitulos.map((c) => `- ${c.titulo}: ${c.takes.map((t) => t.intencao).join(' / ').slice(0, 500)}`).join('\n')
   const prompt = `Você é o Diretor de edição de um vídeo do canal "${canal.nome}" (assunto: ${canal.roteiro?.assunto ?? 'não informado'}). Com o manual e as regras do canal que estão no seu contexto, defina a IDENTIDADE VISUAL deste vídeo: o jeito dele, que faz o vídeo parecer um só do começo ao fim.
 
@@ -393,7 +406,7 @@ ${resumo}
 Restrições fixas: a fonte é a padrão do canal (Comic Sans Bold, já embutida), 1920x1080 a 60 fps.
 Responda SOMENTE com JSON válido:
 {"nome":"nome curto da identidade","paleta":{"fundo":"#hex","texto":"#hex","destaque":"#hex","apoio":"#hex"},"movimento":"como as coisas se mexem (velocidade, curvas, tipos de entrada e saída)","ritmo":"cadência dos cortes e quando acelerar ou segurar","tecnicas":["técnicas da folha que vai priorizar, em suas palavras"],"notas":"o que o diferencia e o que evitar"}`
-  const bruto = await pedirAoDiretor(prompt, { tarefa: 'identidade', minutos: 12, contexto })
+  const bruto = await pedirAoDiretor(prompt, { tarefa: 'identidade', minutos: 12, contexto, aoEsperar })
   const ini = bruto.indexOf('{')
   const fim = bruto.lastIndexOf('}')
   if (ini < 0) throw new Error('O Diretor não devolveu a identidade.')
@@ -426,6 +439,33 @@ Tempo das trocas: qualquer troca de imagem, de layout ou de efeito num trecho no
 
 Entregue gravando o arquivo ${dirRel}/linha.json (formato do manual). Peças novas vão em canais/${id}/src/pecas/<id-novo>/ (peca.tsx e peca.json); outro capítulo pode estar sendo montado ao mesmo tempo, então o id de toda peça nova termina com -c${nome2(posicao)} (ex.: dossie-pagina-c${nome2(posicao)}) para não colidir, e não mexa em peças de outros capítulos.${erro ? `\n\nATENÇÃO: a versão que está gravada em ${dirRel}/linha.json deu este erro. Leia-a e corrija só o que causou o erro (linha do tempo e/ou peças), sem refazer o resto; se o arquivo não existir, monte-o:\n${erro}` : ''}
 Ao terminar, responda só "pronto".`
+}
+
+// Texto do capítulo mudou pouco: o Diretor mexe só nas cenas da parte alterada.
+function promptDoAjuste({ id, capitulo, antes, depois, afetadas, trechos, pecas, video, posicao, dirRel, erro }) {
+  return `Você é subagente do Diretor de edição. O capítulo "${capitulo.titulo}" (${capitulo.duracao.toFixed(2)} s) já está montado em ${dirRel}/linha.json e o roteiro dele teve uma alteração pequena. Os tempos de todas as cenas JÁ foram recalculados para a voz nova.
+
+Parte alterada, antes: "${antes}"
+Parte alterada, agora: "${depois}"
+
+Cenas que tocam a parte alterada: ${afetadas.join(', ')}. Leia o linha.json e mexa SOMENTE nelas (e, se o texto pedir uma cena a mais ou a menos, nas coladas a elas). Se o que elas mostram continua servindo à frase nova, não mude nada. As demais cenas ficam exatamente como estão.
+Peça nova ou alterada: o id termina com -c${nome2(posicao)}. Não altere peça usada por outra cena fora da lista.
+Peças disponíveis (canais/${id}/src/pecas/<id>/peca.tsx):
+${resumoDaBiblioteca(pecas, video)}
+
+Direção dos trechos (tempos já com a voz nova):
+${JSON.stringify(trechos)}${erro ? `\n\nATENÇÃO: a versão gravada deu este erro; corrija só a causa:\n${erro}` : ''}
+Ao terminar, responda só "pronto".`
+}
+
+// Trecho do texto que mudou, com um pouco de vizinhança, para o prompt do ajuste.
+function parteAlterada(velhas, novas) {
+  let a = 0
+  while (a < velhas.length && a < novas.length && velhas[a] === novas[a]) a++
+  let z = 0
+  while (z < velhas.length - a && z < novas.length - a && velhas[velhas.length - 1 - z] === novas[novas.length - 1 - z]) z++
+  const corte = (l) => l.slice(Math.max(0, a - 12), l.length - Math.max(0, z - 12)).join(' ')
+  return { antes: corte(velhas), depois: corte(novas) }
 }
 
 // Confere o que o subagente entregou: JSON, peças existentes, mídia existente e tempos coerentes.
@@ -633,6 +673,16 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
   const marcar = (texto) => { if (marca) limparRodando(id, video, marca); marca = texto; marcarRodando(id, video, 'rascunho', texto) }
   const andar = async (etapa, mensagem, extra = {}) => { marcar(mensagem); tarefa.etapa(mensagem, extra.total ? Math.round(((extra.feitos ?? 0) / extra.total) * 100) : undefined); await gravarEstado(dir, { etapa, mensagem, ...extra }) }
   try {
+    // Montagem anterior a este recurso: guarda as palavras dela enquanto o alinhamento ainda é o da voz em que foi feita.
+    for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+      if (!e.isDirectory() || !/^cap-\d+$/.test(e.name)) continue
+      const meta = await lerJson(join(dir, e.name, 'meta.json'), null)
+      const linha = await lerJson(join(dir, e.name, 'linha.json'), null)
+      const al = await lerJson(arqAlinhamento(id, video, pasta, Number(e.name.slice(4)) - 1), null)
+      if (!meta || meta.palavras || !linha || !al?.palavras?.length || Math.abs(al.duracao - linha.duracao) > 0.05) continue
+      await ancorarArquivo(id, video, pasta, Number(e.name.slice(4)) - 1, true)
+      await gravarJson(join(dir, e.name, 'meta.json'), { ...meta, palavras: al.palavras.map((w) => w.p) })
+    }
     // Roteiro ou voz mudaram depois da direção: ela é refeita (só o que mudou) antes, senão o vídeo sairia com textos e tempos velhos sobre o áudio novo.
     if ((await verDirecao(id, formato, video, pasta)).desatualizada) {
       if (semClaude) throw new Error('O roteiro ou a voz mudaram depois da última montagem. Use "Montar de novo": a direção precisa do Claude.')
@@ -655,15 +705,18 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
     if (!identidade && semClaude) throw new Error('Este vídeo ainda não foi montado pelo Diretor: o primeiro rascunho precisa do Claude.')
     if (!identidade || (tudo && !semClaude)) {
       await andar('identidade', 'O Diretor está definindo a identidade do vídeo')
-      identidade = await fazerIdentidade({ id, video, pasta, canal, direcao, pecas: await lerPecas(id, pasta), contexto })
+      identidade = await fazerIdentidade({ id, video, pasta, canal, direcao, pecas: await lerPecas(id, pasta), contexto, aoEsperar: (volta) => andar('identidade', `Cota do Claude esgotada: retomo sozinho às ${volta}`) })
       await gravarJson(join(dir, 'identidade.json'), identidade)
     }
     const hIdentidade = sha(JSON.stringify(identidade))
 
-    // 2. um subagente por capítulo, até 2 ao mesmo tempo. A conversa com o Claude (o que demora) roda em paralelo; carimbar peças novas,
+    // 2. um subagente por capítulo, até 5 ao mesmo tempo. A conversa com o Claude (o que demora) roda em paralelo; carimbar peças novas,
     //    regenerar o registro, conferir e compilar são feitos um de cada vez (compartilham a biblioteca e o registro de peças).
     const capitulos = direcao.capitulos
     let feitos = 0
+    let renderizados = 0
+    // Montagem e render andam juntos: uma barra só, que soma os dois.
+    const progresso = () => ({ feitos: feitos + renderizados, total: capitulos.length * 2 })
     const historicoTexto = await resumoDoHistorico(id, pasta)
     let notas = ''
     try { notas = (await readFile(join(dir, 'notas.txt'), 'utf8')).trim() } catch { /* sem pedidos */ }
@@ -686,11 +739,19 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
         feitos++
         return
       }
+      const ident = sha(`${hIdentidade}|${VERSAO_DO_DIRETOR}|${notas}`)
+      const al = await lerJson(arqAlinhamento(id, video, pasta, c.n), null)
+      const palavras = al?.palavras?.map((w) => w.p) ?? []
+      let ajuste = null
+      if (temLinha && guardado?.palavras && palavras.length && !tudo && c.n !== refazer && (!guardado.ident || guardado.ident === ident)) {
+        const a = ajustarLinha(await lerJson(join(dirCap, 'linha.json'), null), guardado.palavras, al.palavras, c.duracao)
+        if (a && a.fracao <= 0.3 && !(semClaude && a.mudou)) ajuste = a
+      }
       // Sem o Claude (pedido do Felipe, ou cota esgotada): o que já foi montado segue para o render como está.
-      if (semClaude && temLinha) { await registrarAtividade(id, formato, video, `Capítulo "${c.titulo}": mudanças de estrutura ficam para quando o Diretor puder rodar; render com o que já existe`, 'aviso', pasta); feitos++; return }
+      if (semClaude && temLinha && !ajuste) { await registrarAtividade(id, formato, video, `Capítulo "${c.titulo}": mudanças de estrutura ficam para quando o Diretor puder rodar; render com o que já existe`, 'aviso', pasta); feitos++; return }
       if (semClaude) throw new Error(`O capítulo "${c.titulo}" ainda não foi montado pelo Diretor: o primeiro rascunho precisa do Claude.`)
       const linhaAnterior = temLinha ? await readFile(join(dirCap, 'linha.json'), 'utf8') : null
-      await andar('capitulos', `O Diretor está montando os capítulos (${feitos}/${capitulos.length}): ${c.titulo}`, { feitos, total: capitulos.length })
+      await andar('capitulos', `O Diretor está montando os capítulos (${feitos}/${capitulos.length}): ${c.titulo}`, progresso())
       await mkdir(dirCap, { recursive: true })
       const trechos = c.takes.map((t) => ({
         id: t.id, inicio: t.inicio, fim: t.fim, texto: t.texto, palavras: [t.a, t.b], personagem: t.personagem, intencao: t.intencao, situacao: t.situacao,
@@ -701,30 +762,59 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
       const voltarAoQueHavia = async (motivo) => {
         if (linhaAnterior == null) { await rm(join(dirCap, 'linha.json'), { force: true }); return false }
         await writeFile(join(dirCap, 'linha.json'), linhaAnterior)
+        if (ajuste) await gravarJson(join(dirCap, 'meta.json'), guardado)
         if (Math.abs((JSON.parse(linhaAnterior).duracao ?? 0) - c.duracao) > 0.75) return false
         await registrarAtividade(id, formato, video, `Capítulo "${c.titulo}": ${motivo}; render com a montagem que já existia`, 'aviso', pasta)
         feitos++
         return true
       }
+      const itensAgora = Object.fromEntries(c.takes.filter((t) => t.situacao !== 'capa').map((t) => [t.id, t.item ?? null]))
+      const posicao = capitulos.indexOf(c)
+      const titulo = nomeDoCapitulo(c.titulo, nomesDaCapa)
+      const gravarMeta = async () => gravarJson(join(dirCap, 'meta.json'), { hash, base, ident, palavras, em: new Date().toISOString(), itens: itensAgora, inicios: Object.fromEntries(c.takes.filter((t) => t.videoInicio != null).map((t) => [t.id, t.videoInicio])), estado: Object.fromEntries(c.takes.filter((t) => t.situacao !== 'capa').map((t) => [t.id, estadoDoTrecho(t)])) })
+      if (ajuste) {
+        await gravarJson(join(dirCap, 'linha.json'), ajuste.linha)
+        // Trecho novo entra como já aplicado (quem cuida dele é o Diretor); trecho mantido segue com a troca de imagem pendente, se houver.
+        await gravarJson(join(dirCap, 'meta.json'), { ...guardado, itens: Object.fromEntries(Object.entries(itensAgora).map(([t, item]) => [t, guardado.itens && t in guardado.itens ? guardado.itens[t] : item])) })
+        await aplicarTrocas(c, dirCap, midias)
+        if (!ajuste.mudou) {
+          await gravarMeta()
+          await registrarAtividade(id, formato, video, `Capítulo "${c.titulo}": tempos ajustados à voz nova, montagem mantida, sem o Claude`, 'info', pasta)
+          feitos++
+          return
+        }
+        await andar('capitulos', `O Diretor está ajustando só a parte alterada: ${c.titulo}`, progresso())
+      }
+      const sufixo = `${pasta}/${id}/-c${nome2(posicao)}`
+      const desde = Date.now()
       let erro = ''
       let linha = null
       for (let tentativa = 0; tentativa < 3; tentativa++) {
-        if (tentativa === 0) await rm(join(dirCap, 'linha.json'), { force: true }) // nas seguintes, ele corrige a que gravou
+        if (tentativa === 0 && !ajuste) await rm(join(dirCap, 'linha.json'), { force: true }) // nas seguintes, ele corrige a que gravou
         try {
-          await pedirAoDiretor(promptDoCapitulo({ id, video, canal, esfera: esferas[c.n] ?? null, camera: cameras[c.n] ?? null, posicao: capitulos.indexOf(c), total: capitulos.length, notas, capitulo: { titulo: nomeDoCapitulo(c.titulo, nomesDaCapa), duracao: c.duracao }, trechos, identidade, pecas: await lerPecas(id, pasta), historicoTexto, dirRel: `${dirRelBase}/cap-${nome2(c.n)}`, erro }), { tarefa: 'capitulo', contexto, escrever: [`canais/${id}/src/pecas`, `${dirRelBase}/cap-${nome2(c.n)}`] })
+          emObra.set(sufixo, desde)
+          const comum = { id, video, posicao, capitulo: { titulo, duracao: c.duracao }, trechos, pecas: await lerPecas(id, pasta), dirRel: `${dirRelBase}/cap-${nome2(c.n)}`, erro }
+          const prompt = ajuste
+            ? promptDoAjuste({ ...comum, ...parteAlterada(guardado.palavras, palavras), afetadas: ajuste.afetadas })
+            : promptDoCapitulo({ ...comum, canal, esfera: esferas[c.n] ?? null, camera: cameras[c.n] ?? null, total: capitulos.length, notas, identidade, historicoTexto })
+          await pedirAoDiretor(prompt, { tarefa: ajuste ? 'ajuste-capitulo' : 'capitulo', contexto, escrever: [`canais/${id}/src/pecas`, `${dirRelBase}/cap-${nome2(c.n)}`], aoEsperar: (volta) => andar('capitulos', `Cota do Claude esgotada: retomo sozinho às ${volta}`, progresso()) })
         } catch (e) {
           if (await voltarAoQueHavia(`o Diretor não pôde rodar (${String(e.message).split('\n')[0].slice(0, 140)})`)) return
           throw e
         }
         const { problemas, compilacao } = await umDeCada(async () => {
+          emObra.delete(sufixo)
           await carimbarNovas(id, video, pasta)
           const pecas = await regenerarRegistro(id, pasta)
           linha = await lerJson(join(dirCap, 'linha.json'), null)
-          const problemas = validarLinha(linha, { capitulo: { duracao: c.duracao }, pecasIds: new Set(['sem-imagem', 'imagem', 'video', ...pecas.map((p) => p.id)]), pub, inicios: trechos.map((t) => t.inicio) })
+          const problemas = validarLinha(linha, { capitulo: { duracao: c.duracao }, pecasIds: new Set(['sem-imagem', 'imagem', 'video', ...pecas.map((p) => p.id)]), pub, inicios: ajuste ? [] : trechos.map((t) => t.inicio) })
           return { problemas, compilacao: problemas.length ? null : await compilar(id, pasta) }
         })
         erro = problemas.join('\n') || (compilacao ? `Erro de compilação:\n${compilacao}` : '')
         if (!erro) break
+        // Peça com erro volta a ficar fora do registro até ser corrigida: o render de outro capítulo não pode tropeçar nela.
+        emObra.set(sufixo, desde)
+        await umDeCada(() => regenerarRegistro(id, pasta))
         if (tentativa === 2 && (await voltarAoQueHavia(`a montagem nova não passou na conferência (${erro.split('\n')[0].slice(0, 140)})`))) return
         if (tentativa === 2) throw new Error(`O capítulo "${c.titulo}" não passou na conferência: ${erro.split('\n')[0]}`)
       }
@@ -732,18 +822,28 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
       await gravarJson(join(dirCap, 'linha.json'), linha)
       await ancorarArquivo(id, video, pasta, c.n)
       await registrarEntrega(dir, c.n, await lerJson(join(dirCap, 'linha.json'), linha), linhaAnterior && JSON.parse(linhaAnterior))
-      await gravarJson(join(dirCap, 'meta.json'), { hash, base, em: new Date().toISOString(), itens: Object.fromEntries(c.takes.filter((t) => t.situacao !== 'capa').map((t) => [t.id, t.item ?? null])), inicios: Object.fromEntries(c.takes.filter((t) => t.videoInicio != null).map((t) => [t.id, t.videoInicio])), estado: Object.fromEntries(c.takes.filter((t) => t.situacao !== 'capa').map((t) => [t.id, estadoDoTrecho(t)])) })
+      await gravarMeta()
       feitos++
     }
+    const prontos = capitulos.map(() => {
+      const p = {}
+      p.promessa = new Promise((ok, falha) => Object.assign(p, { ok, falha }))
+      p.promessa.catch(() => {})
+      return p
+    })
     const filaDeCapitulos = [...capitulos]
     let falhaDoDiretor = null
     const trabalhadorDoDiretor = async () => {
       for (let c = filaDeCapitulos.shift(); c && !falhaDoDiretor; c = filaDeCapitulos.shift()) {
-        try { await montarCapitulo(c) } catch (e) { falhaDoDiretor = falhaDoDiretor ?? e }
+        const i = capitulos.indexOf(c)
+        try { await montarCapitulo(c); prontos[i].ok() } catch (e) { falhaDoDiretor = falhaDoDiretor ?? e; prontos[i].falha(e) }
+        finally { emObra.delete(`${pasta}/${id}/-c${nome2(i)}`) }
       }
     }
-    await Promise.all(Array.from({ length: Math.min(2, capitulos.length) }, trabalhadorDoDiretor))
-    if (falhaDoDiretor) throw falhaDoDiretor
+    // Até 5 capítulos ao mesmo tempo (menos se faltar memória: cada um é um processo do Claude).
+    const juntos = Math.max(2, Math.min(5, Math.floor(freemem() / 1.2e9), capitulos.length))
+    const diretores = Promise.all(Array.from({ length: Math.min(juntos, capitulos.length) }, trabalhadorDoDiretor))
+      .then(() => prontos.forEach((p) => p.falha(falhaDoDiretor)))
 
     // 3. render por capítulo (fila única: é pesado) e emenda
     await mkdir(join(dir, 'blocos'), { recursive: true })
@@ -751,9 +851,11 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
     const { renderBloco } = await import(pathToFileURL(join(RAIZ, 'motores', 'remotion', 'render.mjs')).href)
     const { juntar } = await import(pathToFileURL(join(RAIZ, 'motores', 'comum', 'video.mjs')).href)
     const arquivosDosBlocos = []
-    let renderizados = 0
     await mkdir(join(pub, 'transicao'), { recursive: true })
+    // O render anda junto com a montagem: cada capítulo entra na fila assim que o Diretor o entrega.
+    try {
     for (const [pos, c] of capitulos.entries()) {
+      await prontos[pos].promessa
       const dirCap = join(dir, `cap-${nome2(c.n)}`)
       let linha = await lerJson(join(dirCap, 'linha.json'), null)
       const saida = join(dir, 'blocos', `cap-${nome2(c.n)}.mp4`)
@@ -765,6 +867,7 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
       const guardarLinha = async () => { await mkdir(join(dir, 'renderizado'), { recursive: true }); await copyFile(join(dirCap, 'linha.json'), join(dir, 'renderizado', `cap-${nome2(c.n)}.json`)) } // o que está no vídeo: base do desfazer
       // O último quadro só serve ao capítulo seguinte que entra deslizando: gravar um PNG novo em public/ refaz o pacote do render à toa.
       const seguinte = capitulos[pos + 1]
+      if (seguinte && !cameras[seguinte.n]) await prontos[pos + 1].promessa
       const usaFim = seguinte && !cameras[seguinte.n] && (await lerJson(join(dir, `cap-${nome2(seguinte.n)}`, 'linha.json'), null))?.entrada
       const arqFim = join(pub, 'transicao', `fim-cap-${nome2(c.n)}.png`)
       const guardarFim = async () => {
@@ -772,7 +875,7 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
         if (existsSync(saida)) await ultimoQuadro(saida, arqFim).catch(() => {}) // só atrapalha a transição do próximo
       }
       if (blocos[c.n] === (await hash()) && existsSync(saida)) { if (!usaFim || !existsSync(arqFim)) await guardarFim(); await guardarLinha(); renderizados++; continue }
-      await andar('renderizando', `Renderizando o capítulo "${c.titulo}" (${renderizados}/${capitulos.length}) em 1080p`, { feitos: renderizados, total: capitulos.length })
+      await andar('renderizando', `Renderizando o capítulo "${c.titulo}" (${renderizados}/${capitulos.length}) em 1080p`, progresso())
       const quadros = Math.ceil(linha.duracao * fps)
       let tentativa = 0
       let falhasDaMaquina = 0
@@ -798,7 +901,7 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
             if (refazer.length) await esperarMemoria((texto) => fila.etapa(texto, null))
             for (const [k, p] of refazer.entries()) {
               fila.etapa(`Capítulo "${c.titulo}": trecho ${k + 1}/${refazer.length} (${((p.ate - p.de + 1) / fps).toFixed(1)} s)`, Math.round((k / refazer.length) * 100))
-              await andar('renderizando', `Renderizando o capítulo "${c.titulo}": só o que mudou (trecho ${k + 1}/${refazer.length}, ${chaves.length - refazer.length} prontos)`, { feitos: renderizados, total: capitulos.length })
+              await andar('renderizando', `Renderizando o capítulo "${c.titulo}": só o que mudou (trecho ${k + 1}/${refazer.length}, ${chaves.length - refazer.length} prontos)`, progresso())
               await rm(p.arq, { force: true })
               await renderBloco({ canal: join(pasta, id), composicao: 'Capitulo', de: p.de, ate: p.ate, saida: p.arq, props, publico: pub, assinatura: p.pecas })
               guardados[`${p.de}-${p.ate}`] = p.h
@@ -817,7 +920,7 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
           if (falhasDaMaquina >= 3 || ++tentativa >= 2 || semClaude) throw new Error(`O render do capítulo "${c.titulo}" falhou: ${e.message.split('\n')[0].slice(0, 240)}`)
           // Erro de render quase sempre é de uma peça: o subagente corrige e o render roda de novo.
           await andar('capitulos', `Corrigindo o capítulo "${c.titulo}" depois de erro no render`)
-          await pedirAoDiretor(`Você é subagente do Diretor de edição do canal "${canal.nome}". O render do capítulo "${c.titulo}" falhou com:\n${e.message.slice(-1800)}\n\nO manual está no seu contexto. Leia ${dirRelBase}/cap-${nome2(c.n)}/linha.json e as peças que ele usa em canais/${id}/src/pecas/, e corrija o que causou o erro (peça e/ou linha do tempo). Mantenha a intenção do capítulo. Responda só "pronto".`, { tarefa: 'corrigir-render', contexto, escrever: [`canais/${id}/src/pecas`, `${dirRelBase}/cap-${nome2(c.n)}`] })
+          await pedirAoDiretor(`Você é subagente do Diretor de edição do canal "${canal.nome}". O render do capítulo "${c.titulo}" falhou com:\n${e.message.slice(-1800)}\n\nO manual está no seu contexto. Leia ${dirRelBase}/cap-${nome2(c.n)}/linha.json e as peças que ele usa em canais/${id}/src/pecas/, e corrija o que causou o erro (peça e/ou linha do tempo). Mantenha a intenção do capítulo. Responda só "pronto".`, { tarefa: 'corrigir-render', contexto, aoEsperar: (volta) => andar('capitulos', `Cota do Claude esgotada: retomo sozinho às ${volta}`), escrever: [`canais/${id}/src/pecas`, `${dirRelBase}/cap-${nome2(c.n)}`] })
           await regenerarRegistro(id, pasta)
           linha = await lerJson(join(dirCap, 'linha.json'), linha)
         }
@@ -827,6 +930,11 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
       await gravarJson(join(dir, 'blocos', 'blocos.json'), blocos)
       await guardarLinha()
       renderizados++
+    }
+    } finally {
+      // Render que falhou não larga o Claude trabalhando solto.
+      falhaDoDiretor = falhaDoDiretor ?? (renderizados < capitulos.length ? new Error('o render parou') : null)
+      await diretores
     }
 
     await andar('juntando', 'Juntando os capítulos e a voz guia')

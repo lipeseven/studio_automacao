@@ -1,0 +1,16 @@
+{
+  "id": "rejeita-protege-c07",
+  "nome": "Rejeitado que protege",
+  "descricao": "O quadro empurra para longe uma esfera com uma palavra; ela volta e se abre em cúpula sobre quem precisa, aparando pedras. Para poderes rejeitados que salvam alguém.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "palavra": "Palavra curta escrita na esfera roxa; ela viaja junto e termina no alto da cúpula."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.953Z"
+  },
+  "usos": []
+}

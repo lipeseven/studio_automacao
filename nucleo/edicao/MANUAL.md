@@ -4,7 +4,8 @@ Você monta o capítulo de um vídeo em React/Remotion. Duas coisas saem do seu 
 
 ## Princípios
 - A folha de estilo do canal (`referencias/folha_estilo.md`) e as análises (`referencias/<id>/analise.md`) são **repertório, não receita**. Use a intenção das técnicas, varie, combine, inverta. Repetir uma técnica das referências é permitido; repetir sempre a mesma, na mesma ordem e no mesmo ritmo, não é. A exceção é a observação do Felipe numa técnica ("Obs. do Felipe"): essa vale à risca.
-- De vez em quando (uma em cada quatro ou cinco cenas, se fizer sentido) **invente uma peça própria**. Se o vídeo publicado a usar, ela entra na biblioteca do canal e fica disponível para os próximos vídeos.
+- **Primeiro o repertório, depois o código.** Antes de desenhar uma peça nova, olhe as peças disponíveis e reaproveite a que serve ao trecho (os campos editáveis permitem mudar texto, cores, imagem e tempos). Só crie quando nenhuma servir.
+- De vez em quando (uma em cada quatro ou cinco cenas, se fizer sentido e respeitando a regra acima) **invente uma peça própria**. Se o vídeo publicado a usar, ela entra na biblioteca do canal e fica disponível para os próximos vídeos.
 - O roteiro dirige: leia o que a frase faz e escolha a peça que serve a ela (enumeração pede mosaico, fileira ou sobreposição; conflito pede tela dividida; virada pede troca de estado, e assim por diante).
 - Imagem ou vídeo que o acervo não tem: use a peça `sem-imagem` com o campo `nome`. Nunca invente um substituto.
 - A fonte do vídeo é a da identidade (Comic Sans Bold). Já vem herdada: não troque a `fontFamily`.

@@ -1,0 +1,35 @@
+{
+  "link": "https://www.youtube.com/watch?v=Hi8hJIpJu5Q",
+  "foco": "",
+  "etapa": "pronto",
+  "criado": "2026-12-22T21:52:10.381Z",
+  "tempos": {
+    "baixar": 43.8,
+    "transcrever": 42,
+    "separar": 38.6,
+    "sons": 25.1,
+    "batida": 3.9,
+    "diferencas": 0,
+    "alinhar": 0.1,
+    "quadros": 34.4,
+    "ocr": 26.9,
+    "folhas": 19.8,
+    "analisar": 545.2
+  },
+  "atualizado": "2026-12-23T03:34:43.733Z",
+  "passo": null,
+  "erro": "",
+  "titulo": "How F1 Caught Mercedes?",
+  "idioma": "en",
+  "ficha": {
+    "canal": "Formula Addict",
+    "duracao_s": 934,
+    "fps": 24,
+    "resolucao": "1920x1080",
+    "publicado": "20260902",
+    "views": 1641031,
+    "inscritos": 649000,
+    "lido_em": "2026-12-23T03:22:25.418Z"
+  },
+  "lufs": -22.7
+}

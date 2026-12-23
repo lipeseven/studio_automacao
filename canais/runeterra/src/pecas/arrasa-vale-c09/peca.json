@@ -1,0 +1,22 @@
+{
+  "id": "arrasa-vale-c09",
+  "nome": "Estrela que arrasa o vale",
+  "descricao": "Cinemática em tela cheia: a coleira afrouxa no pescoço, uma estrela pequena nasce na mão, cai no vale em silhueta e o achata, levando junto a guerreira. Para revoltas devastadoras.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "pescocoX": "Onde fica a coleira: 0 é a esquerda da arte, 1 a direita.",
+    "pescocoY": "Onde fica a coleira: 0 é o topo da arte, 1 a base.",
+    "maoX": "Perto de onde a estrela nasce: 0 é a esquerda da arte, 1 a direita.",
+    "maoY": "Perto de onde a estrela nasce: 0 é o topo da arte, 1 a base.",
+    "tempoArrasa": "Instante do impacto; a estrela começa a cair um pouco antes.",
+    "tempoLeva": "A guerreira, que resistia à onda, é arrancada do chão."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.144Z"
+  },
+  "usos": []
+}

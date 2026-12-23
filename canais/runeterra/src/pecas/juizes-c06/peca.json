@@ -1,0 +1,17 @@
+{
+  "id": "juizes-c06",
+  "nome": "Juízes em marcha",
+  "descricao": "Três juízes de elmo dourado despencam ao lado do quadro, apontam as espadas e põem fugitivos para correr. Para ordens, tribunais e caçadas.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "ajuda": {
+    "nome": "Título da ordem, acima dos três juízes.",
+    "tempoCaca": "As espadas se erguem e os fugitivos disparam pelo rodapé."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.123Z"
+  },
+  "usos": []
+}

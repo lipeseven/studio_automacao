@@ -1,0 +1,17 @@
+{
+  "id": "parte-batalha-c06",
+  "nome": "Parte de batalha em batalha",
+  "descricao": "O quadro da personagem deixa uma família para trás e salta de um choque de espadas para outro. Para quem abandona os seus pela guerra.",
+  "motor": "remotion",
+  "tecnica": "Painel viajante",
+  "ajuda": {
+    "tempoParte": "O quadro toma impulso e sai de perto da família, que começa a encolher.",
+    "tempo2": "O quadro pula para baixo e o segundo par de espadas se choca acima dele."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.141Z"
+  },
+  "usos": []
+}

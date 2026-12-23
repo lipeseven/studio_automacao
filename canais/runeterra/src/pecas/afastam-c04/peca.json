@@ -1,0 +1,18 @@
+{
+  "id": "afastam-c04",
+  "nome": "Todos se afastam",
+  "descricao": "Figuras encapuzadas cercam o quadro, que leva golpes cada vez mais fortes; depois elas vão embora e o personagem fica só. Para isolamento.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "temposGolpes": "Segundos em que cada golpe risca o quadro; cada um é mais forte que o anterior.",
+    "tempoAfasta": "Instante em que as figuras saem para os lados e a arte perde a cor.",
+    "legenda": "Palavra preta que ocupa o espaço que as figuras deixaram."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.856Z"
+  },
+  "usos": []
+}

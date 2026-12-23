@@ -117,6 +117,7 @@ export const verRoteiro = (canal, formato, video) => pedir(roteiro(canal, format
 export const enviarRoteiro = (canal, formato, video, texto, origem = 'colado') => pedir(roteiro(canal, formato, video), comJson('POST', { texto, origem }))
 export const verificarPontoComLink = (canal, formato, video, numero, url) => pedir(roteiro(canal, formato, video, `/achados/${numero}/link`), comJson('POST', { url }))
 export const gerarRoteiro = (canal, formato, video, instrucao = '', estrutura = '') => pedir(roteiro(canal, formato, video, '/gerar'), comJson('POST', { instrucao, estrutura }))
+export const alterarRoteiro = (canal, formato, video, pedido) => pedir(roteiro(canal, formato, video, '/alterar'), comJson('POST', { pedido }))
 export const listarVersoesDoRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/versoes'))
 export const lerVersaoDoRoteiro = (canal, formato, video, n) => pedir(roteiro(canal, formato, video, `/versoes/${n}`))
 export const restaurarVersaoDoRoteiro = (canal, formato, video, n) => pedir(roteiro(canal, formato, video, `/versoes/${n}/restaurar`), comJson('POST', {}))

@@ -1,0 +1,21 @@
+{
+  "id": "bolha-unica-c05",
+  "nome": "A única bolha",
+  "descricao": "Arte de bolhas sobre fundo preto percorrida pela câmera: as outras estouram uma a uma e só a escolhida fica, circulada à mão, com as palavras ao lado. Para o que nunca tinha acontecido antes.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura do arquivo; mantém os estouros em cima das bolhas.",
+    "unicaX": "Centro da bolha que sobra, na arte: 0 é a borda esquerda, 1 a direita.",
+    "unicaY": "Centro da bolha que sobra, na arte: 0 é o topo, 1 a base.",
+    "fonte": "Texto pequeno no alto, dizendo quem afirma.",
+    "palavra": "Palavra grande que entra enquanto as outras bolhas estouram.",
+    "complemento": "Continuação da frase, abaixo da palavra grande."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.095Z"
+  },
+  "usos": []
+}

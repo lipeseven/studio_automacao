@@ -1,0 +1,19 @@
+{
+  "id": "cume-escolhe-c01",
+  "nome": "Um cai, o outro é escolhido",
+  "descricao": "Tela cheia apagada com um cume em primeiro plano: dois escalam, o primeiro chega e tomba, e uma coluna de luz desce sobre o que ficou, acendendo a arte. Para morte e escolha no mesmo lugar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "nome1": "Nome que acompanha quem chega primeiro e tomba junto com ele.",
+    "tempoMorre": "Ele chega ao cume neste instante e cai.",
+    "nome2": "Nome de quem fica de pé.",
+    "tempoLuz": "A coluna começa a descer um pouco antes e toca o escolhido aqui; a arte ganha cor."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.378Z"
+  },
+  "usos": []
+}

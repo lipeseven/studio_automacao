@@ -1,0 +1,16 @@
+{
+  "id": "estatua-conto-c07",
+  "nome": "Conto diante da estátua",
+  "descricao": "A arte vira estátua de pedra rachada num pedestal; uma mulher e um menino param na frente e, no balão dela, um clérigo castiga alunos até um deles revidar com fogo.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "imagem": "A arte que aparece em cinza, como estátua de pedra."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.090Z"
+  },
+  "usos": []
+}

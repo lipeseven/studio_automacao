@@ -1,0 +1,16 @@
+{
+  "id": "nome-no-chao-c07",
+  "nome": "Nome cravado na paisagem",
+  "descricao": "Paisagem em tela cheia: uma cidade em silhueta se ergue e as letras do nome caem uma a uma e cravam no chão. Para voltar a um lugar.",
+  "motor": "remotion",
+  "tecnica": "Rótulo de lugar sobre a arte",
+  "ajuda": {
+    "nome": "Nome curto do lugar; cada letra cai separada, da esquerda para a direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.938Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "liga-arma-c06",
+  "nome": "Arma ligada à dona",
+  "descricao": "As metades da espada são circuladas à mão e uma seta torta corre até o quadro da dona. Para reconhecimentos.",
+  "motor": "remotion",
+  "tecnica": "Objeto ligado por seta",
+  "ajuda": {
+    "tempoSeta": "A seta vermelha sai da espada e o quadro treme quando ela chega.",
+    "legenda": "Texto preto embaixo do quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.126Z"
+  },
+  "usos": []
+}

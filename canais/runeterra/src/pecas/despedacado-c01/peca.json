@@ -1,0 +1,19 @@
+{
+  "id": "despedacado-c01",
+  "nome": "Quadro despedaçado",
+  "descricao": "A câmera passeia pela arte num quadro largo e, na palavra, o quadro se parte em cacos que se afastam do impacto e ficam pairando.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo (original)",
+  "ajuda": {
+    "tempoQuebra": "Quando o quadro se parte em cacos e a página treme.",
+    "impactoX": "Ponto de onde os cacos se afastam: 0 esquerda do quadro, 1 direita.",
+    "impactoY": "Altura do ponto de impacto: 0 topo do quadro, 1 base.",
+    "abertura": "0 quase não abre as rachaduras; 1 espalha bem os cacos."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:14:16.750Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "fogo-justos-c06",
+  "nome": "Fogo que escolhe",
+  "descricao": "Uma onda de fogo varre uma fila de silhuetas: culpados viram cinza e justos ganham uma redoma. Para castigos seletivos.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoFogo": "As chamas sobem da esquerda para a direita.",
+    "tempoPoupa": "Uma redoma dourada se abre em volta dos três justos."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.919Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "gente-montanha-c10",
+  "nome": "Gente na montanha",
+  "descricao": "Montanha desenhada ao lado do quadro: estrelas descem e entram em quem está na encosta, mas a figura do cume dispensa a dela. Para apresentar quem não é hospedeiro de ninguém.",
+  "motor": "remotion",
+  "tecnica": "Encaixe de mortal e Aspecto (identidade do vídeo), aqui recusado",
+  "ajuda": {
+    "tempoEstrelas": "As estrelas caem do alto e acendem as quatro pessoas da encosta em dourado.",
+    "tempoRecusa": "A estrela que ia para a figura do cume desvia e vai embora, e a interrogação aparece."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 780,
+      "altura": 770,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.177Z"
+  },
+  "usos": []
+}

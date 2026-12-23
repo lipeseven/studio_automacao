@@ -1,0 +1,16 @@
+{
+  "id": "fuga-familia-c07",
+  "nome": "Família em fuga",
+  "descricao": "Arte em tela cheia que perde a cor como lembrança; um pai corre com duas crianças pelo pé da tela e tochas surgem atrás. Para lembrar de quem chegou fugindo.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoTochas": "Instante em que os perseguidores com tochas entram pela esquerda."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.922Z"
+  },
+  "usos": []
+}

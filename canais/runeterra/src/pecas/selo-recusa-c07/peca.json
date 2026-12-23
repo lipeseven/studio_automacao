@@ -1,0 +1,17 @@
+{
+  "id": "selo-recusa-c07",
+  "nome": "Selo de recusa",
+  "descricao": "Três espadas cravam na frente do quadro, uma por juiz, e um selo grande bate no meio dele e o racha. Para vereditos sem conversa.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "veredito": "Uma palavra só, escrita no selo.",
+    "inclinacao": "Quanto o selo cai torto, em graus; varie a cada uso."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.146Z"
+  },
+  "usos": []
+}

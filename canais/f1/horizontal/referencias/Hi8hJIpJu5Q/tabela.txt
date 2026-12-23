@@ -1,0 +1,204 @@
+{"n_cortes": 74, "n_suaves": 127, "dur_media_cena": 12.46, "dur_mediana_cena": 8.79, "corte_ate_batida_mediana": 0.12, "acaso_ate_batida_mediana": 0.12, "cortes_<=50ms_da_batida_%": 28.4, "acaso_<=50ms_da_batida_%": 27.5, "cortes_com_sfx_<=150ms_%": 9.5, "acaso_com_sfx_<=150ms_%": 5.6, "cortes_<=150ms_de_inicio_de_frase_%": 40.5, "cortes_<=150ms_de_qualquer_palavra_%": 70.3, "sfx_por_tipo": {"musica": 297, "bass_drop": 123, "riser": 4, "beep_ui": 14, "pop_clique": 20, "dinheiro": 4, "vazamento_voz": 32, "glitch": 3, "digitar": 1}, "tempos_bpm": [{"t": 0.0, "bpm": 96.8, "forca": 0.23}, {"t": 30.0, "bpm": 120.0, "forca": 0.29}, {"t": 60.0, "bpm": 166.7, "forca": 0.29}, {"t": 90.0, "bpm": 166.7, "forca": 0.26}, {"t": 120.0, "bpm": 166.7, "forca": 0.19}, {"t": 150.0, "bpm": 96.8, "forca": 0.13}, {"t": 180.0, "bpm": 139.5, "forca": 0.24}, {"t": 210.0, "bpm": 162.2, "forca": 0.04}, {"t": 240.0, "bpm": 142.9, "forca": 0.17}, {"t": 270.0, "bpm": 81.1, "forca": 0.01}, {"t": 300.0, "bpm": 171.4, "forca": 0.22}, {"t": 330.0, "bpm": 171.4, "forca": 0.14}, {"t": 360.0, "bpm": 139.5, "forca": 0.34}, {"t": 390.0, "bpm": 142.9, "forca": 0.05}, {"t": 420.0, "bpm": 166.7, "forca": 0.2}, {"t": 450.0, "bpm": 139.5, "forca": 0.15}, {"t": 480.0, "bpm": 105.3, "forca": 0.22}, {"t": 510.0, "bpm": 77.9, "forca": 0.04}, {"t": 540.0, "bpm": 171.4, "forca": 0.16}, {"t": 570.0, "bpm": 166.7, "forca": 0.31}, {"t": 600.0, "bpm": 166.7, "forca": 0.15}, {"t": 630.0, "bpm": 87.0, "forca": 0.13}, {"t": 660.0, "bpm": 166.7, "forca": 0.15}, {"t": 690.0, "bpm": 93.8, "forca": 0.11}, {"t": 720.0, "bpm": 166.7, "forca": 0.14}, {"t": 750.0, "bpm": 166.7, "forca": 0.15}, {"t": 780.0, "bpm": 166.7, "forca": 0.24}, {"t": 810.0, "bpm": 166.7, "forca": 0.19}, {"t": 840.0, "bpm": 78.9, "forca": 0.2}, {"t": 870.0, "bpm": 127.7, "forca": 0.11}, {"t": 900.0, "bpm": 176.5, "forca": 0.19}]}
+  1 00:00.00-00:10.17 10.17s mov  3.3 br   71 bat0.39 sfx=None pal=Zandvoort(0.0) | Zandvoort lap 72. Landon Oris takes the win, with the two Mercedes coming home second and 
+  2 00:10.17-00:22.12 11.96s mov  0.1 br  195 bat0.11 sfx=None pal=What's(-0.17) | a lot harder to explain is that five months earlier in Melbourne, that same Mercedes quali
+  3 00:22.12-00:26.17  4.04s mov  0.1 br  168 bat-0.05 sfx=None pal=other.(-0.14) | That's the kind of margin that normally decides a championship by Easter. Now,
+  4 00:26.17-00:29.21  3.04s mov  6.4 br  152 bat0.23 sfx=None pal=Now,(-0.15) | at the time, everyone thought they knew why. Mercedes
+  5 00:29.21-00:40.21 11.00s mov  1.5 br  147 bat-0.61 sfx=None pal=Mercedes(-0.09) | had built the best engine of the new rules, and the rest of the grid would just have to wa
+  6 00:40.21-00:42.25  2.04s mov  6.1 br  150 bat-0.01 sfx=None pal=they're(0.11) | they're eight tenths back as well. So
+  7 00:42.25-00:51.79  9.54s mov  0.1 br  202 bat0.04 sfx=None pal=it's(0.11) | it's something Mercedes built on top of the engine, and best way to look at it is in layer
+  8 00:51.79-00:59.62  7.83s mov 12.6 br   69 bat0.16 sfx=None pal=The(-0.13) | rules cap how much electrical energy a car can use per lap at 7 megajoules. And that's not
+  9 00:59.62-01:06.62  7.00s mov  8.0 br  108 bat-0.02 sfx=bass_drop(+0.17) pal=Use(0.03) | Use it up too early and the electrical power cuts out while the driver is still flat out. 
+ 10 01:06.62-01:14.42  7.79s mov  0.1 br  183 bat-0.06 sfx=bass_drop(-0.05) pal=In(-0.08) | Melbourne, every car on the grid hit that, Mercedes included. If you look at the speed tra
+ 11 01:14.42-01:26.67 12.25s mov  8.5 br   75 bat0.04 sfx=bass_drop(+0.06) pal=On(-0.06) | the Mercedes, it drops later and by less, and it was still pulling away at the end of the 
+ 12 01:26.67-01:47.25 20.58s mov  0.1 br  183 bat-0.07 sfx=None pal=McLaren(0.03) | McLaren with the same engine had none of that, so the advantage was in knowing what to do 
+ 13 01:47.25-01:50.54  3.29s mov  0.1 br  169 bat0.09 sfx=None pal=And(0.07) | And Mercedes had been doing that work on this engine for years.
+ 14 01:50.54-02:13.96 23.42s mov  0.1 br  200 bat0.09 sfx=bass_drop(-0.07) pal=McLaren(0.14) | McLaren got the final hardware and the final software very close to the first race, which 
+ 15 02:13.96-02:24.33 10.38s mov  2.4 br  187 bat-0.15 sfx=None pal=That(0.02) | That head start shows up in every decision made around the engine and Mercedes made every 
+ 16 02:24.33-02:32.17  7.83s mov  8.8 br   60 bat-0.05 sfx=None pal=Silverstone,(0.07) | Silverstone, McLaren spotted both Mercedes drivers lifting off for a fraction of a second 
+ 17 02:32.17-03:06.96 34.79s mov  0.1 br  179 bat0.27 sfx=bass_drop(+0.32) pal=McLaren(0.17) | McLaren couldn't work out exactly what it was doing and Stella said he wasn't sure the tec
+ 18 03:06.96-03:25.54 18.58s mov 10.7 br  126 bat0.2 sfx=None pal=mercedes(0.32) | mercedes had the engine the knowledge behind it and the aerodynamics all working at the sa
+ 19 03:25.54-03:42.88 17.33s mov  6.5 br  129 bat0.22 sfx=beep_ui(-0.34) pal=Ferrari(-0.06) | went first. And the interesting thing about Ferrari is their car arrived in Melbourne deli
+ 20 03:42.88-03:53.04 10.17s mov  6.3 br  134 bat0.22 sfx=None pal=built(0.04) | built something safe, ran it, and developed it around what the first few races told them. 
+ 21 03:53.04-04:02.71  9.67s mov  7.8 br   57 bat0.1 sfx=None pal=Ferrari(-0.12) | could stay with the Mercedes in some of the fast corners, but the car only really worked i
+ 22 04:02.71-04:16.04 13.33s mov  0.3 br   22 bat-0.17 sfx=beep_ui(-0.25) pal=problem(0.07) | problem was the front tyres. A tire spinning at a racing speed throws a wall of turbulent 
+ 23 04:16.04-04:30.33 14.29s mov  0.2 br   19 bat0.02 sfx=None pal=Barcelona(-0.12) | package changed the outer end of the front wing so it catches that air earlier and pushes 
+ 24 04:30.33-04:54.83 24.50s mov  3.7 br  131 bat-0.08 sfx=None pal=turned(0.23) | turned Ferrari from a car that was quick in places, to a car that was quick in most places
+ 25 04:54.83-05:04.21  9.38s mov  4.8 br  146 bat-0.08 sfx=None pal=Ferrari(0.03) | Ferrari on its own doesn't take a car from 8 tenths clear to fighting three teams. Which b
+ 26 05:04.21-05:14.50 10.29s mov 10.5 br   99 bat0.05 sfx=None pal=Earlier,(-0.11) | McLaren was a comparison that showed us what Mercedes actually had. Now the question is, h
+ 27 05:14.50-05:42.83 28.33s mov  0.1 br  193 bat-0.17 sfx=bass_drop(+0.17) pal=McLaren(-0.16) | spent the first half of the season paying back decisions made in 2025. They spent the last
+ 28 05:42.83-05:50.46  7.62s mov 13.0 br   64 bat0.12 sfx=None pal=The(0.19) | The extra weight costs lap time on its own and taking it out uses up development time that
+ 29 05:50.46-05:50.83  0.38s mov  2.1 br  186 bat0.03 sfx=None pal=Then(-0.2) | the
+ 30 05:50.83-06:02.29 11.46s mov  1.6 br  183 bat0.32 sfx=None pal=gearing.(0.15) | gearing. McLaren builds its own gearbox, so it chose its own gear ratios and it went short
+ 31 06:02.29-06:06.08  3.79s mov  4.3 br   53 bat-0.17 sfx=None pal=a(-0.01) | long straight, McLaren ran out of revs while Mercedes was pulling.
+ 32 06:06.08-06:12.29  6.21s mov  0.1 br  191 bat-0.12 sfx=None pal=At(0.16) | At Montreal, that was part of a 1 .5 tenths gap between Norris and Russell in qualifying. 
+ 33 06:12.29-06:19.38  7.08s mov  0.1 br  193 bat0.01 sfx=bass_drop(-0.04) pal=by(-0.05) | August, Hodley admitted they would have gone closer to Mercedes in hindsight. Milliseconds
+ 34 06:19.38-07:06.50 47.12s mov  0.3 br   29 bat0.07 sfx=None pal=Then,(0.11) | Then, the concept itself was aggressive. The MCL40 is the shortest car on the grid, about 
+ 35 07:06.50-07:14.83  8.33s mov  6.3 br  135 bat-0.05 sfx=None pal=It(-0.06) | was fair to ask whether fixing those things one at a time could ever add up to enough, bec
+ 36 07:14.83-08:12.71 57.88s mov  0.1 br  185 bat0.03 sfx=bass_drop(-0.03) pal=Every(-0.19) | upgrade that followed was paying back one of those compromises. Miami and Montreal went af
+ 37 08:12.71-08:15.17  2.46s mov 10.2 br   69 bat0.16 sfx=None pal=In(-0.21) | the fast corners, Mercedes is still there. Where
+ 38 08:15.17-08:25.96 10.79s mov  6.6 br   67 bat0.22 sfx=None pal=they(0.21) | they lost out is slow and medium speed corners, and especially the long ones, where the dr
+ 39 08:25.96-08:45.04 19.08s mov  2.1 br   88 bat-0.42 sfx=bass_drop(-0.09) pal=You(0.06) | You can see that Hungary turned 5 and turned 12, both long and both slow. And in both of t
+ 40 08:45.04-09:03.46 18.42s mov  5.5 br  152 bat-0.04 sfx=None pal=Before(-0.08) | we blame every result on the car, one thing needs taking out. Toyota Wolf says reliability
+ 41 09:03.46-09:59.46 56.00s mov  0.1 br  177 bat-0.18 sfx=pop_clique(-0.20) pal=Russell(0.06) | Russell spent two weekends losing time on the straights and nobody could work out why. 4 t
+ 42 09:59.46-10:35.21 35.75s mov  0.1 br  190 bat0.37 sfx=None pal=james(-0.26) | allison called it a big weekend and their first major upgrade of the year the ability was 
+ 43 10:35.21-10:36.96  1.75s mov  4.1 br   70 bat0.13 sfx=None pal=But(-0.25) | the pattern matches what you can see
+ 44 10:36.96-10:37.83  0.88s mov  4.4 br   40 bat-0.13 sfx=None pal=see(-0.04) | on track.
+ 45 10:37.83-10:45.71  7.88s mov  0.1 br  195 bat0.1 sfx=None pal=Three(0.13) | Three teams bringing major packages through the middle of the season and the championship 
+ 46 10:45.71-10:47.42  1.71s mov  7.3 br   82 bat-0.04 sfx=None pal=The(-0.05) | team leading both championships had become
+ 47 10:47.42-10:51.29  3.88s mov  5.0 br   82 bat0.08 sfx=None pal=become(-0.04) | the quietest developer at the front of the grid. Somebody chose that. In
+ 48 10:51.29-11:24.88 33.58s mov  0.1 br  202 bat-0.26 sfx=None pal=In(-0.09) | August, that person explained why. And the answer goes back to a decision taken months bef
+ 49 11:24.88-11:35.08 10.21s mov  7.7 br   55 bat-0.09 sfx=None pal=This(-0.08) | year it was worth a lot, because the rules are new and the teams are finding lap times six
+ 50 11:35.08-11:40.96  5.88s mov  1.8 br  181 bat0.05 sfx=None pal=those(0.24) | those extra weeks were worth a lot of lap time and all of it went into a car that showed u
+ 51 11:40.96-11:57.17 16.21s mov  0.1 br  186 bat-0.09 sfx=None pal=what(-0.04) | everyone else would bring as their first upgrade mercedes was already racing at round one 
+ 52 11:57.17-12:00.42  3.25s mov  1.6 br  166 bat-0.01 sfx=None pal=while(0.19) | while ferrari and mclaren were fitting their first upgrades mercedes
+ 53 12:00.42-12:02.92  2.50s mov  3.8 br  154 bat-0.05 sfx=None pal=mercedes(-0.28) | was still building its next one being
+ 54 12:02.92-12:12.08  9.17s mov  0.4 br  195 bat-0.01 sfx=bass_drop(+0.35) pal=a(0.2) | a step ahead is why the melbourne gap was so big being a step behind is why it closed so f
+ 55 12:12.08-12:41.17 29.08s mov  0.1 br  190 bat0.19 sfx=None pal=one(-0.0) | development cycle allison says we'll bring that to nothing and that feels quite scary and 
+ 56 12:41.17-13:28.71 47.54s mov  0.1 br  198 bat-0.01 sfx=None pal=what(0.09) | what he means is that there is no room under the cost cap and part of the problem is 2027.
+ 57 13:28.71-13:36.54  7.83s mov  2.0 br   80 bat0.18 sfx=None pal=And(-0.13) | then Antonelli, after finishing second at Zandvoort, said he's convinced that the car isn'
+ 58 13:36.54-13:38.04  1.50s mov  5.7 br  101 bat0.13 sfx=None pal=Mercedes(0.12) | Mercedes is still the most complete
+ 59 13:38.04-13:39.46  1.42s mov 17.2 br   72 bat-0.85 sfx=None pal=complete(-0.1) | package on the grid.
+ 60 13:39.46-13:43.96  4.50s mov  5.6 br   93 bat0.25 sfx=None pal=It's(0.02) | It's the one car that works across the widest range of circuits and conditions.
+ 61 13:43.96-13:50.67  6.71s mov  2.3 br   90 bat0.58 sfx=None pal=And(0.04) | And finishing second and third at a race you lose is exactly what that looks like. What's 
+ 62 13:50.67-13:59.46  8.79s mov  5.8 br   62 bat0.25 sfx=None pal=Ferrari(-0.15) | and McLaren now can beat depending on the track. The corners, the temperature and the week
+ 63 13:59.46-14:04.58  5.12s mov  0.9 br  190 bat0.24 sfx=bass_drop(+0.20) pal=our(0.04) | our own view, we don't take the we haven't got the money as proof this car is finished.
+ 64 14:04.58-14:18.67 14.08s mov 11.0 br  130 bat-0.33 sfx=None pal=Wolf(0.28) | Wolf may be telling it straight and the 2027 bill is real for everyone, but it's also poss
+ 65 14:18.67-14:21.42  2.75s mov  7.2 br  136 bat-0.18 sfx=None pal=your(-0.03) | rivals are deciding how much to spend and
+ 66 14:21.42-14:30.71  9.29s mov  0.1 br  199 bat-0.03 sfx=bass_drop(+0.13) pal=Allison(0.1) | Allison who's the one person that actually knows what's coming says there's meaningful per
+ 67 14:30.71-14:36.96  6.25s mov  6.2 br   52 bat0.13 sfx=None pal=the(0.17) | the front three are covered by a tenth mercedes has to find about the tenth to be clearly 
+ 68 14:36.96-14:44.12  7.17s mov  3.8 br  111 bat0.41 sfx=None pal=in(-0.28) | a season where teams are finding half a second every two months which is why the next few 
+ 69 14:44.12-14:48.29  4.17s mov  2.1 br  160 bat0.26 sfx=None pal=ferrari(-0.26) | and mclaren have both shown you what their current development phase is worth. Mercedes
+ 70 14:48.29-14:55.67  7.38s mov  6.1 br  144 bat0.07 sfx=None pal=Mercedes(-0.05) | hasn't shown anyone what's in its next one. That's the only thing left that can still chan
+ 71 14:55.67-15:07.92 12.25s mov  0.1 br  196 bat-0.18 sfx=None pal=There's(0.03) | There's one team this video skipped though. Go back to that upgrade table. Red Bull is nea
+ 72 15:07.92-15:14.00  6.08s mov  0.2 br   32 bat-0.11 sfx=None pal=The(0.12) | The engine they built from scratch came out on top when the FIA measured every power unit 
+ 73 15:14.00-15:15.67  1.67s mov  0.3 br  149 bat0.05 sfx=None pal=Then(-0.14) | the rules frozen,
+ 74 15:15.67-15:21.62  5.96s mov  6.9 br   49 bat0.31 sfx=None pal=so(0.17) | so they built the best engine in Formula 1 and got locked out of developing it. That's the
+ 75 15:21.62-15:34.33 12.71s mov  6.2 br   66 bat0.49 sfx=None pal=screen(-0.12) | right now. How Red Bull went from four titles to a season without a win, and what their ow
+--- suaves
+00:02.04-00:03.17 1.12s en178.6 br79.0->77.2 sfx=None bat0.07 pal=Landon
+00:03.42-00:03.88 0.46s en61.6 br77.3->82.3 sfx=None bat0.08 pal=the
+00:05.21-00:05.88 0.67s en121.2 br81.5->76.4 sfx=beep_ui(+0.24) bat-0.02 pal=home
+00:27.21-00:28.42 1.21s en273.5 br156.0->150.8 sfx=None bat0.04 pal=everyone
+00:36.04-00:37.42 1.38s en586.6 br125.1->151.7 sfx=None bat-0.43 pal=look
+01:07.00-01:07.92 0.92s en240.4 br202.1->193.9 sfx=None bat0.08 pal=Melbourne,
+01:10.62-01:11.04 0.42s en71.9 br193.6->175.7 sfx=bass_drop(-0.25) bat0.05 pal=you
+01:29.25-01:29.96 0.71s en160.7 br192.8->194.4 sfx=bass_drop(+0.07) bat0.05 pal=so
+01:33.29-01:34.04 0.75s en145.9 br178.6->164.7 sfx=bass_drop(-0.03) bat0.06 pal=the
+01:57.46-01:58.54 1.08s en256.6 br203.2->199.0 sfx=bass_drop(+0.29) bat0.09 pal=it
+02:00.25-02:01.17 0.92s en206.9 br199.2->199.3 sfx=None bat0.16 pal=racetrack.
+02:09.58-02:10.92 1.33s en338.5 br196.7->193.1 sfx=None bat-0.03 pal=want
+02:22.38-02:22.67 0.29s en46.0 br188.8->179.3 sfx=None bat-0.04 pal=down
+02:43.21-02:44.00 0.79s en126.9 br204.4->181.6 sfx=bass_drop(-0.17) bat0.04 pal=of
+02:49.67-02:51.00 1.33s en491.1 br180.5->152.7 sfx=bass_drop(+0.12) bat-0.05 pal=and
+02:59.46-03:00.46 1.0s en198.8 br183.0->153.3 sfx=bass_drop(-0.01) bat0.03 pal=that's
+03:07.62-03:08.62 1.0s en315.7 br160.0->158.5 sfx=None bat-0.15 pal=had
+03:08.92-03:09.54 0.62s en133.4 br155.0->143.6 sfx=beep_ui(-0.17) bat0.56 pal=knowledge
+03:09.88-03:10.46 0.58s en137.9 br140.3->132.5 sfx=None bat-0.22 pal=it
+03:10.75-03:11.04 0.29s en50.2 br130.4->127.0 sfx=None bat0.1 pal=aerodynamics
+03:11.96-03:13.29 1.33s en329.9 br116.3->100.2 sfx=None bat-0.05 pal=working
+03:13.54-03:16.38 2.83s en985.8 br97.4->145.0 sfx=None bat-0.11 pal=why
+03:17.46-03:20.38 2.92s en1304.1 br141.2->118.4 sfx=None bat-0.33 pal=To
+03:20.96-03:22.00 1.04s en642.7 br117.5->121.6 sfx=None bat-0.31 pal=And
+03:22.46-03:23.38 0.92s en486.8 br122.8->136.3 sfx=None bat0.09 pal=did
+03:27.42-03:28.04 0.62s en117.0 br161.7->157.6 sfx=None bat0.11 pal=thing
+03:29.29-03:29.83 0.54s en100.4 br158.8->159.9 sfx=None bat-0.09 pal=arrived
+03:31.92-03:33.38 1.46s en270.5 br157.0->144.9 sfx=None bat0.59 pal=launched
+03:34.46-03:40.12 5.67s en1614.6 br140.9->97.7 sfx=None bat-0.61 pal=nobody
+03:43.29-03:43.58 0.29s en48.8 br149.1->146.8 sfx=None bat-0.02 pal=something
+03:44.62-03:46.12 1.5s en360.0 br135.4->147.5 sfx=pop_clique(+0.25) bat-0.31 pal=and
+03:48.62-03:50.33 1.71s en369.7 br152.4->103.0 sfx=None bat0.16 pal=what
+03:51.00-03:52.21 1.21s en300.5 br99.2->137.3 sfx=None bat-0.82 pal=wasn't
+03:54.33-04:01.96 7.62s en1508.4 br66.8->39.2 sfx=None bat-0.26 pal=in
+04:41.79-04:46.42 4.62s en902.9 br115.9->140.2 sfx=bass_drop(+0.21) bat-0.0 pal=it
+04:50.50-04:50.88 0.38s en51.7 br142.7->137.9 sfx=None bat-0.8 pal=weeks
+04:51.25-04:52.33 1.08s en178.1 br138.2->148.0 sfx=riser(-0.24) bat0.81 pal=removed
+04:58.29-04:59.25 0.96s en198.4 br153.9->131.7 sfx=None bat-1.08 pal=fighting
+04:59.75-05:01.12 1.38s en357.3 br130.6->113.6 sfx=None bat0.1 pal=brings
+05:01.25-05:01.96 0.71s en333.4 br112.6->137.5 sfx=None bat0.08 pal=McLaren,
+05:02.67-05:02.88 0.21s en38.4 br134.5->134.5 sfx=None bat0.19 pal=different
+05:02.96-05:03.58 0.62s en117.6 br140.6->153.0 sfx=None bat-0.1 pal=reason
+05:04.83-05:08.12 3.29s en947.3 br117.6->107.8 sfx=None bat-0.05 pal=was
+05:08.58-05:09.50 0.92s en180.8 br108.4->127.4 sfx=None bat0.1 pal=question
+05:10.25-05:12.96 2.71s en852.5 br122.1->81.0 sfx=None bat0.61 pal=its
+05:13.12-05:13.50 0.38s en120.4 br80.1->76.4 sfx=None bat-1.1 pal=it
+05:19.42-05:20.46 1.04s en241.4 br184.2->214.1 sfx=bass_drop(+0.16) bat0.13 pal=spent
+05:23.33-05:24.42 1.08s en234.0 br213.1->187.6 sfx=pop_clique(+0.01) bat0.14 pal=And
+05:27.88-05:29.17 1.29s en419.6 br183.3->194.7 sfx=None bat0.05 pal=left.
+05:33.33-05:34.42 1.08s en251.4 br193.9->193.6 sfx=pop_clique(+0.20) bat-0.38 pal=Then
+05:40.83-05:41.92 1.08s en274.9 br192.8->180.6 sfx=pop_clique(+0.22) bat0.29 pal=it,
+05:51.29-05:52.08 0.79s en111.9 br150.8->171.7 sfx=None bat-0.14 pal=McLaren
+06:16.08-06:17.33 1.25s en353.4 br195.5->188.3 sfx=pop_clique(+0.08) bat0.05 pal=Milliseconds,
+07:09.83-07:10.54 0.71s en149.2 br153.0->107.8 sfx=None bat0.36 pal=could
+07:11.00-07:11.92 0.92s en180.9 br108.4->127.4 sfx=None bat-0.47 pal=enough,
+07:32.04-07:33.21 1.17s en220.1 br186.1->196.6 sfx=bass_drop(+0.18) bat0.23 pal=McLaren
+07:40.42-07:40.67 0.25s en42.3 br181.2->217.7 sfx=bass_drop(+0.37) bat0.46 pal=Hungary
+07:49.88-07:50.71 0.83s en161.6 br200.2->182.0 sfx=bass_drop(+0.05) bat-0.05 pal=then
+07:55.00-07:55.88 0.88s en265.9 br170.2->185.6 sfx=bass_drop(+0.13) bat0.3 pal=with
+07:57.29-07:58.54 1.25s en381.6 br190.5->180.6 sfx=None bat0.09 pal=car.
+08:02.67-08:03.83 1.17s en391.3 br179.9->175.5 sfx=bass_drop(+0.04) bat0.04 pal=And
+08:08.04-08:08.96 0.92s en198.6 br165.2->152.8 sfx=pop_clique(+0.32) bat-0.05 pal=where
+08:50.54-08:50.96 0.42s en72.2 br157.5->153.7 sfx=None bat-0.07 pal=and
+08:51.04-08:55.17 4.12s en1045.4 br152.6->153.7 sfx=None bat-0.07 pal=mistakes
+08:56.04-08:56.50 0.46s en111.0 br149.3->129.1 sfx=None bat-0.04 pal=failures,
+08:56.62-08:57.58 0.96s en175.5 br129.6->135.6 sfx=None bat-0.62 pal=failures,
+08:57.71-08:57.92 0.21s en34.2 br135.7->135.6 sfx=None bat-0.01 pal=electrical
+08:58.58-09:00.96 2.38s en1164.4 br137.0->152.5 sfx=None bat0.11 pal=problems,
+09:01.79-09:02.54 0.75s en294.1 br152.1->153.7 sfx=None bat0.01 pal=on
+09:08.96-09:09.25 0.29s en69.7 br110.2->117.4 sfx=None bat-0.04 pal=tenths
+09:11.12-09:11.83 0.71s en163.6 br107.6->175.8 sfx=None bat0.11 pal=Wolf
+09:15.83-09:16.42 0.58s en133.1 br181.3->181.6 sfx=bass_drop(-0.03) bat0.08 pal=turned
+09:20.54-09:21.67 1.12s en306.5 br181.8->185.5 sfx=None bat0.12 pal=Take
+09:26.08-09:27.33 1.25s en383.9 br187.0->188.3 sfx=None bat0.02 pal=But
+09:34.21-09:34.71 0.5s en106.3 br187.7->189.9 sfx=None bat0.33 pal=race.
+09:39.46-09:40.12 0.67s en111.1 br191.0->185.0 sfx=None bat0.08 pal=canada
+10:04.04-10:04.38 0.33s en77.9 br204.1->217.5 sfx=None bat0.03 pal=ability
+10:04.54-10:05.21 0.67s en140.4 br206.4->193.8 sfx=None bat0.04 pal=was
+10:14.54-10:14.92 0.38s en163.8 br184.8->218.9 sfx=None bat-0.08 pal=brought.
+10:15.00-10:15.88 0.88s en234.4 br210.6->193.4 sfx=pop_clique(+0.01) bat0.23 pal=Every
+10:19.96-10:20.29 0.33s en71.8 br195.9->199.9 sfx=None bat0.28 pal=it's
+10:38.46-10:38.96 0.5s en84.4 br194.6->194.2 sfx=pop_clique(-0.18) bat-0.15 pal=bringing
+10:49.12-10:49.88 0.75s en131.1 br83.4->107.3 sfx=None bat-0.12 pal=the
+10:58.25-10:58.62 0.38s en65.2 br192.8->202.1 sfx=None bat0.0 pal=car
+11:27.04-11:27.29 0.25s en70.2 br50.7->42.5 sfx=None bat-0.12 pal=rules
+11:27.46-11:28.58 1.12s en248.0 br43.4->55.0 sfx=None bat-0.54 pal=are
+11:29.46-11:30.62 1.17s en277.6 br53.9->48.5 sfx=None bat0.19 pal=lap
+11:31.67-11:33.54 1.88s en424.7 br53.4->56.9 sfx=None bat0.23 pal=last
+11:34.00-11:34.58 0.58s en173.3 br57.9->58.4 sfx=None bat-0.24 pal=every
+12:00.83-12:01.58 0.75s en294.2 br152.0->153.6 sfx=None bat-0.17 pal=was
+12:09.21-12:09.75 0.54s en81.0 br191.1->182.8 sfx=bass_drop(+0.00) bat0.28 pal=and
+12:20.92-12:22.25 1.33s en350.9 br199.2->190.7 sfx=None bat-0.04 pal=front
+12:26.50-12:26.92 0.42s en79.7 br190.7->194.3 sfx=None bat0.24 pal=and
+12:57.50-12:57.83 0.33s en56.9 br206.8->207.5 sfx=None bat0.08 pal=it
+13:02.96-13:04.00 1.04s en236.5 br208.2->189.6 sfx=pop_clique(+0.21) bat0.25 pal=year.
+13:11.96-13:12.71 0.75s en172.7 br181.6->192.7 sfx=None bat-0.11 pal=Allison
+13:25.75-13:26.54 0.79s en248.0 br181.9->203.3 sfx=None bat0.12 pal=he
+13:36.88-13:37.21 0.33s en67.0 br99.8->105.0 sfx=None bat-0.21 pal=is
+13:40.29-13:41.12 0.83s en212.9 br108.3->103.7 sfx=None bat0.54 pal=that
+13:54.62-13:56.54 1.92s en363.7 br71.7->62.4 sfx=None bat0.43 pal=the
+13:57.29-13:58.50 1.21s en182.4 br60.8->34.7 sfx=None bat0.3 pal=none
+14:05.62-14:06.33 0.71s en127.6 br134.2->135.3 sfx=None bat-0.54 pal=telling
+14:06.62-14:07.12 0.5s en95.7 br134.9->133.9 sfx=None bat0.22 pal=and
+14:08.88-14:10.00 1.12s en278.6 br125.5->98.9 sfx=None bat0.26 pal=for
+14:10.08-14:15.38 5.29s en2194.8 br99.5->91.8 sfx=pop_clique(-0.05) bat0.13 pal=it's
+14:19.04-14:19.38 0.33s en56.2 br139.7->140.7 sfx=None bat-0.06 pal=are
+14:19.62-14:20.25 0.62s en107.2 br139.0->133.4 sfx=None bat-0.38 pal=how
+14:31.00-14:32.04 1.04s en173.9 br50.9->50.9 sfx=None bat-0.16 pal=front
+14:32.50-14:35.58 3.08s en526.9 br53.4->47.1 sfx=None bat-0.07 pal=tenth
+14:41.33-14:41.62 0.29s en42.4 br111.4->111.5 sfx=None bat0.15 pal=why
+14:49.21-14:49.50 0.29s en42.5 br153.2->151.6 sfx=None bat-0.02 pal=anyone
+14:49.71-14:50.29 0.58s en128.8 br150.4->141.8 sfx=None bat-0.52 pal=what's
+14:51.00-14:51.62 0.62s en162.2 br136.1->147.8 sfx=None bat0.1 pal=one.
+14:51.88-14:52.12 0.25s en49.0 br145.1->139.0 sfx=None bat-0.12 pal=the
+14:52.42-14:52.79 0.38s en82.6 br138.2->133.4 sfx=None bat0.62 pal=left
+14:53.83-14:54.25 0.42s en69.2 br134.5->137.6 sfx=None bat-0.1 pal=change
+14:54.33-14:55.04 0.71s en119.0 br139.7->156.4 sfx=None bat0.59 pal=the
+14:58.21-14:59.50 1.29s en400.9 br194.7->197.1 sfx=None bat0.11 pal=Go
+15:03.21-15:03.62 0.42s en200.0 br196.0->217.9 sfx=pop_clique(+0.12) bat-0.04 pal=a
+15:03.79-15:04.46 0.67s en139.6 br200.2->191.9 sfx=None bat0.04 pal=car
+15:17.71-15:18.17 0.46s en144.0 br57.4->47.0 sfx=None bat-1.0 pal=and
+15:18.75-15:20.46 1.71s en436.4 br51.9->49.7 sfx=None bat-0.01 pal=out
+15:24.00-15:24.88 0.88s en225.9 br40.5->35.9 sfx=None bat0.03 pal=titles
+15:25.38-15:26.33 0.96s en274.3 br41.5->61.7 sfx=None bat-0.13 pal=without
+15:27.38-15:27.62 0.25s en48.2 br55.5->78.3 sfx=None bat0.23 pal=director
+15:28.04-15:29.46 1.42s en425.5 br80.0->74.6 sfx=None bat-0.44 pal=finally
+15:31.67-15:34.33 2.67s en628.9 br82.1->77.6 sfx=None bat-1.67 pal=mistake.

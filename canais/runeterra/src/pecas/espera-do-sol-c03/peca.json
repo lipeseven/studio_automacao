@@ -1,0 +1,18 @@
+{
+  "id": "espera-do-sol-c03",
+  "nome": "Espera do sol",
+  "descricao": "Faixa de arte no alto e um povo desenhado na colina que espera: o lugar tracejado do sol é preenchido e uma sombra enorme se ergue atrás. Para profecias e esperas.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "legenda": "Nome escrito sob a faixa; some devagar quando o sol desce.",
+    "tempoSol": "Quando o sol cai do alto no círculo tracejado e as crianças comemoram.",
+    "tempoAmeaca": "Quando a sombra sobe por trás da colina e todos recuam."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.881Z"
+  },
+  "usos": []
+}

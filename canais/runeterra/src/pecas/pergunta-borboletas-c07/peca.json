@@ -1,0 +1,16 @@
+{
+  "id": "pergunta-borboletas-c07",
+  "nome": "Pergunta com borboletas",
+  "descricao": "Borboletas luminosas levantam voo da arte em tela cheia enquanto um ponto de interrogação enorme é riscado à mão ao lado do rosto.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "posX": "Onde a interrogação é riscada, da esquerda (0) à direita (1); deixe o rosto livre."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.130Z"
+  },
+  "usos": []
+}

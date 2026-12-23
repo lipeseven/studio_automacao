@@ -1,0 +1,16 @@
+{
+  "id": "quadro-ganha-asas-c07",
+  "nome": "Quadro ganha asas",
+  "descricao": "Asas escuras brotam de trás do quadro e o erguem; ele se sacode para se livrar delas e não consegue. Para dons indesejados.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoRecusa": "Instante em que o quadro começa a balançar em recusa, por cerca de um segundo."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.948Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "chama-artista-c09",
+  "nome": "Chamado para ver de perto",
+  "descricao": "Tela cheia: figuras celestiais descem em volta de um mundo que gira, se inclinam para ele e chamam o dono da arte, que se aproxima. Para curiosidade e convite de seres cósmicos.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura do arquivo da arte; mantém o brilho preso ao rosto.",
+    "rostoX": "Para onde vai o chamado: 0 é a esquerda da arte, 1 a direita.",
+    "rostoY": "Para onde vai o chamado: 0 é o topo da arte, 1 a base.",
+    "tempoChama": "As figuras acenam e linhas de luz vão até o rosto.",
+    "tempoPerto": "O mundo cresce um pouco e o brilho do rosto aumenta."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.151Z"
+  },
+  "usos": []
+}

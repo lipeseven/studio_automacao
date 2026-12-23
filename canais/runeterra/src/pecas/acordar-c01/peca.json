@@ -1,0 +1,20 @@
+{
+  "id": "acordar-c01",
+  "nome": "Acordar",
+  "descricao": "Arte em tela cheia vista por pálpebras que se abrem, piscam e recuperam o foco, com pulso de dor nas bordas. Para quem desperta ferido ou volta a si.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAbre": "Antes disso só se vê uma fresta; aqui os olhos começam a abrir.",
+    "tempoPisca": "Os olhos fecham pesado, as bordas pulsam em vermelho e depois se abrem de vez.",
+    "nome": "Nome branco com contorno que sobe na palavra. Vazio = sem nome.",
+    "nomeX": "Posição do nome na horizontal: 0 esquerda, 1 direita.",
+    "nomeY": "Posição do nome na vertical: 0 topo, 1 base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.394Z"
+  },
+  "usos": []
+}

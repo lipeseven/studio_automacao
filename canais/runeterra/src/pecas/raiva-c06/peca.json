@@ -1,0 +1,17 @@
+{
+  "id": "raiva-c06",
+  "nome": "Panela de pressão",
+  "descricao": "Reação que treme, solta vapor e salta para a câmera na palavra. Para reações de raiva quando o roteiro é irônico.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação; aproximação seca",
+  "ajuda": {
+    "imagem": "Meme ou arte da reação, em tela cheia.",
+    "tempoExplode": "A imagem salta para a câmera e os riscos brancos aparecem nas bordas."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.950Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "protetora-desce-c06",
+  "nome": "Protetora desce e julga",
+  "descricao": "O quadro da juíza desce do alto diante de um rei, pergunta, ele nega e a espada o atravessa. Para julgamentos de uma pergunta só.",
+  "motor": "remotion",
+  "tecnica": "Diálogo resumido em texto de tela; o celestial desce",
+  "ajuda": {
+    "pergunta": "Texto do balão; use duas linhas curtas.",
+    "resposta": "Palavra curta ao lado do rei, enquanto ele balança a cabeça.",
+    "tempoEspada": "A espada sai de baixo do quadro e atravessa o rei, que tomba em seguida."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.946Z"
+  },
+  "usos": []
+}

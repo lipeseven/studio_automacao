@@ -1,0 +1,16 @@
+{
+  "id": "pergaminho-cume-c07",
+  "nome": "Pergaminho e cume",
+  "descricao": "Um documento largo se desenrola do centro para os lados e um cume sobe na frente dele com um condenado de joelhos no topo. Para retomar um caso já contado.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "lugar": "Nome do lugar, em branco com contorno, sobre a montanha."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.128Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,208 @@
+[00:00.00] Zandvoort lap 72. Landon Oris takes the win, with the two Mercedes coming home second and
+[00:06.20] third behind him. You've all seen that. Nobody needs it explained. What's a lot harder to explain
+[00:11.28] is that five months earlier in Melbourne, that same Mercedes qualified eight tenths clear of
+[00:15.94] the entire field. Eight tenths clear of Ferrari, McLaren and Red Bull, who were all within a
+[00:21.52] tenth of each other. That's the kind of margin that normally decides a championship by Easter.
+[00:26.02] Now, at the time, everyone thought they knew why.
+[00:29.12] Mercedes had built the best engine of the new rules,
+[00:31.90] and the rest of the grid would just have to wait until they caught up.
+[00:35.24] But then you look at McLaren, the reigning champions,
+[00:38.34] running the exact same engine, and they're eight tenths back as well.
+[00:42.04] So it's something Mercedes built on top of the engine,
+[00:45.20] and best way to look at it is in layers.
+[00:47.68] The first layer is the engine itself, because it did give them something.
+[00:51.66] The rules cap how much electrical energy a car can use per lap
+[00:54.96] at 7 megajoules. And that's not enough to run full power everywhere. Use it up too early and
+[01:00.84] the electrical power cuts out while the driver is still flat out. That's what's called clipping.
+[01:06.54] In Melbourne, every car on the grid hit that, Mercedes included. If you look at the speed
+[01:11.36] traces, you can see the acceleration drop on every car. On the Mercedes, it drops later and by less,
+[01:17.18] and it was still pulling away at the end of the straight. Though, through the fast corners,
+[01:21.54] it was actually closer to the Ferrari than people remember. The gap was mostly on the straights.
+[01:26.70] McLaren with the same engine had none of that, so the advantage was in knowing what to do with
+[01:32.02] the parts. Under the rules, it works like this. A customer team gets the same hardware as the
+[01:37.44] works team and the same base software to start from. Everything after that is on you. How you
+[01:43.06] set up, how you spend the energy across a lap, how you build the car around it. And Mercedes
+[01:47.82] had been doing that work on this engine for years. McLaren got the final hardware and the final
+[01:53.26] software very close to the first race, which is completely legal, but it meant that they were
+[01:58.42] learning the new engine at the racetrack. Stella put it quite nicely. He said it was basically run
+[02:04.18] the car, look at the data, react to what you find. In Formula 1, that's backwards. You want to know
+[02:10.28] how the car is going to behave ideally before it leaves the garage. That head start shows up in
+[02:15.72] every decision made around the engine and Mercedes made every one of them already knowing the answer.
+[02:21.46] It goes right down to how they drive it. At Silverstone, McLaren spotted both Mercedes
+[02:26.30] drivers lifting off for a fraction of a second just before the line to save energy for the lap
+[02:31.30] that counted. McLaren couldn't work out exactly what it was doing and Stella said he wasn't sure
+[02:36.96] the technique was even available to them because it probably needed something in the power unit
+[02:41.74] they didn't have all of that mostly explains the straights the last layer explains everywhere else
+[02:47.84] and that's the floor mercedes and ferrari both went the same way there they lifted the side pods
+[02:53.44] up and away from the floor that opens up the edge of the floor and lets you use more of it to make
+[02:58.66] downforce that's the region allison built this car performance around and it's the area mercedes
+[03:03.92] understood better than anyone before 2021 so mercedes had the engine the knowledge behind it
+[03:10.12] and the aerodynamics all working at the same time.
+[03:13.28] That's why no single upgrade from anyone was ever going to close that gap.
+[03:17.52] To catch this car, you had to take it apart one layer at a time.
+[03:21.16] And two teams that did it went about it in completely different ways.
+[03:25.48] Ferrari went first.
+[03:26.70] And the interesting thing about Ferrari is their car arrived in Melbourne deliberately unfinished.
+[03:31.78] They launched a simple car on purpose because nobody knew what a good 2026 car looked like yet.
+[03:37.64] And committing hard on an idea you can't test is the expensive mistake.
+[03:42.72] They built something safe, ran it, and developed it around what the first few races told them.
+[03:48.12] And what the first few races told them was the floor wasn't working consistently.
+[03:52.92] Ferrari could stay with the Mercedes in some of the fast corners,
+[03:56.02] but the car only really worked in a narrow window.
+[03:59.08] And outside of that window, it was losing time everywhere.
+[04:02.50] The problem was the front tyres.
+[04:04.06] A tire spinning at a racing speed throws a wall of turbulent air inwards
+[04:08.76] and that air gets dragged under the car and breaks up the flow the floor depends on.
+[04:13.88] That's what's called the tire squirt.
+[04:15.68] The Barcelona package changed the outer end of the front wing
+[04:19.04] so it catches that air earlier and pushes it out around the floor instead of into it.
+[04:24.48] Cleaner air underneath and a floor that keeps working in more corners and more conditions.
+[04:29.94] That turned Ferrari from a car that was quick in places, to a car that was quick in most places.
+[04:36.22] It took the first real piece out of the Mercedes lead.
+[04:39.38] Barcelona was the first result that suggested it had worked.
+[04:43.14] And yes, Antonelli retiring a well-timed safety car made the margin look bigger than it was.
+[04:49.04] But Silverstone three weeks later removed any of that doubt.
+[04:53.10] That's one layer gone.
+[04:54.52] But Ferrari on its own doesn't take a car from 8 tenths clear to fighting three teams.
+[04:59.40] Which brings us back to McLaren, for a completely different reason this time.
+[05:04.10] Earlier, McLaren was a comparison that showed us what Mercedes actually had.
+[05:08.14] Now the question is, how McLaren fought its way back,
+[05:11.32] starting from a car that was compromised before it ever ran.
+[05:14.34] McLaren spent the first half of the season paying back decisions made in 2025.
+[05:19.28] They spent the last months of that year fighting Verstappen for a championship.
+[05:23.36] And that's wind tunnel time and senior engineers working on a car with four months left.
+[05:28.26] Their own technical director says the launch car could have been more developed in several areas.
+[05:33.74] Then the weight. The minimum weight dropped from 800 kilos to 768 and McLaren launched over it,
+[05:41.10] which costs you twice. The extra weight costs lap time on its own and taking it out uses up
+[05:46.84] development time that adds no performance when you're done. Then the gearing. McLaren builds
+[05:52.32] its own gearbox, so it chose its own gear ratios and it went shorter than Mercedes.
+[05:57.30] That gave McLaren better acceleration and Mercedes better top speed.
+[06:02.02] On a long straight, McLaren ran out of revs while Mercedes was pulling.
+[06:06.24] At Montreal, that was part of a 1.5 tenths gap between Norris and Russell in qualifying.
+[06:11.74] And by August, Hodley admitted they would have gone closer to Mercedes in hindsight.
+[06:16.56] Milliseconds, not tenths, in his words.
+[06:19.48] Then, the concept itself was aggressive.
+[06:21.52] The MCL40 is the shortest car on the grid, about 15cm under the maximum wheelbase and 35cm shorter than last year's car.
+[06:30.60] They couldn't take the length out of the front because the nose length is what keeps the front tyre awake away from the side pods
+[06:37.06] and shortening it makes the tyre squirt problem worse.
+[06:40.30] Instead, the rear axle came forwards and the gearbox casing was made smaller, which left less room for cooling.
+[06:47.08] Wider, shorter radiators and engine cover was closed off at the sides.
+[06:51.52] Cooling had been one of last year's McLaren's strengths, better than Mercedes in fact,
+[06:55.72] and some of that was traded away to make the car smaller.
+[06:58.92] So McLaren started the year with a heavy car, the wrong gearing, an unfinished aero program,
+[07:04.56] and a tight cooling package.
+[07:06.44] It was fair to ask whether fixing those things one at a time could ever add up to enough,
+[07:11.48] because none of it was going to arrive as a single breakthrough.
+[07:14.64] Every upgrade that followed was paying back one of those compromises.
+[07:17.88] Miami and Montreal went after Aero, Belgium fixed the rear of the car,
+[07:23.02] then Hungary brought a new floor with more cooling alongside it.
+[07:26.90] And that was the combination that finally let them run the car the way it was designed to be run.
+[07:32.00] McLaren themselves say there was no revolutionary breakthrough anywhere in that sequence.
+[07:36.30] And technically, they're right.
+[07:38.12] What changed the season was all of it arriving.
+[07:40.64] Hungary is where it became real.
+[07:42.66] Norris takes Paul at a 50-degree track,
+[07:45.10] which ends a run of Mercedes poles that had lasted pretty much the whole season.
+[07:49.56] And then he wins the race and goes back to back at Zandvoort when he won again,
+[07:54.84] with the second half of the same upgrade on the car.
+[07:57.56] That's the moment McLaren stops calling a closing gap and starts beating Mercedes on merit.
+[08:02.92] And after Zandvoort, Stella put three teams inside about a tenth of each other.
+[08:07.80] So where did the gap actually close?
+[08:10.76] Because it wasn't everywhere.
+[08:12.50] In the fast corners, Mercedes is still there.
+[08:14.88] Where they lost out is slow and medium speed corners, and especially the long ones,
+[08:19.32] where the driver holds the same steering angle for 2 or 3 seconds,
+[08:23.20] and the car has to keep gripping the whole way through.
+[08:26.02] You can see that Hungary turned 5 and turned 12, both long and both slow.
+[08:31.22] And in both of them, the Ferrari and the McLaren now carry more speed than the Mercedes.
+[08:36.48] On a track with a lot of corners like that, Mercedes loses real lap time,
+[08:40.56] and a team can see it on its own data long before it costs them a race.
+[08:44.96] Before we blame every result on the car, one thing needs taking out.
+[08:49.12] Toyota Wolf says reliability and mistakes cost Mercedes somewhere between 50 to 100 points this season.
+[08:55.74] Battery failures, overheating, electrical problems, deployment problems on the works and on the customer cars.
+[09:03.26] And Russell spent two weekends losing time on the straights and nobody could work out why.
+[09:08.50] 4 tenths in Q3 at Spa. Wolf went on television and said the team simply couldn't explain it.
+[09:15.60] It turned out to be a software problem limiting his top speed and they fixed it for Hungary.
+[09:20.60] Take all of that out and the feels still closed up. That covers Ferrari and McLaren. But what
+[09:26.64] about Mercedes? They had five months to answer all of this and they could see the problem in
+[09:31.78] their own data long before it cost them a race. And when you look at what they actually brought
+[09:36.40] in those five months it doesn't add up in canada they brought their one big package of the year
+[09:41.94] and it went straight at the thing they were already best at the floor edge it did two jobs
+[09:47.60] it fed better air to the diffuser at the back of the car and it kept messy air from the rear of the
+[09:53.76] tires getting underneath cleaner air in more downforce out and it worked james allison called
+[10:00.66] it a big weekend and their first major upgrade of the year the ability was still there mercedes
+[10:05.98] Mercedes knew what its car needed and knew how to build it.
+[10:09.40] Which makes what happened next quite hard to explain.
+[10:12.04] Because that was the last major package they brought.
+[10:14.88] Every team declares its aerodynamic upgrades to the FIA and by the middle of August it's
+[10:20.38] Ferrari 40, Red Bull 38, McLaren 38, Mercedes 24.
+[10:26.72] Level with Williams.
+[10:28.36] Now counting parts doesn't measure performance obviously.
+[10:31.10] A new floor and a reshaped brake duct both count as one.
+[10:34.96] But the pattern matches what you can see on track.
+[10:37.96] Three teams bringing major packages through the middle of the season
+[10:41.10] and the championship leader turning up to a race it lost with a modified brake duct.
+[10:45.66] The team leading both championships had become the quietest developer at the front of the grid.
+[10:50.18] Somebody chose that.
+[10:51.20] In August, that person explained why.
+[10:53.82] And the answer goes back to a decision taken months before the season started.
+[10:57.94] Every car has a cut-off date.
+[10:59.96] At some point, you have to stop changing the design so the factory can build it.
+[11:04.36] Anything the wind tunnel finds before that date goes on to the car for race one.
+[11:09.30] Anything after it comes later as an upgrade.
+[11:12.20] And Mercedes pushed that cutoff later than they'd ever done before,
+[11:16.12] by several weeks with no safety margin at all.
+[11:19.56] Allison's phrase for it was less than no contingency.
+[11:22.88] Normally that's worth very little.
+[11:24.80] This year it was worth a lot, because the rules are new
+[11:27.90] and the teams are finding lap times six or seven times faster than last season.
+[11:32.26] roughly half a second every two months so those extra weeks were worth a lot of lap time and all
+[11:38.50] of it went into a car that showed up in melbourne what everyone else would bring as their first
+[11:43.22] upgrade mercedes was already racing at round one they started the season one development step ahead
+[11:49.20] of everybody and that's also the cost in allison's words they spent all the performance up front you
+[11:55.36] can only bring that performance once so while ferrari and mclaren were fitting their first
+[11:59.70] upgrades mercedes was still building its next one being a step ahead is why the melbourne gap was so
+[12:05.46] big being a step behind is why it closed so fast and against more than one team at once one
+[12:12.68] development cycle allison says we'll bring that to nothing and that feels quite scary and that's
+[12:18.50] the man who made the call on his own team's podcast front loading the car was the plan
+[12:22.96] losing the lead this fast was the risk that came with it and the risk arrived which would be a
+[12:29.00] tidy enough answer except the team gave a different one 10 days later. Wolf was asked why there was
+[12:35.52] nothing new on the car and he said we haven't got the money to put development on the car. Now what
+[12:42.00] he means is that there is no room under the cost cap and part of the problem is 2027. The rules
+[12:48.28] change again next year and every team has to pay for that out of the same budget. So the FIA gave
+[12:53.82] every team an extra $3 million on top of the cap. And it is up to each team how much of that to
+[12:59.88] spend this year and how much to keep for next year. And when Total Wolf was asked straight out
+[13:05.58] whether Mercedes had spent too much at the start of the season, he said no.
+[13:10.08] So now you've got two explanations. Allison saying the timing went wrong. Wolf saying money
+[13:15.86] isn't there to fix it quickly. McLaren doesn't believe it. When Stella heard the money explanation,
+[13:21.14] his answer was, I would like to believe you, but I actually don't believe you.
+[13:25.58] And he pointed straight at that 3 million.
+[13:28.58] And then Antonelli, after finishing second at Zandvoort,
+[13:31.76] said he's convinced that the car isn't quickest anymore.
+[13:34.68] Now that needs saying carefully.
+[13:36.66] Mercedes is still the most complete package on the grid.
+[13:39.48] It's the one car that works across the widest range of circuits and conditions.
+[13:44.00] And finishing second and third at a race you lose is exactly what that looks like.
+[13:48.62] What's gone is the automatic part.
+[13:50.52] Ferrari and McLaren now can beat depending on the track.
+[13:53.78] The corners, the temperature and the weekend, where in March none of that mattered.
+[13:58.98] In our own view, we don't take the we haven't got the money as proof this car is finished.
+[14:04.86] Wolf may be telling it straight and the 2027 bill is real for everyone,
+[14:09.72] but it's also possible that he's bluffing.
+[14:12.70] Teams in the sport control what they say for a living.
+[14:15.18] And playing down what's coming is a perfectly normal thing to do
+[14:18.36] when your rivals are deciding how much to spend and Allison who's the one person that actually
+[14:23.72] knows what's coming says there's meaningful performance still on the way aimed at putting
+[14:29.08] them back where they were now the front three are covered by a tenth mercedes has to find about the
+[14:34.56] tenth to be clearly the best car again in a season where teams are finding half a second every two
+[14:40.16] months which is why the next few races are the real test ferrari and mclaren have both shown
+[14:45.80] you what their current development phase is worth. Mercedes hasn't shown anyone what's in its next
+[14:51.08] one. That's the only thing left that can still change the order of the season. There's one team
+[14:56.60] this video skipped though. Go back to that upgrade table. Red Bull is near the top of it. 38 declared
+[15:02.64] changes, a car they've rebuilt all season, and Red Bull hasn't even won a race. The engine they
+[15:08.98] built from scratch came out on top when the FIA measured every power unit on the grid. Then the
+[15:14.72] rules frozen, so they built the best engine in Formula 1 and got locked out of developing
+[15:19.74] it.
+[15:20.18] That's the video on your screen right now.
+[15:22.44] How Red Bull went from four titles to a season without a win, and what their own technical
+[15:27.42] director finally admitted they've made a mistake.

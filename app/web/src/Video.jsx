@@ -52,6 +52,10 @@ function avisosDe(video, r, voz, dir, rasc, pub) {
   const itens = []
   let andamento = ''
   if (video.atual === null) return { itens, andamento }
+  // Direção ou montagem trabalhando: não há o que o Felipe fazer, só acompanhar.
+  if (video.atual === 2 && (dir?.gerando || rasc?.gerando)) {
+    return { itens, andamento: `O Diretor está trabalhando no vídeo: ${(rasc?.gerando ? rasc.mensagem : dir.mensagem) || 'preparando'}` }
+  }
   if (video.atual === 0) {
     if (!r) return { itens, andamento }
     const pend = r.achados.filter((a) => !a.decisao).length
@@ -67,6 +71,7 @@ function avisosDe(video, r, voz, dir, rasc, pub) {
       itens.push({ titulo: 'Aprove a capa', texto: 'O roteiro está aprovado. O vídeo só segue para a Voz guia com a capa aprovada: confira a prévia, ajuste o que quiser e aprove.', etapa: 'capa', botao: 'Ir para a capa', alvo: 'painel-capa' })
     }
     if (r.etapa === 'conferindo') andamento = 'O Sonnet está conferindo os fatos do roteiro.'
+    if (r.etapa === 'alterando') andamento = 'O Claude está alterando o roteiro.'
     if (r.etapa === 'gerando') andamento = 'O Sonnet está escrevendo o roteiro.'
   } else if (video.atual === 1 && voz && (voz.aviso || voz.erro) && !voz.gerando) {
     itens.push({ titulo: voz.erro ? 'A voz guia falhou' : 'A voz guia não pode ser gerada', texto: voz.erro || voz.aviso, etapa: 'voz-guia', botao: 'Ir para a voz guia', alvo: 'painel-voz' })
@@ -141,6 +146,10 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
   // Terminou: a pasta não existe mais, então nada mais desta tela pode ser lido.
   const publicado = pub?.estado === 'publicado'
 
+  // Vídeo nascendo (sem nenhuma versão montada e o Diretor trabalhando): o storyboard ainda não abre.
+  const nascendo = !!(dir?.gerando || rasc?.gerando) && !rasc?.versao
+  const temStoryboard = video?.alcancado >= 2 && !!rasc && !nascendo
+
   const fazer = async (acao) => {
     setFalha('')
     try {
@@ -178,7 +187,7 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
                 <span>atualizado {quando(video.atualizado)}</span>
               </p>
             </div>
-            <button className="principal" disabled={!video.alcancado || video.alcancado < 2} title={video.alcancado >= 2 ? 'Vídeo, cenas e direção' : 'O storyboard abre quando o vídeo começar a nascer'} onClick={abrirStoryboard}>
+            <button className="principal" disabled={!temStoryboard} title={temStoryboard ? 'Vídeo, cenas e direção' : nascendo ? 'O vídeo está nascendo: o storyboard abre quando ele ficar pronto' : 'O storyboard abre quando o vídeo nascer'} onClick={abrirStoryboard}>
               Abrir storyboard
             </button>
             <Menu
@@ -209,7 +218,7 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
               <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} pub={pub} abrirStoryboard={abrirStoryboard} />
               {naPublicacao && pub && <Publicacao canal={canal} formato={formato} video={id} titulo={video.titulo} pub={pub} recarregar={recarregarPub} mudou={recarregar} />}
               {/* Publicando, o vídeo sai da tela: tocando, ele prende o arquivo e a pasta não pode ser apagada. */}
-              {video.atual >= 2 && rasc && pub?.estado !== 'rodando' && <RascunhoNoCard canal={canal} formato={formato} video={id} rasc={rasc} recarregar={recarregarRasc} mudou={recarregar} abrirStoryboard={abrirStoryboard} />}
+              {video.atual >= 2 && rasc && pub?.estado !== 'rodando' && <RascunhoNoCard canal={canal} formato={formato} video={id} rasc={rasc} dir={dir} recarregar={recarregarRasc} mudou={recarregar} abrirStoryboard={abrirStoryboard} />}
               {video.atual >= 1 && voz && <Voz canal={canal} formato={formato} video={id} voz={voz} recarregar={recarregarVoz} mudou={recarregar} />}
               {video.atual !== null && (
                 <Roteiro canal={canal} formato={formato} video={id} r={roteiro} erro={erroRoteiro} mudou={() => { recarregar(); recarregarRoteiro() }} recarregar={recarregarRoteiro} />

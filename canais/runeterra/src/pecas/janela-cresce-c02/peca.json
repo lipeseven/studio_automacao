@@ -1,0 +1,19 @@
+{
+  "id": "janela-cresce-c02",
+  "nome": "Janela que cresce",
+  "descricao": "Arte em janela ao lado de um castelinho cercado à mão; na palavra, a janela cresce até cobrir a tela. Para o pequeno que vira imenso.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia",
+  "ajuda": {
+    "nome": "Nome grande e preto na página, ao lado da janela.",
+    "pequeno": "Legenda do castelinho; ele e a cerca à mão aparecem junto.",
+    "tempoCresce": "Quando a janela começa a crescer (leva 0,65 s para cobrir a tela).",
+    "grande": "Texto branco sobre a arte já em tela cheia."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.412Z"
+  },
+  "usos": []
+}

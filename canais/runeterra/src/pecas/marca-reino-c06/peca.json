@@ -1,0 +1,19 @@
+{
+  "id": "marca-reino-c06",
+  "nome": "Marca no reino",
+  "descricao": "Pergaminho e estandarte recebem o carimbo de asas, a arte vira estátua num pedestal e a tropa ergue as lanças. Para legados que ainda mandam.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome, com troca de estado",
+  "ajuda": {
+    "item1": "Rótulo do pergaminho.",
+    "item2": "Rótulo do estandarte.",
+    "tempoMarca": "As asas douradas batem no pergaminho e, logo depois, no estandarte.",
+    "tempoEstatua": "A arte perde a cor, ganha pedestal e os soldados sobem pelo rodapé."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.929Z"
+  },
+  "usos": []
+}

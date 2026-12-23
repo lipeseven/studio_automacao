@@ -1,0 +1,19 @@
+{
+  "id": "alarme-c03",
+  "nome": "Festa que vira alarme",
+  "descricao": "Arte em tela cheia com bandeirinhas de festa; a corda arrebenta, tudo cai e a arte passa a emitir ondas de alarme. Para boas notícias que são mau sinal.",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação",
+  "ajuda": {
+    "tempoCai": "Quando a corda arrebenta e as bandeirinhas despencam.",
+    "tempoAlarme": "Quando as ondas e o pulso de luz começam e a tela leva um tranco.",
+    "luzX": "De onde saem as ondas, na horizontal da arte: 0 é a esquerda, 1 a direita.",
+    "luzY": "De onde saem as ondas, na vertical da arte: 0 é o topo, 1 a base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.857Z"
+  },
+  "usos": []
+}

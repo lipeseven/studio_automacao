@@ -1,0 +1,16 @@
+{
+  "id": "ataque-povoado-c07",
+  "nome": "Ataque ao povoado",
+  "descricao": "Uma fila de casinhas embaixo do quadro largo; flechas em chamas caem por trás dele, acertam os telhados e tudo pega fogo. Para ataques que mudam o rumo.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAtaque": "Instante em que a primeira flecha acerta um telhado; as outras vêm em seguida, da esquerda para a direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.896Z"
+  },
+  "usos": []
+}

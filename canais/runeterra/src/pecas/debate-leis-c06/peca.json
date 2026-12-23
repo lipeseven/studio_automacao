@@ -1,0 +1,18 @@
+{
+  "id": "debate-leis-c06",
+  "nome": "Menina das leis",
+  "descricao": "Uma criança cresce, desenrola um pergaminho comprido e empurra três anciãos com ele. Para personagens precoces que discutem com os adultos.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Palavra grande que sobe junto com a abertura do pergaminho.",
+    "tempoDiscute": "O pergaminho estica e cutuca os anciãos, que se inclinam.",
+    "tempoLideres": "Segundo empurrão, mais forte."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.109Z"
+  },
+  "usos": []
+}

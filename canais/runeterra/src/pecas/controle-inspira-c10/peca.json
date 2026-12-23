@@ -1,0 +1,19 @@
+{
+  "id": "controle-inspira-c10",
+  "nome": "Solta os fios",
+  "descricao": "Tela cheia: uma palavra pendurada por fios de marionete despenca quando os fios se rompem, e outra sobe com a luz que sai das mãos do personagem. Para trocar o mando pelo exemplo.",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura. Mantém a luz presa às mãos.",
+    "luzX": "Ponto da arte de onde a luz sai (0 esquerda, 1 direita).",
+    "luzY": "Ponto da arte de onde a luz sai (0 topo, 1 base).",
+    "tempoRompe": "Os fios se soltam e a palavra pendurada cai para fora da tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.103Z"
+  },
+  "usos": []
+}

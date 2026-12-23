@@ -1,0 +1,53 @@
+{
+  "id": "quadro-que-cai-c02",
+  "nome": "Quadro que cai",
+  "descricao": "Quadro pendurado que solta do prego e despenca; outro toma o lugar e recebe grades desenhadas à mão. Para viradas de destino.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo e troca de estado",
+  "ajuda": {
+    "texto1": "Frase preta embaixo do primeiro quadro; some devagar quando ele cai.",
+    "tempoQueda": "Instante em que o primeiro quadro se solta e o segundo desce no lugar.",
+    "texto2": "Frase preta embaixo do segundo quadro; entra junto com as grades.",
+    "tempoGrade": "Instante em que as grades descem e a arte perde a cor."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeira arte",
+      "largura": 1200,
+      "altura": 690,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segunda arte",
+      "largura": 1200,
+      "altura": 690,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.422Z"
+  },
+  "usos": []
+}

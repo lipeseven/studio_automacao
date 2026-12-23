@@ -1,0 +1,19 @@
+{
+  "id": "picos-oeste-c10",
+  "nome": "Luz acesa no pico",
+  "descricao": "Paisagem em tela cheia: a câmera voa entre nuvens até um pico pequeno, onde uma luzinha acende e é circulada à mão. Para dizer onde alguém mora.",
+  "motor": "remotion",
+  "tecnica": "Figura pequena marcada como régua, aplicada a um lugar",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura. Mantém a luz e o círculo presos ao pico.",
+    "casaX": "Onde fica o pico na arte (0 esquerda, 1 direita).",
+    "casaY": "Onde fica o pico na arte (0 topo, 1 base).",
+    "raio": "Raio do círculo à mão, em pixels, antes do zoom da câmera."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.150Z"
+  },
+  "usos": []
+}

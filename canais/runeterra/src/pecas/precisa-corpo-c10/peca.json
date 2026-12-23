@@ -1,0 +1,36 @@
+{
+  "id": "precisa-corpo-c10",
+  "nome": "Precisa de um corpo",
+  "descricao": "Uma estrela tenta empurrar uma pedra e atravessa como fantasma; então entra no corpo de alguém, que acende e empurra a pedra para fora. Para poderes que dependem de um hospedeiro.",
+  "motor": "remotion",
+  "tecnica": "Encaixe de mortal e Aspecto (identidade do vídeo)",
+  "ajuda": {
+    "tempoTenta": "A estrela se joga na pedra, passa por dentro dela e volta.",
+    "tempoEntra": "A estrela encolhe e entra na pessoa, que fica dourada.",
+    "tempoAge": "A pessoa corre até a pedra e a rola para fora da tela."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 750,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.153Z"
+  },
+  "usos": []
+}

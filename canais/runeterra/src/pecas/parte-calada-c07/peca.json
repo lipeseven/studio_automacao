@@ -1,0 +1,16 @@
+{
+  "id": "parte-calada-c07",
+  "nome": "Parte calada",
+  "descricao": "Uma figura pequena no chão pergunta para um quadro que paira; o quadro não responde, a interrogação cai no chão e ele sobe para fora da tela soltando penas.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "imagem": "A arte de quem não responde e vai embora."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.122Z"
+  },
+  "usos": []
+}

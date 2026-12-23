@@ -1,0 +1,18 @@
+{
+  "id": "oferta-coroa-c09",
+  "nome": "Coroa de presente",
+  "descricao": "O quadro desce diante de um povo que sobe pelo pé da tela e pula de braços erguidos; o nome é gritado e uma coroa sai do meio da multidão e pousa em cima do quadro. Para adoração e presentes.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAdora": "O povo passa a pular mais alto e raios dourados surgem em volta do quadro.",
+    "tempoNome": "O nome entra à direita e um sol sobe à esquerda.",
+    "tempoPousa": "Instante em que a coroa encosta no quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.192Z"
+  },
+  "usos": []
+}

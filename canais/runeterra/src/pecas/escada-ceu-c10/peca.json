@@ -1,0 +1,20 @@
+{
+  "id": "escada-ceu-c10",
+  "nome": "Escada para o céu",
+  "descricao": "Tela cheia: a menina sobe a montanha em silhueta e, do cume, degraus de luz se acendem um a um até a criatura celeste, e ela segue por eles. Para sonhos e lendas.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura. Mantém o fim da escada preso à criatura.",
+    "alvoX": "Onde a escada termina na arte (0 esquerda, 1 direita).",
+    "alvoY": "Onde a escada termina na arte (0 topo, 1 base).",
+    "tempoCeu": "A menina chega ao cume e os degraus começam a acender.",
+    "tempoLenda": "A criatura celeste e a tela ficam mais claras."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.115Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,52 @@
+{
+  "id": "sentenca-c06",
+  "nome": "Sentença interrompida",
+  "descricao": "Uma espada enorme desce sobre um condenado de joelhos e correntes a agarram no último instante. Para execuções barradas.",
+  "motor": "remotion",
+  "tecnica": "Empurrão vertical com troca de estado",
+  "ajuda": {
+    "pedido": "O que o condenado implora, ao lado dele.",
+    "tempoSegura": "As correntes agarram a lâmina e a segunda arte empurra a primeira para cima.",
+    "pergunta": "Texto sob o quadro; quebre em duas linhas se for longo."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem julga",
+      "largura": 800,
+      "altura": 730,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem impede",
+      "largura": 800,
+      "altura": 730,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.160Z"
+  },
+  "usos": []
+}

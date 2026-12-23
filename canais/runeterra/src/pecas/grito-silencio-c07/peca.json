@@ -1,0 +1,19 @@
+{
+  "id": "grito-silencio-c07",
+  "nome": "Grito que vira silêncio",
+  "descricao": "Ondas saem da boca da personagem e uma palavra enorme é gritada; outra é negada com risco à mão. Depois tudo emudece, a cor some e uma voz fraca chega do canto.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Palavra gritada, com as letras tremendo. Até 9 letras cabe bem.",
+    "negada": "Palavra menor que entra embaixo e é riscada à mão.",
+    "bocaX": "De onde saem as ondas do grito, da esquerda (0) à direita (1).",
+    "bocaY": "Altura de onde saem as ondas: 0 é o topo."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.099Z"
+  },
+  "usos": []
+}

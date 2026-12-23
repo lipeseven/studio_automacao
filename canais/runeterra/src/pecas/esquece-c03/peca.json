@@ -1,0 +1,53 @@
+{
+  "id": "esquece-c03",
+  "nome": "Apagar a ideia",
+  "descricao": "O círculo de uma personagem esfrega a ideia luminosa da outra até apagá-la, mas ela volta maior e a joga para fora. Para pedidos ignorados.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "simboloX": "Onde a lua brilha na horizontal do quadro: 0 é a esquerda, 1 a direita. Escolha uma parte escura.",
+    "simboloY": "Onde a lua brilha na vertical do quadro: 0 é o topo, 1 a base.",
+    "fala": "Pedido curto escrito no pé do quadro enquanto o círculo esfrega.",
+    "tempoVolta": "Quando a lua reacende maior e arremessa o círculo para fora."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quadro",
+      "largura": 1580,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Círculo",
+      "largura": 270,
+      "altura": 270,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.882Z"
+  },
+  "usos": []
+}

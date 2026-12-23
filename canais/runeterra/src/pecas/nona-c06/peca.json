@@ -1,0 +1,18 @@
+{
+  "id": "nona-c06",
+  "nome": "A nona da fila",
+  "descricao": "Oito círculos numerados se enfileiram e a esfera da personagem despenca na ponta, empurrando os outros. Para quem entra numa lista de última hora.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "ajuda": {
+    "tempoLista": "Os oito números sobem um por um a partir daqui.",
+    "tempoNona": "A esfera do capítulo cai na nona posição e a fila se espreme.",
+    "legenda": "Motivo, em preto, embaixo da fila."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.939Z"
+  },
+  "usos": []
+}

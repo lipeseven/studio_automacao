@@ -1,0 +1,37 @@
+{
+  "id": "porta-aspectos-c10",
+  "nome": "Porta com placa",
+  "descricao": "A arte é a placa pendurada sobre uma porta: estrelas douradas entram, mas a porta fecha na cara da figura de chifre, que quica de volta. Para quem parece do grupo e não é.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoEntram": "As cinco estrelas entram pela porta aos pulos.",
+    "tempoPalavra1": "A palavra entra pela esquerda e as estrelas ganham um halo lilás.",
+    "tempoVem": "A figura de chifre corre da direita até a porta.",
+    "tempoFecha": "As duas folhas da porta batem e a figura é jogada de volta."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Placa",
+      "largura": 1000,
+      "altura": 137,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.201Z"
+  },
+  "usos": []
+}

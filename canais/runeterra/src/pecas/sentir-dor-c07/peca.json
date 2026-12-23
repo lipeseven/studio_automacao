@@ -1,0 +1,19 @@
+{
+  "id": "sentir-dor-c07",
+  "nome": "Sentir a própria dor",
+  "descricao": "Um clérigo hesita entre duas placas com motivos; correntes saem do quadro, o prendem em fogo violeta e palavras pesadas caem sobre ele até ele ajoelhar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "motivo1": "Texto da placa da esquerda; uma quebra de linha separa em duas linhas.",
+    "motivo2": "Texto da placa da direita.",
+    "peso1": "Primeira palavra que cai em cima dele.",
+    "peso2": "Segunda palavra, que cai sobre a primeira e o faz ajoelhar mais."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.148Z"
+  },
+  "usos": []
+}

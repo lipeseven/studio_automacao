@@ -1,0 +1,18 @@
+{
+  "id": "cinema-c06",
+  "nome": "Película que cresce",
+  "descricao": "A cinemática roda numa tira de filme com o nome embaixo e cresce até cobrir a tela. Para citar uma cinemática pelo nome.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia; cinemática citada pelo nome",
+  "ajuda": {
+    "imagem": "Vídeo que roda dentro da película.",
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "tempoCresce": "A película some e o vídeo ocupa a tela inteira."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.104Z"
+  },
+  "usos": []
+}

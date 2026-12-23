@@ -1,0 +1,53 @@
+{
+  "id": "protetora-chiclete-c09",
+  "nome": "Protetora de chiclete",
+  "descricao": "Um lugar tracejado com escudo anuncia quem vai proteger; a personagem entra quicando, enche uma bola de chiclete que cresce até o outro quadro e estoura na cara dele, que se encolhe. Para duplas improváveis.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "tempoEscudo": "O escudo com a interrogação se desenha à mão no lugar vazio.",
+    "tempoChega": "A protetora entra por baixo e ocupa o lugar tracejado.",
+    "tempoBola": "A bola de chiclete começa a crescer na direção do outro quadro.",
+    "tempoEstoura": "A bola estoura, o chiclete gruda no quadro da esquerda e ele se encolhe."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Protegido",
+      "largura": 600,
+      "altura": 730,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Protetora",
+      "largura": 660,
+      "altura": 650,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.205Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,52 @@
+{
+  "id": "nunca-inimigas-c07",
+  "nome": "Nunca inimigas",
+  "descricao": "Dois quadros de costas viradas se aproximam e se encostam cabeça com cabeça enquanto um laço à mão amarra os dois; a palavra que os separava cai entre eles e é riscada.",
+  "motor": "remotion",
+  "tecnica": "Dupla fixa como âncora do par",
+  "ajuda": {
+    "nome1": "Nome embaixo do quadro da esquerda.",
+    "nome2": "Nome embaixo do quadro da direita.",
+    "palavra": "Palavra que cai no meio e leva o risco à mão."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte 1",
+      "largura": 600,
+      "altura": 620,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte 2",
+      "largura": 600,
+      "altura": 620,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:37:03.377Z"
+  },
+  "usos": []
+}

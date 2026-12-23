@@ -1,0 +1,20 @@
+{
+  "id": "coroa-cometas-c09",
+  "nome": "Coroa que cai em cometas",
+  "descricao": "Tela cheia: a coroa da arte racha e solta pedaços dourados, que descem pela tela como cometas, cada vez maiores. Para poderes e prisões que se desfazem.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura do arquivo da arte; mantém as rachaduras presas à coroa.",
+    "coroaX": "Onde as rachaduras nascem: 0 é a esquerda da arte, 1 a direita.",
+    "coroaY": "Onde as rachaduras nascem: 0 é o topo da arte, 1 a base.",
+    "tempoPedacos": "Os pedaços pequenos começam a se soltar da coroa, um depois do outro.",
+    "tempoCometas": "Uma chuva de cometas maiores cruza a tela perto da câmera."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.155Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "corpo-proprio-c10",
+  "nome": "Corpo próprio",
+  "descricao": "Ao lado do vídeo, uma figura de luz dispensa o corpo que se oferece, larga a casca brilhante aos pedaços e cai no chão de carne e osso, com o coração batendo. Para quem abre mão da imortalidade.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "imagem": "Arquivo do vídeo do acervo que roda dentro do quadro (vid/...).",
+    "videoInicio": "Segundo do vídeo em que o quadro começa a tocar.",
+    "tempoDispensa": "A figura de luz balança em negação e o corpo oferecido afunda.",
+    "tempoLarga": "A casca dourada quebra em pedaços que sobem até a hora da queda.",
+    "tempoCorpo": "A figura cai com peso no chão e o quadro do vídeo treme."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Vídeo",
+      "largura": 910,
+      "altura": 650,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.157Z"
+  },
+  "usos": []
+}

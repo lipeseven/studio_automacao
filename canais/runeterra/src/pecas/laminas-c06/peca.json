@@ -1,0 +1,21 @@
+{
+  "id": "laminas-c06",
+  "nome": "Duas lâminas",
+  "descricao": "Duas lâminas se cruzam e o fogo sobe, ou metades de uma espada se emendam enquanto uma palavra é riscada e queimada.",
+  "motor": "remotion",
+  "tecnica": "Encaixe de duas partes por eixos opostos",
+  "ajuda": {
+    "imagem": "Arte ou cinemática em tela cheia.",
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "modo": "Cruzar = duas espadas em X; emendar = duas metades viram uma espada.",
+    "laminaX": "Onde as lâminas se encontram, na largura da tela.",
+    "palavra": "Texto que aparece sobre a arte, leva um risco à mão e some devagar.",
+    "palavraX": "Centro da palavra na largura da tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.125Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "volta-da-historia-c09",
+  "nome": "A volta que isso deu",
+  "descricao": "Tela cheia: um elmo é partido ao meio por um golpe e as metades caem; depois uma seta à mão dá a volta na tela inteira e retorna ao ponto de partida. Para ironias do destino.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "elmoX": "Posição do elmo na tela: 0 é a esquerda, 1 a direita. Deixe-o longe do rosto.",
+    "elmoY": "Posição do elmo na tela: 0 é o topo, 1 a base.",
+    "tempoGolpe": "O corte atravessa o elmo, a tela treme e as metades caem."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.223Z"
+  },
+  "usos": []
+}

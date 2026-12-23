@@ -1,0 +1,55 @@
+{
+  "id": "peregrinos-c02",
+  "nome": "Peregrinos na encosta",
+  "descricao": "Bonecos sobem a encosta: a maioria despenca, alguns fogem para trás do quadro e um só chega ao cume. Para provações em que quase todos desistem.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempo2": "Quando a segunda arte sobe e empurra a primeira para fora.",
+    "tempoQueda": "Quando os seis primeiros bonecos começam a despencar, um após o outro.",
+    "tempoFuga": "Quando três bonecos largam a trilha e somem atrás do quadro.",
+    "fuga": "Palavra curta ao pé da montanha, no caminho de quem foge.",
+    "nome": "Nome que acompanha o boneco que segue até o cume.",
+    "tempoSubida": "Quando ele faz o último trecho até o topo."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeira arte",
+      "largura": 580,
+      "altura": 850,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segunda arte",
+      "largura": 580,
+      "altura": 850,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.418Z"
+  },
+  "usos": []
+}

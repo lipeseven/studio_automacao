@@ -1,0 +1,17 @@
+{
+  "id": "ciclo-c07",
+  "nome": "Ciclo que se alimenta",
+  "descricao": "Setas à mão giram em volta do quadro levando palavras; quando o ciclo é alimentado, giram mais rápido e pegam fogo. Para círculos viciosos.",
+  "motor": "remotion",
+  "tecnica": "Diagrama em círculos ligados por linhas à mão",
+  "ajuda": {
+    "palavra1": "Primeira das três palavras que viajam entre as setas; use palavras curtas.",
+    "tempoAlimenta": "Instante em que o giro acelera e as chamas crescem."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.071Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "boletim-c03",
+  "nome": "Boletim da aluna",
+  "descricao": "Boletim escolar com foto ganha vistos à mão a cada qualidade; o papel cai e a foto vai para o meio de uma guarda de escudos. Para alunos exemplares e promoções.",
+  "motor": "remotion",
+  "tecnica": "Painel viajante",
+  "ajuda": {
+    "nota1": "Primeira linha do boletim; o visto vermelho é desenhado logo depois dela.",
+    "nota2": "Segunda linha do boletim; o visto vermelho é desenhado logo depois dela.",
+    "tempoPromove": "Quando o papel despenca e só a foto fica, deslizando para o centro.",
+    "grupo": "Nome escrito embaixo da foto quando os guerreiros se erguem.",
+    "tempoSaudacao": "Quando os guerreiros levantam as lanças."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.863Z"
+  },
+  "usos": []
+}

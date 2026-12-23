@@ -1,0 +1,20 @@
+{
+  "id": "lamina-quebra-c07",
+  "nome": "Lâminas que se quebram",
+  "descricao": "Arte em tela cheia apagada que recebe um golpe por palavra: cada lâmina, uma diferente da outra, bate no mesmo ponto e se parte.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "temposGolpes": "Um instante por golpe, em segundos; cada golpe usa uma lâmina diferente e alterna os alvos.",
+    "alvo1X": "Onde batem o 1º e o 3º golpe, da esquerda (0) à direita (1).",
+    "alvo1Y": "Altura do 1º e do 3º golpe.",
+    "alvo2X": "Onde batem o 2º e o 4º golpe.",
+    "alvo2Y": "Altura do 2º e do 4º golpe."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.103Z"
+  },
+  "usos": []
+}

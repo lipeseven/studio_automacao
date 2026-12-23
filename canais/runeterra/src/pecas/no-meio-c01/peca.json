@@ -1,0 +1,67 @@
+{
+  "id": "no-meio-c01",
+  "nome": "Se mete no meio",
+  "descricao": "O agressor à esquerda avança sobre a palavra à direita; quem defende sobe entre os dois, empurra cada um para o seu lado e segura a investida com um arco de escudo à mão.",
+  "motor": "remotion",
+  "tecnica": "Empurrar e sobrepor + painel viajante",
+  "ajuda": {
+    "imagem": "Arte de quem entra no meio e defende.",
+    "imagem2": "Arte do agressor; é espremida para a esquerda quando o do meio entra.",
+    "palavra": "Quem está sendo defendido, em texto grande à direita.",
+    "nota": "Frase menor embaixo da palavra. Vazio = sem nota.",
+    "tempoMete": "Quando o do meio sobe e empurra os dois lados.",
+    "tempoEscudo": "Quando o arco do escudo é riscado e o agressor bate nele (bate de novo 1 s depois)."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Centro",
+      "largura": {
+        "campo": "larguraCentro",
+        "padrao": 620
+      },
+      "altura": {
+        "campo": "alturaCentro",
+        "padrao": 800
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Agressor",
+      "largura": {
+        "campo": "larguraAgressor",
+        "padrao": 500
+      },
+      "altura": {
+        "campo": "alturaAgressor",
+        "padrao": 800
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:14:16.757Z"
+  },
+  "usos": []
+}

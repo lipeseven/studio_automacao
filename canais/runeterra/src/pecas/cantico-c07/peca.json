@@ -1,0 +1,22 @@
+{
+  "id": "cantico-c07",
+  "nome": "Estante e conspiração",
+  "descricao": "Uma obra citada salta da estante embaixo da faixa de arte; depois a estante afunda, encapuzados erguem punhais para a personagem e o nome dela é riscado e trocado.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "obra": "Título escrito embaixo da faixa de arte; some devagar antes da trama.",
+    "dono1": "Nome escrito sobre os livros da esquerda; vazio não mostra nada.",
+    "dono2": "Nome escrito sobre os livros da direita; vazio não mostra nada.",
+    "nome": "O nome que leva o risco à mão.",
+    "nomeNovo": "O nome que cai ao lado, no lugar do riscado.",
+    "alvoX": "Onde o círculo vermelho marca a personagem, da esquerda (0) à direita (1) da tela.",
+    "alvoY": "Altura do círculo na tela: 0 é o topo, 1 é o pé."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.068Z"
+  },
+  "usos": []
+}

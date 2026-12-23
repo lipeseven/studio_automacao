@@ -1,0 +1,23 @@
+{
+  "id": "aviso-brinde-c05",
+  "nome": "Aviso com brinde",
+  "descricao": "Uma carta se abre e só traz interrogações; o buraco da arte ao lado suga a carta inteira e o quadro ganha laço de presente. Para avisos que ninguém entende e que vêm com desastre junto.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAbre": "O envelope abre e a primeira interrogação sobe.",
+    "tempoDuvida": "Mais duas interrogações aparecem na carta.",
+    "tempoTreme": "A carta treme e o redemoinho começa a girar na arte.",
+    "tempoSuga": "A carta vai em espiral para dentro do buraco e o quadro treme.",
+    "tempoLaco": "Fita e laço de presente embrulham o quadro.",
+    "etiqueta": "Palavra na etiqueta do presente.",
+    "buracoX": "Para onde a carta é sugada, dentro do quadro: 0 esquerda, 1 direita.",
+    "buracoY": "Para onde a carta é sugada, dentro do quadro: 0 topo, 1 base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.087Z"
+  },
+  "usos": []
+}

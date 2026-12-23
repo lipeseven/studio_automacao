@@ -1,0 +1,19 @@
+{
+  "id": "metade-apagada-c04",
+  "nome": "Metade apagada",
+  "descricao": "Pinceladas pretas cobrem a metade direita da arte, mas o que foi escondido continua brilhando. Para negação e censura.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "tempoPinta": "Instante em que o pincel começa a cobrir a metade direita (leva 1,25 s).",
+    "palavra": "Texto branco sobre a tinta preta.",
+    "brilhoX": "Posição horizontal da lua que brilha por baixo da tinta: ponha onde a lua da arte está.",
+    "brilhoY": "Posição vertical da lua que brilha por baixo da tinta."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.893Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "vira-coleira-c09",
+  "nome": "Coroa que vira coleira",
+  "descricao": "Tela cheia: a coroa escorrega da cabeça e fecha no pescoço como coleira, aperta, drena a luz do personagem e por fim o arremessa para o céu, encolhido num ponto. Para presentes que eram armadilha.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura do arquivo da arte; mantém a coleira presa ao pescoço.",
+    "cabecaX": "Onde a coroa começa: 0 é a esquerda da arte, 1 a direita.",
+    "cabecaY": "Onde a coroa começa: 0 é o topo da arte, 1 a base.",
+    "pescocoX": "Onde a coleira fecha: 0 é a esquerda da arte, 1 a direita.",
+    "pescocoY": "Onde a coleira fecha: 0 é o topo da arte, 1 a base.",
+    "tempoPalavra": "A coroa chega ao pescoço, vira coleira e a palavra bate na tela.",
+    "tempoDrena": "Pequenos sóis passam a sair da coleira e a arte perde a cor.",
+    "tempoExpulsa": "A arte inteira encolhe num círculo e voa para o céu noturno."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.220Z"
+  },
+  "usos": []
+}

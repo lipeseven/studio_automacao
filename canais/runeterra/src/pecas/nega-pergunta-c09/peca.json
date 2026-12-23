@@ -1,0 +1,19 @@
+{
+  "id": "nega-pergunta-c09",
+  "nome": "Ofendido com a pergunta",
+  "descricao": "O quadro do personagem rebate para fora da tela cada palavra que tentam colar nele; uma interrogação o cutuca, ele incha de raiva, solta fumaça e a sopra para longe. Para definição pela negação com ironia.",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação",
+  "ajuda": {
+    "tempoTapa1": "Instante da batida: o quadro se joga para a esquerda e a palavra sai voando.",
+    "tempoTapa2": "Instante da batida: o quadro se joga para a direita e a palavra sai voando.",
+    "tempoOfende": "O quadro incha, avermelha, treme e começa a soltar fumaça.",
+    "tempoSopra": "O sopro leva a interrogação para fora da tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.189Z"
+  },
+  "usos": []
+}

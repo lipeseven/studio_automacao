@@ -1,0 +1,17 @@
+{
+  "id": "severum-c08",
+  "nome": "Ilha arrancada do ar",
+  "descricao": "Tela cheia: uma pistola agarra com um raio uma ilha de pedra que flutua, arranca-a do ar e a derruba sobre os inimigos; poucos escapam correndo. Para golpes que usam o cenário.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoRaio": "O raio prende a ilha, que passa a tremer e soltar pedras até cair.",
+    "tempoEsmaga": "Instante do impacto; a queda começa um pouco antes."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.149Z"
+  },
+  "usos": []
+}

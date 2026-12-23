@@ -1,0 +1,19 @@
+{
+  "id": "puxado-topo-c05",
+  "nome": "Puxado até o topo",
+  "descricao": "O quadro do personagem é arrastado por uma corda encosta acima, aos trancos: avança, escorrega, sua e só então chega à bandeira. Para conquistas que custam caro.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "bandeira": "Palavra curta escrita na bandeira do cume (até 5 letras).",
+    "tempo1": "A corda dá o primeiro tranco e o quadro sobe um pouco.",
+    "tempoSofre": "O quadro perde o pé e desce um trecho, soltando pedras.",
+    "tempoTopo": "Último puxão: o quadro chega ao lado da bandeira e se endireita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.151Z"
+  },
+  "usos": []
+}

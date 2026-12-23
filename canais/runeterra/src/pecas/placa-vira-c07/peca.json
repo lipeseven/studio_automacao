@@ -1,0 +1,17 @@
+{
+  "id": "placa-vira-c07",
+  "nome": "Placa de dois sentidos",
+  "descricao": "Uma placa pendurada mostra como um lado chama o fato e gira para mostrar a palavra do outro; depois uma asa sai do quadro e abriga pessoas pequenas. Para o mesmo ato visto de dois jeitos.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "quem1": "Linha pequena no alto da placa dourada, antes de girar.",
+    "quem2": "Linha pequena no alto da placa roxa, depois de girar."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.943Z"
+  },
+  "usos": []
+}

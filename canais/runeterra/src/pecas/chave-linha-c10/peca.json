@@ -1,0 +1,36 @@
+{
+  "id": "chave-linha-c10",
+  "nome": "Linha que não fica reta",
+  "descricao": "A arte em círculo gira como chave e estica uma linha torta até ela ficar reta; quando as pessoas andam por ela, a linha se contorce de novo e a chave é jogada para trás. Para o que não dá para consertar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAperta": "O círculo dá três apertos, e a cada um a linha fica mais reta.",
+    "tempoGente": "Três pessoas entram pela esquerda andando sobre a linha.",
+    "tempoTorce": "A linha volta a ondular, as pessoas acompanham as curvas e o círculo recua."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 640,
+      "altura": 640,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.096Z"
+  },
+  "usos": []
+}

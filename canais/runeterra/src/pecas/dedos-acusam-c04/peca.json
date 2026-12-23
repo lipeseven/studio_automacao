@@ -1,0 +1,21 @@
+{
+  "id": "dedos-acusam-c04",
+  "nome": "Dedos que acusam",
+  "descricao": "Mãos entram de todas as bordas apontando para o rosto e um carimbo cai com a acusação. Para julgamentos sem defesa.",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação e sobreposição literal do verbo",
+  "ajuda": {
+    "alvoX": "Ponto da tela para onde todas as mãos apontam, da esquerda (0) à direita (1).",
+    "alvoY": "Ponto da tela para onde todas as mãos apontam, do topo (0) à base (1).",
+    "negada": "Palavra que aparece, é riscada e cai antes da acusação.",
+    "tempoDedos": "Instante em que a palavra é riscada e as mãos entram.",
+    "carimbo": "Palavra da acusação, em caixa grande sobre a parte de baixo.",
+    "inclinacao": "Giro do carimbo em graus; negativo inclina para o outro lado."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:24:22.823Z"
+  },
+  "usos": []
+}

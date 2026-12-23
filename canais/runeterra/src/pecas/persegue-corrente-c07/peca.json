@@ -1,0 +1,18 @@
+{
+  "id": "persegue-corrente-c07",
+  "nome": "Investida acorrentada",
+  "descricao": "Um cavaleiro em silhueta investe pela tela, correntes em chamas saem da mão da personagem, o freiam no meio do golpe e ele tomba.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "nome": "Rótulo em cima do cavaleiro; some quando as correntes saem.",
+    "maoX": "De onde saem as correntes, da esquerda (0) à direita (1). Ponha em cima da mão da arte.",
+    "maoY": "Altura de onde saem as correntes: 0 é o topo, 1 é o pé."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.132Z"
+  },
+  "usos": []
+}

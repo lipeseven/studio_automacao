@@ -143,6 +143,12 @@ O projeto fica em `C:`.
 - Canais que percorrem um catálogo item por item (campeões, carros, times...) compartilham as características do formato: capa em grade com muitos itens e a câmera da capa com zoom e pan; layout de página branca com o título do capítulo no topo (nome, sem epíteto) e a esfera do capítulo no canto, usado sempre que a cena não está em tela cheia nem usa a altura toda; fonte Comic Sans Bold; fundo branco; o nome e o epíteto do capítulo são ditos no início da voz e cobertos pela câmera da capa; efeitos desenhados à mão, sem traço perfeito.
 - Isso é característica do formato, não de um canal. O que é do assunto (personagens, lore, regras de um jogo) fica no canal.
 
+## Tempo até o vídeo pronto
+- Roteiro alterado num vídeo já montado: a direção mantém os trechos de texto igual (o Diretor lê só as frases que mudaram, `nucleo/direcao/reuso.mjs`) e a montagem é mantida, com os tempos recalculados pelas âncoras; só as cenas que tocam a parte alterada vão ao Claude (`nucleo/edicao/ajuste.mjs`). Capítulo remontado do zero só com mais de 30% do texto novo, identidade ou notas diferentes, ou a pedido.
+- Cota esgotada sem conta livre: os trabalhos longos esperam o horário de volta e seguem sozinhos (`aoEsperar` em `pedirAoClaude`).
+- O Diretor monta até 5 capítulos ao mesmo tempo e cada um entra no render assim que fica pronto. Peça que um capítulo ainda está escrevendo fica fora do `registro.ts`.
+- Busca de imagem na internet: uma pesquisa por personagem (até 6 trechos), 3 em paralelo.
+
 ## Edição sem o Claude (regra decidida)
 - Depois do primeiro rascunho montado, o Felipe mexe no vídeo quantas vezes quiser sem depender do Claude nem da cota do plano: trocar imagem ou vídeo, texto na tela, estilo de entrada, e pedir novo render. O Claude só entra quando a mudança é criativa ou estrutural (ex.: um trecho que passa de "sem imagem" para "com imagem", mudança de layout pedida em linguagem natural, "Ajuste fino").
 - O render nunca chama o Claude para algo que ele não fez. Trocar imagem na Direção troca o arquivo direto nas cenas (`aplicarTrocas`, `meta.itens` guarda o item de cada trecho quando o Diretor montou); o hash do Diretor não depende de qual imagem foi escolhida. Botão "Renderizar alterações (sem Claude)" no Rascunho refaz só os capítulos que mudaram.

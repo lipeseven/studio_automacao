@@ -1,0 +1,18 @@
+{
+  "id": "casal-sobe-c06",
+  "nome": "Casal na encosta",
+  "descricao": "Dois presos pela mesma corda sobem uma crista desenhada, com explosões mágicas no céu e a tribo lá embaixo. Para jornadas em nome de quem ficou.",
+  "motor": "remotion",
+  "tecnica": "original (a montanha como cenário)",
+  "ajuda": {
+    "legenda": "Nomes que aparecem em preto logo abaixo do quadro.",
+    "tempoGuerra": "Começo das sete explosões coloridas no céu, uma atrás da outra.",
+    "tempoTribo": "Instante em que as cabanas surgem na base da montanha."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.099Z"
+  },
+  "usos": []
+}

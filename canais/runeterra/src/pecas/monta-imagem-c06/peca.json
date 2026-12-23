@@ -1,0 +1,18 @@
+{
+  "id": "monta-imagem-c06",
+  "nome": "Imagem montada em pedaços",
+  "descricao": "A arte se monta como quebra-cabeça e uma peça nunca chega. Para lembranças e ideias que alguém constrói sem saber tudo.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "falta": "Número da peça que não chega, contando da esquerda para a direita e de cima para baixo (0 a 11).",
+    "tempoPronta": "Quanto mais longe do começo, mais devagar as peças chegam.",
+    "tempoBrilho": "Reflexo dourado que cruza a imagem pronta."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.134Z"
+  },
+  "usos": []
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro, verificarPontoComLink } from './api.js'
+import { alterarRoteiro, aprovarRoteiro, conferirRoteiroDeNovo, decidirAchado, enviarRoteiro, gerarRoteiro, lerVersaoDoRoteiro, listarVersoesDoRoteiro, restaurarVersaoDoRoteiro, verificarPontoComLink } from './api.js'
 import { useAtualizado } from './useAtualizado.js'
 
 // Ícones de traço dos botões do cabeçalho (mesmo estilo do menu lateral).
@@ -7,6 +7,7 @@ const ICONES = {
   versoes: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2',
   editar: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
   gerar: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z',
+  alterar: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 20.5l1.5-4.7A8.4 8.4 0 1 1 21 11.5zM8.5 11.5h7M12 8v7',
   substituir: 'M7 7h11l-3-3M17 17H6l3 3',
   aprovar: 'M5 12.5l4.5 4.5L19 7.5',
 }
@@ -219,6 +220,8 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
   const [modo, setModo] = useState('pronto') // porta escolhida quando ainda não há roteiro
   const [painelGerar, setPainelGerar] = useState(false) // "Gerar novamente" aberto
   const [instrucao, setInstrucao] = useState('')
+  const [painelAlterar, setPainelAlterar] = useState(false)
+  const [pedidoAlterar, setPedidoAlterar] = useState('')
   const [aviso, setAviso] = useState(null) // aviso flutuante da última ação
   const [piscou, setPiscou] = useState(null) // cartão que acabou de ser decidido
   const [foco, setFoco] = useState(null) // frase corrigida em destaque no texto
@@ -274,6 +277,18 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
     })
     verificandoAntes.current = agora
   }, [r])
+  // A alteração pedida termina sozinha, em segundo plano: avisa na hora, com o que mudou, ou o motivo da falha.
+  const etapaAntes = useRef(null)
+  useEffect(() => {
+    if (!r) return
+    if (etapaAntes.current === 'alterando' && r.etapa !== 'alterando') {
+      const u = r.ultimaAlteracao
+      if (r.erroEm === 'alterar') mostrarAviso(r.erro, null, { titulo: 'A alteração não saiu', erro: true, ms: 15000 })
+      else if (u) mostrarAviso(`${u.novos.length} parágrafo(s) novo(s) ou alterado(s), ${u.antes.toLocaleString('pt-BR')} → ${u.depois.toLocaleString('pt-BR')} palavras. Agora conferindo os fatos.`, null, { titulo: 'Roteiro alterado', alterado: true, ms: 20000 })
+    }
+    etapaAntes.current = r.etapa
+  }, [r])
+  const verAlterado = () => document.querySelector('.rt-alterado')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   // Leva o Felipe até a frase corrigida no texto do roteiro e a faz piscar.
   const verNoTexto = (n) => {
     setFoco(null)
@@ -296,9 +311,9 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
   if (!r) return null
   const pendentes = r.achados.filter((a) => !a.decisao).length
   const c = r.conferencia
-  const semTexto = !r.texto && r.etapa !== 'gerando' && r.etapa !== 'conferindo'
+  const ocupadoPeloSonnet = ['gerando', 'conferindo', 'alterando'].includes(r.etapa)
+  const semTexto = !r.texto && !ocupadoPeloSonnet
   const escolhendo = r.etapa === 'vazio' || reenviar || semTexto
-  const ocupadoPeloSonnet = r.etapa === 'gerando' || r.etapa === 'conferindo'
   const travado = ocupadoPeloSonnet // só trava o que está rodando; mexer num roteiro aprovado desfaz a aprovação
   const temTexto = !escolhendo && r.texto
   const p = palavras(r.texto)
@@ -320,8 +335,11 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
           {temTexto && (
             <>
               <button disabled={ocupado || travado || editando !== null} onClick={() => podeMexer() && setEditando(r.texto.trim())}><Ico nome="editar" /> Editar</button>
-              <button disabled={ocupado || travado} title="O Sonnet pesquisa e escreve uma versão nova (a atual continua em Versões)" onClick={() => podeMexer() && setPainelGerar(true)}>
+              <button disabled={ocupado || travado} title="O Sonnet pesquisa e escreve uma versão nova (a atual continua em Versões)" onClick={() => podeMexer() && (setPainelAlterar(false), setPainelGerar(true))}>
                 <Ico nome="gerar" /> Gerar novamente
+              </button>
+              <button disabled={ocupado || travado || editando !== null} title="Peça mudanças no roteiro atual: tamanho, foco, abertura..." onClick={() => podeMexer() && (setPainelGerar(false), setPainelAlterar(true))}>
+                <Ico nome="alterar" /> Altere com Claude
               </button>
               <button disabled={ocupado || travado} onClick={() => podeMexer() && setReenviar(true)}><Ico nome="substituir" /> Substituir</button>
             </>
@@ -393,6 +411,24 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
 
       {r.etapa === 'erro' && r.erroEm === 'gerar' && !escolhendo && <p className="ruim">{r.erro}</p>}
 
+      {r.etapa === 'alterando' && (
+        <Conferindo titulo="O Claude está alterando o roteiro" desde={r.atualizado} descricao="Ele parte do texto atual, muda o que você pediu e guarda como versão nova; depois só o que mudou é conferido. Pode sair desta tela, o trabalho continua." />
+      )}
+      {r.erroEm === 'alterar' && r.erro && <p className="ruim">{r.erro}</p>}
+
+      {painelAlterar && !escolhendo && !travado && (
+        <div className="gerar-painel">
+          <label htmlFor="pedido-alterar">O que você quer mudar neste roteiro?</label>
+          <textarea id="pedido-alterar" className="roteiro-texto" rows={4} autoFocus value={pedidoAlterar} onChange={(e) => setPedidoAlterar(e.target.value)} placeholder="Ex.: encurte para 8 minutos, foque mais na história de cada um, abertura mais forte no primeiro capítulo." />
+          <div className="roteiro-acoes">
+            <button className="principal" disabled={ocupado || pedidoAlterar.trim().length < 3} onClick={() => fazer(() => alterarRoteiro(canal, formato, video, pedidoAlterar).then(() => { setPedidoAlterar(''); setPainelAlterar(false); mostrarAviso('Pedido enviado: o Claude está alterando o roteiro', null) }))}>
+              Alterar o roteiro
+            </button>
+            <button disabled={ocupado} onClick={() => setPainelAlterar(false)}>Cancelar</button>
+          </div>
+        </div>
+      )}
+
       {painelGerar && !escolhendo && (
         <div className="gerar-painel">
           <Estruturas r={r} valor={estrutura || r.estrutura} mudar={setEstrutura} />
@@ -422,12 +458,12 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
       {temTexto && editando === null && (
         <div className="roteiro-leitor" tabIndex={0} aria-label="Texto do roteiro">
           {r.texto.split(/\n\s*\n/).filter((x) => x.trim()).map((par, n) => (
-            <p key={n}>{realcar(par, r.achados, foco)}</p>
+            <p key={n} className={r.ultimaAlteracao?.novos.includes(par.trim()) ? 'rt-alterado' : undefined}>{realcar(par, r.achados, foco)}</p>
           ))}
         </div>
       )}
 
-      {!escolhendo && r.etapa !== 'vazio' && r.etapa !== 'gerando' && (
+      {!escolhendo && r.etapa !== 'vazio' && r.etapa !== 'gerando' && r.etapa !== 'alterando' && (
         <div className="conferencia-cartao">
           <div className="conferencia-cab">
             <h3>Conferência do roteiro</h3>
@@ -590,6 +626,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
       {aviso && (
         <div className={`aviso-flutuante${aviso.erro ? ' erro' : ''}`} role="status">
           <span>{aviso.titulo ? <><b>{aviso.erro ? '⚠' : '✓'} {aviso.titulo}</b><br />{aviso.texto}</> : `✓ ${aviso.texto}`}</span>
+          {aviso.alterado && <button onClick={verAlterado}>Ver no texto</button>}
           {aviso.ir !== undefined && <button onClick={() => irAoPonto(aviso.ir)}>Ir ao ponto</button>}
           {aviso.ver !== null && aviso.ver !== undefined && <button onClick={() => verNoTexto(aviso.ver)}>Ver no texto</button>}
           <button className="fechar" aria-label="Fechar aviso" onClick={() => setAviso(null)}>×</button>

@@ -1,0 +1,22 @@
+{
+  "id": "queima-dentro-c10",
+  "nome": "Queima por dentro",
+  "descricao": "Tela cheia: a magia corre como veia até o peito, que racha em brasa e queima de dentro para fora; depois o fogo se aquieta, mas não apaga. Para poderes que cobram do corpo.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura. Mantém a veia e o fogo presos ao corpo enquanto a câmera anda.",
+    "maoX": "Ponto da arte de onde a veia de magia sai (0 esquerda, 1 direita).",
+    "maoY": "Ponto da arte de onde a veia de magia sai (0 topo, 1 base).",
+    "peitoX": "Ponto da arte onde o corpo racha e queima (0 esquerda, 1 direita).",
+    "peitoY": "Ponto da arte onde o corpo racha e queima (0 topo, 1 base).",
+    "tempoFora": "O calor cresce do peito para a tela inteira.",
+    "tempoAceita": "O fogo baixa para uma brasa que continua pulsando."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.158Z"
+  },
+  "usos": []
+}

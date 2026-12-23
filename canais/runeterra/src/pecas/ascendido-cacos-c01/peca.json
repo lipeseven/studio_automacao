@@ -1,0 +1,37 @@
+{
+  "id": "ascendido-cacos-c01",
+  "nome": "Gigante em cacos",
+  "descricao": "Guerreiros marcham ao lado do quadro até dar de cara com um Ascendido desenhado que se ergue atrás de uma cidade; o corpo dele se abre em pedaços que pairam e a cidade escurece. Para seres quebrados que ainda mandam.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoMarcham": "Três guerreiros de elmo e lança atravessam a página até a cidade.",
+    "tempoErgue": "O gigante sobe por trás da cidade; quadro e guerreiros recuam de susto.",
+    "tempoQuebra": "Os pedaços do corpo se separam e ficam flutuando.",
+    "tempoToma": "As garras descem sobre a cidade, que entorta e escurece."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 620,
+      "altura": 730,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.363Z"
+  },
+  "usos": []
+}

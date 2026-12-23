@@ -1,0 +1,17 @@
+{
+  "id": "crescendum-c08",
+  "nome": "Lâmina que dá a volta",
+  "descricao": "Retrato no centro com inimigos dos dois lados; uma lâmina em anel sai do quadro, derruba um lado, passa por trás, derruba o outro e volta. Para o golpe que encerra a luta.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoCorta": "A lâmina sai do quadro e começa a volta: primeiro a esquerda, depois a direita.",
+    "duracaoVolta": "Quanto menor, mais violento o golpe. Deixe a volta terminar antes do fim da cena."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.079Z"
+  },
+  "usos": []
+}

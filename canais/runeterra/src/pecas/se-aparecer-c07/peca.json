@@ -1,0 +1,17 @@
+{
+  "id": "se-aparecer-c07",
+  "nome": "Se ela aparecer",
+  "descricao": "Uma palavra é ligada por seta ao quadro no alto; embaixo, uma figura se esconde atrás de um muro. Quando ela dá um passo para fora, o quadro desce com espadas sobre as casas, que tremem, até ela recuar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Palavra curta que a seta liga ao quadro; sai devagar antes de a figura surgir.",
+    "tempoRecua": "Quando ela volta para trás do muro e tudo acalma, em segundos."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:37:03.389Z"
+  },
+  "usos": []
+}

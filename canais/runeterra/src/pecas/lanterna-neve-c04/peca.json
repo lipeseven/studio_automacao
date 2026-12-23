@@ -1,0 +1,19 @@
+{
+  "id": "lanterna-neve-c04",
+  "nome": "Lanterna na neve",
+  "descricao": "Tela escura com neve: uma lanterna procura, encontra o rosto e o gelo avança das bordas. Para resgates e achados no frio.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "alvoX": "Ponto da tela onde a lanterna para, da esquerda (0) à direita (1): ponha no rosto.",
+    "alvoY": "Ponto da tela onde a lanterna para, do topo (0) à base (1).",
+    "tempoAcha": "Instante em que a luz chega ao rosto e começa a se abrir.",
+    "tempoGelo": "Instante em que o gelo cresce das bordas e a arte fica azulada."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.888Z"
+  },
+  "usos": []
+}

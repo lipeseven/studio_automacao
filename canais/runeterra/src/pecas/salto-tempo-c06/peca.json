@@ -1,0 +1,19 @@
+{
+  "id": "salto-tempo-c06",
+  "nome": "Salto no tempo",
+  "descricao": "Uma régua do tempo corre até uma época distante, onde uma estrela é arrancada do céu e cai atravessando a arte. Para adiantar um fato futuro.",
+  "motor": "remotion",
+  "tecnica": "Régua do tempo recorrente",
+  "ajuda": {
+    "marco1": "Rótulo do ponto em que a história está agora, embaixo da régua.",
+    "marco2": "Rótulo do ponto do futuro, que chega quando a régua para.",
+    "tempoArranca": "A estrela começa a tremer, presa no céu.",
+    "tempoCai": "A estrela se solta e bate na régua."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.157Z"
+  },
+  "usos": []
+}

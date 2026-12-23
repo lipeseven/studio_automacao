@@ -1,0 +1,18 @@
+{
+  "id": "longe-do-sol-c08",
+  "nome": "Longe do sol",
+  "descricao": "Uma estrela com uma palavra desce até o quadro e é recusada; depois o nome aparece, um sol nasce e o quadro se afasta dele enquanto o significado se escreve. Para negar um título e explicar um nome.",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação e texto que se acumula",
+  "ajuda": {
+    "palavra": "Desce com a estrela, é riscada à mão e vai embora para cima.",
+    "temposSignificado": "Um instante por palavra do significado, na ordem, separados por espaço.",
+    "significado": "Cabe em uma linha: até umas 13 letras."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.109Z"
+  },
+  "usos": []
+}

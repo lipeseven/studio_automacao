@@ -1,0 +1,20 @@
+{
+  "id": "veu-c07",
+  "nome": "Véu de santa e assombração",
+  "descricao": "Um véu translúcido desce sobre o rosto da arte em tela cheia; uma metade acende com auréola e a outra escurece com névoa e olhos que piscam, uma palavra para cada.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "nome": "Nome da figura, embaixo da arte.",
+    "lado1": "Palavra que acende o lado esquerdo e a auréola.",
+    "lado2": "Palavra que escurece o lado direito e abre os olhos.",
+    "rostoX": "Centro do rosto na tela, na horizontal: é onde o véu cai.",
+    "rostoY": "Altura do rosto na tela; a auréola fica logo acima."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.157Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,53 @@
+{
+  "id": "dois-lados-c03",
+  "nome": "Sol que torra e cartão de dois lados",
+  "descricao": "Um sol desenhado aquece e depois chamusca o quadro, que gira como cartão e mostra o outro lado. Para comparações com o sol e histórias de duas faces.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem2": "Arte que aparece quando o cartão vira. Vazia, usa a mesma da frente com outro enquadramento.",
+    "tempo2": "Quando o sol incha, as bordas da arte chamuscam e a segunda palavra entra.",
+    "tempoSaem": "Quando as duas palavras somem devagar.",
+    "tempoVira": "Quando o quadro gira e mostra o verso."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Frente",
+      "largura": 1480,
+      "altura": 740,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Verso",
+      "largura": 1480,
+      "altura": 740,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.877Z"
+  },
+  "usos": []
+}

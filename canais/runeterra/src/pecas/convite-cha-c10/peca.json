@@ -1,0 +1,37 @@
+{
+  "id": "convite-cha-c10",
+  "nome": "Convite para o chá",
+  "descricao": "O gelo dos braços de uma menina racha e cai, uma placa de caveira avisa do perigo e uma xícara fumegante chega deslizando e empurra a placa para fora. Para quem cuida, avisa e acolhe.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoCura": "Sinais verdes saem do quadro e o gelo dos braços começa a rachar.",
+    "tempoSolta": "Os blocos de gelo caem e a menina para de tremer.",
+    "tempoMorte": "A placa da caveira treme e a menina recua.",
+    "tempoConvida": "A xícara desliza de trás do quadro até a menina e joga a placa para fora."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 860,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.104Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "lacrada-c06",
+  "nome": "Conversa lacrada",
+  "descricao": "Um balão ilegível sobe, a resposta fica em reticências e correntes com cadeado trancam o quadro. Para prometer uma cena que vem depois.",
+  "motor": "remotion",
+  "tecnica": "Promessa de cobrança adiante",
+  "ajuda": {
+    "tempoNada": "Balão de quem não consegue responder, com três pontos pulando.",
+    "legenda": "Diz em que capítulo a cena continua, embaixo do quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.924Z"
+  },
+  "usos": []
+}

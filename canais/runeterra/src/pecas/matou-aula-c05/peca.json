@@ -1,0 +1,18 @@
+{
+  "id": "matou-aula-c05",
+  "nome": "Matou aula",
+  "descricao": "Lista de chamada com vistos e uma falta marcada à mão, enquanto o meme balança pendurado como numa rede. Para quem fugiu da obrigação e está ótimo.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com mascote (meme)",
+  "ajuda": {
+    "presentes": "Até três nomes que recebem visto verde, separados por vírgula.",
+    "faltou": "Último nome da lista, que recebe a falta em vermelho.",
+    "tempoFalta": "Instante em que a letra F é riscada ao lado do último nome."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.131Z"
+  },
+  "usos": []
+}

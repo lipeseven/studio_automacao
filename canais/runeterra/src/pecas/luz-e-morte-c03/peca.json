@@ -1,0 +1,18 @@
+{
+  "id": "luz-e-morte-c03",
+  "nome": "Luz de um lado, morte do outro",
+  "descricao": "Citação sobre arte em tela cheia cuja metade se ilumina numa palavra e a outra vira cinza na seguinte, com a divisa rasgada no meio. Para frases de duas faces.",
+  "motor": "remotion",
+  "tecnica": "Palavra-chave em vermelho na citação",
+  "ajuda": {
+    "destaque1": "Palavra da citação que fica vermelha quando a metade esquerda se ilumina. Escreva igual à citação.",
+    "destaque2": "Palavra da citação que fica vermelha quando a metade direita escurece. Escreva igual à citação.",
+    "divisa": "Onde a arte se rasga: 0 é a esquerda da tela, 1 a direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.891Z"
+  },
+  "usos": []
+}

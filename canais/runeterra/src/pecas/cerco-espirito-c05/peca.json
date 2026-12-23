@@ -1,0 +1,22 @@
+{
+  "id": "cerco-espirito-c05",
+  "nome": "Cerco ao espírito",
+  "descricao": "Aparição luminosa em tela cheia diante de uma multidão em silhueta: um menino grita, todos correm para os lados e lanças de guardas avançam das bordas. Para mal-entendidos que viram pânico.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAponta": "O menino levanta o braço para a aparição.",
+    "grito": "Fala curta no balão do menino (até 14 letras).",
+    "tempoCorre": "A multidão foge para os dois lados e o balão se desfaz.",
+    "tempoGuardas": "Lanças entram pelas duas bordas.",
+    "tempoAtaca": "As lanças estocam e a aparição treme.",
+    "alvoX": "Para onde as lanças apontam: 0 esquerda da tela, 1 direita.",
+    "alvoY": "Para onde as lanças apontam: 0 topo da tela, 1 base."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.102Z"
+  },
+  "usos": []
+}

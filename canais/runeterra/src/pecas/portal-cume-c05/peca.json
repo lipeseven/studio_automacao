@@ -1,0 +1,21 @@
+{
+  "id": "portal-cume-c05",
+  "nome": "Portal para o cume",
+  "descricao": "O personagem em círculo cai num portal ao pé da montanha e sai por outro no cume; a trilha se apaga e a palavra da subida é riscada. Para atalhos.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAdora": "O círculo pula de alegria, cada vez mais baixo.",
+    "tempoPortal": "O portal se abre embaixo do círculo.",
+    "tempoCai": "O círculo mergulha no portal de baixo.",
+    "tempoCume": "O círculo salta para fora do portal do cume.",
+    "palavra": "Aparece no lugar que o círculo deixou e leva o risco vermelho.",
+    "tempoRisco": "A palavra é riscada e a trilha pontilhada se desfaz."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.149Z"
+  },
+  "usos": []
+}

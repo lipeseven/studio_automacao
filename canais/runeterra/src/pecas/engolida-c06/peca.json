@@ -1,0 +1,21 @@
+{
+  "id": "engolida-c06",
+  "nome": "Nome engolido pela luz",
+  "descricao": "Fios de luz saem da arte, agarram o nome letra por letra e o puxam para dentro. Para quem é tomado por um poder.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "nome": "Palavra que é puxada letra por letra, das pontas para o meio.",
+    "duracaoPuxa": "Segundos que a luz leva para engolir todas as letras; maior = mais lento.",
+    "alvoX": "De onde saem os fios de luz, da esquerda (0) à direita (1).",
+    "alvoY": "De onde saem os fios de luz, do topo (0) à base (1).",
+    "nomeX": "Centro do nome na largura da tela.",
+    "nomeY": "Altura do nome na tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.116Z"
+  },
+  "usos": []
+}

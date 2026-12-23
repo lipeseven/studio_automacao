@@ -1,0 +1,20 @@
+{
+  "id": "ordens-raio-c09",
+  "nome": "Ordens em raios",
+  "descricao": "Citação sobre arte em tela cheia: cada ordem é um raio que sai da mão do personagem e bate na palavra, que fica vermelha na fala; a frase final se acumula embaixo, palavra a palavra. Para falas imponentes.",
+  "motor": "remotion",
+  "tecnica": "Palavra-chave em vermelho na citação",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura do arquivo da arte; mantém o raio preso à mão.",
+    "maoX": "De onde saem os raios: 0 é a esquerda da arte, 1 a direita.",
+    "maoY": "De onde saem os raios: 0 é o topo da arte, 1 a base.",
+    "temposOrdens": "Três instantes separados por espaço, um para cada ordem; o raio bate junto.",
+    "temposFrase": "Um instante por palavra da frase final, separados por espaço."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.195Z"
+  },
+  "usos": []
+}

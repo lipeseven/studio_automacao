@@ -1,0 +1,19 @@
+{
+  "id": "lugar-vazio-c06",
+  "nome": "Lugar vazio e frase gravada",
+  "descricao": "O contorno tracejado de quem deveria estar ali se desfaz e a frase é cravada letra por letra. Para mágoas e ausências.",
+  "motor": "remotion",
+  "tecnica": "Tracejado 'imagem vai aparecer', que aqui nunca aparece",
+  "ajuda": {
+    "lugarX": "Centro do contorno tracejado na largura da tela.",
+    "tempoMagoa": "As cores da arte vão embora aos poucos a partir daqui.",
+    "frase": "Texto que bate na tela letra por letra; até uns 18 caracteres cabem bem.",
+    "fraseX": "Centro da frase na largura da tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.129Z"
+  },
+  "usos": []
+}

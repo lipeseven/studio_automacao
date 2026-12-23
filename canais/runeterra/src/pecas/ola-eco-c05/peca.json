@@ -1,0 +1,19 @@
+{
+  "id": "ola-eco-c05",
+  "nome": "Olá sem resposta",
+  "descricao": "O personagem em círculo grita entre ruínas desenhadas; a palavra ecoa cada vez menor, um tufo de mato passa rolando e ele vai embora cabisbaixo, com uma nuvem de chuva em cima. Para o silêncio constrangedor depois do estrago.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com mascote",
+  "ajuda": {
+    "grito": "Palavra gritada; volta duas vezes como eco, menor e mais clara.",
+    "tempoSilencio": "O personagem olha para os lados e o mato atravessa a página.",
+    "tempoVai": "Ele começa a sair pela direita; chega à borda no fim da cena.",
+    "tempoChateia": "Perde a cor e ganha a nuvem de chuva."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.137Z"
+  },
+  "usos": []
+}

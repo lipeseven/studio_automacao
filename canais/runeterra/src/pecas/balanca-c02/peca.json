@@ -1,0 +1,36 @@
+{
+  "id": "balanca-c02",
+  "nome": "Balança",
+  "descricao": "Balança desenhada que pende conforme palavras-peso caem nos pratos, ao lado da arte. Para comparar o que pesa mais.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "peso1": "Texto da pedra que cai no prato esquerdo e puxa a balança para lá (até umas 3 palavras).",
+    "peso2": "Primeira pedra do prato direito; equilibra a balança.",
+    "peso3": "Segunda pedra do prato direito, empilhada na primeira; vira a balança para a direita."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 750,
+      "altura": 820,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.399Z"
+  },
+  "usos": []
+}

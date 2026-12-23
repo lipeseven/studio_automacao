@@ -1,0 +1,36 @@
+{
+  "id": "espadas-bondade-c10",
+  "nome": "Espadas e uma mão estendida",
+  "descricao": "Espadas chovem e cravam dos dois lados do quadro; embaixo dele, alguém ajuda um caído a se levantar e as espadas pendem para trás. Para o bem que sobra no meio do mal.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoEspadas": "Oito espadas caem uma atrás da outra e cada uma sacode o quadro.",
+    "tempoAjuda": "Uma pessoa atravessa o meio das espadas até quem está caído.",
+    "tempoLevanta": "O caído fica de pé e as espadas se inclinam para longe."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 740,
+      "altura": 600,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.117Z"
+  },
+  "usos": []
+}

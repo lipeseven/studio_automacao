@@ -1,0 +1,17 @@
+{
+  "id": "silencio-c08",
+  "nome": "Dor que vira silêncio",
+  "descricao": "Arte em tela cheia com uma onda de som: na dor ela explode e a tela treme; quando a pessoa se desliga, a cor vai embora, a onda vira linha reta e a palavra aparece embaixo. Para choque e emudecimento.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoDesliga": "Daqui em diante a onda perde força até virar uma linha reta e a arte perde a cor.",
+    "palavra": "Aparece sob a linha reta. Vazio = só a linha."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.150Z"
+  },
+  "usos": []
+}

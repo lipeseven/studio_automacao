@@ -1,0 +1,17 @@
+{
+  "id": "pena-prova-c07",
+  "nome": "Pena que vira prova",
+  "descricao": "Uma pena luminosa desce do céu até o punho do personagem em tela cheia; depois ele a ergue, ela cresce e acende uma a uma as janelas da cidade.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "maoX": "Onde a pena pousa, da esquerda (0) à direita (1); ponha na mão da arte.",
+    "maoY": "Altura em que a pena pousa."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.126Z"
+  },
+  "usos": []
+}

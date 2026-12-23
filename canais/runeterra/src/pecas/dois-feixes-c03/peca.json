@@ -1,0 +1,53 @@
+{
+  "id": "dois-feixes-c03",
+  "nome": "Dois feixes do céu",
+  "descricao": "Uma coluna prateada desce sobre um quadro, que flutua; outro sobe para ajudar e leva um feixe dourado em cheio. Para poderes que caem do céu sobre duas pessoas.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "tempoVe": "Quando a primeira arte deixa de estar escura e a vista para de balançar.",
+    "tempoColuna": "Quando a luz prateada desce e o primeiro quadro começa a flutuar.",
+    "tempoAjuda": "Quando o segundo quadro sobe e se estica na direção do primeiro. Deve cair no começo da frase dele.",
+    "tempoFeixe": "Quando o feixe dourado cai; a pancada vem 0,2 s depois."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem está na coluna",
+      "largura": 620,
+      "altura": 770,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem leva o feixe",
+      "largura": 680,
+      "altura": 560,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.875Z"
+  },
+  "usos": []
+}

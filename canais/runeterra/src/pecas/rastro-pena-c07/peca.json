@@ -1,0 +1,20 @@
+{
+  "id": "rastro-pena-c07",
+  "nome": "Rastro da pena",
+  "descricao": "Sobre uma cinemática em tela cheia, uma pena escura se acende, voa deixando um rastro mágico e para diante de uma figura velada que surge da sombra.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "imagem": "Aceita imagem ou vídeo do acervo.",
+    "videoInicio": "Segundo do vídeo em que a cena começa; o vídeo segue rodando dali.",
+    "nome": "Nome da obra, no pé da tela; sai devagar antes de a pena surgir.",
+    "penaX": "Onde a pena aparece, da esquerda (0) à direita (1); ponha perto de quem a carrega.",
+    "penaY": "Altura em que a pena aparece."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.139Z"
+  },
+  "usos": []
+}

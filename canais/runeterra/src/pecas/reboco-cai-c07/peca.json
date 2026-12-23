@@ -1,0 +1,19 @@
+{
+  "id": "reboco-cai-c07",
+  "nome": "Reboco que cai",
+  "descricao": "Parte da arte está coberta de reboco, como mural censurado; ele racha e despenca aos pedaços revelando quem estava escondido, e a legenda errada é riscada e corrigida.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "antes": "O que se dizia; é riscado à mão.",
+    "depois": "A versão certa, que entra ao lado.",
+    "cobreX": "O reboco cobre do ponto X para a direita: 0.4 deixa livres os 40% da esquerda.",
+    "cobreY": "O reboco cobre do ponto Y para baixo; o rodapé fica sempre coberto."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.141Z"
+  },
+  "usos": []
+}

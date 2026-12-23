@@ -1,0 +1,18 @@
+{
+  "id": "pergunta-esmagada-c04",
+  "nome": "Pergunta esmagada",
+  "descricao": "Um bloco de pedra com um sol cai em cima do balão da pergunta e o amassa. Para perguntas castigadas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "pergunta": "Texto curto do balão (até umas dez letras cabe grande).",
+    "castigo": "Palavra branca escrita na pedra; vazio deixa só o sol.",
+    "tempoPedra": "Instante em que a pedra cai, amassa o balão e entorta o quadro da arte."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.899Z"
+  },
+  "usos": []
+}

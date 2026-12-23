@@ -1,0 +1,18 @@
+{
+  "id": "reza-chega-c07",
+  "nome": "Reza distante",
+  "descricao": "Arte em tela cheia no escuro, com poeira parada; de muito longe vem uma luz mínima, falhando, com ondas fracas, até tocar o rosto da personagem e clareá-lo um pouco.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Palavra pequena que viaja junto com a luz.",
+    "rostoX": "Onde a luz termina, da esquerda (0) à direita (1); ponha no rosto da arte.",
+    "rostoY": "Altura em que a luz termina."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.143Z"
+  },
+  "usos": []
+}

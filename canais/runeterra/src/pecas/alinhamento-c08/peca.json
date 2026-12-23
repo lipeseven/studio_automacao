@@ -1,0 +1,17 @@
+{
+  "id": "alinhamento-c08",
+  "nome": "Alinhamento de luas",
+  "descricao": "Uma montanha se ergue, três luas descem e se alinham sobre o cume, armas sobem em volta e um povo encapuzado ergue os braços, ao lado do quadro. Para nascimentos sob um sinal do céu.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAlinha": "Até aqui as luas balançam soltas; neste instante elas entram na mesma linha e a luz desce até o cume.",
+    "lugar": "Escrito em branco sobre a montanha. Vazio = montanha sem nome."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.056Z"
+  },
+  "usos": []
+}

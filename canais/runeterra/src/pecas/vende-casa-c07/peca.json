@@ -1,0 +1,18 @@
+{
+  "id": "vende-casa-c07",
+  "nome": "A casa pela busca",
+  "descricao": "Um homem vende a casa, que vai embora e vira moedas; as moedas viram cavaleiros que marcham até a montanha; ele envelhece esperando, e a única coisa achada cresce do pé do monte até a tela cheia.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia",
+  "ajuda": {
+    "placa": "Texto curto na placa que cai na frente da casa.",
+    "circuloX": "Centro do círculo vermelho feito à mão sobre a imagem, na horizontal.",
+    "circuloY": "Altura do centro do círculo."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.156Z"
+  },
+  "usos": []
+}

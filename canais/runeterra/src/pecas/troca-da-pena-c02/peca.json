@@ -1,0 +1,38 @@
+{
+  "id": "troca-da-pena-c02",
+  "nome": "Troca da pena",
+  "descricao": "Palavra riscada e empurrada por outra; coroa de pedra cai e vira o cume da montanha que cresce. Para penas trocadas e desafios.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra, com empurrão",
+  "ajuda": {
+    "antes": "Palavra que aparece primeiro e recebe o risco vermelho.",
+    "depois": "Palavra que sobe e empurra a riscada; a coroa cai junto.",
+    "detalhe": "Frase menor sob a palavra nova.",
+    "lugar": "Nome em branco escrito sobre a montanha.",
+    "tempoMontanha": "Quando a montanha cresce por baixo e ergue a coroa."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 810,
+      "altura": 820,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.429Z"
+  },
+  "usos": []
+}

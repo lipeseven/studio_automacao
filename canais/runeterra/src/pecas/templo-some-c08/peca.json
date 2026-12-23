@@ -1,0 +1,17 @@
+{
+  "id": "templo-some-c08",
+  "nome": "Templo que some",
+  "descricao": "Um templo desenhado é atacado com tochas; o quadro ao lado lança uma ponte de luz, os dois ficam translúcidos e sobem para outro plano, e os atacantes ficam diante do chão vazio. Para fugas mágicas de um lugar inteiro.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoLuz": "Do quadro sai a ponte de luz que apaga o fogo e fecha uma bolha em volta do templo.",
+    "tempoLeva": "O templo fica azul, sai do chão e deixa o contorno vazio embaixo."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.152Z"
+  },
+  "usos": []
+}

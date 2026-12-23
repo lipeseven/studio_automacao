@@ -1,0 +1,22 @@
+{
+  "id": "caminho-unico-c04",
+  "nome": "Caminho único",
+  "descricao": "As estradas do sol e da lua se juntam numa só; o quadro anda por ela e empurra a pedra que cai na frente. Para convicção e reconciliação.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "lado1": "Nome preto embaixo do sol, à esquerda.",
+    "lado2": "Nome preto embaixo da lua, à esquerda.",
+    "tempoJunta": "Instante em que as duas estradas se encontram e viram uma.",
+    "tempoAnda": "Instante em que o quadro da arte dá três passos pela estrada.",
+    "tempoPedra": "Instante em que a pedra cai na frente do quadro.",
+    "tempoEmpurra": "Instante em que o quadro avança e joga a pedra para fora da tela.",
+    "legenda": "Frase preta embaixo da estrada."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:24:22.817Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fogo-do-alto-c06",
+  "nome": "Fogo do alto",
+  "descricao": "Línguas de fogo caem do topo da tela e queimam uma palavra letra por letra. Para purificações e castigos divinos.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem": "Arte ou cinemática em tela cheia.",
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "palavra": "Palavra grande que pega fogo e vira cinza; até 10 letras.",
+    "tempoQueima": "As letras queimam da esquerda para a direita."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:43:51.918Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cidade-murada-c05",
+  "nome": "Cidade murada",
+  "descricao": "O quadro do personagem sobe para o céu, uma cidade murada se ergue, jovens desenhados jogam bola no pátio e o quadro desce para se meter no jogo. Para abrir um conto e situar o lugar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoSobe": "O quadro grande encolhe e sai pelo alto.",
+    "tempoChega": "O quadro volta do céu, pequeno, e flutua sobre a cidade.",
+    "tempoMuro": "Casas, muro e torres sobem do chão.",
+    "tempoBrincam": "A bola passa a ir e voltar entre os jovens.",
+    "tempoEntra": "O quadro desce no meio deles e todos pulam."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem chega",
+      "largura": 1180,
+      "altura": 664,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.103Z"
+  },
+  "usos": []
+}

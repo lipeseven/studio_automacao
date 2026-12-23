@@ -1,0 +1,19 @@
+{
+  "id": "rachadura-c06",
+  "nome": "Primeira rachadura",
+  "descricao": "Uma rachadura desce pela tela, a arte se parte em duas e as metades se afastam a cada golpe. Para o primeiro sinal de ruptura.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo (rachadura)",
+  "ajuda": {
+    "tempoGolpe": "A fenda, já aberta, salta e fica mais larga.",
+    "palavra": "Nome escrito em branco com contorno sobre a arte.",
+    "palavraX": "Centro do nome na largura da tela.",
+    "palavraY": "Altura do nome na tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.154Z"
+  },
+  "usos": []
+}

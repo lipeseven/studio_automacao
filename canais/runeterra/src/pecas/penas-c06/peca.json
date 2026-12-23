@@ -1,0 +1,20 @@
+{
+  "id": "penas-c06",
+  "nome": "Asas que brotam",
+  "descricao": "Um clarão e, na palavra, uma explosão de penas que sai das costas da personagem. Para transformações aladas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem": "Arte ou cinemática em tela cheia.",
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "pontoX": "Ponto de onde as penas explodem, da esquerda (0) à direita (1).",
+    "pontoY": "Ponto de onde as penas explodem, do topo (0) à base (1).",
+    "quantas": "Mais penas = explosão mais cheia (20 a 50)."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.144Z"
+  },
+  "usos": []
+}

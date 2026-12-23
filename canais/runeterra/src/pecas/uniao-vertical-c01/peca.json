@@ -1,0 +1,72 @@
+{
+  "id": "uniao-vertical-c01",
+  "nome": "União vertical (Aspecto e mortal)",
+  "descricao": "O celestial desce e flutua, o mortal sobe e encaixa nele com peso; no modo separar, o de cima vai embora e o de baixo perde a cor e tomba.",
+  "motor": "remotion",
+  "tecnica": "original (encaixe de mortal e Aspecto)",
+  "ajuda": {
+    "modo": "unir: os dois painéis se encontram. separar: já começam juntos, um sobe e o outro tomba.",
+    "imagem": "Arte do painel de cima, que desce do alto.",
+    "imagem2": "Arte do painel de baixo, que sobe do chão.",
+    "rotuloCima": "Nome branco com contorno sobre o painel de cima.",
+    "rotuloBaixo": "Nome branco com contorno sobre o painel de baixo.",
+    "ideia1": "Palavra que desce ao lado esquerdo dos painéis.",
+    "ideia2": "Palavra que desce ao lado direito dos painéis.",
+    "tempoUne": "Quando o painel de baixo sobe e bate no de cima (só no modo unir).",
+    "legenda": "Texto preto embaixo dos dois painéis.",
+    "tempoSepara": "Quando o painel de cima começa a ir embora (só no modo separar).",
+    "tempoTomba": "Quando o painel de baixo perde a cor e tomba (só no modo separar)."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte de cima",
+      "largura": {
+        "campo": "larguraPainel",
+        "padrao": 920
+      },
+      "altura": {
+        "campo": "alturaPainel",
+        "padrao": 385
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte de baixo",
+      "largura": {
+        "campo": "larguraPainel",
+        "padrao": 920
+      },
+      "altura": {
+        "campo": "alturaPainel",
+        "padrao": 385
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.431Z"
+  },
+  "usos": []
+}

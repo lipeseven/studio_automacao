@@ -1,0 +1,68 @@
+{
+  "id": "pelos-olhos-c08",
+  "nome": "Pelos olhos dele",
+  "descricao": "A câmera mergulha num rosto, as pálpebras se fecham e se abrem do outro lado: uma arma largada no chão, pegadas que surgem, alguém fugindo no horizonte e dois círculos que saem no rastro. Para visões e perseguições.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoFecha": "Antes daqui só se vê a arte; com as pálpebras fechadas a cena troca para a visão.",
+    "tempoAbre": "Deixe pelo menos 0,5 s depois do fechamento.",
+    "tempoFoge": "A figura corre pelo rastro e some no horizonte em cerca de 2 s."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Fundo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Primeiro círculo",
+      "largura": 236,
+      "altura": 236,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Segundo círculo",
+      "largura": 236,
+      "altura": 236,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.125Z"
+  },
+  "usos": []
+}

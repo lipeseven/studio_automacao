@@ -1,0 +1,17 @@
+{
+  "id": "gravitum-c08",
+  "nome": "Peso do Gravitum",
+  "descricao": "Faixa larga de arte no topo; um canhão pesado cai no chão, dispara uma esfera escura e a gravidade achata os inimigos, com o próprio quadro cedendo ao peso. Para armas que prendem ou esmagam pelo peso.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoCanhao": "Instante em que o canhão bate no chão.",
+    "tempoPrende": "O tiro sai um pouco antes; aqui a esfera chega e todos são achatados."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.098Z"
+  },
+  "usos": []
+}

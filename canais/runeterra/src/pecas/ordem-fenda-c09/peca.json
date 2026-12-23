@@ -1,0 +1,18 @@
+{
+  "id": "ordem-fenda-c09",
+  "nome": "Ordem diante da fenda",
+  "descricao": "O título de um conto desce como faixa; embaixo, uma guerreira de elmo chega, aponta a lança e um dragão desenhado de coleira desce diante de uma fenda que se abre no chão. Para encenar a situação de um conto.",
+  "motor": "remotion",
+  "tecnica": "Página da fonte quando a obra é citada",
+  "ajuda": {
+    "imagem": "Faixa larga com o título do conto; ela desce do alto e fica acima da cena.",
+    "tempoOrdem": "A guerreira abaixa a lança e uma seta à mão aponta para a fenda.",
+    "tempoFenda": "A fenda, que já pulsava fina, se escancara e olhos se abrem nela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.193Z"
+  },
+  "usos": []
+}

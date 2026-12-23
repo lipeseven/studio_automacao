@@ -1,0 +1,20 @@
+{
+  "id": "beira-penhasco-c05",
+  "nome": "Beira do penhasco",
+  "descricao": "O quadro do personagem foge aos pulos, atropela uma pilha de pergaminhos e é encurralado por sacerdotes até se equilibrar na beira de um penhasco. Para fugas que terminam sem saída.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoFoge": "O quadro toma impulso e dispara para a direita.",
+    "tempoTextos": "A pilha de pergaminhos é atropelada e voa.",
+    "tempoSacerdotes": "Três sacerdotes entram pela esquerda com o dedo apontado.",
+    "tempoBeira": "O quadro recua e inclina sobre a beira, soltando pedras.",
+    "tempoPenhasco": "O chão racha e o quadro inclina mais."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.091Z"
+  },
+  "usos": []
+}

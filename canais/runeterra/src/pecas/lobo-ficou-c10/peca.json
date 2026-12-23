@@ -1,0 +1,19 @@
+{
+  "id": "lobo-ficou-c10",
+  "nome": "O que ficou para trás",
+  "descricao": "Tela cheia: a alcateia passa correndo em primeiro plano e vai embora; a câmera acha o que ficou lá no fundo e a tela escurece em volta dele. Para abandono e fraqueza.",
+  "motor": "remotion",
+  "tecnica": "Pan que revela, com camada de primeiro plano",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura. Mantém o escuro centrado em quem ficou.",
+    "alvoX": "Onde está quem ficou na arte (0 esquerda, 1 direita).",
+    "alvoY": "Onde está quem ficou na arte (0 topo, 1 base).",
+    "tempoFerido": "O escuro em volta pulsa como uma pontada de dor."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.132Z"
+  },
+  "usos": []
+}

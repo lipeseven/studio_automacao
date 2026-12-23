@@ -1,0 +1,56 @@
+{
+  "id": "estrela-hospedeiro-c01",
+  "nome": "Estrela que ganha corpo",
+  "descricao": "Um letreiro desce e solta uma estrela com as ideias que ela representa; um mortal sobe num quadro, a estrela se encaixa nele e a arte ganha cor. Para explicar Aspecto e hospedeiro.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "rotulo": "Texto embaixo da estrela enquanto ela está sozinha.",
+    "ideia1": "Palavra embaixo do elmo, à esquerda.",
+    "ideia2": "Palavra embaixo da balança, à direita.",
+    "tempoMortal": "O quadro sobe do pé da tela e os símbolos voltam para o alto.",
+    "tempoUne": "A estrela desce até o quadro e a arte fica dourada.",
+    "rotulo2": "Palavra branca sobre o quadro do mortal.",
+    "fecho": "Palavra preta embaixo do quadro, depois da união."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Letreiro",
+      "largura": 1420,
+      "altura": 194,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Mortal",
+      "largura": 740,
+      "altura": 440,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.391Z"
+  },
+  "usos": []
+}

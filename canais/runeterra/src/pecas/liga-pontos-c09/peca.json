@@ -1,0 +1,19 @@
+{
+  "id": "liga-pontos-c09",
+  "nome": "Ligue os pontos",
+  "descricao": "Pontos numerados são ligados à mão até formar um sol, que acende com a palavra da resposta; dele sai um raio que ilumina o quadro escuro do personagem. Para deduções e ligações entre histórias.",
+  "motor": "remotion",
+  "tecnica": "Trocadilho visual da palavra",
+  "ajuda": {
+    "tempoLiga": "O traço começa aqui e fecha o desenho pouco antes da resposta.",
+    "tempoResposta": "O sol enche de dourado e a resposta sobe embaixo dele.",
+    "tempoRaio": "O raio parte do sol e chega ao quadro no instante em que ele acende.",
+    "tempoNome": "O quadro, que estava escuro, acende e mostra o nome."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.182Z"
+  },
+  "usos": []
+}

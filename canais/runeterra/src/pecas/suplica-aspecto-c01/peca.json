@@ -1,0 +1,40 @@
+{
+  "id": "suplica-aspecto-c01",
+  "nome": "Coroa que ela imagina",
+  "descricao": "Uma guerreira desenhada suplica diante do quadro do personagem; uma coroa desce sobre ele com a palavra do que ela acredita e, na negação, escorrega e cai. Para fé em quem não é o que parece.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "nome": "Nome escrito acima da guerreira desenhada.",
+    "tempoJura": "Ela estende o braço na direção do quadro.",
+    "palavra": "Aparece embaixo do quadro junto com a coroa e leva o X na negação.",
+    "tempoImplora": "Ela se curva e passa a tremer enquanto pede.",
+    "amigo": "Texto acima de quem está caído à esquerda.",
+    "tempoEscorrega": "A coroa pende para o lado, avisando que vai cair.",
+    "tempoNega": "A coroa despenca e o X vermelho cruza a palavra."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 720,
+      "altura": 640,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.430Z"
+  },
+  "usos": []
+}

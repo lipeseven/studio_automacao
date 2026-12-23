@@ -1,0 +1,55 @@
+{
+  "id": "rancor-herdado-c05",
+  "nome": "Rancor herdado",
+  "descricao": "Uma arte de fundo branco enfrenta vultos de chifres, que são acorrentados e depois se soltam; ela sai de cena, outra personagem toma o lugar e todos os olhos vermelhos se viram para a nova. Para inimizades que passam de um dono para o outro.",
+  "motor": "remotion",
+  "tecnica": "Troca de slot",
+  "ajuda": {
+    "imagem": "Arte de fundo branco: o branco some na página e a figura parece recortada.",
+    "tempoLuta": "Ela avança e três golpes à mão riscam o espaço.",
+    "tempoGrupo": "Os vultos sobem do chão e logo são acorrentados.",
+    "tempoSoltos": "As correntes arrebentam e o nome do grupo sai.",
+    "tempoTroca": "A primeira sai pela esquerda e a herdeira desce no lugar dela.",
+    "tempoRancor": "Olhos vermelhos crescem e os vultos se inclinam para a herdeira."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem lutou",
+      "largura": 580,
+      "altura": 744,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem herda",
+      "largura": 460,
+      "altura": 460,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.155Z"
+  },
+  "usos": []
+}

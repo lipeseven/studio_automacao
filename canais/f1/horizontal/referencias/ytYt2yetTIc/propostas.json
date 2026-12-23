@@ -1,0 +1,244 @@
+[
+  {
+    "secao": "Abertura",
+    "titulo": "Abertura no meio da ação com corte antes do impacto",
+    "texto": "O vídeo começa dentro do pior momento, sem vinheta e sem texto: câmera aérea que gira em volta do carro, sol muito baixo e sombra comprida. Entre 0:05,7 e 0:07,2 o carro roda e a luz passa do dourado ao azul; em 0:08,46, antes do choque, o corte cai em uma página vazia. Depende de carro e pista em 3D, a confirmar em teste.",
+    "momentos": [
+      { "inicio": 1.0, "fim": 8.8 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Sol baixo que alterna luz e sombra sobre o carro",
+    "texto": "O carro fica quase parado no quadro, e o chão passa da sombra azulada ao asfalto dourado, com a borda da luz cruzando a carroceria. A troca leva de 0,4 a 1 s em 4:45,9 e 4:51; em 12:30 o caminho se inverte, e o quadro escurece quando a fala chega às consequências.",
+    "momentos": [
+      { "inicio": 283.5, "fim": 287.1 },
+      { "inicio": 289.6, "fim": 293.6 },
+      { "inicio": 748.0, "fim": 751.5 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Câmera de beira de pista que acompanha o carro em um só plano",
+    "texto": "A câmera fica em um ponto fixo, com lente longa e grama borrada na frente, e gira com o carro: ele vem de frente, cruza de lado e se afasta em 3 a 4 s, sem corte. Em 9:12 o carro sai do quadro e a pista vazia permanece por um instante, enquanto a fala trata de tempo perdido.",
+    "momentos": [
+      { "inicio": 326.8, "fim": 331.2 },
+      { "inicio": 814.2, "fim": 818.2 },
+      { "inicio": 555.4, "fim": 562.3 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Carro parado enquanto os adversários passam",
+    "texto": "Na largada, o carro do assunto fica imóvel e os outros passam por ele, um a um, em câmera quase fixa. A imagem resume a queda antes de qualquer número; a partir de 0:43 a cena desfoca, escurece e recebe o título em cerca de 1 s.",
+    "momentos": [
+      { "inicio": 39.7, "fim": 44.4 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Visão do piloto quando a história é o que ele sente",
+    "texto": "A câmera vai para os olhos do piloto, com mãos e volante no quadro e o horizonte inclinando nas curvas. O recurso aparece uma única vez, por 13 s (13:15,8), justamente quando a fala conta que ele sentia um defeito na direção. Guardar para um só momento do vídeo.",
+    "momentos": [
+      { "inicio": 796.0, "fim": 802.0 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Manequins sem rosto em oficina clara",
+    "texto": "Bonecos brancos com o uniforme de cada parte ficam em volta da máquina, em uma oficina toda branca, e a câmera volta ao mesmo lugar por outro ângulo a cada etapa. São quatro cenas, em 0:53, 1:25, 1:47 e 2:48, com escala humana e sem rosto real. Na adaptação, usar cores no lugar de emblemas.",
+    "momentos": [
+      { "inicio": 53.2, "fim": 59.2 },
+      { "inicio": 85.2, "fim": 91.2 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Peça enorme que invade a página anterior",
+    "texto": "A parte citada sobe de baixo, grande demais para o quadro, e a página antiga some por transparência atrás dela em cerca de 1 s. Em 7:37,5 o arco do cockpit leva do capacete ao volante; em 10:43,1 uma asa cobre a citação que falava dela.",
+    "momentos": [
+      { "inicio": 456.8, "fim": 460.6 },
+      { "inicio": 642.8, "fim": 646.8 }
+    ]
+  },
+  {
+    "secao": "3D",
+    "titulo": "Comparação no mesmo ângulo com a peça acesa",
+    "texto": "O carro do rival e o do assunto aparecem em cenas próximas, no mesmo ângulo e no mesmo tamanho. No primeiro, a área livre fica acesa (6:49,7); no segundo, um X marca que ali não há espaço (7:13,8). A diferença se entende antes da explicação.",
+    "momentos": [
+      { "inicio": 409.8, "fim": 415.8 },
+      { "inicio": 434.0, "fim": 440.0 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Versões da mesma peça que se sucedem e depois se empilham",
+    "texto": "Cada versão ocupa o mesmo lugar por cerca de 2 s, com o nome em cima, e a troca lateral leva cerca de 0,3 s, então o olho percebe só o que mudou na forma. Em 3:43,9 a última encolhe e as outras chegam em cerca de 0,9 s, formando uma pilha para comparar todas.",
+    "momentos": [
+      { "inicio": 214.2, "fim": 220.6 },
+      { "inicio": 221.8, "fim": 225.9 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Colunas com o objeto no topo que mudam de significado",
+    "texto": "Cada concorrente é uma coluna com o próprio motor em cima, e a câmera avança até a mais alta (2:20). Depois as mesmas colunas voltam niveladas, com hachura no espaço que cada uma pode ganhar, e a vencedora congela. Um só gráfico conta a vitória e o preço dela; subir o contraste e avisar na fala que a medida mudou.",
+    "momentos": [
+      { "inicio": 136.8, "fim": 142.8 },
+      { "inicio": 162.4, "fim": 168.4 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Balança que mostra o excesso",
+    "texto": "O chão some, o carro encolhe, e uma balança sobe por baixo dele em poucos décimos de segundo (8:13,5). O visor mostra primeiro o excesso e depois o peso no limite, no mesmo enquadramento. Só usar valor com fonte, porque no original a fala não dá os números.",
+    "momentos": [
+      { "inicio": 493.2, "fim": 499.2 },
+      { "inicio": 501.5, "fim": 506.2 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Linha do tempo com o objeto como marcador",
+    "texto": "Para voltar no tempo, o carro atual corre para fora pela direita, setas apontadas para trás enchem a tela e o carro do ano anterior chega já com a data nova. De 3:49,5 a 3:52 a mudança de época acontece em cerca de 2,5 s, sem corte.",
+    "momentos": [
+      { "inicio": 228.8, "fim": 233.4 }
+    ]
+  },
+  {
+    "secao": "Gráficos e dados",
+    "titulo": "Traçado da pista como base das anotações",
+    "texto": "Duas curvas do traçado recebem moldura e a palavra que resume o passado. Em 6:24 o carro antigo sai, o atual entra, a palavra é riscada e a palavra do presente se forma em cima, tudo em cerca de 0,9 s e no mesmo mapa.",
+    "momentos": [
+      { "inicio": 381.5, "fim": 387.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Tela de cor cheia que nega a frase anterior",
+    "texto": "Depois de a página convencer com números, uma cortina de cor única sobe e cobre tudo em 0,7 a 0,9 s, trazendo só a frase da virada. Em 1:22,8 ela apaga a explicação óbvia, e em 6:27,1 abre a hipótese. Usar duas ou três vezes por vídeo, sempre em virada.",
+    "momentos": [
+      { "inicio": 81.8, "fim": 85.0 },
+      { "inicio": 386.2, "fim": 389.3 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Citação coberta por tarjas que viram texto",
+    "texto": "A fala de uma pessoa entra como linhas tapadas por tarjas, do tamanho exato do texto, e cada tarja recua no ritmo da voz. O espectador vê que falta algo e espera a frase terminar, como em 12:57,8 e 13:49. Na adaptação, usar letra maior e no máximo três linhas.",
+    "momentos": [
+      { "inicio": 777.6, "fim": 783.6 },
+      { "inicio": 830.0, "fim": 836.0 }
+    ]
+  },
+  {
+    "secao": "Texto na tela",
+    "titulo": "Pergunta escrita sobre a cena desfocada",
+    "texto": "A pergunta fica sobre a pista escura e sem foco; quando a resposta começa, a imagem volta nítida e as letras somem uma a uma, em cerca de 1,3 s (11:16). A cena de respiro seguinte já está rodando, então a virada não precisa de corte. O texto original é pequeno e deve crescer.",
+    "momentos": [
+      { "inicio": 673.0, "fim": 678.0 },
+      { "inicio": 472.2, "fim": 478.2 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Ficha de pessoa com origem e destino",
+    "texto": "Cada pessoa que saiu ganha um retrato em preto e branco com nome, ícone da função e uma trilha de setas do lugar antigo ao novo. O retrato anterior sobe, o próximo chega de baixo e assenta em cerca de 0,9 s; a repetição mostra o tamanho da perda. O original usa seis em sequência; limitar a quatro.",
+    "momentos": [
+      { "inicio": 691.5, "fim": 697.5 },
+      { "inicio": 699.0, "fim": 705.0 }
+    ]
+  },
+  {
+    "secao": "Estilo",
+    "titulo": "Comparação falada que toma o lugar do objeto",
+    "texto": "Quando alguém compara o objeto a outra coisa, ele sai por um lado e a comparação entra pelo outro, na mesma linha de chão, enquanto a citação atrás não se move. Em 14:56,8 a troca leva cerca de 0,6 s e vira piada sem o narrador comentar. Usar modelo próprio, sem personagem de terceiros.",
+    "momentos": [
+      { "inicio": 894.6, "fim": 898.4 }
+    ]
+  },
+  {
+    "secao": "Transições",
+    "titulo": "Objeto na divisa entre dois lados",
+    "texto": "Uma linha divide a página, o carro pousa sobre ela e as duas partes da discordância ficam uma de cada lado (14:04). Em 15:06 o carro volta ao centro com uma dúvida à esquerda e outra à direita, e a câmera cruza o carro em cerca de 1,3 s para ir da que tem conserto à que não tem.",
+    "momentos": [
+      { "inicio": 843.7, "fim": 848.6 },
+      { "inicio": 905.6, "fim": 911.6 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Recapitulação em rajada com um plano por problema",
+    "texto": "Depois de explicar cada falha com calma, o texto lista todas em cerca de 11 s, e cada uma ganha um plano próprio de 2 a 3,5 s (10:51 a 11:01). A soma leva à pergunta seguinte: por que tudo falha ao mesmo tempo.",
+    "momentos": [
+      { "inicio": 651.0, "fim": 656.5 },
+      { "inicio": 656.6, "fim": 661.6 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Explicação óbvia montada com prova e derrubada",
+    "texto": "O roteiro defende primeiro a resposta que o público já tem na cabeça, com lógica e números reais, e só então diz que ela está errada. De 1:05 a 1:24 são cerca de 17 s de construção para uma frase de negação, e o espectador passa a precisar da resposta certa."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Resposta anunciada cedo e entregue perto do fim",
+    "texto": "Em 1:28 o texto diz que a resposta verdadeira existe, aponta quem a admitiu e avisa que ela virá depois; a confissão só chega em 13:44, com a lembrança de que era a promessa do começo. Isso mantém um fio aberto por mais de 12 minutos. Prometer apenas o que o pagamento entrega, porque no original ele responde só a uma parte."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Peça plantada no começo e cobrada no meio",
+    "texto": "A cena da abertura volta em 10:01, cerca de dez minutos depois, com um aviso de que agora vem a história completa. O ângulo novo mostra de perto a peça que falhou, e a mesma citação do começo reaparece inteira.",
+    "momentos": [
+      { "inicio": 601.4, "fim": 607.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Vantagem que se revela a causa do defeito",
+    "texto": "O projeto compacto é elogiado por cerca de 20 s, com quatro versões cada vez menores, e a frase seguinte diz que é ali que o problema começa (3:42). O texto adia a explicação, volta um ano no tempo e só fecha a ligação a partir de 6:29."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Rival que serve de prova da hipótese",
+    "texto": "Para sustentar uma causa que ninguém confirmou, o texto mostra um rival com o mesmo defeito que fez a mudança e venceu no mesmo lugar em que o assunto do vídeo sofreu. De 7:21 a 7:53 a comparação funciona como um teste, e a tela põe os dois carros lado a lado com a palavra do conserto.",
+    "momentos": [
+      { "inicio": 465.4, "fim": 471.4 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Hipótese declarada como leitura própria",
+    "texto": "Depois de defender a hipótese, o narrador diz que ninguém a confirmou, explica de onde ela veio e por que ainda é a que melhor encaixa. Em 8:00 isso custa cerca de 10 s, separa fato de interpretação e aumenta a confiança no resto do vídeo."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Duas versões do mesmo fato lado a lado",
+    "texto": "O mesmo ano é uma recuperação para um lado e um resultado insuficiente para o outro. De 14:04 a 14:41 o texto dá os argumentos dos dois, sem escolher, e usa a diferença de régua para explicar por que a próxima decisão importa."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Última causa que abre o próximo vídeo",
+    "texto": "O fecho separa o que pode ser consertado do que está fora do alcance, e esse segundo item é o tema do vídeo seguinte. De 15:09 a 15:34 o convite nasce do argumento, a câmera já muda para a cena do novo assunto e uma moldura vazia se desenha à espera da indicação.",
+    "momentos": [
+      { "inicio": 927.5, "fim": 933.5 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Música que quase some na recaída",
+    "texto": "O leito cai para cerca de 39 dB abaixo da voz na janela em que a explicação óbvia é negada (1:20 a 1:30) e volta aos poucos depois. Aqui a queda marca a virada do argumento, não só uma piora. É medição automática em janelas de 10 s, a confirmar ouvindo.",
+    "momentos": [
+      { "inicio": 80.0, "fim": 87.0 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Golpe grave em cada troca de página",
+    "texto": "Em uma sequência de seis trocas de retrato, entre 11:31 e 12:05, cada subida da página tem um som a até 0,3 s do começo do movimento, o que dá peso de contagem à lista. O timbre veio de classificação automática e precisa ser ouvido.",
+    "momentos": [
+      { "inicio": 696.5, "fim": 700.5 },
+      { "inicio": 719.3, "fim": 726.3 }
+    ]
+  }
+]

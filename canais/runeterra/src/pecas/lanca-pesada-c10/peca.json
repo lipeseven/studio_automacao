@@ -1,0 +1,37 @@
+{
+  "id": "lanca-pesada-c10",
+  "nome": "Lança pesada demais",
+  "descricao": "Arte de fundo branco solta na página, com um guerreiro de cada vez; uma lança é jogada para a menina ao lado, que se atrapalha e vai ao chão com ela. Para quem não leva jeito para a luta.",
+  "motor": "remotion",
+  "tecnica": "Recorte solto na página, com arte de fundo branco",
+  "ajuda": {
+    "corte": "Onde a arte é dividida entre a primeira e a segunda figura (0 esquerda, 1 direita).",
+    "tempoSegundo": "A segunda figura da arte sobe pelo pé da tela.",
+    "tempoJoga": "A lança sai voando do segundo guerreiro até a menina.",
+    "tempoCai": "Ela tomba, a lança escapa e os guerreiros recuam com o susto."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte de fundo branco",
+      "largura": 1160,
+      "altura": 920,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:48:32.126Z"
+  },
+  "usos": []
+}

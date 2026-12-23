@@ -1,0 +1,23 @@
+{
+  "id": "decepa-braco-c01",
+  "nome": "Lança acende, braço cai",
+  "descricao": "Tela cheia apagada: a brasa corre pela lança da arte e tudo acende; um braço enorme entra em primeiro plano, um golpe de luz o corta e ele despenca. Para o golpe que vira a luta.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "proporcao": "Largura da arte dividida pela altura; serve para a brasa seguir a lança da arte.",
+    "caboX": "De onde a brasa sai na lança: 0 é a esquerda da arte, 1 a direita.",
+    "caboY": "De onde a brasa sai na lança: 0 é o topo da arte, 1 a base.",
+    "pontaX": "Até onde a brasa corre: 0 é a esquerda da arte, 1 a direita.",
+    "pontaY": "Até onde a brasa corre: 0 é o topo da arte, 1 a base.",
+    "tempoBraco": "O braço com garras entra pela esquerda, em primeiro plano.",
+    "tempoCorte": "O golpe de luz separa a mão do resto do braço.",
+    "tempoChao": "A mão cortada bate no chão, a tela treme e a brasa dela se apaga."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T16:22:53.381Z"
+  },
+  "usos": []
+}

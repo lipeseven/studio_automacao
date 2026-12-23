@@ -1,0 +1,18 @@
+{
+  "id": "leva-ate-ela-c07",
+  "nome": "Leva até ela",
+  "descricao": "Pelo pé de uma arte escura em tela cheia, um jovem ampara um homem ferido, passo a passo; quando chegam, a figura enorme acende em violeta por cima dos dois.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "brilho": "Clareia uma arte escura demais: 1 deixa como está, 1.5 clareia bem.",
+    "luzX": "Centro da luz violeta na tela, na horizontal.",
+    "luzY": "Altura do centro da luz violeta."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:32:51.106Z"
+  },
+  "usos": []
+}

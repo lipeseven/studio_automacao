@@ -1,0 +1,18 @@
+{
+  "id": "desce-degraus-c04",
+  "nome": "Desce os degraus",
+  "descricao": "O quadro do personagem desce uma escada aos pulos levando uma palavra e é barrado por sacerdotes altos. Para quem leva uma notícia a quem não quer ouvir.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoDesce": "Instante do primeiro pulo; o segundo vem meio segundo depois.",
+    "palavra": "Texto preto que corre à frente do quadro em direção aos sacerdotes.",
+    "tempoSacerdotes": "Instante em que os sacerdotes entram pela direita e fazem o quadro e a palavra recuarem."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.870Z"
+  },
+  "usos": []
+}

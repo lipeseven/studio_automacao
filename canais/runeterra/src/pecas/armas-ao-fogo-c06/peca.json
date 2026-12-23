@@ -1,0 +1,21 @@
+{
+  "id": "armas-ao-fogo-c06",
+  "nome": "Armas ao fogo",
+  "descricao": "Punhos erguem armas pelo pé da tela e o fogo passa de uma para a outra. Para milícias abençoadas e revoltas.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem": "Arte ou cinemática em tela cheia, atrás das armas.",
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "brilho": "Clareia (acima de 1) ou escurece (abaixo de 1) a arte.",
+    "quantas": "Número de punhos com armas ao longo da tela.",
+    "apagada": "Posição da arma que o fogo recusa, contando da esquerda; 0 acende todas.",
+    "tempoElmo": "Um elmo vazio despenca e quica no centro; -1 desliga."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.085Z"
+  },
+  "usos": []
+}

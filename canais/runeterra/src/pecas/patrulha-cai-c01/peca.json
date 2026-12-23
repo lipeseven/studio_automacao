@@ -1,0 +1,20 @@
+{
+  "id": "patrulha-cai-c01",
+  "nome": "Patrulha que cai, sol que recusa",
+  "descricao": "Arte num quadro alto à direita; à esquerda, uma fileira de escudos desenhados tomba um a um e um sol desce, se apaga e vai embora na recusa.",
+  "motor": "remotion",
+  "tecnica": "original (diagrama à mão que encena a frase)",
+  "ajuda": {
+    "escudos": "Quantos guerreiros aparecem na fileira (1 a 7).",
+    "tempoCaem": "Quando o primeiro escudo é riscado e tomba; os outros vêm em seguida.",
+    "tempoSol": "Quando o sol desce do alto.",
+    "rotuloSol": "Nome escrito embaixo do sol; anda junto com ele.",
+    "tempoRecusa": "Quando o sol perde a cor e sobe para fora da tela."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:11:24.416Z"
+  },
+  "usos": []
+}

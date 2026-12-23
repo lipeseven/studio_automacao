@@ -1,0 +1,18 @@
+{
+  "id": "bau-heranca-c05",
+  "nome": "Baú na cabeça",
+  "descricao": "Uma sombra cresce sobre o quadro do personagem e um baú pesado, com uma palavra escrita, despenca em cima dele e o amassa. Para encargos e heranças que ninguém pediu.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Texto escrito no baú (até 9 letras).",
+    "tempoSombra": "A sombra do baú começa a crescer sobre o quadro.",
+    "tempoCai": "Instante exato em que o baú encosta e amassa o quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:36:54.090Z"
+  },
+  "usos": []
+}

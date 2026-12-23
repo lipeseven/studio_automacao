@@ -78,7 +78,8 @@
       "texto": "Quando a fala troca um conceito por outro, os caracteres da palavra antiga se desfazem e formam a nova no mesmo lugar, sem mover o objeto da frente. Em 6:17, cinco cifrões viram a palavra do fornecimento em cerca de 0,65 s, e a troca é o próprio argumento.",
       "refs": [
         "0nBGTjdmCcE",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -95,6 +96,11 @@
           "ref": "araclJVo0Ng",
           "inicio": 662.8,
           "fim": 666.3
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 105,
+          "fim": 110
         }
       ],
       "estado": "adotada",
@@ -172,7 +178,8 @@
       "refs": [
         "0nBGTjdmCcE",
         "iplqqfWecA4",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "ytYt2yetTIc"
       ],
       "momentos": [
         {
@@ -204,6 +211,16 @@
           "ref": "araclJVo0Ng",
           "inicio": 513.6,
           "fim": 517
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 673,
+          "fim": 678
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 472.2,
+          "fim": 478.2
         }
       ],
       "estado": "adotada",
@@ -320,7 +337,8 @@
         "0nBGTjdmCcE",
         "qtHEFNJOiuE",
         "iplqqfWecA4",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -372,6 +390,11 @@
           "ref": "araclJVo0Ng",
           "inicio": 883.1,
           "fim": 887.1
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 549,
+          "fim": 555
         }
       ],
       "estado": "adotada",
@@ -409,7 +432,8 @@
         "0nBGTjdmCcE",
         "qtHEFNJOiuE",
         "iplqqfWecA4",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -451,6 +475,11 @@
           "ref": "araclJVo0Ng",
           "inicio": 860,
           "fim": 865
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 620,
+          "fim": 627
         }
       ],
       "estado": "adotada",
@@ -856,7 +885,7 @@
           "fim": 9.5
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:01:56.395Z"
     },
     {
@@ -870,7 +899,7 @@
         "iplqqfWecA4"
       ],
       "momentos": [],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:01:56.395Z"
     },
     {
@@ -881,10 +910,11 @@
       "refs": [
         "0nBGTjdmCcE",
         "qtHEFNJOiuE",
-        "iplqqfWecA4"
+        "iplqqfWecA4",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:01:56.395Z"
     },
     {
@@ -946,7 +976,8 @@
       "texto": "A carroceria vira um contorno ciano transparente e só a peça da fala continua sólida; depois o material volta em faixa, de uma ponta à outra, com a câmera girando devagar. Aparece em 0:17, 2:31 e 6:43. Depende de modelo 3D com interior, a confirmar em teste.",
       "refs": [
         "qtHEFNJOiuE",
-        "iplqqfWecA4"
+        "iplqqfWecA4",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -978,9 +1009,19 @@
           "ref": "iplqqfWecA4",
           "inicio": 732.2,
           "fim": 737.2
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 34,
+          "fim": 40
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 134,
+          "fim": 141
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1008,7 +1049,7 @@
           "fim": 753.6
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1018,7 +1059,8 @@
       "texto": "Os dois objetos aparecem com o mesmo ângulo e a mesma escala, neutros, e só a peça comparada brilha em vermelho. Em 4:34 um clarão de cerca de 0,2 s troca um pelo outro e a peça reacende em 0,4 s; em 6:07 um sai pela esquerda e o outro entra pela direita na mesma linha de chão.",
       "refs": [
         "qtHEFNJOiuE",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "ytYt2yetTIc"
       ],
       "momentos": [
         {
@@ -1045,9 +1087,19 @@
           "ref": "araclJVo0Ng",
           "inicio": 596,
           "fim": 602
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 409.8,
+          "fim": 415.8
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 434,
+          "fim": 440
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1065,7 +1117,7 @@
           "fim": 814.5
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1088,7 +1140,7 @@
           "fim": 685.2
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1112,7 +1164,7 @@
           "fim": 551.6
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1121,16 +1173,27 @@
       "titulo": "Objeto na divisa entre dois lados",
       "texto": "Dois riscos em forma de raio entram pelas laterais e dividem a tela em duas cores, uma para cada parte, com o objeto disputado parado bem na linha. Em 11:42 a divisão se fecha em cerca de 0,9 s e mostra que a parceria depende daquela peça.",
       "refs": [
-        "qtHEFNJOiuE"
+        "qtHEFNJOiuE",
+        "ytYt2yetTIc"
       ],
       "momentos": [
         {
           "ref": "qtHEFNJOiuE",
           "inicio": 701.7,
           "fim": 706
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 843.7,
+          "fim": 848.6
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 905.6,
+          "fim": 911.6
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1164,7 +1227,7 @@
           "fim": 883.3
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1196,7 +1259,8 @@
       "titulo": "Linha do tempo com o objeto como marcador",
       "texto": "O objeto do vídeo, visto de cima, fica no centro de uma linha que se desenha, com a data em fonte pesada embaixo e uma frase curta em cima a cada parada. Em 2:36 o recurso segura 48 s sem corte; para nós, limitar a cerca de 25 s e aumentar o texto.",
       "refs": [
-        "qtHEFNJOiuE"
+        "qtHEFNJOiuE",
+        "ytYt2yetTIc"
       ],
       "momentos": [
         {
@@ -1208,9 +1272,14 @@
           "ref": "qtHEFNJOiuE",
           "inicio": 176.5,
           "fim": 182.5
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 228.8,
+          "fim": 233.4
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1228,7 +1297,7 @@
           "fim": 880.5
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1273,7 +1342,7 @@
           "fim": 523.5
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1291,8 +1360,9 @@
           "fim": 3.7
         }
       ],
-      "estado": "pendente",
-      "criado": "2026-12-22T22:17:12.380Z"
+      "estado": "adotada",
+      "criado": "2026-12-22T22:17:12.380Z",
+      "nota": "vamos nos conectar a banco de imagens/vídeos gratuitos e utilizar/modificar memes"
     },
     {
       "id": "b01a916fb8",
@@ -1300,16 +1370,28 @@
       "titulo": "Música que quase some na recaída",
       "texto": "Quando a melhora prometida falha, o leito cai de cerca de -21 dB para perto de -40 dB contra a voz, segue baixo por cerca de um minuto e volta aos poucos. A queda ocorre por volta de 8:00, e o nível normal retorna em 9:30. É medição automática, a confirmar ouvindo.",
       "refs": [
-        "qtHEFNJOiuE"
+        "qtHEFNJOiuE",
+        "ytYt2yetTIc",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
           "ref": "qtHEFNJOiuE",
           "inicio": 476.5,
           "fim": 484
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 80,
+          "fim": 87
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 839,
+          "fim": 845
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1351,7 +1433,7 @@
           "fim": 645.3
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1364,7 +1446,7 @@
         "araclJVo0Ng"
       ],
       "momentos": [],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1376,7 +1458,7 @@
         "qtHEFNJOiuE"
       ],
       "momentos": [],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1385,13 +1467,20 @@
       "titulo": "Duas versões do mesmo fato lado a lado",
       "texto": "Um lado conta a sua versão, o outro contesta, e o narrador só conclui o que as duas permitem. De 1:16 a 1:36, a tela mantém a primeira palavra e põe por cima uma tarja que diz que ela foi contestada, sem apagar nada.",
       "refs": [
-        "qtHEFNJOiuE"
+        "qtHEFNJOiuE",
+        "ytYt2yetTIc",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
           "ref": "qtHEFNJOiuE",
           "inicio": 80.5,
           "fim": 86.3
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 791.5,
+          "fim": 798
         }
       ],
       "estado": "adotada",
@@ -1433,7 +1522,7 @@
           "fim": 847
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.380Z"
     },
     {
@@ -1457,7 +1546,7 @@
           "fim": 882.6
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:17:12.381Z"
     },
     {
@@ -1480,7 +1569,7 @@
           "fim": 56.7
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1503,7 +1592,7 @@
           "fim": 848.4
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1531,7 +1620,7 @@
           "fim": 801.4
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1554,7 +1643,7 @@
           "fim": 527.2
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1577,7 +1666,7 @@
           "fim": 643.4
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1595,7 +1684,7 @@
           "fim": 771.6
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1613,7 +1702,7 @@
           "fim": 4.6
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1652,7 +1741,7 @@
           "fim": 473
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1662,7 +1751,8 @@
       "texto": "Uma faixa colorida sai do primeiro objeto e serve de trilho para a câmera chegar ao segundo em cerca de 0,6 s. O segundo já está dentro do contorno tracejado do primeiro, e a transição vira comparação de tamanho.",
       "refs": [
         "iplqqfWecA4",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -1674,9 +1764,19 @@
           "ref": "araclJVo0Ng",
           "inicio": 364.6,
           "fim": 369
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 477,
+          "fim": 484
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 484,
+          "fim": 491
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1694,7 +1794,7 @@
           "fim": 29.4
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1704,7 +1804,8 @@
       "texto": "Faixas horizontais de estática cobrem o quadro por 0,15 a 0,3 s e escondem a troca de cena. O vídeo usa isso ao menos cinco vezes com funções diferentes; na adaptação, convém reservar o efeito para um único sentido, como abrir uma investigação.",
       "refs": [
         "iplqqfWecA4",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -1731,9 +1832,19 @@
           "ref": "araclJVo0Ng",
           "inicio": 358.4,
           "fim": 362.4
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 313,
+          "fim": 316
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 434,
+          "fim": 437
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1751,7 +1862,7 @@
           "fim": 853.4
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1769,7 +1880,7 @@
           "fim": 482.4
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1797,8 +1908,9 @@
           "fim": 155
         }
       ],
-      "estado": "pendente",
-      "criado": "2026-12-22T22:29:36.377Z"
+      "estado": "adotada",
+      "criado": "2026-12-22T22:29:36.377Z",
+      "nota": "nós vamos conectar a api da OpenF1 para recolher os dados de telemetria"
     },
     {
       "id": "ea8472516a",
@@ -1806,7 +1918,8 @@
       "titulo": "Traçado da pista como base das anotações",
       "texto": "O traçado se desenha na página e recebe as notas no lugar exato: riscos de marca-texto nas retas em cerca de 0,2 s cada, círculos nas curvas e tempos ao lado. O espectador vê onde o fato aconteceu, não só o número.",
       "refs": [
-        "iplqqfWecA4"
+        "iplqqfWecA4",
+        "ytYt2yetTIc"
       ],
       "momentos": [
         {
@@ -1823,6 +1936,11 @@
           "ref": "iplqqfWecA4",
           "inicio": 175.6,
           "fim": 181.4
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 381.5,
+          "fim": 387
         }
       ],
       "estado": "pendente",
@@ -1964,7 +2082,7 @@
           "fim": 660.3
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1973,10 +2091,12 @@
       "titulo": "Vantagem que se revela a causa do defeito",
       "texto": "O roteiro elogia uma escolha técnica aos 36 s, prova com dado onde o carro perde e só então, a partir de 3:19, mostra que o defeito nasceu daquela mesma escolha. A virada fecha em 4:31, ao dizer que a troca era conhecida desde o início.",
       "refs": [
-        "iplqqfWecA4"
+        "iplqqfWecA4",
+        "ytYt2yetTIc",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:29:36.377Z"
     },
     {
@@ -1986,7 +2106,8 @@
       "texto": "Uma peça aparece aos 33 s, é explicada em 1:03 e volta em 7:13 com um \"lembra dela?\" para revelar que foi proibida. O mesmo ângulo de câmera ajuda a reconhecer a peça cerca de seis minutos depois.",
       "refs": [
         "iplqqfWecA4",
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "ytYt2yetTIc"
       ],
       "momentos": [
         {
@@ -2003,6 +2124,11 @@
           "ref": "araclJVo0Ng",
           "inicio": 438.2,
           "fim": 443.2
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 601.4,
+          "fim": 607.8
         }
       ],
       "estado": "pendente",
@@ -2044,7 +2170,8 @@
       "titulo": "Mesma câmera a bordo em lugares diferentes",
       "texto": "A câmera fica presa ao carro sempre no mesmo ponto, e cada corte troca só a pista em volta. De 0:52 a 1:33, carro e capacete não saem do lugar no quadro, então a diferença entre uma curva e outra aparece sem legenda.",
       "refs": [
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -2056,9 +2183,19 @@
           "ref": "araclJVo0Ng",
           "inicio": 65.5,
           "fim": 72
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 282,
+          "fim": 286.5
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 291,
+          "fim": 294.7
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:45:09.374Z"
     },
     {
@@ -2085,13 +2222,30 @@
       "titulo": "Peça enorme que invade a página anterior",
       "texto": "A peça citada entra pela lateral grande demais para o quadro, diminui e assenta em cerca de 1,2 s, enquanto a página antiga some por transparência atrás dela. Em 7:02,9 um retrovisor faz isso e leva da contagem de pessoas ao defeito sem corte.",
       "refs": [
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "ytYt2yetTIc",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
           "ref": "araclJVo0Ng",
           "inicio": 422.6,
           "fim": 426.6
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 456.8,
+          "fim": 460.6
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 642.8,
+          "fim": 646.8
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 179,
+          "fim": 184
         }
       ],
       "estado": "pendente",
@@ -2153,7 +2307,7 @@
           "fim": 105
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:45:09.374Z"
     },
     {
@@ -2245,7 +2399,7 @@
           "fim": 821.9
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:45:09.374Z"
     },
     {
@@ -2254,16 +2408,22 @@
       "titulo": "Correção à mão que piora a frase",
       "texto": "Uma frase curta manuscrita é dada como pronta; depois um traço risca a palavra principal e outra mais grave entra por cima. De 2:02 a 2:07 o custo alto de um dia vira custo ainda maior no dia seguinte, junto com a fala.",
       "refs": [
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
           "ref": "araclJVo0Ng",
           "inicio": 122.1,
           "fim": 127.4
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 375,
+          "fim": 379.3
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:45:09.375Z"
     },
     {
@@ -2281,7 +2441,7 @@
           "fim": 438.1
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:45:09.375Z"
     },
     {
@@ -2290,7 +2450,8 @@
       "titulo": "Metáfora desenhada sobre o objeto",
       "texto": "Uma ideia abstrata vira um desenho simples que toca o objeto 3D. Em 14:59 uma mão em linha preta segura o carro por fios, como marionete, quando a fala trata de comando à distância; em 14:03 uma lupa 3D passa sobre bonecos de linha quando a fala diz que procurou e não achou.",
       "refs": [
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -2302,6 +2463,11 @@
           "ref": "araclJVo0Ng",
           "inicio": 842.6,
           "fim": 847.1
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 741,
+          "fim": 748
         }
       ],
       "estado": "pendente",
@@ -2313,7 +2479,9 @@
       "titulo": "Golpe grave em cada troca de página",
       "texto": "Cada empurrão grande de página recebe um golpe curto e grave no começo do movimento. Em 14 trocas conferidas, o som está a até 0,35 s do início e fica de 3,7 a 7,6 dB abaixo da voz. O timbre veio de classificação automática e precisa ser ouvido; reservar aos movimentos maiores.",
       "refs": [
-        "araclJVo0Ng"
+        "araclJVo0Ng",
+        "ytYt2yetTIc",
+        "Hi8hJIpJu5Q"
       ],
       "momentos": [
         {
@@ -2325,9 +2493,24 @@
           "ref": "araclJVo0Ng",
           "inicio": 589.4,
           "fim": 597.2
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 696.5,
+          "fim": 700.5
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 719.3,
+          "fim": 726.3
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 482,
+          "fim": 489
         }
       ],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:45:09.375Z"
     },
     {
@@ -2351,7 +2534,7 @@
         "araclJVo0Ng"
       ],
       "momentos": [],
-      "estado": "pendente",
+      "estado": "adotada",
       "criado": "2026-12-22T22:45:09.375Z"
     },
     {
@@ -2383,12 +2566,745 @@
       ],
       "estado": "pendente",
       "criado": "2026-12-22T22:45:09.375Z"
+    },
+    {
+      "id": "e0675e06cf",
+      "secao": "Abertura",
+      "titulo": "Abertura no meio da ação com corte antes do impacto",
+      "texto": "O vídeo começa dentro do pior momento, sem vinheta e sem texto: câmera aérea que gira em volta do carro, sol muito baixo e sombra comprida. Entre 0:05,7 e 0:07,2 o carro roda e a luz passa do dourado ao azul; em 0:08,46, antes do choque, o corte cai em uma página vazia. Depende de carro e pista em 3D, a confirmar em teste.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 1,
+          "fim": 8.8
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-23T03:21:23.499Z"
+    },
+    {
+      "id": "4255fae0f2",
+      "secao": "3D",
+      "titulo": "Sol baixo que alterna luz e sombra sobre o carro",
+      "texto": "O carro fica quase parado no quadro, e o chão passa da sombra azulada ao asfalto dourado, com a borda da luz cruzando a carroceria. A troca leva de 0,4 a 1 s em 4:45,9 e 4:51; em 12:30 o caminho se inverte, e o quadro escurece quando a fala chega às consequências.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 283.5,
+          "fim": 287.1
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 289.6,
+          "fim": 293.6
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 748,
+          "fim": 751.5
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.499Z"
+    },
+    {
+      "id": "6b5faf0ad4",
+      "secao": "3D",
+      "titulo": "Câmera de beira de pista que acompanha o carro em um só plano",
+      "texto": "A câmera fica em um ponto fixo, com lente longa e grama borrada na frente, e gira com o carro: ele vem de frente, cruza de lado e se afasta em 3 a 4 s, sem corte. Em 9:12 o carro sai do quadro e a pista vazia permanece por um instante, enquanto a fala trata de tempo perdido.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 326.8,
+          "fim": 331.2
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 814.2,
+          "fim": 818.2
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 555.4,
+          "fim": 562.3
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.499Z"
+    },
+    {
+      "id": "ee5c73ab59",
+      "secao": "3D",
+      "titulo": "Carro parado enquanto os adversários passam",
+      "texto": "Na largada, o carro do assunto fica imóvel e os outros passam por ele, um a um, em câmera quase fixa. A imagem resume a queda antes de qualquer número; a partir de 0:43 a cena desfoca, escurece e recebe o título em cerca de 1 s.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 39.7,
+          "fim": 44.4
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.499Z"
+    },
+    {
+      "id": "a5522b6e11",
+      "secao": "3D",
+      "titulo": "Visão do piloto quando a história é o que ele sente",
+      "texto": "A câmera vai para os olhos do piloto, com mãos e volante no quadro e o horizonte inclinando nas curvas. O recurso aparece uma única vez, por 13 s (13:15,8), justamente quando a fala conta que ele sentia um defeito na direção. Guardar para um só momento do vídeo.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 796,
+          "fim": 802
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.499Z"
+    },
+    {
+      "id": "524efce6e3",
+      "secao": "3D",
+      "titulo": "Manequins sem rosto em oficina clara",
+      "texto": "Bonecos brancos com o uniforme de cada parte ficam em volta da máquina, em uma oficina toda branca, e a câmera volta ao mesmo lugar por outro ângulo a cada etapa. São quatro cenas, em 0:53, 1:25, 1:47 e 2:48, com escala humana e sem rosto real. Na adaptação, usar cores no lugar de emblemas.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 53.2,
+          "fim": 59.2
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 85.2,
+          "fim": 91.2
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.499Z"
+    },
+    {
+      "id": "1c4ef01e28",
+      "secao": "Gráficos e dados",
+      "titulo": "Versões da mesma peça que se sucedem e depois se empilham",
+      "texto": "Cada versão ocupa o mesmo lugar por cerca de 2 s, com o nome em cima, e a troca lateral leva cerca de 0,3 s, então o olho percebe só o que mudou na forma. Em 3:43,9 a última encolhe e as outras chegam em cerca de 0,9 s, formando uma pilha para comparar todas.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 214.2,
+          "fim": 220.6
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 221.8,
+          "fim": 225.9
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "4870e876c8",
+      "secao": "Gráficos e dados",
+      "titulo": "Colunas com o objeto no topo que mudam de significado",
+      "texto": "Cada concorrente é uma coluna com o próprio motor em cima, e a câmera avança até a mais alta (2:20). Depois as mesmas colunas voltam niveladas, com hachura no espaço que cada uma pode ganhar, e a vencedora congela. Um só gráfico conta a vitória e o preço dela; subir o contraste e avisar na fala que a medida mudou.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 136.8,
+          "fim": 142.8
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 162.4,
+          "fim": 168.4
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "45cb1c81c5",
+      "secao": "Gráficos e dados",
+      "titulo": "Balança que mostra o excesso",
+      "texto": "O chão some, o carro encolhe, e uma balança sobe por baixo dele em poucos décimos de segundo (8:13,5). O visor mostra primeiro o excesso e depois o peso no limite, no mesmo enquadramento. Só usar valor com fonte, porque no original a fala não dá os números.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 493.2,
+          "fim": 499.2
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 501.5,
+          "fim": 506.2
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "1262ed553b",
+      "secao": "Texto na tela",
+      "titulo": "Tela de cor cheia que nega a frase anterior",
+      "texto": "Depois de a página convencer com números, uma cortina de cor única sobe e cobre tudo em 0,7 a 0,9 s, trazendo só a frase da virada. Em 1:22,8 ela apaga a explicação óbvia, e em 6:27,1 abre a hipótese. Usar duas ou três vezes por vídeo, sempre em virada.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 81.8,
+          "fim": 85
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 386.2,
+          "fim": 389.3
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "5bafea4446",
+      "secao": "Texto na tela",
+      "titulo": "Citação coberta por tarjas que viram texto",
+      "texto": "A fala de uma pessoa entra como linhas tapadas por tarjas, do tamanho exato do texto, e cada tarja recua no ritmo da voz. O espectador vê que falta algo e espera a frase terminar, como em 12:57,8 e 13:49. Na adaptação, usar letra maior e no máximo três linhas.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 777.6,
+          "fim": 783.6
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 830,
+          "fim": 836
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "1d59b866d5",
+      "secao": "Estilo",
+      "titulo": "Ficha de pessoa com origem e destino",
+      "texto": "Cada pessoa que saiu ganha um retrato em preto e branco com nome, ícone da função e uma trilha de setas do lugar antigo ao novo. O retrato anterior sobe, o próximo chega de baixo e assenta em cerca de 0,9 s; a repetição mostra o tamanho da perda. O original usa seis em sequência; limitar a quatro.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 691.5,
+          "fim": 697.5
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 699,
+          "fim": 705
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "3c48987225",
+      "secao": "Estilo",
+      "titulo": "Comparação falada que toma o lugar do objeto",
+      "texto": "Quando alguém compara o objeto a outra coisa, ele sai por um lado e a comparação entra pelo outro, na mesma linha de chão, enquanto a citação atrás não se move. Em 14:56,8 a troca leva cerca de 0,6 s e vira piada sem o narrador comentar. Usar modelo próprio, sem personagem de terceiros.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 894.6,
+          "fim": 898.4
+        }
+      ],
+      "estado": "adotada",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "da496946d8",
+      "secao": "Roteiro",
+      "titulo": "Recapitulação em rajada com um plano por problema",
+      "texto": "Depois de explicar cada falha com calma, o texto lista todas em cerca de 11 s, e cada uma ganha um plano próprio de 2 a 3,5 s (10:51 a 11:01). A soma leva à pergunta seguinte: por que tudo falha ao mesmo tempo.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 651,
+          "fim": 656.5
+        },
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 656.6,
+          "fim": 661.6
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "21d44a4b8b",
+      "secao": "Roteiro",
+      "titulo": "Explicação óbvia montada com prova e derrubada",
+      "texto": "O roteiro defende primeiro a resposta que o público já tem na cabeça, com lógica e números reais, e só então diz que ela está errada. De 1:05 a 1:24 são cerca de 17 s de construção para uma frase de negação, e o espectador passa a precisar da resposta certa.",
+      "refs": [
+        "ytYt2yetTIc",
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "7fd6cc415c",
+      "secao": "Roteiro",
+      "titulo": "Resposta anunciada cedo e entregue perto do fim",
+      "texto": "Em 1:28 o texto diz que a resposta verdadeira existe, aponta quem a admitiu e avisa que ela virá depois; a confissão só chega em 13:44, com a lembrança de que era a promessa do começo. Isso mantém um fio aberto por mais de 12 minutos. Prometer apenas o que o pagamento entrega, porque no original ele responde só a uma parte.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "fcf316758d",
+      "secao": "Roteiro",
+      "titulo": "Rival que serve de prova da hipótese",
+      "texto": "Para sustentar uma causa que ninguém confirmou, o texto mostra um rival com o mesmo defeito que fez a mudança e venceu no mesmo lugar em que o assunto do vídeo sofreu. De 7:21 a 7:53 a comparação funciona como um teste, e a tela põe os dois carros lado a lado com a palavra do conserto.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 465.4,
+          "fim": 471.4
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "dd9a538cb0",
+      "secao": "Roteiro",
+      "titulo": "Hipótese declarada como leitura própria",
+      "texto": "Depois de defender a hipótese, o narrador diz que ninguém a confirmou, explica de onde ela veio e por que ainda é a que melhor encaixa. Em 8:00 isso custa cerca de 10 s, separa fato de interpretação e aumenta a confiança no resto do vídeo.",
+      "refs": [
+        "ytYt2yetTIc",
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "27e8a039a4",
+      "secao": "Roteiro",
+      "titulo": "Última causa que abre o próximo vídeo",
+      "texto": "O fecho separa o que pode ser consertado do que está fora do alcance, e esse segundo item é o tema do vídeo seguinte. De 15:09 a 15:34 o convite nasce do argumento, a câmera já muda para a cena do novo assunto e uma moldura vazia se desenha à espera da indicação.",
+      "refs": [
+        "ytYt2yetTIc"
+      ],
+      "momentos": [
+        {
+          "ref": "ytYt2yetTIc",
+          "inicio": 927.5,
+          "fim": 933.5
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:21:23.500Z"
+    },
+    {
+      "id": "405e2b9b24",
+      "secao": "Gráficos e dados",
+      "titulo": "Carros sobrepostos com um cronômetro por piloto",
+      "texto": "Dois ou três carros correm sobrepostos na mesma pista, com retrato e cronômetro de cada piloto à esquerda, e a diferença aparece como distância. Em 14:31 os cronômetros somem, a câmera para na chegada e duas etiquetas acendem com +0.041 e +0.055. Só usar com dado real e fonte definida.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 492.8,
+          "fim": 499
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 870.8,
+          "fim": 876.9
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "5a09db53c7",
+      "secao": "3D",
+      "titulo": "Câmera que vai de um rival ao outro e volta",
+      "texto": "Dois carros ficam parados lado a lado em estúdio, e a câmera vai de um ao outro e retorna em um só plano, junto com o vaivém do argumento. O percurso leva cerca de 5,5 s em 14:10.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 849.9,
+          "fim": 855.5
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 35.5,
+          "fim": 39
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "2ceb32c04c",
+      "secao": "3D",
+      "titulo": "Tela do volante que conta a história",
+      "texto": "A tela do volante do carro mostra o texto da explicação: primeiro a perda de tempo, depois a causa e por fim o conserto. De 9:08 a 9:21 o mesmo objeto conduz problema, resposta e solução. Fazer o texto da tela maior que o original.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 548,
+          "fim": 553
+        },
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 555.5,
+          "fim": 560.5
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "dba3d454d1",
+      "secao": "Transições",
+      "titulo": "Metade da tela que troca e metade que fica",
+      "texto": "Uma linha vertical divide a tela: carro de um lado, motor do outro. Em 1:29 só a metade do carro sobe e é trocada, em cerca de 0,6 s, enquanto o motor fica imóvel; a imagem prova que a peça é a mesma e o resultado não.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 87,
+          "fim": 93
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "f1d3128127",
+      "secao": "3D",
+      "titulo": "Carro metade pronto e metade desenho",
+      "texto": "A frente do carro é real, e a traseira é um desenho técnico em papel rasgado, separada por um raio preto. Em 5:28 a imagem explica, sem outra legenda, um projeto que largou inacabado.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 327.5,
+          "fim": 333
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "7656ddc954",
+      "secao": "3D",
+      "titulo": "Duas metades de rivais em um só carro",
+      "texto": "Um carro visto de frente é dividido ao meio, com a pintura e as formas de uma equipe em cada lado e o nome escrito à mão. Em 2:50 a simetria deixa a diferença entre as peças visível no mesmo olhar. Os dois modelos precisam ter a mesma pose e a mesma escala.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 169.5,
+          "fim": 175
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "b56d09d236",
+      "secao": "Gráficos e dados",
+      "titulo": "Linha de corte com a peça que ficou de fora",
+      "texto": "Duas peças reais ficam de um lado, uma linha tracejada se desenha e a terceira aparece do outro lado só como silhueta de cor cheia. Em 10:58 isso explica uma data-limite: o que veio antes entrou no carro, o que veio depois ficou para outra versão.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 657.5,
+          "fim": 664
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "4cf5e46893",
+      "secao": "Gráficos e dados",
+      "titulo": "Pirâmide de camadas que organiza a explicação",
+      "texto": "Uma pirâmide de quatro níveis aparece junto do objeto, e a base se abre para virar o primeiro capítulo (0:42 a 0:50). No nosso uso, nomear todas as camadas e voltar à pirâmide a cada etapa, porque o original a abandona depois da primeira.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 42.3,
+          "fim": 50
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "d1abf1b86b",
+      "secao": "Gráficos e dados",
+      "titulo": "Barras de sequência que mudam de cor na virada",
+      "texto": "Cada etapa é uma barra igual que desce do alto, todas na cor do assunto, e só a última muda de cor. Em 7:40 são dez barras de uma cor e uma de outra, e a troca de domínio é entendida sem ler os rótulos.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 460,
+          "fim": 467
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "04291c2196",
+      "secao": "Gráficos e dados",
+      "titulo": "Marca-texto que percorre só a linha do assunto",
+      "texto": "O gráfico é desenhado à mão, com um tipo de traço para cada concorrente, e um marca-texto colorido percorre só a linha do assunto em cerca de 3 s (5:19 a 5:23). As outras linhas ficam em preto, como comparação.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 319,
+          "fim": 324
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "f4261b317a",
+      "secao": "Gráficos e dados",
+      "titulo": "Espaço entre os carros como medida da vantagem",
+      "texto": "Um colchete à mão marca o espaço entre o carro da frente e o de trás, e um terceiro carro entra e avança nesse vão. De 12:09 a 12:12 a vantagem deixa de ser número e vira distância que encolhe.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 724,
+          "fim": 731
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "f2456b71f4",
+      "secao": "3D",
+      "titulo": "Cópias em desenho que mostram a antecipação",
+      "texto": "Atrás do carro real aparecem duas cópias dele em traço cinza, sobre um fundo que se cobre de blocos de cor. Em 11:41 as cópias representam as versões futuras já em preparo, e a palavra gigante dá a conclusão.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 701,
+          "fim": 708
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "7e35106655",
+      "secao": "Transições",
+      "titulo": "Cenas já vistas que voltam correndo atrás da pessoa",
+      "texto": "O retrato de quem duvida fica parado, e as páginas anteriores passam correndo por trás dele, em ordem inversa, até parar no dado citado antes. A volta leva cerca de 1 s em 13:25, e uma seta liga a pessoa ao número.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 804,
+          "fim": 808.6
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "c63a22a632",
+      "secao": "Transições",
+      "titulo": "Cena que derrete na página vazia",
+      "texto": "A imagem de pista se deforma como líquido e vira página clara em cerca de 0,2 s, e o objeto entra em seguida. Em 0:10 o efeito separa o fato conhecido da pergunta que move o vídeo; usar uma vez, na passagem mais importante.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 8.5,
+          "fim": 12
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "27e87de206",
+      "secao": "Roteiro",
+      "titulo": "Fato conhecido dispensado em favor da pergunta difícil",
+      "texto": "O texto abre com o resultado que todos viram, diz que ele não precisa de explicação e põe ao lado um fato que não combina: cinco meses antes, o mesmo carro tinha oito décimos sobre todos. Em cerca de 15 s (0:00 a 0:15) o público que já conhece o assunto ganha um motivo para ficar.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "8fc3786e4a",
+      "secao": "Roteiro",
+      "titulo": "Vantagem dividida em camadas que os rivais desmontam",
+      "texto": "A vantagem é apresentada em camadas (0:42), e cada rival tira uma parte por um caminho próprio (3:17), com o placar atualizado na fala: uma camada a menos (4:53). Manter a contagem até o fim, porque o original a abandona nesse ponto.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "de23c2c8c3",
+      "secao": "Roteiro",
+      "titulo": "Personagem que volta com outra função",
+      "texto": "O rival entra em 0:35 só como comparação, para provar que a peça não explicava tudo, e volta em 5:04 como protagonista de um capítulo. O texto avisa da mudança de papel, e o público já conhece o ponto de partida dele.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "e73a2981dc",
+      "secao": "Roteiro",
+      "titulo": "Desculpas descontadas antes do julgamento",
+      "texto": "Antes de culpar o carro, o texto separa o que foi quebra, erro e problema já consertado. De 8:44 a 9:24 são 40 s de desconto, e o que sobra na conta vira a pergunta mais forte do vídeo: por que o líder não reagiu.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "907505363a",
+      "secao": "Roteiro",
+      "titulo": "Resposta arrumada que uma segunda versão reabre",
+      "texto": "Quando a explicação parece completa, o texto a chama de arrumada e mostra que a própria equipe deu outra. A virada em 12:28 vem logo depois do clímax e sustenta mais 60 s de história com uma dúvida nova.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
+    },
+    {
+      "id": "fdb2a0067d",
+      "secao": "Roteiro",
+      "titulo": "Gráfico já visto que abre o próximo vídeo",
+      "texto": "O fecho volta a um gráfico mostrado antes e aponta quem estava ali sem ser comentado. A tabela de 10:20 retorna em 14:58 com o nome circulado, e o convite nasce de algo que o público já viu.",
+      "refs": [
+        "Hi8hJIpJu5Q"
+      ],
+      "momentos": [
+        {
+          "ref": "Hi8hJIpJu5Q",
+          "inicio": 898,
+          "fim": 904
+        }
+      ],
+      "estado": "pendente",
+      "criado": "2026-12-23T03:33:52.087Z"
     }
   ],
   "importadas": [
     "0nBGTjdmCcE",
     "qtHEFNJOiuE",
     "iplqqfWecA4",
-    "araclJVo0Ng"
+    "araclJVo0Ng",
+    "ytYt2yetTIc",
+    "Hi8hJIpJu5Q"
   ]
 }

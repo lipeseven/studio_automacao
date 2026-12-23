@@ -1,0 +1,19 @@
+{
+  "id": "falta-c04",
+  "nome": "Lua que falta",
+  "descricao": "A lua crescente se descola da arte, balança e cai, deixando um buraco tracejado no quadro. Para a ausência que move a história.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "recorte": "Desenho do pedaço que se solta, em coordenadas da arte (1215 de largura por 717 de altura).",
+    "tempoTreme": "Instante em que o pedaço começa a balançar e a mostrar o buraco atrás.",
+    "tempoCai": "Instante em que ele despenca e a arte perde um pouco da cor.",
+    "legenda": "Frase preta embaixo do quadro."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T05:21:56.883Z"
+  },
+  "usos": []
+}

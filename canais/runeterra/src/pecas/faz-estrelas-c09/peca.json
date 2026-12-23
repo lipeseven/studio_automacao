@@ -1,0 +1,21 @@
+{
+  "id": "faz-estrelas-c09",
+  "nome": "Fazendo estrelas",
+  "descricao": "Cinemática em tela cheia: um sopro de luz atravessa o céu e, depois, estrelas saem uma a uma da mão do personagem e vão ocupar o lugar delas. Para criadores e origens cósmicas.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "maoX": "De onde saem as estrelas: 0 é a esquerda da arte, 1 a direita.",
+    "maoY": "De onde saem as estrelas: 0 é o topo da arte, 1 a base.",
+    "bocaX": "Centro das ondas do sopro: 0 é a esquerda da arte, 1 a direita.",
+    "bocaY": "Centro das ondas do sopro: 0 é o topo da arte, 1 a base.",
+    "tempoEstrelas": "A primeira estrela sai aqui; as outras vêm logo atrás."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-23T11:43:09.173Z"
+  },
+  "usos": []
+}

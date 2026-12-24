@@ -128,9 +128,9 @@ function Linha({ pedidos, pedirClaude, aprovarPedido, descartarPedido, soDiretor
       {aberta && (
         <div className="sb-detalhe">
           {!semMidia && !propria && takes.some((t) => t.situacao !== 'capa') && <p className="sb-secao">Fala e imagem escolhida pela direção <small>É o que o acervo achou para a fala. Ao renderizar, entra na cena sozinha.</small></p>}
-          {(propria || midiasDaCena(cena).length > 1) && (
+          {(propria || midiasDaCena(cena).length > 1 || (midiasDaCena(cena).length === 1 && !takes.some((t) => !semMidia && t.situacao !== 'capa'))) && (
             <div className="sb-trecho">
-              <p className="sb-secao">Imagens desta cena <small>{propria ? 'Esta cena tem montagem própria: trocar aqui muda só a imagem, o layout fica.' : 'A cena mostra mais de uma: troque qualquer uma aqui, o layout fica.'}</small></p>
+              <p className="sb-secao">Imagens desta cena <small>{propria ? 'Esta cena tem montagem própria: trocar aqui muda só a imagem, o layout fica.' : midiasDaCena(cena).length > 1 ? 'A cena mostra mais de uma: troque qualquer uma aqui, o layout fica.' : 'Troque a imagem aqui, o layout fica.'}</small></p>
               <div className="sb-proprias">
                 {midiasDaCena(cena).map(([campo, item]) => (
                   <figure key={campo}>

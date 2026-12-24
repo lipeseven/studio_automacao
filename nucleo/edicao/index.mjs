@@ -24,6 +24,7 @@ import { aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, registrarA
 import { garantirDirecao, restaurarTrecho, verDirecao } from '@studio/direcao'
 import { esperarMemoria } from '@studio/maquina'
 import { ancorar, reancorar } from './ancoras.mjs'
+import { camposDaPeca } from './campos.mjs'
 import { ajustarLinha } from './ajuste.mjs'
 import { encadear, encadearVizinhas, sequencia } from './encadear.mjs'
 import { dicasDasPecas } from './ajuda.mjs'
@@ -81,18 +82,21 @@ async function lerPecas(id, pasta) {
 const cacheRotulos = new Map()
 async function rotulosDasPecas(id, pasta, pecas) {
   const saida = {}
-  for (const p of pecas) {
+  await Promise.all(pecas.map(async (p) => {
     const arq = join(dirPecas(id, pasta), p.id, 'peca.tsx')
     const st = await stat(arq).catch(() => null)
-    if (!st) continue
-    const c = cacheRotulos.get(arq)
-    if (c && c.m === st.mtimeMs) { saida[p.id] = c.r; continue }
-    const txt = await readFile(arq, 'utf8').catch(() => '')
-    const r = {}
-    for (const m of txt.matchAll(/(\w+):\s*\{\s*tipo:\s*'\w+',\s*rotulo:\s*'((?:[^'\\]|\\.)*)'/g)) r[m[1]] = m[2].replace(/\\'/g, "'")
-    cacheRotulos.set(arq, { m: st.mtimeMs, r, midia: /tipo:\s*'(imagem|video)'/.test(txt) })
-    saida[p.id] = r
-  }
+    if (!st) return
+    let c = cacheRotulos.get(arq)
+    if (!c || c.m !== st.mtimeMs) {
+      // Peça pela metade (outro capítulo escrevendo) não carrega: fica sem rótulos agora e é lida de novo na próxima vez.
+      const campos = await camposDaPeca(arq).catch((e) => { console.error(`Campos da peça ${p.id}: ${e.message.split('\n')[0]}`); return null })
+      if (!campos) return
+      const lista = Object.entries(campos)
+      c = { m: st.mtimeMs, r: Object.fromEntries(lista.filter(([, v]) => v?.rotulo).map(([k, v]) => [k, v.rotulo])), midia: lista.some(([, v]) => v?.tipo === 'imagem' || v?.tipo === 'video') }
+      cacheRotulos.set(arq, c)
+    }
+    saida[p.id] = c.r
+  }))
   return saida
 }
 

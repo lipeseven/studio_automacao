@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Derruba as duas e segue',
   descricao: 'Duas figuras aladas mergulham sobre o inimigo da tela cheia, são rebatidas e despencam; portões se fecham e tremem com as pancadas. Para um inimigo que supera todo mundo.',
   motor: 'remotion',
-  campos: { imagem: img('Imagem ou vídeo'), videoInicio: num('Início no vídeo (s)', 0), ...cam(), pontoX: num('Onde rebatem, X (0 a 1)', 0.5), pontoY: num('Onde rebatem, Y (0 a 1)', 0.4), tempoAtaca: num('As duas atacam em (s)', 1.2), tempoSupera: num('São rebatidas em (s)', 2), tempoPortoes: num('Os portões fecham em (s)', 3.6) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Imagem ou vídeo', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), pontoX: num('Onde rebatem, X (0 a 1)', 0.5), pontoY: num('Onde rebatem, Y (0 a 1)', 0.4), tempoAtaca: num('As duas atacam em (s)', 1.2), tempoSupera: num('São rebatidas em (s)', 2), tempoPortoes: num('Os portões fecham em (s)', 3.6) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

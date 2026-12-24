@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Juízes em marcha',
   descricao: 'Três juízes de elmo dourado despencam ao lado do quadro como peças de xadrez, apontam as espadas e põem fugitivos para correr. Para ordens, tribunais e caçadas.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), nome: txt('Nome da ordem'), tempoNome: num('Nome entra em (s)', 1), tempoJuizes: num('Os juízes caem em (s)', 1), tempoCaca: num('A caçada começa em (s)', 2.2) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), nome: txt('Nome da ordem'), tempoNome: num('Nome entra em (s)', 1), tempoJuizes: num('Os juízes caem em (s)', 1), tempoCaca: num('A caçada começa em (s)', 2.2) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

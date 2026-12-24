@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Salto no tempo',
   descricao: 'Uma régua do tempo corre embaixo do quadro até uma época distante; lá, uma estrela com lança é arrancada do céu e cai atravessando a arte. Para adiantar um fato futuro.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), marco1: txt('Marco de agora'), marco2: txt('Marco do futuro'), tempoSalta: num('A régua dispara em (s)', 1.5), tempoArranca: num('A estrela é arrancada em (s)', 2.7), tempoCai: num('A estrela cai em (s)', 3.6) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), marco1: txt('Marco de agora'), marco2: txt('Marco do futuro'), tempoSalta: num('A régua dispara em (s)', 1.5), tempoArranca: num('A estrela é arrancada em (s)', 2.7), tempoCai: num('A estrela cai em (s)', 3.6) },
 }
 
 const LONGE = 5200

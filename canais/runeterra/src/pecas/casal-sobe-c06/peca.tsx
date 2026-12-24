@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Casal na encosta',
   descricao: 'Dois amarrados pela mesma corda sobem uma crista desenhada aos trancos, com explosões mágicas no céu e a tribo acendendo lá embaixo. Para jornadas em nome de quem ficou.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), legenda: txt('Nomes sob a arte'), tempoLegenda: num('Nomes entram em (s)', 0.6), tempoSobe: num('Começam a subir em (s)', 1.5), tempoGuerra: num('Explosões no céu em (s)', 3), tempoTribo: num('A tribo acende em (s)', 5.5) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), legenda: txt('Nomes sob a arte'), tempoLegenda: num('Nomes entram em (s)', 0.6), tempoSobe: num('Começam a subir em (s)', 1.5), tempoGuerra: num('Explosões no céu em (s)', 3), tempoTribo: num('A tribo acende em (s)', 5.5) },
 }
 
 const CRISTA: [number, number][] = [[430, 990], [620, 905], [900, 800], [1180, 565], [1330, 485], [1540, 240]]

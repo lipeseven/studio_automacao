@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Menina das leis',
   descricao: 'Uma criança desenhada cresce, desenrola um pergaminho comprido e empurra três anciãos com ele, ao lado de um quadro alto. Para personagens precoces que discutem com os adultos.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), tempoCresce: num('A menina cresce em (s)', 0.3), palavra: txt('Palavra'), tempoRegras: num('O pergaminho se abre em (s)', 2.2), tempoDiscute: num('O pergaminho empurra os anciãos em (s)', 3.6), tempoLideres: num('Os anciãos recuam de vez em (s)', 4.8) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoCresce: num('A menina cresce em (s)', 0.3), palavra: txt('Palavra'), tempoRegras: num('O pergaminho se abre em (s)', 2.2), tempoDiscute: num('O pergaminho empurra os anciãos em (s)', 3.6), tempoLideres: num('Os anciãos recuam de vez em (s)', 4.8) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Conversa lacrada',
   descricao: 'Um balão com fala ilegível sobe, a resposta fica em reticências, e correntes com cadeado trancam o quadro até outro capítulo. Para prometer uma cena que vem depois.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), tempoOuve: num('O balão ilegível sobe em (s)', 0.9), tempoNada: num('As reticências aparecem em (s)', 2), tempoTranca: num('As correntes trancam em (s)', 3.4), legenda: txt('Onde continua'), tempoLegenda: num('Legenda entra em (s)', 4.1) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoOuve: num('O balão ilegível sobe em (s)', 0.9), tempoNada: num('As reticências aparecem em (s)', 2), tempoTranca: num('As correntes trancam em (s)', 3.4), legenda: txt('Onde continua'), tempoLegenda: num('Legenda entra em (s)', 4.1) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

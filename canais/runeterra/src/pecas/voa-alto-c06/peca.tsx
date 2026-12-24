@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Voo rumo ao cume',
   descricao: 'O quadro da personagem levanta voo soltando penas, sobe até perto do cume iluminado e para antes do lugar tracejado que a espera ao lado de outro nome. Para buscas que não se completam.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte de quem voa'), ...cam(), tempoVoa: num('Ela levanta voo em (s)', 1), tempoLuz: num('O cume acende em (s)', 3), tempoLugar: num('O lugar tracejado surge em (s)', 4.6), nome: txt('Nome no cume'), tempoNome: num('Nome entra em (s)', 5.4) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte de quem voa', padrao: '' }, ...cam(), tempoVoa: num('Ela levanta voo em (s)', 1), tempoLuz: num('O cume acende em (s)', 3), tempoLugar: num('O lugar tracejado surge em (s)', 4.6), nome: txt('Nome no cume'), tempoNome: num('Nome entra em (s)', 5.4) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

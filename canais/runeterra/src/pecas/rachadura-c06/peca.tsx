@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Primeira rachadura',
   descricao: 'Uma rachadura desce pela tela cheia, a arte se parte em duas e as metades se afastam mais a cada golpe. Para o primeiro sinal de ruptura.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), tempoRacha: num('A rachadura desce em (s)', 0.6), tempoGolpe: num('Segundo golpe em (s)', 1.5), palavra: txt('Nome do lugar'), tempoPalavra: num('Nome entra em (s)', 2), palavraX: num('Nome: X (0 a 1)', 0.27), palavraY: num('Nome: Y (0 a 1)', 0.84) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoRacha: num('A rachadura desce em (s)', 0.6), tempoGolpe: num('Segundo golpe em (s)', 1.5), palavra: txt('Nome do lugar'), tempoPalavra: num('Nome entra em (s)', 2), palavraX: num('Nome: X (0 a 1)', 0.27), palavraY: num('Nome: Y (0 a 1)', 0.84) },
 }
 
 const LINHA: [number, number][] = [[1130, -40], [1070, 130], [1150, 250], [1010, 400], [1080, 540], [930, 690], [1000, 830], [880, 960], [910, 1120]]

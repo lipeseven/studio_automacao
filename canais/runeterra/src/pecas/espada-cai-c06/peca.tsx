@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Espada que despenca e se parte',
   descricao: 'Sobre arte ou cinemática em tela cheia, um brilho aparece no céu, uma espada em chamas despenca, crava no chão e se abre em duas metades. Para presságios e heranças partidas.',
   motor: 'remotion',
-  campos: { imagem: img('Imagem ou vídeo'), videoInicio: num('Início no vídeo (s)', 0), ...cam(), tempoBrilho: num('O brilho surge no céu em (s)', 2), tempoCai: num('A espada despenca em (s)', 3), tempoParte: num('A espada se parte em (s)', 4.5) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Imagem ou vídeo', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), tempoBrilho: num('O brilho surge no céu em (s)', 2), tempoCai: num('A espada despenca em (s)', 3), tempoParte: num('A espada se parte em (s)', 4.5) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

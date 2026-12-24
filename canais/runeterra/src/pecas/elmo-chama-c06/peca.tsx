@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Chama dentro do elmo',
   descricao: 'Um elmo de estátua, de pedra e com asas, sobe ao lado do quadro; a câmera chega perto da fenda escura e uma chama acende lá dentro por um instante. Para sinais de vida duvidosos.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), tempoElmo: num('O elmo sobe em (s)', 0.1), tempoOlha: num('A câmera chega perto em (s)', 1.2), tempoChama: num('A chama acende em (s)', 2.6), tempoApaga: num('A chama quase some em (s; -1 = não)', -1) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoElmo: num('O elmo sobe em (s)', 0.1), tempoOlha: num('A câmera chega perto em (s)', 1.2), tempoChama: num('A chama acende em (s)', 2.6), tempoApaga: num('A chama quase some em (s; -1 = não)', -1) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

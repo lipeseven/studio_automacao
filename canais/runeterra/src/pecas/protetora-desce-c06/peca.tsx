@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Protetora desce e julga',
   descricao: 'O quadro da juíza desce do alto quase sem peso diante de um rei desenhado, faz uma pergunta em balão, ele nega com a cabeça e a espada dela o atravessa. Para julgamentos de uma pergunta só.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte de quem julga'), ...cam(), tempoDesce: num('Ela desce em (s)', 0.4), pergunta: txt('Pergunta'), tempoPergunta: num('Pergunta entra em (s)', 1.8), resposta: txt('Resposta'), tempoResposta: num('O rei nega em (s)', 4.5), tempoEspada: num('A espada atravessa em (s)', 5.4) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte de quem julga', padrao: '' }, ...cam(), tempoDesce: num('Ela desce em (s)', 0.4), pergunta: txt('Pergunta'), tempoPergunta: num('Pergunta entra em (s)', 1.8), resposta: txt('Resposta'), tempoResposta: num('O rei nega em (s)', 4.5), tempoEspada: num('A espada atravessa em (s)', 5.4) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

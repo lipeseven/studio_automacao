@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Nome engolido pela luz',
   descricao: 'Arte em tela cheia: fios de luz saem de um ponto da arte, agarram o nome da pessoa letra por letra e o puxam para dentro. Para quem é tomado por um poder.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), nome: txt('Nome engolido'), tempoNome: num('Nome entra em (s)', 0.2), tempoEngole: num('A luz começa a puxar em (s)', 1.2), duracaoPuxa: num('Quanto demora para puxar tudo (s)', 1.8), alvoX: num('Ponto da luz, X (0 a 1)', 0.5), alvoY: num('Ponto da luz, Y (0 a 1)', 0.3), nomeX: num('Nome: X (0 a 1)', 0.5), nomeY: num('Nome: Y (0 a 1)', 0.84) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), nome: txt('Nome engolido'), tempoNome: num('Nome entra em (s)', 0.2), tempoEngole: num('A luz começa a puxar em (s)', 1.2), duracaoPuxa: num('Quanto demora para puxar tudo (s)', 1.8), alvoX: num('Ponto da luz, X (0 a 1)', 0.5), alvoY: num('Ponto da luz, Y (0 a 1)', 0.3), nomeX: num('Nome: X (0 a 1)', 0.5), nomeY: num('Nome: Y (0 a 1)', 0.84) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

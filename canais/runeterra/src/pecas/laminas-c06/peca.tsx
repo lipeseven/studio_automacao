@@ -9,7 +9,7 @@ export const meta: MetaDaPeca = {
   descricao: 'Sobre a tela cheia, duas lâminas se encontram: ou se cruzam e o fogo sobe do chão (cruzar), ou são metades que se emendam numa espada só enquanto uma palavra é riscada e queimada (emendar).',
   motor: 'remotion',
   campos: {
-    imagem: img('Imagem ou vídeo'), videoInicio: num('Início no vídeo (s)', 0), ...cam(), modo: { tipo: 'opcao', rotulo: 'O que as lâminas fazem', opcoes: ['cruzar', 'emendar'], padrao: 'cruzar' },
+    imagem: { tipo: 'imagem' as const, rotulo: 'Imagem ou vídeo', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), modo: { tipo: 'opcao', rotulo: 'O que as lâminas fazem', opcoes: ['cruzar', 'emendar'], padrao: 'cruzar' },
     laminaX: num('Encontro, X (0 a 1)', 0.5), tempoEntra: num('Primeira lâmina entra em (s)', 0.2), tempoJunta: num('As lâminas se encontram em (s)', 1), tempoFogo: num('O fogo sobe em (s; -1 = não)', -1), palavra: txt('Palavra abandonada'), tempoPalavra: num('Palavra entra em (s)', 3), tempoRisca: num('Palavra é riscada em (s)', 3.6), palavraX: num('Palavra: X (0 a 1)', 0.7),
   },
 }

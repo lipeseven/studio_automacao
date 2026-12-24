@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Película que cresce',
   descricao: 'A cinemática roda numa tira de filme na página, com o nome dela embaixo, e na palavra cresce até cobrir a tela. Para citar uma cinemática pelo nome.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Vídeo da cinemática'), videoInicio: num('Início no vídeo (s)', 0), ...cam(), nome: txt('Nome da cinemática'), tempoNome: num('Nome entra em (s)', 1.9), tempoCresce: num('A tela cresce em (s)', 3.2) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Vídeo da cinemática', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), nome: txt('Nome da cinemática'), tempoNome: num('Nome entra em (s)', 1.9), tempoCresce: num('A tela cresce em (s)', 3.2) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

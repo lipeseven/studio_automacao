@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Marca no reino',
   descricao: 'Pergaminho e estandarte recebem o mesmo carimbo de asas; depois a arte sobe num pedestal como estátua e uma tropa ergue as lanças para ela. Para legados que ainda mandam.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte que vira estátua'), ...cam(), item1: txt('Item da esquerda'), tempo1: num('Item da esquerda entra em (s)', 0.4), item2: txt('Item da direita'), tempo2: num('Item da direita entra em (s)', 1), tempoMarca: num('O carimbo de asas cai em (s)', 2.7), tempoEstatua: num('A arte sobe no pedestal em (s)', 4.7), tempoInspira: num('A tropa ergue as lanças em (s)', 6) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte que vira estátua', padrao: '' }, ...cam(), item1: txt('Item da esquerda'), tempo1: num('Item da esquerda entra em (s)', 0.4), item2: txt('Item da direita'), tempo2: num('Item da direita entra em (s)', 1), tempoMarca: num('O carimbo de asas cai em (s)', 2.7), tempoEstatua: num('A arte sobe no pedestal em (s)', 4.7), tempoInspira: num('A tropa ergue as lanças em (s)', 6) },
 }
 
 const Asas = () => <g fill={OURO} stroke="#111" strokeWidth={6} strokeLinejoin="round">{[1, -1].map((m) => <path key={m} transform={`scale(${m} 1)`} d="M 4 30 C 10 -40 60 -78 118 -66 C 100 -48 108 -38 88 -32 C 92 -16 70 -12 62 -8 C 60 10 40 22 4 30 Z" />)}<path d="M -9 -40 L 0 -64 L 9 -40 L 9 34 L 0 58 L -9 34 Z" fill="#fff" /></g>

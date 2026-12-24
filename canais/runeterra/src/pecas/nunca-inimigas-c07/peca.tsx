@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Nunca inimigas',
   descricao: 'Dois quadros de costas viradas se aproximam e se encostam cabeça com cabeça enquanto um laço à mão amarra os dois; a palavra que os separava cai entre eles e é riscada. Para vínculos que resistem.',
   motor: 'remotion',
-  campos: { ...pag, ...arte, nome1: txt('Nome 1'), tempoNome1: num('Nome 1 em (s)', 1.82), imagem2: img('Arte 2'), ...cam('2', 'Arte 2'), nome2: txt('Nome 2'), tempoNome2: num('Nome 2 em (s)', 2.6), tempoJunta: num('Os quadros se encostam em (s)', 3.26), palavra: txt('Palavra negada'), tempoPalavra: num('A palavra cai em (s)', 4.22) },
+  campos: { ...pag, ...arte, nome1: txt('Nome 1'), tempoNome1: num('Nome 1 em (s)', 1.82), imagem2: { tipo: 'imagem' as const, rotulo: 'Arte 2', padrao: '' }, ...cam('2', 'Arte 2'), nome2: txt('Nome 2'), tempoNome2: num('Nome 2 em (s)', 2.6), tempoJunta: num('Os quadros se encostam em (s)', 3.26), palavra: txt('Palavra negada'), tempoPalavra: num('A palavra cai em (s)', 4.22) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

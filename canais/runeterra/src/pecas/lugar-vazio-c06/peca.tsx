@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Lugar vazio e frase gravada',
   descricao: 'Ao lado da personagem surge o contorno tracejado de alguém que deveria estar ali; ninguém vem, o contorno se desfaz e a frase é cravada letra por letra. Para mágoas e ausências.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), lugarX: num('Lugar vazio, X (0 a 1)', 0.82), tempoMagoa: num('A arte esfria em (s)', 1.7), tempoLugar: num('O contorno aparece em (s)', 4), tempoSome: num('O contorno se desfaz em (s)', 6), frase: txt('Frase cravada'), tempoFrase: num('A frase começa a ser cravada em (s)', 5.5), fraseX: num('Frase: X (0 a 1)', 0.35) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), lugarX: num('Lugar vazio, X (0 a 1)', 0.82), tempoMagoa: num('A arte esfria em (s)', 1.7), tempoLugar: num('O contorno aparece em (s)', 4), tempoSome: num('O contorno se desfaz em (s)', 6), frase: txt('Frase cravada'), tempoFrase: num('A frase começa a ser cravada em (s)', 5.5), fraseX: num('Frase: X (0 a 1)', 0.35) },
 }
 
 const CORPO = ['M 0 -414 A 58 58 0 1 0 1 -414', 'M -62 -286 Q 0 -340 62 -286 L 84 0 L -84 0 Z', 'M 30 -232 C 60 -470 220 -600 420 -540 C 360 -490 390 -450 326 -430 C 346 -372 280 -352 250 -340 C 248 -280 170 -250 62 -214', 'M -30 -232 C -60 -470 -220 -600 -420 -540 C -360 -490 -390 -450 -326 -430 C -346 -372 -280 -352 -250 -340 C -248 -280 -170 -250 -62 -214']

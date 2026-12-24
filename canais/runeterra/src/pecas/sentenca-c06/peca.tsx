@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Sentença interrompida',
   descricao: 'Um condenado de joelhos sob uma espada enorme que desce; correntes agarram a lâmina no último instante e a arte de quem julga é empurrada pela de quem impede. Para execuções barradas.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Quem julga'), ...cam('', 'Quem julga'), imagem2: img('Quem impede'), ...cam('2', 'Quem impede'), pedido: txt('Pedido do condenado'), tempoPedido: num('Pedido entra em (s)', 3), tempoDesce: num('A espada desce em (s)', 4), tempoSegura: num('O golpe é segurado em (s)', 6.3), pergunta: txt('Pergunta'), tempoPergunta: num('Pergunta entra em (s)', 8) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Quem julga', padrao: '' }, ...cam('', 'Quem julga'), imagem2: { tipo: 'imagem' as const, rotulo: 'Quem impede', padrao: '' }, ...cam('2', 'Quem impede'), pedido: txt('Pedido do condenado'), tempoPedido: num('Pedido entra em (s)', 3), tempoDesce: num('A espada desce em (s)', 4), tempoSegura: num('O golpe é segurado em (s)', 6.3), pergunta: txt('Pergunta'), tempoPergunta: num('Pergunta entra em (s)', 8) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

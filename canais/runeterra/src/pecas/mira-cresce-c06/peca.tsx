@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'A mira cresce',
   descricao: 'Uma mira riscada à mão fecha sobre uma pessoa; a câmera se afasta, uma cidade inteira aparece em volta dela e a mira cresce até engolir tudo. Para culpas que se espalham.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Quem acusa'), ...cam(), tempoRaiva: num('A arte esquenta em (s)', 0.8), tempoMira: num('A mira fecha na pessoa em (s)', 2.4), tempoNega: num('A mira solta a pessoa em (s)', 3.4), tempoCidade: num('A cidade vira o alvo em (s)', 4.7) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Quem acusa', padrao: '' }, ...cam(), tempoRaiva: num('A arte esquenta em (s)', 0.8), tempoMira: num('A mira fecha na pessoa em (s)', 2.4), tempoNega: num('A mira solta a pessoa em (s)', 3.4), tempoCidade: num('A cidade vira o alvo em (s)', 4.7) },
 }
 
 const CASAS = [[-560, 120, 250], [-430, 150, 360], [-270, 110, 220], [-160, 90, 300], [120, 120, 280], [250, 150, 430], [410, 110, 240], [530, 130, 330]]

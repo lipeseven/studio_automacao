@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Olhos na sombra',
   descricao: 'A arte escurece, olhos se abrem escondidos nas sombras e, quando a personagem volta, uma cúpula mágica cresce dela e os fecha um a um. Para ameaças infiltradas e proteção.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), alvoX: num('Quem protege, X (0 a 1)', 0.6), alvoY: num('Quem protege, Y (0 a 1)', 0.45), tempoPercebe: num('A arte escurece em (s)', 0.4), tempoOlhos: num('Os olhos se abrem em (s)', 1.3), tempoProtege: num('A cúpula cresce em (s)', 3.4) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), alvoX: num('Quem protege, X (0 a 1)', 0.6), alvoY: num('Quem protege, Y (0 a 1)', 0.45), tempoPercebe: num('A arte escurece em (s)', 0.4), tempoOlhos: num('Os olhos se abrem em (s)', 1.3), tempoProtege: num('A cúpula cresce em (s)', 3.4) },
 }
 
 const OLHOS = [[210, 230], [1730, 190], [130, 640], [1800, 610], [420, 930], [1560, 940], [560, 130], [1350, 110], [980, 985]]

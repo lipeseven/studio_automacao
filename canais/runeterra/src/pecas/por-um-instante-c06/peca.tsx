@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Por um instante',
   descricao: 'Dois quadros disparam de baixo rumo a uma linha riscada à mão; um bate nela primeiro e o outro logo em seguida. Para quem chega antes por um triz.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Quem chega primeiro'), ...cam('', 'Primeiro'), nome: txt('Nome do primeiro'), tempoChega: num('O primeiro bate na linha em (s)', 0.6), imagem2: img('Quem chega depois'), ...cam('2', 'Segundo'), nome2: txt('Nome do segundo'), tempoDepois: num('O segundo bate na linha em (s)', 1.1), nota: txt('Nota entre os dois'), tempoNota: num('Nota entra em (s)', 1.6) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Quem chega primeiro', padrao: '' }, ...cam('', 'Primeiro'), nome: txt('Nome do primeiro'), tempoChega: num('O primeiro bate na linha em (s)', 0.6), imagem2: { tipo: 'imagem' as const, rotulo: 'Quem chega depois', padrao: '' }, ...cam('2', 'Segundo'), nome2: txt('Nome do segundo'), tempoDepois: num('O segundo bate na linha em (s)', 1.1), nota: txt('Nota entre os dois'), tempoNota: num('Nota entra em (s)', 1.6) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

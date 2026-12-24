@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Parte de batalha em batalha',
   descricao: 'O quadro da personagem deixa uma família desenhada para trás e salta de um choque de espadas para outro, enquanto a família encolhe. Para quem abandona os seus pela guerra.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte de quem parte'), ...cam(), tempoParte: num('Ela parte em (s)', 1.9), tempo1: num('Primeira batalha em (s)', 2.9), tempo2: num('Segunda batalha em (s)', 4) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte de quem parte', padrao: '' }, ...cam(), tempoParte: num('Ela parte em (s)', 1.9), tempo1: num('Primeira batalha em (s)', 2.9), tempo2: num('Segunda batalha em (s)', 4) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

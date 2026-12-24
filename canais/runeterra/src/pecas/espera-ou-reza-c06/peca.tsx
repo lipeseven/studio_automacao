@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Uns esperam, outros rezam',
   descricao: 'Sobre a tela cheia, um número cai, a cidade sobe no lugar dele e o povo se divide: de um lado braços erguidos na luz, do outro gente de joelhos na sombra, com a tela disputada entre os dois. Para finais em aberto.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), numero: txt('Número'), tempoNumero: num('Número entra em (s)', 2), tempoCidade: num('A cidade sobe em (s)', 3.9), lugar: txt('Nome do lugar'), tempoLugar: num('Nome do lugar entra em (s)', 4), lado1: txt('Lado que espera'), tempoLado1: num('Quem espera ergue os braços em (s)', 5.3), lado2: txt('Lado que teme'), tempoLado2: num('Quem teme se ajoelha em (s)', 7.1) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), numero: txt('Número'), tempoNumero: num('Número entra em (s)', 2), tempoCidade: num('A cidade sobe em (s)', 3.9), lugar: txt('Nome do lugar'), tempoLugar: num('Nome do lugar entra em (s)', 4), lado1: txt('Lado que espera'), tempoLado1: num('Quem espera ergue os braços em (s)', 5.3), lado2: txt('Lado que teme'), tempoLado2: num('Quem teme se ajoelha em (s)', 7.1) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

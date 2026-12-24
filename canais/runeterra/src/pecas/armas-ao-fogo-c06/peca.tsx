@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Armas ao fogo',
   descricao: 'Punhos erguem armas pelo pé da tela cheia e o fogo passa de uma para a outra; dá para deixar uma apagada e para fazer um elmo cair no meio. Para milícias abençoadas e revoltas.',
   motor: 'remotion',
-  campos: { imagem: img('Imagem ou vídeo'), videoInicio: num('Início no vídeo (s)', 0), ...cam(), brilho: num('Luz da arte (1 = normal)', 1), quantas: num('Quantas armas', 7), tempoSobem: num('As armas sobem em (s)', 0.3), tempoAcende: num('O fogo começa em (s)', 1.6), apagada: num('Arma que não acende (1 = primeira; 0 = nenhuma)', 0), tempoApagada: num('A apagada baixa em (s; -1 = não)', -1), tempoElmo: num('O elmo cai em (s; -1 = não)', -1) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Imagem ou vídeo', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), brilho: num('Luz da arte (1 = normal)', 1), quantas: num('Quantas armas', 7), tempoSobem: num('As armas sobem em (s)', 0.3), tempoAcende: num('O fogo começa em (s)', 1.6), apagada: num('Arma que não acende (1 = primeira; 0 = nenhuma)', 0), tempoApagada: num('A apagada baixa em (s; -1 = não)', -1), tempoElmo: num('O elmo cai em (s; -1 = não)', -1) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

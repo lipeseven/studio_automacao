@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Acordo e bifurcação',
   descricao: 'Dois anéis se entrelaçam num acordo e um caminho desenhado se divide: embaixo a espada, em cima o quadro de quem salva. Um condenado anda, se arrepende e sobe. Para tréguas com condição.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Quem recupera'), ...cam(), acordo: txt('Palavra do acordo'), tempoAcordo: num('Os anéis se unem em (s)', 3), condicao: txt('Condição'), tempoCondicao: num('O arrependido muda de cor em (s)', 4.4), tempoSobe: num('Ele sobe até o quadro em (s)', 6) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Quem recupera', padrao: '' }, ...cam(), acordo: txt('Palavra do acordo'), tempoAcordo: num('Os anéis se unem em (s)', 3), condicao: txt('Condição'), tempoCondicao: num('O arrependido muda de cor em (s)', 4.4), tempoSobe: num('Ele sobe até o quadro em (s)', 6) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

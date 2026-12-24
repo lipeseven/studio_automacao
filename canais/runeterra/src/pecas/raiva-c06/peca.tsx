@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Panela de pressão',
   descricao: 'Reação em tela cheia que treme cada vez mais, solta vapor pelos lados e, na palavra, salta para a câmera com riscos de explosão. Para reações de raiva quando o roteiro é irônico.',
   motor: 'remotion',
-  campos: { imagem: img('Reação'), ...cam(), tempoVapor: num('O vapor começa em (s)', 0.4), tempoExplode: num('A raiva explode em (s)', 1.4) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Reação', padrao: '' }, ...cam(), tempoVapor: num('O vapor começa em (s)', 0.4), tempoExplode: num('A raiva explode em (s)', 1.4) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

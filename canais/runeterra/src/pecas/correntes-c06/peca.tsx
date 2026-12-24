@@ -8,7 +8,7 @@ export const meta: MetaDaPeca = {
   descricao: 'Um alvo em silhueta sobe pelo pé da tela; correntes roxas saem das mãos da personagem, enrolam o alvo, ele se debate e cede. Antes, uma espada pode cair da mão dela. Para capturas e execuções.',
   motor: 'remotion',
   campos: {
-    imagem: img('Arte'), ...cam(), brilho: num('Luz da arte (1 = normal)', 1), alvo: { tipo: 'opcao', rotulo: 'Quem é preso', opcoes: ['darkin', 'cavaleiro'], padrao: 'darkin' }, alvoX: num('Alvo, X (0 a 1)', 0.5),
+    imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), brilho: num('Luz da arte (1 = normal)', 1), alvo: { tipo: 'opcao', rotulo: 'Quem é preso', opcoes: ['darkin', 'cavaleiro'], padrao: 'darkin' }, alvoX: num('Alvo, X (0 a 1)', 0.5),
     maoX1: num('Primeira mão, X (0 a 1)', 0.05), maoY1: num('Primeira mão, Y (0 a 1)', 0.3), maoX2: num('Segunda mão, X (0 a 1)', 0.95), maoY2: num('Segunda mão, Y (0 a 1)', 0.3),
     tempoEspada: num('A espada cai da mão em (s; -1 = não)', -1), tempoAlvo: num('O alvo surge em (s)', 0.5), tempoPrende: num('As correntes saem em (s)', 1.5), tempoAperta: num('As correntes apertam em (s)', 2.5), tempoCede: num('O alvo cede em (s; -1 = não)', -1),
   },

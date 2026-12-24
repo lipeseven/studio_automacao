@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Asas que brotam',
   descricao: 'Arte ou cinemática em tela cheia: um clarão quando ela agarra o poder e, na palavra, uma explosão de penas que sai das costas dela e flutua até o fim. Para transformações aladas.',
   motor: 'remotion',
-  campos: { imagem: img('Imagem ou vídeo'), videoInicio: num('Início no vídeo (s)', 0), ...cam(), pontoX: num('De onde saem, X (0 a 1)', 0.5), pontoY: num('De onde saem, Y (0 a 1)', 0.5), tempoAgarra: num('Clarão em (s)', 0.3), tempoPenas: num('Penas explodem em (s)', 2.5), quantas: num('Quantas penas', 34) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Imagem ou vídeo', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), pontoX: num('De onde saem, X (0 a 1)', 0.5), pontoY: num('De onde saem, Y (0 a 1)', 0.5), tempoAgarra: num('Clarão em (s)', 0.3), tempoPenas: num('Penas explodem em (s)', 2.5), quantas: num('Quantas penas', 34) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

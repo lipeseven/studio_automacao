@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Fogo que escolhe',
   descricao: 'Uma onda de fogo varre uma fila de silhuetas na tela cheia: os culpados viram cinza e, em volta dos justos, as chamas se abrem numa redoma. Para castigos seletivos.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), tempoFogo: num('O fogo se espalha em (s)', 0.8), tempoQueima: num('Os culpados viram cinza em (s)', 1.8), tempoPoupa: num('As chamas poupam os justos em (s)', 3.1) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoFogo: num('O fogo se espalha em (s)', 0.8), tempoQueima: num('Os culpados viram cinza em (s)', 1.8), tempoPoupa: num('As chamas poupam os justos em (s)', 3.1) },
 }
 
 const JUSTOS = [1, 4, 6]

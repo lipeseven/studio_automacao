@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Fogo do alto',
   descricao: 'Línguas de fogo despencam do topo da tela cheia e queimam uma palavra letra por letra até virar cinza. Para purificações e castigos divinos.',
   motor: 'remotion',
-  campos: { imagem: img('Imagem ou vídeo'), videoInicio: num('Início no vídeo (s)', 0), ...cam(), tempoFogo: num('O fogo começa a cair em (s)', 0.7), palavra: txt('Palavra queimada'), tempoPalavra: num('Palavra entra em (s)', 1.6), tempoQueima: num('A palavra queima em (s)', 2.6) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Imagem ou vídeo', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), tempoFogo: num('O fogo começa a cair em (s)', 0.7), palavra: txt('Palavra queimada'), tempoPalavra: num('Palavra entra em (s)', 1.6), tempoQueima: num('A palavra queima em (s)', 2.6) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

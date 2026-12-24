@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Duelo sobre a cidade',
   descricao: 'Dois rastros de luz se perseguem e se chocam no céu da arte; a cada choque um prédio tomba. Um grito congela tudo, as cores somem e só as ondas do som andam. Para batalhas que custam caro.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), tempoSobe: num('Os rastros sobem em (s)', 0.4), temposChoques: txt('Choques em (s, separados por espaço)', '2 2.6 3.1 3.7'), tempoGrito: num('O grito congela tudo em (s)', 4.8), gritoX: num('Grito, X (0 a 1)', 0.35) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoSobe: num('Os rastros sobem em (s)', 0.4), temposChoques: txt('Choques em (s, separados por espaço)', '2 2.6 3.1 3.7'), tempoGrito: num('O grito congela tudo em (s)', 4.8), gritoX: num('Grito, X (0 a 1)', 0.35) },
 }
 
 const TOMBAM = [3, 7, 1, 5, 9, 6]

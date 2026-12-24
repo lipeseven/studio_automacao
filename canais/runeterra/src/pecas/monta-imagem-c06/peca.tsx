@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Imagem montada em pedaços',
   descricao: 'A arte se monta como quebra-cabeça numa moldura vazia, peça por peça, e uma delas nunca chega. Para lembranças e ideias que alguém constrói sem saber tudo.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), tempoMonta: num('As peças começam a chegar em (s)', 1), tempoPronta: num('A última peça encaixa em (s)', 2), falta: num('Peça que falta (0 a 11; -1 = nenhuma)', 3), legenda: txt('Legenda'), tempoLegenda: num('Legenda entra em (s)', 3), tempoBrilho: num('Um brilho atravessa a imagem em (s)', 4) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoMonta: num('As peças começam a chegar em (s)', 1), tempoPronta: num('A última peça encaixa em (s)', 2), falta: num('Peça que falta (0 a 11; -1 = nenhuma)', 3), legenda: txt('Legenda'), tempoLegenda: num('Legenda entra em (s)', 3), tempoBrilho: num('Um brilho atravessa a imagem em (s)', 4) },
 }
 
 const X = 340, Y = 150, W = 1240, H = 780, w = W / 4, h = H / 3

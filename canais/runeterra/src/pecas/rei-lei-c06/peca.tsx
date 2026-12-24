@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'O rei que era a lei',
   descricao: 'Um livro aberto conta a história: um rei sobe num pedestal com uma palavra gravada, aponta, e um alçapão engole os idosos à frente dele. Para tiranos de contos.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), tempoRei: num('O rei surge em (s)', 2.3), palavra: txt('Palavra do pedestal'), tempoPalavra: num('O pedestal cresce em (s)', 3.6), tempoAponta: num('O rei aponta em (s)', 4.5), tempoCaem: num('Os idosos caem em (s)', 5.4) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoRei: num('O rei surge em (s)', 2.3), palavra: txt('Palavra do pedestal'), tempoPalavra: num('O pedestal cresce em (s)', 3.6), tempoAponta: num('O rei aponta em (s)', 4.5), tempoCaem: num('Os idosos caem em (s)', 5.4) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

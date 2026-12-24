@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Poder dividido em dois',
   descricao: 'Faixa de arte no topo; uma luz desce dela, se parte em duas e abre asas em duas silhuetas. A palavra entre elas é riscada. Para dois herdeiros do mesmo poder.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte da faixa'), ...cam(), tempoDuas: num('As duas sobem em (s)', 0.5), tempoPoder: num('A luz desce em (s)', 1.5), tempoDivide: num('A luz se parte em (s)', 2.5), palavra: txt('Palavra negada'), tempoPalavra: num('Palavra entra em (s)', 4), tempoNega: num('Palavra é riscada em (s)', 5) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte da faixa', padrao: '' }, ...cam(), tempoDuas: num('As duas sobem em (s)', 0.5), tempoPoder: num('A luz desce em (s)', 1.5), tempoDivide: num('A luz se parte em (s)', 2.5), palavra: txt('Palavra negada'), tempoPalavra: num('Palavra entra em (s)', 4), tempoNega: num('Palavra é riscada em (s)', 5) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

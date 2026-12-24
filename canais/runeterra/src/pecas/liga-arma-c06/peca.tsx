@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Arma ligada à dona',
   descricao: 'As duas metades da espada fincadas na página são circuladas à mão e uma seta torta corre até o quadro de quem é a dona. Para reconhecimentos.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte da dona'), ...cam(), tempoCirculo: num('A arma é circulada em (s)', 0.4), tempoSeta: num('A seta corre até a dona em (s)', 1.6), legenda: txt('Legenda sob o quadro'), tempoLegenda: num('Legenda entra em (s)', 2.2) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte da dona', padrao: '' }, ...cam(), tempoCirculo: num('A arma é circulada em (s)', 0.4), tempoSeta: num('A seta corre até a dona em (s)', 1.6), legenda: txt('Legenda sob o quadro'), tempoLegenda: num('Legenda entra em (s)', 2.2) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

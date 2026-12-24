@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'A nona da fila',
   descricao: 'Oito círculos numerados se enfileiram sob a arte; a esfera da personagem despenca na ponta e empurra os outros para caber. Para quem entra numa lista de última hora.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte larga'), ...cam(), tempoLista: num('A fila se monta em (s)', 0.7), tempoNona: num('A nona cai em (s)', 3.4), legenda: txt('Legenda'), tempoLegenda: num('Legenda entra em (s)', 4.2) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte larga', padrao: '' }, ...cam(), tempoLista: num('A fila se monta em (s)', 0.7), tempoNona: num('A nona cai em (s)', 3.4), legenda: txt('Legenda'), tempoLegenda: num('Legenda entra em (s)', 4.2) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

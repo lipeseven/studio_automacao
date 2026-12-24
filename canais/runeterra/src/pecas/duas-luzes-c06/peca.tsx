@@ -7,7 +7,7 @@ export const meta: MetaDaPeca = {
   nome: 'Duas luzes no ventre',
   descricao: 'Arte em tela cheia: duas luzes pequenas acendem no corpo da personagem, uma coluna celestial desce sobre ela e as luzes saem com um pedaço do poder. Para gravidez, herança e escolha divina.',
   motor: 'remotion',
-  campos: { imagem: img('Arte'), ...cam(), pontoX: num('Ponto das luzes, X (0 a 1)', 0.5), pontoY: num('Ponto das luzes, Y (0 a 1)', 0.55), tempoLuzes: num('As luzes acendem em (s)', 2), tempoSegue: num('Ela segue subindo em (s)', 3), tempoRaio: num('A coluna de luz desce em (s)', 5), tempoNascem: num('As luzes saem em (s)', 6.5), tempoPedaco: num('O fio de poder liga as três em (s)', 7.5) },
+  campos: { imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), pontoX: num('Ponto das luzes, X (0 a 1)', 0.5), pontoY: num('Ponto das luzes, Y (0 a 1)', 0.55), tempoLuzes: num('As luzes acendem em (s)', 2), tempoSegue: num('Ela segue subindo em (s)', 3), tempoRaio: num('A coluna de luz desce em (s)', 5), tempoNascem: num('As luzes saem em (s)', 6.5), tempoPedaco: num('O fio de poder liga as três em (s)', 7.5) },
 }
 
 export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {

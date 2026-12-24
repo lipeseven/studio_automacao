@@ -6,7 +6,7 @@ export const meta: MetaDaPeca = {
   nome: 'Cercada por lanças',
   descricao: 'Lanças entram dos dois lados e fecham o cerco em volta do quadro, que balança; ele grita e o som sai em ondas tortas. Para pedidos de socorro.',
   motor: 'remotion',
-  campos: { ...pag, imagem: img('Arte'), ...cam(), tempoCerca: num('As lanças fecham em (s)', 0.5), tempoChama: num('O grito sai em (s)', 1.6), grito: txt('Grito'), tempoGrito: num('A palavra entra em (s)', 2) },
+  campos: { ...pag, imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), tempoCerca: num('As lanças fecham em (s)', 0.5), tempoChama: num('O grito sai em (s)', 1.6), grito: txt('Grito'), tempoGrito: num('A palavra entra em (s)', 2) },
 }
 
 export function Peca({ campos, quadros, fps, identidade }: PropsDaPeca<C>) {

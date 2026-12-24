@@ -1,0 +1,19 @@
+{
+  "id": "semaforo-rodovia-c01",
+  "nome": "Semáforo e rodovia",
+  "descricao": "O semáforo abre e a foto do carro dá um tranco para a frente; na rodovia, vultos passam voando por ele e a imagem recua.",
+  "motor": "remotion",
+  "tecnica": "Piada visual sob a frase",
+  "ajuda": {
+    "texto1": "Frase do alto enquanto o sinal está aberto.",
+    "texto2": "Frase que entra correndo junto com os vultos.",
+    "tempoVerde": "Instante em que a luz fica verde e o carro arranca.",
+    "tempoRodovia": "Instante em que os outros começam a passar."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.706Z"
+  },
+  "usos": []
+}

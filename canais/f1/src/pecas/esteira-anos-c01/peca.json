@@ -1,0 +1,19 @@
+{
+  "id": "esteira-anos-c01",
+  "nome": "Esteira de anos",
+  "descricao": "Os anos correm para trás sobre a foto apagada e freiam no ano certo, que acende enquanto a foto recupera a cor.",
+  "motor": "remotion",
+  "tecnica": "Esteira de nomes que freia na palavra certa",
+  "ajuda": {
+    "anoDe": "Primeiro ano que passa no alto da tela.",
+    "anoAte": "Ano em que a esteira freia e que ganha a cor de destaque.",
+    "tempoPara": "Instante em que a esteira termina de frear.",
+    "legenda": "Anotação sob os anos, que diz o que aconteceu naquele."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.686Z"
+  },
+  "usos": []
+}

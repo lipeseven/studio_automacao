@@ -14,7 +14,7 @@ import { ErroDeConta, adicionarConta, ativarConta, definirAutomatica, desistir, 
 import { aprovarPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
 import { escolherMomento, buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
 import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
-import { aprovarCapa, editarCapa, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
+import { aprovarCapa, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { alterarRoteiro, aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
@@ -224,7 +224,7 @@ async function atender(req, res) {
       if (acao === 'conferir') return json(res, 200, await conferirDeNovo(id, formato, video, corpo.tudo === true))
     }
   }
-  const capa = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/capa\/([a-z]+)\/([a-z0-9-]+)(?:\/(imagem|aprovar|itens))?(?:\/(\d{1,3}))?$/)
+  const capa = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/capa\/([a-z]+)\/([a-z0-9-]+)(?:\/(imagem|aprovar|itens|thumb))?(?:\/(\d{1,3}))?$/)
   if (capa) {
     const [, id, formato, video, acao, numero] = capa
     if (req.method === 'GET' && !acao) return json(res, 200, await verCapa(id, formato, video))
@@ -236,6 +236,7 @@ async function atender(req, res) {
     if (req.method === 'POST') {
       const corpo = await corpoJson(req)
       if (acao === 'aprovar') return json(res, 200, await aprovarCapa(id, formato, video, corpo.aprovar !== false))
+      if (acao === 'thumb') return json(res, 200, await editarThumb(id, formato, video, corpo))
       if (acao === 'itens' && numero !== undefined) return json(res, 200, await editarCapa(id, formato, video, Number(numero), corpo))
       if (acao === 'itens') return json(res, 200, await mudarItensDaCapa(id, formato, video, { adicionar: corpo.adicionar, remover: corpo.remover }))
     }

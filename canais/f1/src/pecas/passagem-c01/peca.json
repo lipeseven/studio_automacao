@@ -1,0 +1,18 @@
+{
+  "id": "passagem-c01",
+  "nome": "Passagem de pista",
+  "descricao": "Sobreposição curta (camada 1) que cobre a tela no instante da troca de cena: faixas de zebra, pneu, folha rasgada, cortina, blocos ou fumaça.",
+  "motor": "remotion",
+  "tecnica": "Página contínua com empurrão, faixas verticais que se encontram e dissolução em blocos",
+  "ajuda": {
+    "tipo": "Escolhe o objeto que atravessa e cobre a tela na troca.",
+    "inverter": "Faz o objeto atravessar no sentido contrário.",
+    "cor": "Pinta as faixas, o filete do pneu e as bordas da cortina."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.694Z"
+  },
+  "usos": []
+}

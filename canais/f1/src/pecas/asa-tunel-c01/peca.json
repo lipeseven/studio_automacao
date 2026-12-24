@@ -1,0 +1,66 @@
+{
+  "id": "asa-tunel-c01",
+  "nome": "Asa na reta e túnel de vento",
+  "descricao": "A lâmina da asa desenhada vira dentro do próprio desenho; depois, no túnel de vento, setas prendem o carro ao chão e parte delas se solta.",
+  "motor": "remotion",
+  "tecnica": "Túnel de vento com fumaça sobre o carro",
+  "ajuda": {
+    "recorte": "Pontos da parte do desenho que gira, numa imagem de 640x480. Trocar o desenho pede pontos novos.",
+    "titulo": "Texto que chega pela esquerda quando a reta começa a correr.",
+    "nota": "Anotação à mão no canto de baixo do desenho.",
+    "tempoSolta": "Instante em que metade das setas se desprende e o carro perde firmeza.",
+    "rotulo": "Texto da base que dá nome às setas."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Desenho",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Túnel",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.679Z"
+  },
+  "usos": []
+}

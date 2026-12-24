@@ -1,0 +1,64 @@
+{
+  "id": "festa-apaga-c01",
+  "nome": "Festa que se apaga",
+  "descricao": "A câmera recua de um abraço até a festa; no novo tom, a festa perde a cor e um retrato sóbrio toma o lugar.",
+  "motor": "remotion",
+  "tecnica": "Recuo de câmera que revela a exceção",
+  "ajuda": {
+    "palavra": "Palavra em destaque que sobe na base da festa.",
+    "linha1": "Texto pequeno que abre a frase ao lado do retrato.",
+    "linha2": "Texto maior, sublinhado à mão, que fecha com um ponto final."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Festa",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Retrato",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.688Z"
+  },
+  "usos": []
+}

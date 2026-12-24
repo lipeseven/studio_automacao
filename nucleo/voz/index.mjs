@@ -1,5 +1,6 @@
 // Passo 2 da esteira: voz guia. Uma voz só por vídeo, um áudio por capítulo (seção) do roteiro.
-// Núcleo sem assunto e sem motor fixo: o canal declara [voz] no canal.toml (motor, modelo, voz) e o motor fica em motores/<nome>.mjs.
+// Núcleo sem assunto e sem motor fixo: a voz comum fica em voz.toml na raiz; o canal troca o que quiser em [voz] no canal.toml.
+// O motor fica em motores/<nome>.mjs.
 // Incremental: o resultado de cada capítulo é guardado pelo texto + motor + modelo + voz; só o que mudou é refeito.
 // Guardado em dados/videos/<video>/voz/: voz.json e um .flac por texto narrado (voz-<hash>.flac): o nome segue o texto, não a posição,
 // então trocar capítulos de ordem não troca os áudios. (Os cap-NN.flac de antes continuam valendo pelo voz.json.)
@@ -7,6 +8,8 @@ import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parse } from 'smol-toml'
 import { criarTranca, gravarJson, lerJson, sha } from '@studio/base'
 import { ErroDeCanal, ler, listar, PASTA_CANAIS } from '@studio/canais'
 import { acompanhar } from '@studio/fila'
@@ -18,6 +21,7 @@ const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'voz')
 const CONCORRENCIA = 2 // o plano gratuito tem limite de uso: poucos pedidos ao mesmo tempo
 const TAMANHO_MAXIMO = 1800 // caracteres por pedido; parágrafos inteiros, nunca cortados no meio
 
+const VOZ_COMUM = fileURLToPath(new URL('../../voz.toml', import.meta.url))
 const comTranca = criarTranca()
 const rodandoAgora = new Set()
 
@@ -35,8 +39,9 @@ function rodar(comando, args) {
 
 async function configDoCanal(id, pasta) {
   const canal = await ler(id, pasta)
-  const voz = canal.voz ?? {}
-  if (!voz.motor || !voz.voz) throw new ErroDeCanal('O canal ainda não tem a voz configurada ([voz] no canal.toml: motor, modelo e voz).')
+  const comum = await readFile(VOZ_COMUM, 'utf8').then(parse).catch(() => ({}))
+  const voz = { ...comum, ...canal.voz }
+  if (!voz.motor || !voz.voz) throw new ErroDeCanal('A voz não está configurada (voz.toml na raiz, ou [voz] no canal.toml: motor, modelo e voz).')
   return { motor: String(voz.motor), modelo: String(voz.modelo ?? ''), voz: String(voz.voz) }
 }
 

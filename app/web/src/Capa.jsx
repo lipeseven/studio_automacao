@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ajustarCapa, aprovarCapa, buscarAcervo, miniaturaDoItem, mudarItensDaCapa, urlDaCapa, verCapa } from './api.js'
+import { Thumb } from './Thumb.jsx'
 import { useAtualizado } from './useAtualizado.js'
 
 // Escolha de outra imagem do acervo para um item da capa.
@@ -183,6 +184,7 @@ export function Capa({ canal, formato, video, mudou }) {
       </section>
     )
   }
+  if (capa.tipo === 'thumb') return <Thumb canal={canal} formato={formato} video={video} capa={capa} recarregar={recarregar} mudou={mudou} />
   return (
     <section className="roteiro cartao-roteiro cp-painel" id="painel-capa" aria-label="Capa do vídeo">
       <header className="cp-topo">

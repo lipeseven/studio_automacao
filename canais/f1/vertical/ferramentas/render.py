@@ -11,10 +11,10 @@ if len(sys.argv) < 3: sys.exit(__doc__)
 VIDEO = sys.argv.pop(1); SRC = V / "src/videos" / VIDEO; SAI = V / "dados/videos" / VIDEO
 CFG = json.loads((SRC / "video.json").read_text(encoding="utf-8")); FPS, DUR, BLOCO = 60, CFG["duracao"], CFG.get("bloco", 5.0)
 a = argparse.ArgumentParser(); a.add_argument("modo"); a.add_argument("t", nargs="*", type=float); a.add_argument("--am", type=int, default=None); a.add_argument("--escala", type=float, default=0.35)
-a.add_argument("--nome", default="folha"); a.add_argument("--col", type=int, default=6); a.add_argument("--medir", action="store_true"); a.add_argument("--auditar", action="store_true"); a.add_argument("--de", type=float, default=0); a.add_argument("--ate", type=float, default=999); o = a.parse_args()
+a.add_argument("--nome", default="folha"); a.add_argument("--col", type=int, default=6); a.add_argument("--medir", action="store_true"); a.add_argument("--auditar", action="store_true"); a.add_argument("--provas", action="store_true"); a.add_argument("--de", type=float, default=0); a.add_argument("--ate", type=float, default=999); o = a.parse_args()
 def node(script, pedido):
     with tempfile.TemporaryDirectory() as t:
-        p = Path(t); (p / "props.json").write_text(json.dumps({"amostras": o.am or {"quadros": 6, "trecho": 4}.get(o.modo, 10), "medir": o.medir, "auditar": o.auditar}))
+        p = Path(t); (p / "props.json").write_text(json.dumps({"amostras": o.am or {"quadros": 6, "trecho": 4}.get(o.modo, 10), "medir": o.medir, "auditar": o.auditar, "provas": o.provas}))
         pedido |= {"composicao": CFG.get("composicao", "Filme"), "props": str(p / "props.json"), "publicDir": str(SAI / "public"), "entrada": str(SRC / "index.ts")}
         (p / "pedido.json").write_text(json.dumps(pedido)); return subprocess.run(["node", str(AQUI / script), str(p / "pedido.json")], cwd=V).returncode
 if o.modo == "final":
@@ -27,7 +27,7 @@ if o.modo == "final":
 if o.modo == "quadros":
     from PIL import Image, ImageDraw
     d = SAI / "conferencia"; d.mkdir(parents=True, exist_ok=True); arqs = [d / f"{o.nome}_{x:07.2f}.jpg" for x in o.t]
-    c = node("quadros.mjs", {"escala": o.escala, "quadros": [{"q": round(x * FPS), "saida": str(f)} for x, f in zip(o.t, arqs)]})
+    c = node("folha.mjs" if CFG.get("lista") else "quadros.mjs", {"escala": o.escala, "quadros": [{"q": round(x * FPS), "saida": str(f)} for x, f in zip(o.t, arqs)]})
     ims = [(x, Image.open(f)) for x, f in zip(o.t, arqs) if f.exists()]
     if ims:
         w, h = ims[0][1].size; col = min(o.col, len(ims)); folha = Image.new("RGB", (w * col, h * math.ceil(len(ims) / col)))

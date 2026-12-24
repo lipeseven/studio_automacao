@@ -1,0 +1,44 @@
+{
+  "id": "segura-placa-c01",
+  "nome": "Segura a placa do chefe",
+  "descricao": "A placa do cargo pende sobre um contorno vazio de pessoa; uma corda arrebenta, e a corda presa ao retrato de quem assume segura a queda.",
+  "motor": "remotion",
+  "tecnica": "Contorno tracejado para o que falta",
+  "ajuda": {
+    "placa": "Palavra da placa pendurada sobre o contorno vazio.",
+    "tempoCai": "Instante em que uma das cordas se rompe e a placa despenca.",
+    "tempoSegura": "Instante em que a corda do retrato estica e a placa para.",
+    "contorno": "Linha que desenha a pessoa ausente; as medidas valem num quadro de 640x360.",
+    "prazo": "Linha branca sob o texto do contorno."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Retrato",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 750
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1140
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.704Z"
+  },
+  "usos": []
+}

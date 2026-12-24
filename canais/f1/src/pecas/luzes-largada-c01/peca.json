@@ -1,0 +1,18 @@
+{
+  "id": "luzes-largada-c01",
+  "nome": "Luzes da largada",
+  "descricao": "Cinco luzes vermelhas acendem sobre a foto escura; ao apagarem, a cena clareia, a câmera dispara e o título é soprado para trás.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "titulo": "Texto no meio da tela que o arranque sopra para fora.",
+    "tempoApaga": "Instante em que as luzes somem e tudo dispara.",
+    "nota": "Anotação à mão que aponta o carro depois do arranque."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.691Z"
+  },
+  "usos": []
+}

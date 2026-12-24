@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { caminhoDoItem, etiquetasDoAcervo, listarAcervo, baixarParaUso, aprovarItens, apagarNaoAprovados, itensDoAcervo } from '@studio/acervo'
 import { criarTranca, gravarJson, lerJson, semAcento as sem, sha } from '@studio/base'
 import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoEstilo } from '@studio/canais'
+import { tipoDaCapa } from '@studio/capa'
 import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
@@ -43,10 +44,12 @@ async function gravarEstado(dir, mudanca) {
 }
 
 // ---------------------------------------------------------------- dados do vídeo
-async function capitulosDoVideo(id, video, pasta) {
+async function capitulosDoVideo(id, formato, video, pasta) {
   const texto = await readFile(join(dirVideo(id, video, pasta), 'roteiro', 'roteiro.md'), 'utf8').catch(() => '')
   const vozes = await vozesDoVideo(id, video, pasta)
-  return secoesDoRoteiro(texto).map((s, n) => ({ n, titulo: s.titulo ?? 'Roteiro', nTitulo: s.titulo ? s.titulo.split(/\s+/).filter(Boolean).length : 0, palavras: (s.titulo ? [`${s.titulo}.`, ...s.paragrafos] : s.paragrafos).join(' ').split(/\s+/).filter(Boolean), vozHash: vozes.get(n)?.hash ?? null, audio: vozes.get(n)?.arquivo ?? null })).filter((c) => c.palavras.length)
+  // Só a capa em grade tem câmera que cobre o nome do capítulo; com thumb, o trecho do nome ganha imagem como os outros.
+  const comCamera = tipoDaCapa(await ler(id, pasta), formato, texto) === 'grade'
+  return secoesDoRoteiro(texto).map((s, n) => ({ n, titulo: s.titulo ?? 'Roteiro', nTitulo: s.titulo && comCamera ? s.titulo.split(/\s+/).filter(Boolean).length : 0, palavras: (s.titulo ? [`${s.titulo}.`, ...s.paragrafos] : s.paragrafos).join(' ').split(/\s+/).filter(Boolean), vozHash: vozes.get(n)?.hash ?? null, audio: vozes.get(n)?.arquivo ?? null })).filter((c) => c.palavras.length)
 }
 
 // ---------------------------------------------------------------- 1. alinhamento
@@ -145,6 +148,10 @@ function tomadaDeCapa(palavras, n) {
 
 // Direção guardada antes da abertura existir: separa o trecho do nome, sem chamar o Diretor.
 async function comCapa(velho, c, dir) {
+  // O roteiro deixou de ser catálogo: não há mais câmera cobrindo a abertura, ela passa a pedir imagem.
+  if (c.nTitulo === 0 && velho.takes[0]?.situacao === 'capa') {
+    return { ...velho, takes: velho.takes.map((t) => (t.situacao === 'capa' ? { ...t, id: 't0', situacao: 'nao_encontrado', busca: t.texto, intencao: 'Abertura do capítulo.' } : t)) }
+  }
   if (!c.nTitulo || velho.takes[0]?.situacao === 'capa') return velho
   const al = await lerJson(join(dir, 'alinhamento', nomeCap(c.n)), null)
   const abertura = al && tomadaDeCapa(al.palavras, c.nTitulo)
@@ -268,7 +275,7 @@ export async function verDirecao(id, formato, video, pasta = PASTA_CANAIS) {
   const dir = dirDe(id, video, pasta)
   const estado = await lerJson(join(dir, 'estado.json'), { etapa: 'vazio' })
   const dados = await lerJson(join(dir, 'direcao.json'), { capitulos: [] })
-  const caps = await capitulosDoVideo(id, video, pasta)
+  const caps = await capitulosDoVideo(id, formato, video, pasta)
   const gerando = rodandoAgora.has(`${id}/${video}`)
   const capitulos = dados.capitulos.map((c) => ({ ...c, nome: c.titulo }))
   const completa = dados.capitulos.length > 0 && dados.capitulos.length === caps.length
@@ -291,7 +298,7 @@ export async function verDirecao(id, formato, video, pasta = PASTA_CANAIS) {
 
 export async function gerarDirecao(id, formato, video, { refazer = null, tudo = false } = {}, pasta = PASTA_CANAIS) {
   const chave = `${id}/${video}`
-  const caps = await capitulosDoVideo(id, video, pasta)
+  const caps = await capitulosDoVideo(id, formato, video, pasta)
   if (!caps.length) throw new ErroDeCanal('O roteiro está vazio.')
   if (!caps.every((c) => c.vozHash)) throw new ErroDeCanal('A voz guia ainda não está pronta: a direção usa o áudio dela.')
   if (rodandoAgora.has(chave)) return verDirecao(id, formato, video, pasta)
@@ -424,7 +431,7 @@ export async function procurarDeNovo(id, formato, video, pasta = PASTA_CANAIS) {
   return comTranca(dir, async () => {
     const dados = await lerJson(join(dir, 'direcao.json'), null)
     if (!dados?.capitulos?.length) throw new ErroDeCanal('Ainda não há direção para procurar de novo.')
-    const caps = await capitulosDoVideo(id, video, pasta)
+    const caps = await capitulosDoVideo(id, formato, video, pasta)
     dados.capitulos = await Promise.all(dados.capitulos.map((c) => comCapa(c, caps.find((x) => x.n === c.n) ?? {}, dir)))
     const antes = dados.capitulos.flatMap((c) => c.takes).filter((t) => t.situacao === 'nao_encontrado').length
     await procurarTodos(id, dados.capitulos, pasta)

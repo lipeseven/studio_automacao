@@ -4,3 +4,11 @@ formatos = [ "horizontal", "vertical" ]
 fps = 60
 motor_preferido = ""
 
+# Capa (nucleo/capa): o roteiro decide entre grade (catálogo) e thumb (história). Aqui fica só o estilo da thumb do horizontal,
+# tirado das referências (palavra gigante + carro 3D).
+[capa.horizontal]
+estilo = "perfil"
+fonte = "C:/Windows/Fonts/ariblk.ttf"
+familia = "Arial Black"
+modelos = "modelos3d/carros"
+destaque = "#1dff4a"

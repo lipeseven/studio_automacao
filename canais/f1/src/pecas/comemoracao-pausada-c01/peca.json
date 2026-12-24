@@ -1,0 +1,66 @@
+{
+  "id": "comemoracao-pausada-c01",
+  "nome": "Comemoração pausada",
+  "descricao": "O papel picado estoura para o carro marcado e congela no ar quando a fala manda segurar; depois a pista corre até a palavra final vir do horizonte.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "marca": "Três números (centro X, centro Y e raio) do círculo à mão, numa foto de 640x360.",
+    "tempoSegura": "Instante em que o papel picado para no ar e a foto perde cor.",
+    "segura": "Aviso grande ao lado do sinal de pausa.",
+    "teste": "Frase da base enquanto a pista corre.",
+    "final": "Palavra que cresce a partir do horizonte e fecha o vídeo."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Largada",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Reta",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.681Z"
+  },
+  "usos": []
+}

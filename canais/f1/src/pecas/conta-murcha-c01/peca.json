@@ -1,0 +1,66 @@
+{
+  "id": "conta-murcha-c01",
+  "nome": "Conta feita, torcida murcha",
+  "descricao": "Os quatro quadros da conta se revelam com somas à mão; a torcida cai por cima, perde a cor e uma linha de vitórias com dois picos segue reta até o fim.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "temposQuadros": "Quatro instantes, separados por espaço, em que cada quarto da imagem se ilumina.",
+    "soma": "Conta escrita à mão por cima dos quadros.",
+    "pico1": "Nome ao lado do primeiro pico da linha.",
+    "pico2": "Nome ao lado do segundo pico da linha.",
+    "frase": "Texto que cai sobre o trecho reto da linha."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Meme",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Torcida",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.682Z"
+  },
+  "usos": []
+}

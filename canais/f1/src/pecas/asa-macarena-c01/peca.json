@@ -1,0 +1,65 @@
+{
+  "id": "asa-macarena-c01",
+  "nome": "Asa que vira e dança",
+  "descricao": "A asa é recortada da foto do carro, gira de cabeça para baixo num painel de vento, dança com o apelido e é guardada num bolso tracejado.",
+  "motor": "remotion",
+  "tecnica": "Elemento que sobrevive à troca de cena e peça plantada no começo",
+  "ajuda": {
+    "recorte": "Pontos que recortam a asa da foto, numa foto de 640x360. Trocar a foto pede pontos novos.",
+    "tempoAr": "Instante em que as linhas de ar terminam de se alisar e a anotação aparece.",
+    "apelido": "Palavra que dança letra por letra na base da foto.",
+    "guarda": "Texto do bolso tracejado onde a asa fica guardada."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Carro",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Apelido",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.678Z"
+  },
+  "usos": []
+}

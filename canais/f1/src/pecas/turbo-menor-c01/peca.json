@@ -1,0 +1,67 @@
+{
+  "id": "turbo-menor-c01",
+  "nome": "Peça que cai e turbo menor",
+  "descricao": "Um pedaço da foto da máquina se solta e cai, deixando um buraco tracejado; depois uma roda encolhe e gira cada vez mais rápido ao lado de um medidor.",
+  "motor": "remotion",
+  "tecnica": "Contorno tracejado para o que falta",
+  "ajuda": {
+    "pecaX": "Borda esquerda do pedaço que cai: 0 é a esquerda da tela, 1 a direita.",
+    "pecaY": "Topo do pedaço que cai: 0 é o alto da tela, 1 a base.",
+    "pecaL": "Largura do pedaço que cai, em fração da tela.",
+    "pecaA": "Altura do pedaço que cai, em fração da tela.",
+    "tempoMenor": "Instante em que a roda encolhe e o tracejado guarda o tamanho antigo.",
+    "nota": "Texto à mão sob o medidor quando o ponteiro branco dispara."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Máquina",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Roda",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 900
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 900
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.707Z"
+  },
+  "usos": []
+}

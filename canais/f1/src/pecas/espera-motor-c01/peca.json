@@ -1,0 +1,20 @@
+{
+  "id": "espera-motor-c01",
+  "nome": "Lugar do motor vazio",
+  "descricao": "A opinião se escreve sobre a foto; depois a peça é arrancada da própria imagem e no lugar fica um vão escuro com contorno tracejado.",
+  "motor": "remotion",
+  "tecnica": "Contorno tracejado para o que falta",
+  "ajuda": {
+    "recorte": "Pontos da parte arrancada, numa foto de 640x426. Trocar a foto pede pontos novos.",
+    "frase1": "Texto maior, que chega pela esquerda.",
+    "frase2": "Linha branca que completa a frase forte.",
+    "tempoArranca": "Instante em que a parte sai voando da foto e o vão aparece.",
+    "rotulo2": "Texto à mão dentro do vão."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.685Z"
+  },
+  "usos": []
+}

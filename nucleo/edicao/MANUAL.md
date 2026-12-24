@@ -66,6 +66,14 @@ Escreva só dentro de `canais/<canal>/src/pecas/<id>/` e da pasta de trabalho do
 - **Campo de tempo** tem `tempo` no nome (`tempo1`, `tempoEntrada`; lista de instantes: `tempos...`) e é em segundos desde o começo da cena. É por esse nome que o sistema prende o tempo à palavra do roteiro: sem ele, o tempo não acompanha a troca de voz e o editor não mostra a palavra gatilho.
 - Desenho que imita traço à mão (rasura, X, seta, círculo) tem curva e tremor, nunca traço perfeito.
 
+## Peça em HyperFrames (opcional)
+Para coreografia em GSAP sobre HTML, a peça pode ser HyperFrames em vez de React: a pasta tem `composicao.html` e `peca.json` (com `"motor": "hyperframes"`), sem `peca.tsx`. O sistema a renderiza como clipe mudo; o resto é Remotion.
+- Raiz: `<div id="root" data-composition-id="main" data-start="0" data-duration="__DURACAO__" data-width="1920" data-height="1080">`. `__DURACAO__` é trocado pela duração da cena.
+- GSAP: `<script src="gsap.min.js"></script>` (arquivo local, nunca CDN). Uma timeline pausada em `window.__timelines["main"]`.
+- Campos editáveis: os `props` da cena chegam por `window.__hyperframes.getVariables()`. Declare-os em `data-composition-variables` no `<html>`.
+- Fonte: `@font-face` com `url(fonts/fonte.ttf)`. Imagens: o caminho do campo (`img/<id>.jpg`), escrito direto no `src` pelo script.
+- Só use quando GSAP servir melhor ao trecho; na dúvida, React.
+
 ## Antes de entregar
 - Releia o `linha.json`: JSON válido, peças que existem, imagens que estão em `public/img/`, tempos que cobrem o capítulo inteiro.
 - Peça nova: confira os imports e os tipos. O sistema compila e renderiza; se der erro, você recebe a mensagem para corrigir.

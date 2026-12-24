@@ -1,0 +1,20 @@
+{
+  "id": "posto-vazio-c01",
+  "nome": "Posto vazio",
+  "descricao": "Contorno tracejado de pessoa se desenha no cenário, o recorte da pessoa se encaixa nele e vai embora, deixando o lugar vago.",
+  "motor": "remotion",
+  "tecnica": "Contorno tracejado para o que falta",
+  "ajuda": {
+    "recorte": "Linha que recorta a pessoa da foto e desenha o contorno vazio; as medidas valem numa foto de 640x360.",
+    "pessoa": "Foto de onde a pessoa é recortada. Trocar a foto pede um contorno novo.",
+    "texto1": "Primeira palavra grande, à direita, enquanto o posto está vazio.",
+    "texto2": "Palavra em destaque que aparece junto com o contorno tracejado.",
+    "golpe": "Palavra que bate na tela e treme o cenário."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.698Z"
+  },
+  "usos": []
+}

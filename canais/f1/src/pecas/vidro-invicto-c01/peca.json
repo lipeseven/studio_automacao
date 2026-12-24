@@ -1,0 +1,66 @@
+{
+  "id": "vidro-invicto-c01",
+  "nome": "Vidro invicto que quebra",
+  "descricao": "Um vidro com a marca invicta cobre a foto do vencedor, trinca e estilhaça; a segunda vitória empurra a cena e o contador histórico vira.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "vidro": "Texto gravado no vidro, que se parte junto com ele.",
+    "corVidro": "Tinge o vidro que cobre a primeira foto.",
+    "marca": "Número em que o contador para; ele parte do anterior.",
+    "tempoTrinca": "Instante do primeiro golpe, quando surgem as rachaduras.",
+    "tempoQuebra": "Instante em que os cacos caem e a foto ganha cor."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeira vitória",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segunda vitória",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.713Z"
+  },
+  "usos": []
+}

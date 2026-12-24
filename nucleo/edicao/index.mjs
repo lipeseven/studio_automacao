@@ -69,9 +69,10 @@ async function lerPecas(id, pasta) {
   const raiz = dirPecas(id, pasta)
   const lista = []
   for (const e of await readdir(raiz, { withFileTypes: true }).catch(() => [])) {
-    if (!e.isDirectory() || !existsSync(join(raiz, e.name, 'peca.tsx'))) continue
+    const hf = existsSync(join(raiz, e.name, 'composicao.html'))
+    if (!e.isDirectory() || !(hf || existsSync(join(raiz, e.name, 'peca.tsx')))) continue
     const meta = await lerJson(join(raiz, e.name, 'peca.json'), {})
-    lista.push({ id: e.name, nome: meta.nome ?? e.name, descricao: meta.descricao ?? '', motor: meta.motor ?? 'remotion', tecnica: meta.tecnica ?? '', estado: meta.estado ?? 'candidata', origem: meta.origem ?? null, usos: meta.usos ?? [], exclusiva: !!meta.exclusiva })
+    lista.push({ id: e.name, nome: meta.nome ?? e.name, descricao: meta.descricao ?? '', motor: hf ? 'hyperframes' : 'remotion', tecnica: meta.tecnica ?? '', estado: meta.estado ?? 'candidata', origem: meta.origem ?? null, usos: meta.usos ?? [], exclusiva: !!meta.exclusiva })
   }
   return lista
 }
@@ -133,8 +134,9 @@ async function regenerarRegistro(id, pasta) {
   const todas = await lerPecas(id, pasta)
   const fora = await Promise.all(todas.map((p) => pecaEmObra(id, pasta, p.id)))
   const pecas = todas.filter((_, i) => !fora[i])
-  const linhas = pecas.map((p, i) => `import * as p${i} from './${p.id}/peca'`)
-  const corpo = pecas.map((p, i) => `  '${p.id}': { Peca: p${i}.Peca, meta: p${i}.meta },`)
+  const doRemotion = pecas.filter((p) => p.motor !== 'hyperframes') // HyperFrames não entra no registro: vira clipe antes do render
+  const linhas = doRemotion.map((p, i) => `import * as p${i} from './${p.id}/peca'`)
+  const corpo = doRemotion.map((p, i) => `  '${p.id}': { Peca: p${i}.Peca, meta: p${i}.meta },`)
   await mkdir(dirPecas(id, pasta), { recursive: true })
   await writeFile(join(dirPecas(id, pasta), 'registro.ts'), `// GERADO pelo sistema a partir das pastas em src/pecas/<id>/peca.tsx. Não editar à mão.\n${linhas.join('\n')}\nexport const registro: Record<string, { Peca: any; meta: any }> = {\n${corpo.join('\n')}\n}\n`)
   return pecas
@@ -508,6 +510,9 @@ function ultimoQuadro(video, png) {
   })
 }
 
+// "Erro de compilação:" sozinho não diz nada: o motivo vem nas linhas seguintes.
+const resumoDoErro = (erro) => erro.split('\n').slice(0, 3).join(' ').slice(0, 400)
+
 // Compila o projeto Remotion do canal: pega erro de sintaxe e de import antes do render.
 async function compilar(id, pasta) {
   try {
@@ -516,6 +521,24 @@ async function compilar(id, pasta) {
   } catch (e) {
     return (e.errors ?? []).slice(0, 5).map((x) => `${x.location?.file ?? ''}:${x.location?.line ?? ''} ${x.text}`).join('\n') || e.message
   }
+}
+
+// Cenas de peça HyperFrames viram clipes em public/hf/ (guardados pelo que entra neles) e passam ao Remotion como vídeo comum.
+async function clipesHyperframes(id, pasta, pub, cenas, identidade, fps, avisar) {
+  const prontas = new Map()
+  for (const c of cenas) {
+    const peca = join(dirPecas(id, pasta), c.peca)
+    if (!existsSync(join(peca, 'composicao.html'))) continue
+    const quadros = Math.max(1, Math.round(c.fim * fps) - Math.round(c.inicio * fps))
+    const video = `hf/${sha(`${await readFile(join(peca, 'composicao.html'), 'utf8')}|${JSON.stringify(c.props ?? {})}|${quadros}|${identidade.fonte.arquivo}`)}.mp4`
+    if (!existsSync(join(pub, video))) {
+      avisar(c.peca)
+      const { renderCena } = await import(pathToFileURL(join(RAIZ, 'motores', 'hyperframes', 'render.mjs')).href)
+      await renderCena({ peca, campos: c.props ?? {}, quadros, publico: pub, fonte: identidade.fonte.arquivo, saida: join(pub, video) })
+    }
+    prontas.set(c.id, { ...c, peca: 'video', props: { video, zoomDe: 1, zoomAte: 1 } })
+  }
+  return prontas
 }
 
 // Render por trecho: o capítulo é cortado nos limites das cenas e cada pedaço é um bloco com hash próprio. Mexer numa cena refaz só o pedaço dela
@@ -556,6 +579,8 @@ const hashDasPecas = async (id, pasta, linha, comCamera = false) => {
   if (comCamera) await codigoQueDesenha(base('CameraCapa.tsx'), vistos)
   for (const peca of new Set(linha.cenas.map((c) => c.peca))) {
     const doCanal = join(dirPecas(id, pasta), peca, 'peca.tsx')
+    const hf = join(dirPecas(id, pasta), peca, 'composicao.html')
+    if (existsSync(hf)) { vistos.set(hf, await readFile(hf, 'utf8')); continue }
     await codigoQueDesenha(existsSync(doCanal) ? doCanal : base({ imagem: 'Imagem.tsx', video: 'VideoSimples.tsx' }[peca] ?? 'SemImagem.tsx'), vistos)
   }
   const soma = createHash('sha1')
@@ -823,8 +848,8 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
         // Peça com erro volta a ficar fora do registro até ser corrigida: o render de outro capítulo não pode tropeçar nela.
         emObra.set(sufixo, desde)
         await umDeCada(() => regenerarRegistro(id, pasta))
-        if (tentativa === 2 && (await voltarAoQueHavia(`a montagem nova não passou na conferência (${erro.split('\n')[0].slice(0, 140)})`))) return
-        if (tentativa === 2) throw new Error(`O capítulo "${c.titulo}" não passou na conferência: ${erro.split('\n')[0]}`)
+        if (tentativa === 2 && (await voltarAoQueHavia(`a montagem nova não passou na conferência (${resumoDoErro(erro).slice(0, 140)})`))) return
+        if (tentativa === 2) throw new Error(`O capítulo "${c.titulo}" não passou na conferência: ${resumoDoErro(erro)}`)
       }
       linha = { titulo: nomeDoCapitulo(c.titulo, nomesDaCapa), duracao: c.duracao, ...linha }
       await gravarJson(join(dirCap, 'linha.json'), linha)
@@ -914,7 +939,9 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
               fila.etapa(`Capítulo "${c.titulo}": trecho ${k + 1}/${refazer.length} (${((p.ate - p.de + 1) / fps).toFixed(1)} s)`, Math.round((k / refazer.length) * 100))
               await andar('renderizando', `Renderizando o capítulo "${c.titulo}": só o que mudou (trecho ${k + 1}/${refazer.length}, ${chaves.length - refazer.length} prontos)`, progresso())
               await rm(p.arq, { force: true })
-              await renderBloco({ canal: join(pasta, id), composicao: 'Capitulo', de: p.de, ate: p.ate, saida: p.arq, props, publico: pub, assinatura: p.pecas })
+              const prontas = await clipesHyperframes(id, pasta, pub, cenasDoPedaco(linha, p, fps), identidade, fps, (nome) => fila.etapa(`Capítulo "${c.titulo}": cena HyperFrames ${nome}`, null))
+              const doPedaco = { ...props, capitulo: { ...linha, cenas: linha.cenas.map((x) => prontas.get(x.id) ?? x) } }
+              await renderBloco({ canal: join(pasta, id), composicao: 'Capitulo', de: p.de, ate: p.ate, saida: p.arq, props: doPedaco, publico: pub, assinatura: p.pecas })
               guardados[`${p.de}-${p.ate}`] = p.h
               await gravarJson(join(dirPedacos, 'pedacos.json'), guardados)
             }

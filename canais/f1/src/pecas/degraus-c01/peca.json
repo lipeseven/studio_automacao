@@ -1,0 +1,20 @@
+{
+  "id": "degraus-c01",
+  "nome": "Relógio nos pneus e degraus",
+  "descricao": "Cronômetros à mão correm em volta dos pneus da foto; depois quatro degraus sobem do chão e um marcador escorrega até o seu lugar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "pneu1": "Três números (centro X, centro Y e raio) do pneu com cronômetro, numa foto de 640x426.",
+    "pneu2": "Três números (centro X, centro Y e raio) do outro pneu, numa foto de 640x426.",
+    "perda": "Conclusão que aparece sob as duas causas.",
+    "marcador": "Nome que desce os degraus aos pulos.",
+    "lugar": "Degrau em que o marcador para e que se acende."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.684Z"
+  },
+  "usos": []
+}

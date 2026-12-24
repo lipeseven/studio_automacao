@@ -1,0 +1,19 @@
+{
+  "id": "quarto-a-primeiro-c01",
+  "nome": "Do quarto ao primeiro",
+  "descricao": "Sob a foto, uma faixa de pista vista de cima mostra o carro em destaque costurando os outros até a ponta, enquanto a posição gira de 4º para 1º.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "lugar": "Nome do circuito, no alto à esquerda.",
+    "tempoArranca": "Instante em que o carro começa a passar os outros e a posição gira.",
+    "tempoChega": "Instante em que ele alcança a ponta.",
+    "marco": "Nome do ponto da pista que chega pela direita no fim."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.701Z"
+  },
+  "usos": []
+}

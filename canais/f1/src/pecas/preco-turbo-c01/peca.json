@@ -1,0 +1,66 @@
+{
+  "id": "preco-turbo-c01",
+  "nome": "Etiqueta de preço e linhas que se cruzam",
+  "descricao": "Uma etiqueta de preço cai balançando na peça do desenho; depois duas linhas de velocidade ilustrativas se cruzam sobre a foto dos rivais.",
+  "motor": "remotion",
+  "tecnica": "Marca-texto que percorre só a linha do assunto",
+  "ajuda": {
+    "titulo": "Texto do alto, que sobe e some antes de a câmera mergulhar.",
+    "etiqueta": "Palavra impressa na etiqueta pendurada.",
+    "inicio": "Rótulo do trecho em que a linha do assunto está na frente.",
+    "final": "Rótulo do trecho em que a linha rival passa à frente.",
+    "corRival": "Pinta a linha do concorrente no gráfico."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Desenho",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Rivais",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.699Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,66 @@
+{
+  "id": "abismo-pontos-c01",
+  "nome": "Abismo de pontos",
+  "descricao": "A foto de dois rivais se parte e a pista se estica entre eles enquanto a diferença conta; depois os fatos viram uma conta absurda ao lado de uma reação.",
+  "motor": "remotion",
+  "tecnica": "Espaço entre os carros como medida da vantagem",
+  "ajuda": {
+    "corte": "Ponto da largura da foto em que ela se parte: 0 é a borda esquerda, 1 a direita.",
+    "numero": "Valor até onde a contagem corre enquanto o vão se abre.",
+    "fato1": "Papel que cai sobre a foto e depois entra na conta da reação.",
+    "fato2": "Segundo papel que cai sobre a foto e soma na conta.",
+    "resultado": "Fecho da conta, grande, ao lado do rosto."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Rivais",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Reação",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.676Z"
+  },
+  "usos": []
+}

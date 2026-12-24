@@ -1,0 +1,66 @@
+{
+  "id": "segundo-plano-c01",
+  "nome": "Motor em segundo plano",
+  "descricao": "Um chassi desenhado entra na frente e empurra o motor para o fundo desfocado; depois um cavalo espia e o escudo vazio despenca.",
+  "motor": "remotion",
+  "tecnica": "Peça que muda de plano e contorno tracejado para o que falta",
+  "ajuda": {
+    "rotulo1": "Nome escrito sobre o desenho que toma a frente.",
+    "rotulo2": "Nome da peça que recua e desfoca.",
+    "golpe": "Frase que bate e treme a cena antes da piada.",
+    "tempoCrise": "Instante em que o escudo se solta de um lado e fica pendurado.",
+    "frase": "Texto grande na base da foto do cavalo."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Motor",
+      "largura": {
+        "campo": "larguraArte1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Cavalo",
+      "largura": {
+        "campo": "larguraArte2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaArte2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T02:51:59.703Z"
+  },
+  "usos": []
+}

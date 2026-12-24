@@ -1,0 +1,5 @@
+# Voz guia comum a todos os canais (uma voz só por vídeo). Canal com voz própria declara [voz] no canal.toml dele.
+# Só motores gratuitos: a chave fica no .env (FISH_API_KEY), nunca aqui.
+motor = "fish"
+modelo = "s3-pro-free"
+voz = "0ba1afd27db44eb2b4cb27fd331b93aa"

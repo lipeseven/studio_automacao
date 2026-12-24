@@ -20,14 +20,12 @@ fps = 60
 # [editor]
 # so_diretor = ["esferaEntra"]
 
-# Voz guia (nucleo/voz): uma voz só por vídeo. Só motores gratuitos; chaves ficam no .env, nunca aqui.
-# motor = "fish" (motores em nucleo/voz/motores/), modelo gratuito do motor, voz = id da voz.
+# Voz guia: a comum a todos os canais está em voz.toml na raiz. Só declare [voz] se este canal tiver voz própria.
 # [voz]
-# motor = "fish"
-# modelo = "s3-pro-free"
 # voz = ""
 
 # Capa em grade (nucleo/capa): estilo do canal. Tudo opcional.
+# O roteiro decide entre grade (catálogo) e thumb (história); tipo = "grade" | "thumb" força. Estilo da thumb: ver canais/f1/canal.toml.
 [capa]
 fundo = "#ffffff"
 cor_borda = "#000000"

@@ -1,0 +1,26 @@
+{
+  "id": "acordo-e-bifurcacao-com-boneco-c06",
+  "nome": "Acordo e bifurcação com boneco à frente",
+  "descricao": "Dois anéis se entrelaçam e um caminho se divide entre a espada e o quadro de quem salva; um arrependido sobe e passa na frente do quadro. Para tréguas com condição.",
+  "motor": "remotion",
+  "tecnica": "Diagrama desenhado à mão",
+  "ajuda": {
+    "titulo": "Nome escrito no topo da página; vazio tira o título.",
+    "esfera": "Arquivo do círculo fixo no canto superior esquerdo; vazio tira a esfera.",
+    "esferaEntra": "Ligado, título e esfera surgem no começo da cena; desligado, já estão na tela.",
+    "imagem": "Arte dentro do quadro da direita, para onde o boneco sobe.",
+    "acordo": "Palavra que sobe quando os anéis se encontram.",
+    "tempoAcordo": "Os anéis se encaixam e, logo depois, o caminho se desenha e o boneco começa a andar.",
+    "condicao": "Texto da condição, no meio da página.",
+    "tempoCondicao": "O boneco cinza fica dourado e o caminho de cima acende.",
+    "tempoSobe": "O boneco deixa a bifurcação e sobe até a frente do quadro, em 1,3 s."
+  },
+  "exclusiva": true,
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T00:48:56.573Z"
+  },
+  "usos": []
+}

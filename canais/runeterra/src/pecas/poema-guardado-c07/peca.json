@@ -1,0 +1,21 @@
+{
+  "id": "poema-guardado-c07",
+  "nome": "Poema guardado",
+  "descricao": "Um pergaminho se desenrola ao lado do quadro com o título da obra e versos que se escrevem; depois ele se enrola, cai dentro de um baú, a tampa fecha e os donos aparecem. Para obras antigas guardadas por alguém.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "obra": "Título escrito no alto do pergaminho. Cabem duas linhas de até 14 letras.",
+    "tempoGuarda": "Instante em que o pergaminho se enrola e cai no baú; a tampa fecha cerca de 1 segundo depois.",
+    "dono1": "Nome que entra acima do baú, pela esquerda. Vazio não aparece.",
+    "dono2": "Nome que entra acima do baú, pela direita. Vazio não aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.985Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

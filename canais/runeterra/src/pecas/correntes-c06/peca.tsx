@@ -8,7 +8,7 @@ export const meta: MetaDaPeca = {
   descricao: 'Um alvo em silhueta sobe pelo pé da tela; correntes roxas saem das mãos da personagem, enrolam o alvo, ele se debate e cede. Antes, uma espada pode cair da mão dela. Para capturas e execuções.',
   motor: 'remotion',
   campos: {
-    imagem: { tipo: 'imagem' as const, rotulo: 'Arte', padrao: '' }, ...cam(), brilho: num('Luz da arte (1 = normal)', 1), alvo: { tipo: 'opcao', rotulo: 'Quem é preso', opcoes: ['darkin', 'cavaleiro'], padrao: 'darkin' }, alvoX: num('Alvo, X (0 a 1)', 0.5),
+    imagem: { tipo: 'imagem' as const, rotulo: 'Imagem ou vídeo', padrao: '' }, videoInicio: num('Início no vídeo (s)', 0), ...cam(), brilho: num('Luz da arte (1 = normal)', 1), alvo: { tipo: 'opcao', rotulo: 'Quem é preso', opcoes: ['darkin', 'cavaleiro'], padrao: 'darkin' }, alvoX: num('Alvo, X (0 a 1)', 0.5),
     maoX1: num('Primeira mão, X (0 a 1)', 0.05), maoY1: num('Primeira mão, Y (0 a 1)', 0.3), maoX2: num('Segunda mão, X (0 a 1)', 0.95), maoY2: num('Segunda mão, Y (0 a 1)', 0.3),
     tempoEspada: num('A espada cai da mão em (s; -1 = não)', -1), tempoAlvo: num('O alvo surge em (s)', 0.5), tempoPrende: num('As correntes saem em (s)', 1.5), tempoAperta: num('As correntes apertam em (s)', 2.5), tempoCede: num('O alvo cede em (s; -1 = não)', -1),
   },
@@ -26,7 +26,7 @@ export function Peca({ campos, quadros, fps }: PropsDaPeca<C>) {
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
       <AbsoluteFill style={{ transform: `translate(${abalo(ta, 14)}px, 0) scale(1.03)` }}>
-        <Midia src={campos.imagem} a={a} filtro={`brightness(${(campos.brilho ?? 1) * (1 + aperta * 0.12)})`} />
+        <Midia src={campos.imagem} a={a} videoInicio={campos.videoInicio} fps={fps} filtro={`brightness(${(campos.brilho ?? 1) * (1 + aperta * 0.12)})`} />
         <AbsoluteFill style={{ opacity: prende * 0.55, mixBlendMode: 'screen', background: `radial-gradient(circle at ${x}px 1000px, rgba(155,77,224,0.75) 0%, rgba(110,40,190,0) 48%)` }} />
         <Desenho>
           <g transform={`translate(${x + luta} ${y}) rotate(${luta * 0.35 + cede * 14}) scale(${1 - aperta * 0.06} 1)`} stroke="#050308" strokeWidth={9} strokeLinejoin="round">

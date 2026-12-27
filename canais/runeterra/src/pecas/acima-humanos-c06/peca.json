@@ -1,0 +1,19 @@
+{
+  "id": "acima-humanos-c06",
+  "nome": "Acima dos humanos",
+  "descricao": "Citação em dois tempos sobre arte em tela cheia: na primeira frase uma fila de gente comum entorta ao pé da tela; na segunda ela afunda, a personagem acende e as palavras finais ficam vermelhas na fala. Para quem se declara acima dos outros.",
+  "motor": "remotion",
+  "tecnica": "Palavra-chave em vermelho na citação",
+  "ajuda": {
+    "destaque": "Repita aqui o fim da segunda frase: essas palavras ficam vermelhas uma a uma.",
+    "temposDestaque": "Um instante por palavra em vermelho, na ordem em que são ditas.",
+    "luzX": "Ponto da tela onde a luz acende: ponha sobre o rosto da personagem."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:05:54.149Z"
+  },
+  "usos": []
+}

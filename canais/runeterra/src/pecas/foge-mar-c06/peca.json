@@ -1,0 +1,20 @@
+{
+  "id": "foge-mar-c06",
+  "nome": "Fuga pelo mar",
+  "descricao": "Um pai treme sob a faixa de arte, duas meninas pulam no barco e os três atravessam o mar desenhado enquanto a arte encolhe para trás e uma terra nova se ergue. Para fugas e travessias.",
+  "motor": "remotion",
+  "tecnica": "Arte que encolhe para o canto",
+  "ajuda": {
+    "tempoMeninas": "A primeira pula neste instante; a segunda vem 0,35 s depois.",
+    "tempoFoge": "O barco sai daqui e só para no fim da cena; a arte encolhe junto.",
+    "lugar": "Nome curto, escrito acima da terra que surge à direita."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.954Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

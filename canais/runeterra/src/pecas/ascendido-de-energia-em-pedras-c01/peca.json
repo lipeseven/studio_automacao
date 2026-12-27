@@ -1,0 +1,43 @@
+{
+  "id": "ascendido-de-energia-em-pedras-c01",
+  "nome": "Ascendido de energia em pedras e correntes",
+  "descricao": "Guerreiros marcham ao lado do quadro até dar de cara com um Ascendido de energia azul que se ergue atrás de uma cidade; o sarcófago de pedra se parte, as correntes seguram os pedaços no ar e as mãos dele descem sobre a cidade.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoMarcham": "Três guerreiros de elmo e lança atravessam a página até a cidade.",
+    "tempoErgue": "O ser de energia sobe por trás da cidade; quadro e guerreiros recuam de susto.",
+    "tempoQuebra": "As placas de pedra se afastam do corpo, as correntes esticam e a energia aparece. Prenda à palavra \"despedaçado\".",
+    "tempoToma": "As mãos descem e soltam raios sobre a cidade, que entorta e escurece.",
+    "corEnergia": "Pinta o corpo, o brilho em volta e o contorno dos olhos; o miolo continua quase branco.",
+    "corEnergiaFunda": "Pinta a beirada do corpo e dos raios; use um tom mais escuro que o da energia.",
+    "corPedra": "Pinta o elmo, as placas do sarcófago e as lascas que flutuam.",
+    "corCorrente": "Pinta os elos; o contorno preto não muda. Tons muito claros tiram o peso de ferro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 620,
+      "altura": 730,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-25T23:30:55.525Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

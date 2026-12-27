@@ -1,0 +1,19 @@
+{
+  "id": "prende-queima-c06",
+  "nome": "Prende e queima",
+  "descricao": "Sobre arte ou cinemática em tela cheia, correntes roxas saem das bordas, cruzam o alvo e apertam; depois o fogo dourado sobe, a cor vai embora e o corpo solta cinza. Para a dupla que derruba um monstro.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "alvoX": "Onde está o corpo do alvo na tela: é ali que as correntes se cruzam e a cinza sai.",
+    "tempoAperta": "As correntes ficam retas de uma vez e a tela dá um tranco.",
+    "tempoCinza": "A arte perde a cor e flocos começam a subir do alvo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:05:54.225Z"
+  },
+  "usos": []
+}

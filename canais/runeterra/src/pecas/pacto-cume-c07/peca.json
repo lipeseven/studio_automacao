@@ -1,0 +1,21 @@
+{
+  "id": "pacto-cume-c07",
+  "nome": "Acordo no cume",
+  "descricao": "Um cume sobe ao lado do quadro e uma figura alada estende a mão a um condenado; depois uma espada corta o acordo e duas palavras passam a girar em volta do cume, cada vez mais rápido e em chamas. Para clemência contra castigo.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "lugar": "Nome que aparece no pé do cume e sai devagar antes de a espada cair. Até 18 letras cabe bem.",
+    "palavra1": "Primeira palavra que gira em volta do cume depois do golpe. Até 9 letras.",
+    "palavra2": "Segunda palavra do ciclo, do lado oposto da primeira. Até 9 letras.",
+    "tempoAlimenta": "Instante em que o giro acelera e as setas pegam fogo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.979Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

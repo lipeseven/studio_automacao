@@ -1,0 +1,20 @@
+{
+  "id": "estatua-divide-c06",
+  "nome": "Estátua que divide o povo",
+  "descricao": "A arte vira estátua num pedestal e a tropa ergue as lanças; depois o povo se separa: de um lado braços erguidos na luz, do outro gente de joelhos numa noite que toma a página. Para legados que inspiram e assustam.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoEstatua": "A arte perde a cor e o pedestal cresce embaixo dela.",
+    "lado1": "Texto curto do lado claro; quebre a linha para caber ao lado da estátua.",
+    "lado2": "Texto curto do lado escuro; quebre a linha para caber ao lado da estátua."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:05:54.186Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

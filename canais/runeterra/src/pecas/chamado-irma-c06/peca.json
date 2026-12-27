@@ -1,0 +1,20 @@
+{
+  "id": "chamado-irma-c06",
+  "nome": "Chamado que atravessa a arte",
+  "descricao": "Arte de dupla em tela cheia: lanças cercam quem está de um lado, o grito dela sai em ondas e a câmera corre até a outra, que está ocupada cobrindo a cidade com uma cúpula. Para pedidos que chegam e não são atendidos.",
+  "motor": "remotion",
+  "tecnica": "Pan rápido entre duas figuras da mesma arte",
+  "ajuda": {
+    "brilho": "Clareia a arte enquanto a câmera está em quem chama; depois ela volta quase ao normal.",
+    "tempoVolta": "Use o mesmo instante no ponto de enquadramento, para a câmera e as lanças andarem juntas.",
+    "grito": "Uma palavra curta, que fica para trás quando a câmera corre."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.931Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

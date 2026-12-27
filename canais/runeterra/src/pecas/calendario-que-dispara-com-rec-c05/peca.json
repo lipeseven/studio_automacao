@@ -1,0 +1,29 @@
+{
+  "id": "calendario-que-dispara-com-rec-c05",
+  "nome": "Calendário que dispara com recorte livre",
+  "descricao": "Um calendário mostra o tempo que o personagem acha que passou; as folhas disparam e voam por trás e pela frente de um GIF recortado, solto na página branca, até cair o tempo de verdade.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Nome que fica centralizado no topo da página branca; vazio, não aparece.",
+    "esfera": "Círculo do capítulo que fica fixo no canto superior esquerdo.",
+    "esferaEntra": "Ligado, o título e a esfera surgem em fusão no começo; desligado, já estão na tela.",
+    "imagem": "Figura que toca em repetição, solta na página e apoiada no pé da tela. Use .gif com fundo vazado; .png também serve, mas fica parado.",
+    "memeAltura": "Aumenta ou diminui a figura a partir do pé da tela; a tela inteira tem 1080.",
+    "memeX": "Distância da borda esquerda da tela até a figura: maior leva para a direita. Abaixo de 850 ela começa a cobrir o calendário.",
+    "antes": "O que está escrito na primeira folha do calendário.",
+    "achava": "Texto da segunda folha: o tempo errado (até 6 letras).",
+    "tempoAchava": "A primeira folha voa e mostra o tempo errado.",
+    "tempoDispara": "As folhas começam a voar sem parar e a figura balança com o vento.",
+    "verdade": "Texto final, que cai grande sobre o calendário (até 8 letras).",
+    "tempoVerdade": "O texto final bate no calendário e a figura dá um pulinho com o baque."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-26T00:22:34.921Z"
+  },
+  "usos": []
+}

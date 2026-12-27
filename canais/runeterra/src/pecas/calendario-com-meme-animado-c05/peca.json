@@ -1,0 +1,30 @@
+{
+  "id": "calendario-com-meme-animado-c05",
+  "nome": "Calendário com meme animado",
+  "descricao": "Um calendário mostra o tempo que o personagem acha que passou; as folhas disparam por trás de um meme animado, recortado na página branca, até cair o tempo de verdade.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "titulo": "Nome que fica centralizado no topo da página branca; vazio, não aparece.",
+    "esfera": "Círculo do capítulo que fica fixo no canto superior esquerdo.",
+    "esferaEntra": "Ligado, o título e a esfera surgem em fusão no começo; desligado, já estão na tela.",
+    "imagem": "O arquivo .gif toca em repetição, solto na página e apoiado no pé da tela. Precisa ser .gif com fundo vazado: outro formato fica parado.",
+    "imagemReserva": "Só aparece se o campo do GIF estiver vazio, e não se mexe. Use .png com fundo vazado.",
+    "memeAltura": "Aumenta ou diminui a figura a partir do pé da tela; a tela inteira tem 1080.",
+    "memeX": "Distância da borda esquerda da tela até o meme: maior leva para a direita. Abaixo de 850 ele começa a cobrir o calendário.",
+    "antes": "O que está escrito na primeira folha do calendário.",
+    "achava": "Texto da segunda folha: o tempo errado (até 6 letras).",
+    "tempoAchava": "A primeira folha voa e mostra o tempo errado.",
+    "tempoDispara": "As folhas começam a voar sem parar, passando por trás do meme.",
+    "verdade": "Texto final, que cai grande sobre o calendário (até 8 letras).",
+    "tempoVerdade": "O texto final bate no calendário e o meme sente o baque."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-26T00:12:56.544Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

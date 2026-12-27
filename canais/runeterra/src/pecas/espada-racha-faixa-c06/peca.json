@@ -1,0 +1,20 @@
+{
+  "id": "espada-racha-faixa-c06",
+  "nome": "Espada que racha a faixa",
+  "descricao": "Uma dupla numa faixa larga; uma espada em chamas despenca do alto bem entre os dois, crava no chão e, quando se parte, racha a própria faixa e cada metade vai para um lado. Para o fato que separa um par.",
+  "motor": "remotion",
+  "tecnica": "Dupla com o mesmo recorte, que racha quando a relação muda",
+  "ajuda": {
+    "imagem": "Arte bem larga com uma pessoa de cada lado: a faixa racha no meio.",
+    "tempoCai": "A espada começa a cair aqui e bate no chão meio segundo depois.",
+    "tempoParte": "A espada e a faixa se abrem juntas neste instante."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.947Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

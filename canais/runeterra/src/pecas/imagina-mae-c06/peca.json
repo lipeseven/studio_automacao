@@ -1,0 +1,53 @@
+{
+  "id": "imagina-mae-c06",
+  "nome": "Regras e imaginação",
+  "descricao": "Ao lado do quadro, um pergaminho de regras se desenrola e ganha vistos à mão; depois uma nuvem de pensamento sobe e o empurra para baixo, com a pessoa imaginada dentro, e espadas caem no chão. Para quem idealiza alguém.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Título escrito no alto do pergaminho; uma palavra curta.",
+    "tempoImagina": "A nuvem cresce e o pergaminho cai para fora da tela ao mesmo tempo.",
+    "tempoFim": "Três espadas são largadas no chão, como uma guerra que acaba."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem imagina",
+      "largura": 580,
+      "altura": 760,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem é imaginado",
+      "largura": 930,
+      "altura": 580,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.960Z"
+  },
+  "usos": []
+}

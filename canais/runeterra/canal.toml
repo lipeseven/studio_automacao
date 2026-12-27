@@ -15,17 +15,20 @@ tema = ["guerra", "vingança", "traição", "morte", "tristeza", "alegria", "med
 composicao = ["close", "plano geral", "fundo escuro", "fundo claro", "página branca", "com texto", "sem texto", "cartoon", "realista", "preto e branco", "recorte sem fundo"]
 personagem = []
 
-# Capa em grade (nucleo/capa): estilo do canal. A fonte é um arquivo .ttf; sem ele, usa Comic Sans ou Arial do Windows.
+# Capa em grade (nucleo/capa): estilo do canal. A fonte é um arquivo .ttf (com o nome da família dela); sem ele, entra uma letra neutra.
 [capa]
 fonte = "C:/Windows/Fonts/comicbd.ttf"
+familia = "Comic Sans MS"
 fundo = "#ffffff"
 cor_borda = "#000000"
 cor_texto = "#000000"
 borda = 0.04
 max_colunas = 5
 
-# Vídeo: tamanho, quadros e a fonte padrão (Comic Sans Bold). A fonte é copiada para o projeto de cada vídeo.
+# Vídeo: tamanho, quadros e a fonte (Comic Sans Bold, só de canal de catálogo). A fonte é copiada para o projeto de cada vídeo.
+# estilo = "catalogo": o Diretor recebe também nucleo/edicao/MANUAL_CATALOGO.md.
 [video]
+estilo = "catalogo"
 fonte = "C:/Windows/Fonts/comicbd.ttf"
 familia = "Comic Sans MS"
 largura = 1920
@@ -35,6 +38,10 @@ fps = 60
 # Campos de peça que só o Diretor decide: o editor da cena não os mostra.
 [editor]
 so_diretor = ["esferaEntra"]
+
+# Direção (nucleo/direcao): canais oficiais do assunto, procurados antes do resto do YouTube quando a frase pede vídeo.
+[direcao]
+canais_oficiais = ["https://www.youtube.com/@leagueoflegends"]
 
 # Roteiro: o que é "fato certo" para este canal. Usado na conferência de fatos do passo Roteiro.
 [roteiro]

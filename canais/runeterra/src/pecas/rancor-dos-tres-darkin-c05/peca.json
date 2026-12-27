@@ -1,0 +1,66 @@
+{
+  "id": "rancor-dos-tres-darkin-c05",
+  "nome": "Rancor dos três Darkin",
+  "descricao": "Myisha enfrenta Aatrox, Xolaani e Rhaast desenhados; os três surgem, são acorrentados, se soltam e se viram para a Zoe, que toma o lugar dela.",
+  "motor": "remotion",
+  "tecnica": "Troca de slot",
+  "ajuda": {
+    "titulo": "Fica fixo no topo da página durante a cena toda.",
+    "esfera": "Círculo do capítulo, preso no canto superior esquerdo.",
+    "esferaEntra": "Ligue só se a cena anterior era de tela cheia: a esfera e o título aparecem em fusão.",
+    "imagem": "Arte de fundo branco: o branco some na página e a figura parece recortada.",
+    "nome1": "Aparece embaixo da primeira personagem e sai junto com ela.",
+    "imagem2": "Desce do alto dentro de um círculo e ocupa o lugar da primeira.",
+    "nome2": "Aparece embaixo do círculo no fim da cena.",
+    "grupo": "Palavra grande acima dos três Darkin; some quando as correntes arrebentam.",
+    "tempoLuta": "Ela avança e três golpes à mão riscam o espaço.",
+    "tempoGrupo": "Aatrox, Xolaani e Rhaast sobem do chão e logo são acorrentados.",
+    "tempoSoltos": "As correntes voam em pedaços, as asas abrem e as armas se erguem.",
+    "tempoTroca": "A primeira sai pela esquerda e a herdeira desce no lugar dela.",
+    "tempoRancor": "Rhaast, Xolaani e Aatrox viram a cabeça, um após o outro, e os olhos acendem.",
+    "corBrasa": "Pinta as rachaduras, os olhos do Aatrox, as veias das asas e as faíscas.",
+    "corGolpe": "Pinta o miolo dos três riscos; o contorno continua preto."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem lutou",
+      "largura": 580,
+      "altura": 744,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem herda",
+      "largura": 460,
+      "altura": 460,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-26T00:00:50.139Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

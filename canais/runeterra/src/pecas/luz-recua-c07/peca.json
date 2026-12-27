@@ -1,0 +1,22 @@
+{
+  "id": "luz-recua-c07",
+  "nome": "A luz recua",
+  "descricao": "Uma luz desce do alto até quase tocar o personagem em tela cheia, para e volta para cima; a cena escurece, o fogo sobe pelo pé da tela e a palavra do motivo queima. Para bênçãos e pedidos negados.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Palavra que aparece em chamas no fim. Até 9 letras cabe bem.",
+    "tempoNega": "Instante em que a luz chega perto do rosto e começa a voltar para o alto.",
+    "rostoX": "Para onde a luz desce, da esquerda (0) à direita (1).",
+    "rostoY": "Altura do rosto: 0 é o topo. A luz para um pouco acima dele.",
+    "palavraX": "Centro da palavra na tela, da esquerda (0) à direita (1).",
+    "palavraY": "Altura da palavra: 0 é o topo, 1 é a base."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.968Z"
+  },
+  "usos": []
+}

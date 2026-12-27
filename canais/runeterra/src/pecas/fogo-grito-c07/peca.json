@@ -1,0 +1,24 @@
+{
+  "id": "fogo-grito-c07",
+  "nome": "Fogo, olhar e grito",
+  "descricao": "Bolas de fogo caem sobre uma cidade em silhueta; uma figura alada de luz surge no alto e os olhos da personagem acendem para ela; então ela grita uma palavra enorme e a outra é riscada à mão. Para confronto que termina em apelo.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "palavra": "Palavra gritada, enorme, no centro. Até 9 letras cabe bem.",
+    "negada": "Palavra menor que entra embaixo e é riscada à mão.",
+    "tempoEncara": "Instante em que a figura alada desce no alto à direita e os olhos da personagem acendem.",
+    "olhosX": "Onde os olhos brilham, da esquerda (0) à direita (1) da tela sem zoom.",
+    "olhosY": "Altura do brilho dos olhos: 0 é o topo.",
+    "bocaX": "De onde saem as ondas do grito, da esquerda (0) à direita (1).",
+    "bocaY": "Altura de onde saem as ondas: 0 é o topo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-24T19:04:10.956Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

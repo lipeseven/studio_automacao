@@ -1,0 +1,267 @@
+# Triagem das peças candidatas do Runeterra
+
+Feita por IA, em parte só pela descrição. Para mudar uma peça de grupo: `"exclusiva": true` no `peca.json` dela (ou retirar).
+
+## Moldes: servem trocando os campos (37)
+
+- `alarme-c03`: festa despenca e vira alarme
+- `aluna-problema-c03`: segundo quadro esbarra no primeiro
+- `amigo-aspas-c05`: aspas irônicas entortam uma palavra
+- `anotacao-c01`: notas com setas sobre arte
+- `apontado-negado-c01`: setas apontam, X nega
+- `balanca-c02`: balança pende com palavras-peso
+- `bau-heranca-c05`: baú pesado esmaga o quadro
+- `boletim-c02`: foto e boletim com vistos
+- `camera-ceu-chao-c01`: câmera sobe ao céu e volta
+- `capitulo-arrancado-c04`: metade da imagem é rasgada
+- `carimbo-arte-c02`: carimbo bate sobre a arte
+- `cinema-c06`: tira de filme cresce em tela
+- `citacao-parte-c07`: citação em tarjas se parte
+- `comentarios-c04`: caixas de comentário empilham
+- `conto-fonte-c02`: arte ao lado da obra citada
+- `conto-salta-c08`: livro abre e arte se ergue
+- `coro-c01`: nome gritado e repetido em coro
+- `corte-lamina-c02`: golpe de luz parte a imagem
+- `costura-disputada-c04`: divisória oscila entre dois rivais
+- `cuspe-c01`: um cospe no outro
+- `despedacado-c01`: quadro se parte em cacos
+- `engolida-c06`: arte suga nome em letras
+- `falta-c04`: recorte cai e deixa buraco
+- `fio-solto-c08`: tricô desfia e revela arte
+- `fogo-do-alto-c06`: fogo do alto queima palavra
+- `fontes-divididas-c01`: duas fontes divergentes, uma escolhida
+- `lousa-do-inventor-c01`: placa escrita com rasuras
+- `metades-juntam-c04`: metades fecham expulsando palavra
+- `monta-imagem-c06`: quebra-cabeça monta, falta uma peça
+- `nunca-inimigas-c07`: dois lados se abraçam, palavra riscada
+- `por-um-instante-c06`: corrida decidida por um triz
+- `quadro-cai-c01`: quadro tomba revelando outra imagem
+- `rachadura-c06`: imagem racha em duas
+- `raiva-c06`: reação de raiva explode
+- `reboco-cai-c07`: reboco cai e revela verdade
+- `regulamento-c02`: papéis chovem e levam carimbo
+- `uniao-vertical-c01`: duas metades unem ou separam
+
+## Quase moldes: falta um ajuste (98)
+
+- `acima-humanos-c06`: citação afunda fila de gente (falta: detalhes das silhuetas e cor viram campos)
+- `acordar-c01`: pálpebras se abrem sobre a arte (falta: pulso de dor nas bordas opcional)
+- `afastam-c04`: figuras cercam, golpeiam e abandonam (falta: aparência das figuras encapuzadas virar campo)
+- `arte-viva-c01`: arte reage à frase (falta: constelação fixa e cores virarem campos)
+- `asas-acorrentadas-c07`: quadro livre é acorrentado e desce (falta: batida de asa e cadeado opcionais)
+- `aviso-brinde-c05`: carta confusa sugada pela arte (falta: interrogações e laço de presente virarem campos)
+- `bola-quica-c05`: bola quica em cabeças e foge (falta: trocar silhuetas de sacerdotes)
+- `boletim-c03`: boletim aprovado e guarda saúda (falta: emblema solar dos escudos e uniformes)
+- `bolha-unica-c05`: estoura todas, sobra a escolhida (falta: posições das bolhas fixas viram campo)
+- `calendario-com-meme-animado-c05`: calendário dispara até o tempo real (falta: lista de anos intermediários fixa)
+- `calendario-que-dispara-com-rec-c05`: calendário dispara até o tempo real (falta: lista de anos intermediários fixa)
+- `calendario-seculos-c05`: calendário dispara e envelhece a arte (falta: lista de anos intermediários fixa)
+- `caminho-unico-c04`: dois caminhos se unem e avançam (falta: símbolos de sol e lua virarem campos)
+- `cercada-c06`: lanças cercam quadro que grita (falta: tipo de arma virar campo)
+- `chave-linha-c10`: chave desentorta linha, que entorta (falta: pessoas desenhadas e cores virarem campos)
+- `ciclo-c07`: setas em círculo aceleram e incendeiam (falta: número fixo de três palavras; fogo opcional)
+- `continua-tentando-c10`: insiste em oferecer a quem recusa (falta: silhueta e cor da luz virarem campos)
+- `controle-inspira-c10`: palavra em fios cai, outra sobe (falta: posições das palavras e cor da luz)
+- `correntes-c06`: correntes prendem alvo que cede (falta: cor roxa e alvo desenhado virarem campos)
+- `costura-corpo-c10`: agulha costura o quadro e espeta (falta: cor da linha virar campo)
+- `cristal-c02`: rótulo cai, outra palavra é envolvida (falta: cristais de gelo virarem forma configurável)
+- `dedos-acusam-c04`: dedos acusam e carimbo cai (falta: cor e traje das mangas)
+- `desce-degraus-c04`: mensageiro desce escada e é barrado (falta: trocar sacerdotes que barram)
+- `diario-vela-c07`: citação à luz que se apaga (falta: depende de vela na arte; fumaça fixa)
+- `dividida-c03`: quadro puxado entre dois deveres (falta: símbolo de sol e poder fixos)
+- `dois-feixes-c03`: feixes do céu atingem dois quadros (falta: cores prata e dourado virarem campos)
+- `dois-lados-c03`: esquenta, vira e mostra outro lado (falta: sol fixo virar ícone configurável)
+- `duas-luzes-c06`: duas luzes nascem e se separam (falta: cores e quantidade das luzes)
+- `duelo-c03`: dois se chocam, um recua (falta: formato e cor da lâmina)
+- `escolhe-bola-c05`: escolhida derruba as outras opções (falta: cinco objetos desenhados virarem imagens)
+- `esquece-c03`: ideia apagada volta maior (falta: símbolo de lua fixo virar campo)
+- `explosao-lunar-c04`: luz explode, fileira se apaga (falta: fileira de sóis e cores da luz)
+- `familia-dentro-c10`: grupo com subgrupo dentro (falta: estrelas e quantidades virarem campos)
+- `familia-maior-c02`: muitos círculos transbordam a tela (falta: constelações dentro dos círculos virarem campo)
+- `flor-pisada-c02`: algo pequeno pisado entre dois lados (falta: lanças e flor virarem campos)
+- `forja-c03`: figura em chamas renasce acesa (falta: sol e símbolos antigos fixos)
+- `grito-silencio-c07`: grito, negação e tudo emudece (falta: estilo das letras e cores fixas)
+- `imagina-mae-c06`: idealização em nuvem empurra o quadro (falta: espadas no chão removíveis)
+- `janela-cresce-c02`: pequeno quadro cresce até cobrir tela (falta: castelinho virar imagem ou campo)
+- `lacrada-c06`: promessa trancada com correntes (falta: balões com rabiscos fixos viram texto ou imagem)
+- `lagrima-c08`: lágrima cai e perturba silêncio (falta: cores e linha de som opcionais; posições padrão fixas)
+- `lamina-quebra-c07`: golpes que se quebram num alvo (falta: formas das quatro armas e cor violeta virarem opção)
+- `laminas-c06`: lâminas cruzam ou se emendam (falta: cores das espadas, fogo e brasa virarem campos)
+- `lanterna-c03`: luz procura e revela símbolos (falta: símbolos desenhados fixos virarem opção)
+- `lanterna-neve-c04`: lanterna acha no frio (falta: neve e gelo virarem opção de clima)
+- `lendas-empurram-c10`: painéis se espremem com climas (falta: três climas fixos (neve, fumaça, pétalas) viram opção)
+- `livro-abre-c01`: livro abre com medida crescendo (falta: emblema da capa e seta de medida virarem opção)
+- `lua-sangue-c04`: astro desce e se tinge (falta: cor do escorrido e do astro virarem campos)
+- `lua-toma-c04`: esfera funde e desperta personagem (falta: risco de crescente fixo e cor da lua)
+- `luz-e-morte-c03`: citação divide imagem em duas (falta: cores das metades virarem campos)
+- `luz-recua-c07`: luz desce, recua, raiva queima (falta: cores e fogo virarem opções)
+- `matou-aula-c05`: chamada com falta marcada (falta: título "chamada" e rede de pendurar virarem campo)
+- `medidor-de-limite-c01`: medidor dispara até o limite (falta: pontos fixos da arte (mão, óculos, cabeça) virarem campos)
+- `metade-apagada-c04`: tinta cobre metade, algo brilha (falta: lua do brilho e luzes coloridas virarem opção)
+- `mundo-muda-c05`: impacto troca cores do mundo (falta: cometa e cores da onda virarem opções)
+- `nega-pergunta-c09`: rebater rótulos e bufar (falta: cor da raiva, fumaça e sinal virarem campos)
+- `no-meio-c01`: defensor separa agressor e alvo (falta: arco de escudo e sua cor virarem opção)
+- `nome-no-chao-c07`: letras do nome cravam no chão (falta: cidade em silhueta e chão virarem opção)
+- `nona-c06`: último entra numa fila numerada (falta: quantidade oito e cores dos círculos virarem campos)
+- `ola-eco-c05`: grito ecoa em lugar vazio (falta: ruínas, mato seco e nuvem virarem opção de cenário)
+- `olhos-na-cidade-c06`: olhos nas sombras, cúpula protege (falta: cores dos olhos e cúpula virarem campos)
+- `ordens-raio-c09`: ordens disparadas em raios (falta: cor do raio, três posições e quantidade)
+- `outros-caminhos-c10`: trilhas partem para vários destinos (falta: boneco de menina fixo virar imagem ou opção)
+- `patrulha-cai-c01`: fileira tomba, sol recusado (falta: escudos, lanças e sol desenhados virarem opção)
+- `penas-c06`: explosão de penas num ponto (falta: formato e cor da partícula virarem campos)
+- `peregrinos-c02`: muitos caem, um chega (falta: cores, quantidade e encosta virarem campos)
+- `pergunta-borboletas-c07`: interrogação riscada com borboletas (falta: borboletas e cor virarem opção)
+- `pergunta-esmagada-c04`: bloco esmaga a pergunta (falta: sol gravado na pedra virar imagem ou opção)
+- `picos-oeste-c10`: voar ao local e circular (falta: nuvens, brilho fixo do céu virarem campos)
+- `plaquinha-c05`: algo imenso ganha apelido infantil (falta: coleira-osso e corrente virarem opção de placa)
+- `ponte-c08`: fios ligam duas pessoas (falta: cores, olhos acesos e arma virarem opções)
+- `prende-queima-c06`: correntes prendem e fogo consome (falta: cores das correntes, fogo e cinza virarem campos)
+- `protetora-chiclete-c09`: bola estoura na cara do parceiro (falta: escudo com interrogação e cor do chiclete)
+- `puxado-topo-c05`: arrastado por corda até a meta (falta: cenário de encosta e cores virarem opções)
+- `quadro-canhao-c09`: preso e disparado como arma (falta: cor do disparo e correntes opcionais)
+- `quadro-ganha-asas-c07`: asas indesejadas erguem o quadro (falta: cor das asas e penas virarem campos)
+- `quadro-que-cai-c02`: quadro cai, substituto ganha grades (falta: grades na segunda imagem virarem opcionais)
+- `queima-dentro-c10`: magia queima o corpo por dentro (falta: cores da veia e do fogo virarem campos)
+- `rabisco-arteira-c05`: rabiscos de giz sobre a imagem (falta: desenhos de giz e bigode virarem opcionais)
+- `reza-chega-c07`: luz distante chega fraca ao rosto (falta: cor da luz e poeira virarem campos)
+- `rompe-correntes-c09`: quebrar correntes e tomar a tela (falta: cor das correntes e do clarão virar campo)
+- `rumos-opostos-c07`: duas setas para lados opostos (falta: cores ouro e roxo virarem campos)
+- `salto-tempo-c06`: régua do tempo salta adiante (falta: estrela com seta cadente virar opção ou imagem)
+- `selo-recusa-c07`: veredito carimbado sem conversa (falta: três espadas virarem objeto e quantidade configuráveis)
+- `silencio-c08`: onda sonora explode e emudece (falta: cor violeta da vinheta virar campo)
+- `sol-comum-c09`: um se destaca entre iguais (falta: ícone de sol virar imagem ou opção)
+- `subida-dupla-c01`: dois escalam por lados opostos (falta: emblema de escudo no segundo círculo virar imagem)
+- `subida-encaixe-c02`: guia puxa, estrela encaixa no cume (falta: boneco e estrela virarem imagem ou opção)
+- `texto-buraco-c04`: texto com buraco no meio (falta: buraco em lua e ícones de sol virarem opção)
+- `treino-dupla-c08`: dois treinam com talentos diferentes (falta: saco de pancada e estrelas virarem opções)
+- `tres-portais-c05`: três janelas abrem em sequência (falta: estrela saltadora e cores dos portais virarem opções)
+- `troca-da-pena-c02`: palavra substituída, montanha cresce (falta: coroa de pedra e montanha virarem opções)
+- `veu-c07`: véu divide rosto em dois lados (falta: auréola, olhos e cores virarem opcionais)
+- `vira-verso-c01`: cartão vira e desmente (falta: elmo desenhado no verso virar imagem opcional)
+- `viram-contra-c02`: dois rivais apontam para terceiro (falta: cores e desenho das espadas virarem opção)
+- `visoes-c02`: visões assombram e horda sobe (falta: horda de lanças e neve virarem opcionais)
+- `voa-alto-c06`: voo rumo a lugar inalcançado (falta: penas, montanha e cores virarem opções)
+- `volta-da-historia-c09`: golpe parte, seta dá a volta (falta: elmo desenhado virar imagem)
+
+## Únicas: não entram na biblioteca (120)
+
+- `acolhe-c07`: asa acolhe culpados
+- `alcateia-c10`: protetora espanta lobos
+- `alem-do-monte-c10`: vinda do céu ao monte
+- `alinhamento-c08`: astros alinham sobre o monte
+- `armas-ao-fogo-c06`: armas acesas em revolta
+- `arrasa-vale-c09`: estrela achata o vale
+- `arredores-c07`: anda com os rejeitados
+- `ascendido-cacos-c01`: gigante quebrado sobre a cidade
+- `ascendido-de-energia-em-pedras-c01`: ser de energia se ergue
+- `ataque-povoado-c07`: flechas incendeiam povoado
+- `atira-mergulha-c07`: arremesso, mergulho e perda
+- `atras-dela-c03`: escudo protege na encosta
+- `beira-penhasco-c05`: fuga acaba no penhasco
+- `bifurca-c06`: trégua com condição
+- `busca-diana-c08`: procura sem encontro
+- `cantico-c07`: obra citada e nome trocado
+- `casal-sobe-c06`: dupla amarrada sobe a crista
+- `cerco-espirito-c05`: aparição causa pânico
+- `chama-artista-c09`: seres celestes convidam
+- `chama-mortal-c01`: coragem passa como chama
+- `chamado-irma-c06`: pedido de socorro ignorado
+- `chuva-solar-c03`: fogo do céu sobre fugitivos
+- `cidade-murada-c05`: cidade murada e jogo
+- `cimitarra-lua-c08`: lua encaixa na lâmina
+- `cinzas-c07`: onda desfaz agressores
+- `convite-cha-c10`: cuidado, aviso e chá
+- `coracao-inteiro-c10`: escolha que não é livre
+- `coroa-cometas-c09`: coroa racha em cometas
+- `corpo-proprio-c10`: abandona casca e vira mortal
+- `crescendum-c08`: lâmina em anel vence dois lados
+- `cume-escolhe-c01`: morte e escolha no cume
+- `debate-leis-c06`: criança vence anciãos
+- `decepa-braco-c01`: golpe corta braço gigante
+- `derruba-duas-c06`: aladas rebatidas e portões
+- `descida-mortos-c03`: massacre revelado na descida
+- `destinos-nos-c10`: fios de destino dão nó
+- `diario-picos-c07`: diário de vigília no monte
+- `duelo-predios-c06`: duelo derruba prédios
+- `elmo-chama-c06`: elmo acende chama
+- `ergue-disco-c09`: disco solar ascende guerreiros
+- `escada-ceu-c10`: escada de luz até criatura
+- `espada-cai-c06`: espada em chamas se parte
+- `espada-racha-faixa-c06`: espada separa a dupla
+- `espadas-bondade-c10`: bondade sob chuva de espadas
+- `espera-do-sol-c03`: povo espera a profecia
+- `espera-ou-reza-c06`: povo dividido no final aberto
+- `espera-sombra-c07`: noite até surgir a pena
+- `espeta-poderes-c01`: lança rebate poderes
+- `estatua-conto-c07`: estátua conta uma história
+- `estatua-divide-c06`: estátua divide o povo
+- `estatua-some-c07`: estátua alada vira pó
+- `estrela-hospedeiro-c01`: estrela habita um mortal
+- `faz-estrelas-c09`: criador espalha estrelas
+- `foge-mar-c06`: família foge pelo mar
+- `fogo-encara-c07`: rivais encaram sob fogo
+- `fogo-grito-c07`: confronto aéreo termina em apelo
+- `fogo-justos-c06`: fogo poupa os justos
+- `fuga-familia-c07`: lembrança de fuga
+- `gente-montanha-c10`: estrelas entram, uma recusa
+- `golpe-final-c01`: sacrifício com escudo
+- `gravitum-c08`: canhão de gravidade achata inimigos
+- `hereges-c08`: povo expulsa e é afrontado
+- `juizes-c06`: juízes dourados perseguem
+- `lanca-pesada-c10`: arma pesada derruba quem recebe
+- `leva-ate-ela-c07`: amparar ferido até presença enorme
+- `liga-arma-c06`: ligar objeto partido ao dono
+- `liga-pontos-c09`: ligar pontos e revelar resposta
+- `livro-bruxa-c07`: figura sombria salta de livro
+- `lobo-ficou-c10`: grupo parte, um fica para trás
+- `longe-do-sol-c08`: recusar título e explicar nome
+- `lugar-vazio-c06`: silhueta ausente se desfaz
+- `magoa-c07`: corações partidos e fio prendendo
+- `marca-reino-c06`: emblema carimbado e tropa saúda
+- `marionete-c08`: fios forçam golpe num ajoelhado
+- `martelo-conserta-c07`: martelo endireita lâmina torta
+- `massacre-c01`: horda armada trava e é varrida
+- `meteoro-torre-c05`: projétil desviado derruba torre
+- `mira-cresce-c06`: mira cresce até engolir cidade
+- `morde-cura-c10`: ajudar animal que morde
+- `mural-c04`: mural desenha dois exércitos
+- `muralha-c03`: invasores recuam ante parede de escudos
+- `nasce-depois-c07`: duas estrelas viram crianças
+- `nega-bencao-c07`: acorrentado recusa luz e enfurece
+- `noctum-c08`: flor venenosa nasce e contamina
+- `oferta-coroa-c09`: multidão adora e coroa
+- `olho-julga-c01`: olho celeste julga e toma
+- `ordem-fenda-c09`: guerreira, dragão e fenda
+- `pacto-cume-c07`: acordo cortado, palavras giram no cume
+- `parte-batalha-c06`: deixar família rumo às batalhas
+- `parte-calada-c07`: pergunta sem resposta, ser alado parte
+- `parte-pra-cima-c08`: investida contra cerco de fanáticos
+- `pelos-olhos-c08`: visão pelos olhos segue fugitivo
+- `pena-prova-c07`: pena desce e acende cidade
+- `pergaminho-cume-c07`: documento desenrola, condenado no cume
+- `persegue-corrente-c07`: cavaleiro investe e é acorrentado
+- `placa-vira-c07`: placa gira e asa abriga
+- `poder-dividido-c06`: poder se divide em dois alados
+- `poema-guardado-c07`: pergaminho guardado em baú
+- `porta-aspectos-c10`: porta barra figura que parece igual
+- `portal-cume-c05`: atalho por portal até o cume
+- `precisa-corpo-c10`: espírito precisa de corpo hospedeiro
+- `preco-sol-c09`: sol descartado, soldado substitui
+- `procura-seculos-c07`: busca por séculos de figura alada
+- `protetora-desce-c06`: juíza pergunta e atravessa rei
+- `rancor-dos-tres-darkin-c05`: três monstros acorrentados mudam de alvo
+- `rancor-herdado-c05`: inimizade com vultos passa adiante
+- `rastro-pena-c07`: pena guia até figura velada
+- `rei-lei-c06`: rei decreta e alçapão engole idosos
+- `rejeita-protege-c07`: poder rejeitado vira cúpula protetora
+- `se-aparecer-c07`: figura escondida ameaçada se aparecer
+- `segunda-metade-c07`: espada partida e metade hesitante
+- `seis-objetos-c05`: bolhas revelam objetos ofertados
+- `sentenca-c06`: execução barrada no último instante
+- `sentir-dor-c07`: clérigo hesita, é preso e ajoelha
+- `severum-c08`: arma arranca ilha e derruba
+- `suplica-aspecto-c01`: súplica e coroa que cai
+- `templo-some-c08`: templo atacado muda de plano
+- `vende-casa-c07`: vender casa, envelhecer esperando
+- `vira-coleira-c09`: coroa vira coleira e arremessa
+- `visor-cacada-c01`: caçada vista de dentro do elmo

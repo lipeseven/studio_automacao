@@ -5,12 +5,13 @@
 // Núcleo sem assunto: o assunto e o estilo do canal vêm do canal.toml e dos arquivos do canal. O Felipe revisa e aprova o resultado.
 // Guardado em dados/videos/<video>/direcao/: alinhamento/cap-NN.json, direcao.json e estado.json.
 import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { caminhoDoItem, etiquetasDoAcervo, listarAcervo, baixarParaUso, aprovarItens, apagarNaoAprovados, itensDoAcervo } from '@studio/acervo'
 import { criarTranca, gravarJson, lerJson, semAcento as sem, sha } from '@studio/base'
-import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoEstilo } from '@studio/canais'
+import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoEstilo, pastaDoVideo, pastasDeVideos } from '@studio/canais'
 import { tipoDaCapa } from '@studio/capa'
 import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, enfileirar } from '@studio/fila'
@@ -18,17 +19,20 @@ import { esperarMemoria } from '@studio/maquina'
 import { orientacaoDoBriefing, secoesDoRoteiro } from '@studio/roteiro'
 import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
 import { vozesDoVideo } from '@studio/voz'
+import { transcrever } from '../voz/whisper.mjs'
 import { alinhar, frases } from './alinhar.mjs'
 import { juntarTrechos, reaproveitarTrechos } from './reuso.mjs'
-import { imagemDaPagina, lerAchados, lerAchadosEmLote, perguntarAoSonnet, perguntarEmLote, promptDaBusca, promptDaBuscaEmLote } from './internet.mjs'
+import { imagemDaPagina, lerAchados, lerAchadosEmLote, perguntarAoSonnet, perguntarEmLote, promptDaBusca, promptDaBuscaEmLote, trazerImagemDoBanco } from './internet.mjs'
+import { bancosDoCanal } from './bancos.mjs'
+import { acharModelo, modelosDaDirecao, opcoesDaDirecao } from './opcoes.mjs'
+import { acharVideos, conferirPelosQuadros, consultarFontes, fontesDeVideo, recortarDoBanco, recortarDoVideo } from './videos.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
-const PYTHON = join(RAIZ, '.venv', 'Scripts', 'python.exe')
 const VERSAO_DO_DIRETOR = 2 // muda quando o prompt muda: refaz a direção guardada
 const TRECHO_MAXIMO = 7 // segundos; trecho maior é dividido para a imagem mudar
 const RUINS = new Set(['pagina branca', 'logo']) // meme, reação, print e documento NÃO são ruins na direção: servem a piadas e referências
 
-const dirVideo = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video)
+const dirVideo = pastaDoVideo
 const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'direcao')
 const nomeCap = (n) => `cap-${String(n + 1).padStart(2, '0')}.json`
 
@@ -53,27 +57,6 @@ async function capitulosDoVideo(id, formato, video, pasta) {
 }
 
 // ---------------------------------------------------------------- 1. alinhamento
-function rodarPython(trabalhos, aoProgresso) {
-  return new Promise((ok, falha) => {
-    const lista = join(RAIZ, 'dados', `alinhar-${process.pid}.json`)
-    mkdir(join(RAIZ, 'dados'), { recursive: true })
-      .then(() => writeFile(lista, JSON.stringify(trabalhos)))
-      .then(() => {
-        const filho = spawn(PYTHON, [fileURLToPath(new URL('./transcrever.py', import.meta.url)), lista], { cwd: RAIZ, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } })
-        let saida = ''
-        let erro = ''
-        filho.stdout.setEncoding('utf8').on('data', (d) => {
-          saida += d
-          for (const m of d.matchAll(/^ok (\d+)/gm)) aoProgresso(Number(m[1]))
-        })
-        filho.stderr.setEncoding('utf8').on('data', (d) => (erro = (erro + d).slice(-1500)))
-        filho.on('error', falha)
-        filho.on('close', (c) => (rm(lista, { force: true }), c === 0 ? ok() : falha(new Error(erro.trim().split('\n').pop()?.slice(0, 300) || saida.trim().split('\n').pop() || `o Whisper parou com código ${c}`))))
-      })
-      .catch(falha)
-  })
-}
-
 async function semAlinhamento(dir, capitulos) {
   const pasta2 = join(dir, 'alinhamento')
   await mkdir(pasta2, { recursive: true })
@@ -94,7 +77,7 @@ async function alinharCapitulos(dir, pendentes, fila) {
   }
   await esperarMemoria((texto) => fila?.etapa(texto, null))
   fila?.etapa(`Ouvindo o áudio (0/${pendentes.length})`, 0)
-  await rodarPython(trabalhos, (feito) => fila?.etapa(`Ouvindo o áudio (${feito}/${pendentes.length})`, Math.round((feito / pendentes.length) * 100)))
+  await transcrever(trabalhos, (feito) => fila?.etapa(`Ouvindo o áudio (${feito}/${pendentes.length})`, Math.round((feito / pendentes.length) * 100)))
   for (const [k, c] of pendentes.entries()) {
     const ouvido = await lerJson(trabalhos[k].saida, null)
     if (!ouvido) throw new Error(`O Whisper não devolveu o capítulo "${c.titulo}".`)
@@ -105,7 +88,15 @@ async function alinharCapitulos(dir, pendentes, fila) {
 }
 
 // ---------------------------------------------------------------- 2. diretor
-function promptDoDiretor({ canal, capitulo, frasesDoCap, nomesNoAcervo, orientacao = '' }) {
+const MEMES_LIVRES = `- Memes e imagens de reação do acervo (há muitos): quem decide é o roteiro, sem cota nem frequência fixa. Quando a frase é uma piada, ironia, exagero, absurdo, referência da internet ou uma reação óbvia (ex.: "e sumiram sem deixar explicações" pede o meme do homem confuso), peça um meme em vez de uma imagem séria. Escreva "meme" na busca junto da emoção ou situação ("meme espanto", "meme ironia"). Frase séria ou de lore pesado não leva meme; frase que pede um leva, mesmo que apareçam vários seguidos ou nenhum no capítulo.`
+const MEMES_SO_NA_PIADA = `- Memes: não são linguagem deste canal. Só peça um quando o próprio roteiro faz uma piada naquela frase. Ironia leve, exagero, comparação, reação ou o apelido engraçado de alguma coisa não bastam: nesses casos mostre a coisa real de que a frase fala (o apelido de uma peça pede a peça, não o que o apelido lembra). Quando couber, é foto ou vídeo real, nunca desenho nem montagem, com "meme" na busca. Na dúvida, não peça.`
+
+// O que o canal não declara em [direcao] não muda uma letra do pedido.
+export function promptDoDiretor({ canal, capitulo, frasesDoCap, nomesNoAcervo, orientacao = '', opcoes = {}, modelos = [] }) {
+  const comVideo = fontesDeVideo(opcoes).length > 0
+  const porGrupo = new Map()
+  for (const m of modelos) porGrupo.set(m.grupo, [...(porGrupo.get(m.grupo) ?? []), m.nome])
+  const listaDeModelos = [...porGrupo].map(([grupo, nomes]) => `  ${grupo || 'modelos'}: ${nomes.join('; ')}`).join('\n')
   const lista = frasesDoCap.map((f, i) => `[${i}] (${f.inicio.toFixed(1)}s a ${f.fim.toFixed(1)}s, ${(f.fim - f.inicio).toFixed(1)}s) ${f.texto}`).join('\n')
   return `Você é o Diretor de um vídeo do canal "${canal.nome}" (assunto: ${canal.roteiro?.assunto ?? 'não informado'}).
 Sua tarefa: para o capítulo "${capitulo}", dizer o que deve APARECER na tela enquanto cada trecho da narração é falado. Você só decide o que aparece; outra parte do sistema procura a imagem ou o vídeo no acervo do canal.
@@ -118,9 +109,13 @@ Regras:
 - Agrupe frases seguidas num mesmo trecho quando o assunto visual é o mesmo (de..ate são índices de frases, inclusive). Cada trecho deve ficar entre 2 e ${TRECHO_MAXIMO} segundos; frase sozinha maior que isso pode ficar sozinha (o sistema divide). Todas as frases devem pertencer a algum trecho, em ordem, sem buracos.
 - Varie: não repita a mesma ideia visual em trechos seguidos sem motivo.
 - "personagem": o nome exato do personagem principal que a imagem deve mostrar, ou null se o trecho não é sobre um personagem específico (lugar, objeto, conceito).
-- Memes e imagens de reação do acervo (há muitos): quem decide é o roteiro, sem cota nem frequência fixa. Quando a frase é uma piada, ironia, exagero, absurdo, referência da internet ou uma reação óbvia (ex.: "e sumiram sem deixar explicações" pede o meme do homem confuso), peça um meme em vez de uma imagem séria. Escreva "meme" na busca junto da emoção ou situação (\"meme espanto\", \"meme ironia\"). Frase séria ou de lore pesado não leva meme; frase que pede um leva, mesmo que apareçam vários seguidos ou nenhum no capítulo.
+${opcoes.memes === 'piada' ? MEMES_SO_NA_PIADA : MEMES_LIVRES}
 - "busca": 3 a 6 palavras-chave em português para procurar no acervo (lugar, objeto, clima), sem repetir o nome do personagem.
-- "tipo": "imagem", "video" ou "qualquer". Peça "video" quando a frase é AÇÃO ou movimento que um vídeo mostra muito melhor que uma imagem parada (luta, ataque, transformação, explosão, perseguição, cena de cinemática); "qualquer" quando os dois servem; "imagem" para retrato, lugar parado, objeto e ideia.
+- "tipo": "imagem", "video"${modelos.length ? ', "modelo3d"' : ''} ou "qualquer". Peça "video" quando a frase é AÇÃO ou movimento que um vídeo mostra muito melhor que uma imagem parada (luta, ataque, transformação, explosão, perseguição, cena de cinemática); "qualquer" quando os dois servem; "imagem" para retrato, lugar parado, objeto e ideia.${modelos.length ? `
+- "modelo3d": o canal tem os modelos 3D abaixo, que o vídeo renderiza com câmera, luz e movimento. Peça quando a frase trata de forma, peça, posição, comparação ou movimento de algo que está na lista e uma cena filmada ou foto real não mostraria melhor. "modelo" é o nome exato da lista (null nos outros tipos) e "intencao" diz o que o modelo faz na tela. Se o que a frase cita não está na lista, não use um parecido: peça vídeo ou imagem.
+${listaDeModelos}` : ''}${comVideo ? `
+- O sistema também procura vídeo na internet: quando a frase descreve um movimento ou um fato que foi filmado, peça "video", mesmo que o acervo não tenha.
+- "buscaVideo": só quando o tipo é "video": 2 a 6 palavras-chave em inglês para achar essa cena na internet, do assunto para o detalhe (quem, evento e ano quando a frase tiver); nos outros tipos, "".` : ''}
 - "intencao": uma frase curta sobre o que esse trecho mostra e por quê.
 ${nomesNoAcervo.length ? `\nNomes de personagem que o acervo usa (só para escrever os nomes do mesmo jeito; NÃO limite sua direção a eles): ${nomesNoAcervo.join(', ')}.\n` : ''}
 ${orientacao ? `\nBriefing do dono do canal para este vídeo (vale mais que o repertório; siga o que ele pede para cada fala e o que manda evitar):\n${orientacao}\n` : ''}
@@ -128,7 +123,7 @@ Frases do capítulo "${capitulo}":
 ${lista}
 
 Responda SOMENTE com JSON válido, sem texto antes nem depois, neste formato:
-{"takes":[{"de":0,"ate":1,"personagem":"Nome ou null","busca":"palavras chave","tipo":"imagem","intencao":"..."}]}`
+{"takes":[{"de":0,"ate":1,"personagem":"Nome ou null","busca":"palavras chave","tipo":"imagem"${modelos.length ? ',"modelo":"nome da lista ou null"' : ''}${comVideo ? ',"buscaVideo":"english keywords"' : ''},"intencao":"..."}]}`
 }
 
 function lerResposta(texto) {
@@ -165,7 +160,7 @@ async function comCapa(velho, c, dir) {
 }
 
 // Garante trechos contíguos cobrindo todas as frases, e divide o que passa do tamanho máximo.
-function montarTrechos(takes, frasesDoCap, palavras) {
+export function montarTrechos(takes, frasesDoCap, palavras, modelos = []) {
   const ordenados = takes.map((t) => ({ ...t, de: Math.max(0, Math.floor(Number(t.de))), ate: Math.floor(Number(t.ate)) })).filter((t) => Number.isInteger(t.de) && Number.isInteger(t.ate) && t.ate >= t.de && t.de < frasesDoCap.length).sort((a, b) => a.de - b.de)
   const final = []
   let proxima = 0
@@ -212,11 +207,17 @@ function montarTrechos(takes, frasesDoCap, palavras) {
     }
     fecha()
   }
+  // Modelo que não está na lista: o trecho vira busca comum, nunca outro modelo no lugar.
+  const doModelo = (t) => {
+    const m = t.tipo === 'modelo3d' && acharModelo(modelos, t.modelo)
+    return m ? { tipo: 'modelo3d', modelo: { nome: m.nome, arquivo: m.arquivo } } : {}
+  }
   return trechos.filter((t) => t.b >= t.a).map((t, i) => ({
     id: `t${i + 1}`, a: t.a, b: t.b, inicio: palavras[t.a].i, fim: palavras[t.b].f,
     texto: palavras.slice(t.a, t.b + 1).map((w) => w.p).join(' '),
     personagem: t.personagem && String(t.personagem).toLowerCase() !== 'null' ? String(t.personagem).trim() : null,
     busca: String(t.busca ?? '').slice(0, 120), tipo: ['imagem', 'video', 'qualquer'].includes(t.tipo) ? t.tipo : 'qualquer', intencao: String(t.intencao ?? '').slice(0, 240),
+    ...(t.tipo === 'video' && t.buscaVideo && { buscaVideo: String(t.buscaVideo).slice(0, 80) }), ...doModelo(t),
   }))
 }
 
@@ -228,6 +229,8 @@ const qualidade = (i) => {
 }
 
 async function procurar(id, trecho, usados, pasta) {
+  // Trecho em 3D não procura imagem: quem o põe na tela é a montagem, com o modelo guardado nele. Modelo que sumiu do acervo volta à busca comum.
+  if (trecho.modelo && existsSync(join(pasta, id, 'acervo', trecho.modelo.arquivo))) return { item: null, situacao: 'modelo3d', nota: 1, alternativas: [], motivo: '', videoInicio: undefined, videoTrecho: undefined }
   const pers = trecho.personagem
   let candidatos
   if (pers) {
@@ -243,7 +246,7 @@ async function procurar(id, trecho, usados, pasta) {
   }
   // O que o Felipe descartou neste trecho não volta.
   if (trecho.recusadas?.length) candidatos = candidatos.filter((c) => !trecho.recusadas.includes(c.i.id))
-  if (trecho.tipo !== 'qualquer') {
+  if (['imagem', 'video'].includes(trecho.tipo)) {
     const doTipo = candidatos.filter((c) => (trecho.tipo === 'video' ? c.i.tipo === 'video' : c.i.tipo === 'imagem'))
     if (doTipo.length) candidatos = doTipo
   }
@@ -270,6 +273,9 @@ async function procurarTodos(id, capitulos, pasta) {
 }
 
 // ---------------------------------------------------------------- orquestração
+// Pediu vídeo e ficou com foto que o Felipe ainda não aceitou.
+const recebeuFoto = (t, item) => t.tipo === 'video' && item?.tipo === 'imagem' && !(t.manual && t.situacao === 'validado')
+
 export async function verDirecao(id, formato, video, pasta = PASTA_CANAIS) {
   await verVideo(id, formato, video, pasta)
   const dir = dirDe(id, video, pasta)
@@ -283,14 +289,20 @@ export async function verDirecao(id, formato, video, pasta = PASTA_CANAIS) {
   const emDia = completa && caps.every((c) => dados.capitulos.some((d) => d.n === c.n && daVozDeAgora(d, c)))
   const trechos = capitulos.flatMap((c) => c.takes)
   // Fala com vídeo leva a lista de momentos dele, para o Felipe escolher outro.
-  const comMomentos = new Map((await itensDoAcervo(id, [...new Set(trechos.map((t) => t.item).filter(Boolean))], pasta)).filter((i) => i.trechos).map((i) => [i.id, i.trechos]))
-  for (const t of trechos) if (comMomentos.has(t.item)) t.momentos = comMomentos.get(t.item)
+  const itens = new Map((await itensDoAcervo(id, [...new Set(trechos.map((t) => t.item).filter(Boolean))], pasta)).map((i) => [i.id, i]))
+  for (const t of trechos) {
+    const item = itens.get(t.item)
+    if (item?.trechos) t.momentos = item.trechos
+    if (item?.credito) t.credito = item.credito
+    if (recebeuFoto(t, item)) t.recebeuFoto = true
+  }
   const conta = (s) => trechos.filter((t) => t.situacao === s).length
   return {
     etapa: gerando ? estado.etapa : estado.etapa === 'erro' ? 'erro' : completa ? 'pronta' : 'vazio',
     gerando, mensagem: estado.mensagem ?? '', erro: gerando ? '' : estado.erro ?? '', feitos: estado.feitos ?? 0, total: estado.total ?? caps.length,
     vozPronta: caps.length > 0 && caps.every((c) => c.vozHash),
-    capitulos, resumo: { trechos: trechos.length, validados: conta('validado'), naoValidados: conta('nao_validado'), semImagem: conta('nao_encontrado') },
+    capitulos, resumo: { trechos: trechos.length, validados: conta('validado'), naoValidados: conta('nao_validado'), semImagem: conta('nao_encontrado'), modelos3d: conta('modelo3d'), semVideo: trechos.filter((t) => t.recebeuFoto).length },
+    buscaVideo: fontesDeVideo(opcoesDaDirecao(await ler(id, pasta), formato)).length > 0,
     pronta: !gerando && emDia && estado.etapa !== 'erro', desatualizada: completa && !emDia,
     segundos: Math.round(capitulos.reduce((s, c) => s + (c.takes.at(-1)?.fim ?? 0), 0)),
   }
@@ -310,7 +322,7 @@ export async function gerarDirecao(id, formato, video, { refazer = null, tudo = 
   return verDirecao(id, formato, video, pasta)
 }
 
-const CAMPOS_DA_ESCOLHA = ['item', 'manual', 'situacao', 'nota', 'motivo', 'fonte', 'automatico', 'anterior', 'recusadas', 'linksRecusados', 'buscou']
+const CAMPOS_DA_ESCOLHA = ['item', 'manual', 'situacao', 'nota', 'motivo', 'fonte', 'automatico', 'anterior', 'recusadas', 'linksRecusados', 'buscou', 'buscouVideo']
 // Traz para a direção nova o estado de agora de cada trecho: no capítulo que não foi refeito, tudo; no refeito, só o que o Felipe
 // escolheu à mão, no trecho com o mesmo texto narrado.
 export function manterEscolhas(novos, atuais, refeitos = new Set()) {
@@ -345,6 +357,8 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
 
     const canal = await ler(id, pasta)
     const grupos = await etiquetasDoAcervo(id, pasta).catch(() => null)
+    const opcoes = opcoesDaDirecao(canal, formato)
+    const modelos = await modelosDaDirecao(id, opcoes, pasta)
     const nomesNoAcervo = (grupos?.grupos?.find((g) => g.nome === 'personagem')?.etiquetas ?? []).filter((e) => e.qtd > 0).slice(0, 60).map((e) => e.nome)
     const antigo = await lerJson(join(dir, 'direcao.json'), { capitulos: [] })
     const resultado = []
@@ -382,8 +396,8 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
           const { mantidos, buracos } = velho ? reaproveitarTrechos(velho.takes, al.palavras, fr) : { mantidos: [], buracos: [fr] }
           const novos = []
           for (const buraco of buracos) {
-            const bruto = await pedirAoClaude(promptDoDiretor({ canal, capitulo: p.c.titulo, frasesDoCap: buraco, nomesNoAcervo, orientacao }), { tarefa: 'direcao', contexto, simples: true, aoEsperar: (volta) => marcar(`Cota do Claude esgotada: retomo sozinho às ${volta}`) })
-            novos.push(...montarTrechos(lerResposta(bruto), buraco, al.palavras))
+            const bruto = await pedirAoClaude(promptDoDiretor({ canal, capitulo: p.c.titulo, frasesDoCap: buraco, nomesNoAcervo, orientacao, opcoes, modelos }), { tarefa: 'direcao', contexto, simples: true, aoEsperar: (volta) => marcar(`Cota do Claude esgotada: retomo sozinho às ${volta}`) })
+            novos.push(...montarTrechos(lerResposta(bruto), buraco, al.palavras, modelos))
           }
           const takes = juntarTrechos(mantidos, novos)
           if (abertura) takes.unshift(abertura)
@@ -409,11 +423,13 @@ async function produzir({ id, formato, video, pasta, dir, caps, refazer, tudo, c
       await gravarJson(join(dir, 'direcao.json'), { capitulos, atualizado: new Date().toISOString() })
     })
     await limparDaInternet(id, antigo.capitulos.flatMap((c) => c.takes).map((t) => t.item), pasta)
-    await completarNaInternet(id, formato, video, capitulos, pasta, marcar)
+    await completarNaInternet(id, formato, video, pasta, marcar)
     await gravarEstado(dir, { etapa: 'pronta', mensagem: '', erro: '' })
     const total = (await lerJson(join(dir, 'direcao.json'), { capitulos })).capitulos.flatMap((c) => c.takes)
     const sem = total.filter((t) => t.situacao === 'nao_encontrado').length
-    await registrarAtividade(id, formato, video, `Direção pronta: ${total.length} trechos, ${total.filter((t) => t.situacao === 'validado').length} validados, ${sem} sem imagem/vídeo`, sem ? 'aviso' : 'ok', pasta)
+    const itens = new Map((await itensDoAcervo(id, total.map((t) => t.item).filter(Boolean), pasta)).map((i) => [i.id, i]))
+    const fotos = total.filter((t) => recebeuFoto(t, itens.get(t.item))).length
+    await registrarAtividade(id, formato, video, `Direção pronta: ${total.length} trechos, ${total.filter((t) => t.situacao === 'validado').length} validados, ${sem} sem imagem/vídeo${fotos ? `, ${fotos} ${fotos === 1 ? 'pediu' : 'pediram'} vídeo e ${fotos === 1 ? 'ficou' : 'ficaram'} com foto` : ''}`, sem || fotos ? 'aviso' : 'ok', pasta)
   } catch (e) {
     erroFinal = e.message
     await gravarEstado(dir, { etapa: 'erro', erro: e.message, mensagem: '' })
@@ -481,6 +497,8 @@ export async function trocarImagem(id, formato, video, capitulo, trechoId, item,
     }
     Object.assign(t, { item: item ?? null, manual: true, situacao: item ? 'validado' : 'nao_encontrado', nota: item ? 1 : 0, motivo: item ? motivo : 'Marcado por você sem imagem/vídeo.' })
     if (item && t.recusadas) t.recusadas = t.recusadas.filter((x) => x !== item)
+    // Tirou a imagem de um trecho em 3D: ele volta ao modelo.
+    if (!item && t.modelo) Object.assign(t, { manual: false }, await procurar(id, t, new Set(), pasta))
     delete t.fonte
     await gravarJson(join(dir, 'direcao.json'), dados)
   })
@@ -515,7 +533,7 @@ export async function descartarImagem(id, formato, video, capitulo, trechoId, pa
     delete t.fonte
     const usados = new Set(dados.capitulos.flatMap((c) => c.takes).filter((x) => x !== t && x.item).map((x) => x.item))
     Object.assign(t, { manual: false }, await procurar(id, t, usados, pasta))
-    if (!t.item) t.motivo = 'Você descartou o que o acervo tinha para este trecho.'
+    if (t.situacao === 'nao_encontrado') t.motivo = 'Você descartou o que o acervo tinha para este trecho.'
     novo = t.item
     await gravarJson(join(dir, 'direcao.json'), dados)
   })
@@ -534,11 +552,10 @@ export async function usarLink(id, formato, video, capitulo, trechoId, link, pas
 }
 
 // Apaga o que veio da internet, não foi aprovado e nenhum trecho de nenhum vídeo do canal usa mais.
-async function limparDaInternet(id, ids, pasta) {
-  const videos = join(pasta, id, 'dados', 'videos')
+export async function limparDaInternet(id, ids, pasta = PASTA_CANAIS) {
   const usados = new Set()
-  for (const v of await readdir(videos).catch(() => [])) {
-    const dados = await lerJson(join(videos, v, 'direcao', 'direcao.json'), null)
+  for (const v of await pastasDeVideos(id, pasta)) {
+    const dados = await lerJson(join(v.dir, 'direcao', 'direcao.json'), null)
     for (const t of dados?.capitulos.flatMap((c) => c.takes) ?? []) if (t.item) usados.add(t.item)
   }
   const orfaos = ids.filter((i) => i && !usados.has(i))
@@ -548,31 +565,66 @@ async function limparDaInternet(id, ids, pasta) {
 const procurandoNaInternet = new Set()
 const LARGURA_MINIMA = 600
 
+// O mesmo aviso dos bancos (falta de chave, limite, fora do ar) aparece uma vez por vídeo, não uma por trecho.
+const avisosDosBancos = new Set()
+async function avisarDosBancos(id, formato, video, texto, pasta) {
+  const chave = `${pasta}/${id}/${video}|${texto}`
+  if (avisosDosBancos.has(chave)) return
+  avisosDosBancos.add(chave)
+  await registrarAtividade(id, formato, video, texto, 'aviso', pasta)
+}
+
 // Procura na internet a imagem de um trecho, baixa para o acervo e deixa no trecho para o Felipe confirmar. Pode não achar nada.
-export async function buscarNaInternet(id, formato, video, capitulo, trechoId, pasta = PASTA_CANAIS, { perguntar = perguntarAoSonnet } = {}) {
+// Trecho que pediu vídeo procura o vídeo primeiro (o canal pode desligar com videos = []). `so` ('video' ou 'imagem') limita a busca.
+export async function buscarNaInternet(id, formato, video, capitulo, trechoId, pasta = PASTA_CANAIS, { perguntar = perguntarAoSonnet, so = null, buscarVideos = acharVideos, olhar, olharImagem, emUso = new Map() } = {}) {
   const dir = dirDe(id, video, pasta)
   const trecho = acharTrecho(await lerJson(join(dir, 'direcao.json'), null), capitulo, trechoId)
+  const canal = await ler(id, pasta)
+  const opcoes = opcoesDaDirecao(canal, formato)
+  const fontes = so !== 'imagem' && (so === 'video' || trecho.tipo === 'video') ? fontesDeVideo(opcoes) : []
+  if (so === 'video' && !fontes.length) throw new ErroDeCanal('A busca de vídeo está desligada neste canal: cole um link no trecho.')
+  // Banco genérico não tem personagem nem meme.
+  const { prontos, semChave } = trecho.personagem || /\bmeme/i.test(trecho.busca) ? { prontos: [], semChave: [] } : bancosDoCanal(opcoes)
+  const avisarBanco = (motivo) => avisarDosBancos(id, formato, video, `Bancos de imagem e vídeo: ${motivo}. A busca seguiu pelas outras fontes.`, pasta)
+  const doBanco = { bancos: prontos, vertical: formato === 'vertical', aoFalhar: avisarBanco }
   const chave = `${id}/${video}/${capitulo}/${trechoId}`
-  if (procurandoNaInternet.has(chave)) throw new ErroDeCanal('Já estou procurando uma imagem para este trecho.')
+  if (procurandoNaInternet.has(chave)) throw new ErroDeCanal('Já estou procurando na internet para este trecho.')
   procurandoNaInternet.add(chave)
-  const tarefa = acompanhar({ nome: `Internet: imagem para "${(trecho.busca || trecho.texto).slice(0, 40)}"`, canal: id, tipo: 'busca' })
+  const tarefa = acompanhar({ nome: `Internet: ${fontes.length ? 'vídeo' : 'imagem'} para "${(trecho.busca || trecho.texto).slice(0, 40)}"`, canal: id, tipo: 'busca' })
   let erro = ''
   try {
-    const canal = await ler(id, pasta)
+    if (semChave.length) await avisarBanco(`falta ${semChave.join(' e ')} no arquivo .env da Oficina (grátis; depois de preencher, reinicie a Oficina)`)
     const recusados = trecho.linksRecusados ?? []
+    const serve = async (item) => {
+      if (item.tipo !== 'imagem' || item.id === trecho.item) return false
+      if ((item.aConfirmar && item.largura < LARGURA_MINIMA) || trecho.recusadas?.includes(item.id)) return limparDaInternet(id, [item.id], pasta).then(() => false)
+      return true
+    }
     const servir = async (endereco, fechados) => {
       if (!endereco) return null
       const item = await baixarParaUso(id, endereco, pasta, { soImagem: true, aConfirmar: true }).catch(() => (fechados.add(new URL(endereco).hostname), null))
-      if (!item || item.tipo !== 'imagem') return null
-      if (item.id === trecho.item) return null
-      if ((item.aConfirmar && item.largura < LARGURA_MINIMA) || trecho.recusadas?.includes(item.id)) return limparDaInternet(id, [item.id], pasta).then(() => null)
-      return item
+      return item && (await serve(item)) ? item : null
     }
     let item = null
     let pagina = null
+    let credito = null
+    let falhaDoVideo = ''
+    let videoInicio = 0
+    if (fontes.length) {
+      const r = await videoQueServe({ id, pasta, dir, canal, opcoes, trecho, fontes, prontos, doBanco, avisarBanco, emUso, etapa: tarefa.etapa, buscarVideos, olhar })
+      falhaDoVideo = r.falha
+      if (r.achado) ({ item, fonte: pagina, credito, videoInicio } = r.achado)
+      if (item) falhaDoVideo = ''
+      if (falhaDoVideo && so === 'video') throw new Error(falhaDoVideo)
+    }
+    if (so !== 'video' && !item && prontos.length) {
+      const usados = [...(await momentosEmUso(id, dir, pasta)).keys()]
+      const veio = await trazerImagemDoBanco({ id, pasta, trecho, assunto: canal.roteiro?.assunto, ...doBanco, evitar: [...recusados, ...usados], etapa: tarefa.etapa, olhar: olharImagem, serve }).catch((e) => avisarBanco(e.message))
+      if (veio) ({ item, pagina, credito } = veio)
+    }
     const fechados = new Set()
     // Se nada baixar porque os sites recusam, pesquisa mais uma vez fora deles (a recusa é respeitada, nunca contornada).
-    for (let rodada = 1; rodada <= 2 && !item && (rodada === 1 || fechados.size); rodada++) {
+    for (let rodada = 1; so !== 'video' && rodada <= 2 && !item && (rodada === 1 || fechados.size); rodada++) {
       tarefa.etapa(rodada === 1 ? 'O Sonnet está pesquisando' : 'Pesquisando em outros sites')
       const achados = lerAchados(await perguntar(promptDaBusca({ assunto: canal.roteiro?.assunto, trecho, recusados, sitesFechados: [...fechados] })))
       for (const [i, achado] of achados.entries()) {
@@ -585,17 +637,21 @@ export async function buscarNaInternet(id, formato, video, capitulo, trechoId, p
     await comTranca(dir, async () => {
       const dados = await lerJson(join(dir, 'direcao.json'), null)
       const t = acharTrecho(dados, capitulo, trechoId)
-      t.buscou = true
+      if (so !== 'video') t.buscou = true
+      if (fontes.length && !falhaDoVideo) t.buscouVideo = true // fonte fora do ar não conta como procurado
       if (item) {
         saiu = t.item
         t.anterior = { item: t.item ?? null, manual: !!t.manual, situacao: t.situacao, nota: t.nota ?? 0, motivo: t.motivo ?? '' }
-        Object.assign(t, { item: item.id, manual: true, situacao: 'nao_validado', nota: 0.5, fonte: pagina, motivo: `Baixada da internet (${new URL(pagina).hostname}): confirme.` })
-      } else if (!t.item) t.motivo = 'Procurei no acervo e na internet e não achei nada que sirva. Cole um link.'
+        Object.assign(t, { item: item.id, manual: true, situacao: 'nao_validado', nota: 0.5, fonte: pagina, motivo: credito ? `${item.tipo === 'video' ? 'Vídeo' : 'Imagem'} do ${credito.fonte} (${credito.licenca}, de ${credito.autor}${credito.ate ? `, de ${credito.de} a ${credito.ate} s` : ''}): confirme.` : `Baixada da internet (${new URL(pagina).hostname}): confirme.` })
+        delete t.videoInicio // era o momento do item anterior
+        delete t.videoTrecho
+        if (videoInicio) t.videoInicio = videoInicio
+      } else if (!t.item && so !== 'video') t.motivo = 'Procurei no acervo e na internet e não achei nada que sirva. Cole um link.'
       await gravarJson(join(dir, 'direcao.json'), dados)
     })
     if (saiu) await limparDaInternet(id, [saiu], pasta)
-    await registrarAtividade(id, formato, video, `Internet: ${item ? `imagem encontrada para o trecho ${trechoId} do capítulo ${capitulo + 1} (confirme)` : `nada que sirva para o trecho ${trechoId} do capítulo ${capitulo + 1}`}`, item ? 'info' : 'aviso', pasta)
-    return { achou: !!item, nome: item?.nome ?? '' }
+    await registrarAtividade(id, formato, video, `Internet: ${item ? `${item.tipo === 'video' ? 'vídeo encontrado' : 'imagem encontrada'} para o trecho ${trechoId} do capítulo ${capitulo + 1} (confirme)` : `${so === 'video' ? 'nenhum vídeo que sirva' : 'nada que sirva'} para o trecho ${trechoId} do capítulo ${capitulo + 1}`}`, item ? 'info' : 'aviso', pasta)
+    return { achou: !!item, nome: item?.nome ?? '', tipo: item?.tipo ?? null }
   } catch (e) {
     erro = e.message
     throw e instanceof ErroDeCanal ? e : new ErroDeCanal(`A busca na internet falhou: ${e.message}`)
@@ -605,9 +661,117 @@ export async function buscarNaInternet(id, formato, video, capitulo, trechoId, p
   }
 }
 
+const TENTATIVAS_DE_VIDEO = 4 // resultados baixados e conferidos por trecho, somando as fontes
+
+// Procura, baixa e confere até um vídeo servir ao trecho: fontes do canal primeiro (oficial antes), bancos por último.
+async function videoQueServe({ id, pasta, dir, canal, opcoes, trecho, fontes, prontos, doBanco, avisarBanco, emUso, etapa, buscarVideos, olhar }) {
+  const recusados = trecho.linksRecusados ?? []
+  let achado = null
+  let falhaDoVideo = ''
+  for (const [p, pedacos] of await momentosEmUso(id, dir, pasta)) if (!emUso.has(p)) emUso.set(p, pedacos)
+  // Os bancos vêm por último e com tentativas próprias: as fontes do canal não gastam a vez deles, e a falha deles é só um aviso.
+  for (const grupo of [fontes, ...(prontos.length ? [['bancos']] : [])]) {
+    if (achado) break
+    const banco = grupo !== fontes
+    let falha = ''
+    try {
+      const achados = await buscarVideos({ assunto: canal.roteiro?.assunto, trecho, fontes: grupo, recusados, usados: [...emUso.keys()], etapa, consultar: consultarFontes(opcoes, doBanco) })
+      let tentativas = 0
+      let conferidos = 0
+      let recusa = ''
+      for await (const resultado of achados) {
+        const veio = await trazerVideo({ id, pasta, achado: resultado, trecho, assunto: canal.roteiro?.assunto, etapa, olhar, emUso }).then((v) => (conferidos++, v), (e) => ((recusa = e.message), null))
+        if (veio && veio.item.id !== trecho.item && !trecho.recusadas?.includes(veio.item.id)) {
+          achado = veio
+          break
+        }
+        if (veio) await limparDaInternet(id, [veio.item.id], pasta)
+        if (++tentativas === (banco ? 2 : TENTATIVAS_DE_VIDEO)) break
+      }
+      if (!conferidos) falha = recusa // resultado recusado é normal; todos recusados é falha da busca
+    } catch (e) {
+      falha = e.message
+    }
+    if (!banco) falhaDoVideo = falha
+    else if (falha && falha !== falhaDoVideo) await avisarBanco(falha)
+  }
+  return { achado, falha: achado ? '' : falhaDoVideo }
+}
+
+// Pedido de cena que quer um vídeo que o acervo não tem: mesma busca da Direção. Volta o item "a confirmar" ou diz por que não veio.
+export async function procurarVideoParaCena(id, formato, video, trecho, { etapa = () => {}, buscarVideos = acharVideos, olhar, pasta = PASTA_CANAIS } = {}) {
+  const canal = await ler(id, pasta)
+  const opcoes = opcoesDaDirecao(canal, formato)
+  const fontes = fontesDeVideo(opcoes)
+  if (!fontes.length) throw new Error('a busca de vídeo está desligada neste canal')
+  const { prontos } = trecho.personagem || /\bmeme/i.test(trecho.busca) ? { prontos: [] } : bancosDoCanal(opcoes)
+  const avisarBanco = (motivo) => avisarDosBancos(id, formato, video, `Bancos de imagem e vídeo: ${motivo}. A busca seguiu pelas outras fontes.`, pasta)
+  const doBanco = { bancos: prontos, vertical: formato === 'vertical', aoFalhar: avisarBanco }
+  const { achado, falha } = await videoQueServe({ id, pasta, dir: dirDe(id, video, pasta), canal, opcoes, trecho, fontes, prontos, doBanco, avisarBanco, emUso: new Map(), etapa, buscarVideos, olhar })
+  if (!achado) throw new Error(falha || 'não achei nenhum vídeo que mostre o que foi pedido')
+  return achado
+}
+
+// Traz um resultado e confere pelos quadros. Do YouTube vem só o clipe; o arquivo de licença livre vem inteiro e guarda o segundo em que a cena começa.
+async function trazerVideo({ id, pasta, achado, trecho, assunto, etapa, olhar, emUso }) {
+  if (achado.banco) return recortarDoBanco({ id, achado, trecho, assunto, pasta, emUso, etapa, olhar })
+  if (achado.recortar) return recortarDoVideo({ id, achado, trecho, assunto, pasta, emUso, etapa, olhar })
+  etapa(`Baixando "${String(achado.titulo ?? 'o vídeo').slice(0, 50)}"`)
+  const item = await baixarParaUso(id, achado.video, pasta, { soVideo: true, aConfirmar: true, pagina: achado.pagina, credito: achado.credito })
+  let r = null
+  try {
+    etapa('Conferindo os quadros')
+    const arquivo = (await caminhoDoItem(id, item.id, 'arquivo', pasta))?.caminho
+    if (item.tipo === 'video' && arquivo) r = await conferirPelosQuadros({ arquivo, duracao: item.duracao, trecho, assunto, titulo: achado.titulo ?? item.nome, olhar })
+  } finally {
+    if (!r) await limparDaInternet(id, [item.id], pasta)
+  }
+  return r && { item, fonte: achado.pagina, credito: achado.credito, videoInicio: r.de }
+}
+
+// Página de origem → pedaços [de, ate] do que já está em algum trecho deste vídeo: para não repetir a mesma cena.
+async function momentosEmUso(id, dir, pasta) {
+  const dados = await lerJson(join(dir, 'direcao.json'), { capitulos: [] })
+  const ids = dados.capitulos.flatMap((c) => c.takes).map((t) => t.item).filter(Boolean)
+  const usos = new Map()
+  for (const i of await itensDoAcervo(id, ids, pasta)) if (i.link) usos.set(i.link, [...(usos.get(i.link) ?? []), ...(i.credito?.ate ? [[i.credito.de, i.credito.ate]] : [])])
+  return usos
+}
+
+// Trecho que pediu vídeo e não tem um (nem escolha do Felipe): procura uma vez na internet, antes das imagens.
+export async function completarComVideos(id, formato, video, pasta, avisar, opcoesDaBusca = {}) {
+  if (!fontesDeVideo(opcoesDaDirecao(await ler(id, pasta), formato)).length) return
+  const { capitulos } = await lerJson(join(dirDe(id, video, pasta), 'direcao.json'), { capitulos: [] })
+  const pediram = capitulos.flatMap((c) => c.takes.filter((t) => t.tipo === 'video' && !t.manual && !t.buscouVideo && t.situacao !== 'capa').map((t) => ({ n: c.n, t })))
+  const tipos = new Map((await itensDoAcervo(id, pediram.map((p) => p.t.item).filter(Boolean), pasta)).map((i) => [i.id, i.tipo]))
+  const fila = pediram.filter((p) => tipos.get(p.t.item) !== 'video')
+  const total = fila.length
+  const emUso = new Map()
+  // Três trechos ao mesmo tempo (a busca e a conferência esperam o Claude; o download é sempre um por vez). Duas falhas seguidas param a
+  // busca; o trecho segue com foto e o aviso na tela.
+  let falhas = 0
+  let feitos = 0
+  const trabalhador = async () => {
+    for (let p = fila.shift(); p && falhas < 2; p = fila.shift()) {
+      avisar(`Procurando vídeo na internet (${feitos}/${total})`, Math.round((feitos / total) * 100))
+      try {
+        await buscarNaInternet(id, formato, video, p.n, p.t.id, pasta, { ...opcoesDaBusca, so: 'video', emUso })
+        falhas = 0
+      } catch (e) {
+        falhas++
+        await registrarAtividade(id, formato, video, e.message, 'aviso', pasta)
+      }
+      feitos++
+    }
+  }
+  await Promise.all([trabalhador(), trabalhador(), trabalhador()])
+}
+
 // Depois da direção: o que o acervo não tem é procurado na internet (uma vez por trecho; o botão repete quando o Felipe quiser).
 // Falha aqui nunca trava o vídeo: o trecho fica sem imagem.
-async function completarNaInternet(id, formato, video, capitulos, pasta, avisar) {
+async function completarNaInternet(id, formato, video, pasta, avisar) {
+  await completarComVideos(id, formato, video, pasta, avisar)
+  const { capitulos } = await lerJson(join(dirDe(id, video, pasta), 'direcao.json'), { capitulos: [] })
   const pendentes = capitulos.flatMap((c) => c.takes.filter((t) => t.situacao === 'nao_encontrado' && !t.manual && !t.buscou).map((t) => ({ n: c.n, t })))
   const total = pendentes.length
   if (!total) return
@@ -633,7 +797,7 @@ async function completarNaInternet(id, formato, video, capitulos, pasta, avisar)
         let primeira = lote?.[i]?.length ? JSON.stringify(lote[i]) : null
         // A primeira rodada usa o que o lote achou; se os sites recusarem, a segunda pesquisa só este trecho.
         const perguntar = (prompt) => { const r = primeira; primeira = null; return r ?? perguntarAoSonnet(prompt) }
-        await buscarNaInternet(id, formato, video, p.n, p.t.id, pasta, { perguntar }).catch(async (e) => {
+        await buscarNaInternet(id, formato, video, p.n, p.t.id, pasta, { perguntar, so: 'imagem' }).catch(async (e) => {
           falhas++
           await registrarAtividade(id, formato, video, e.message, 'erro', pasta)
         })
@@ -704,11 +868,9 @@ export async function garantirDirecao(id, formato, video, pasta = PASTA_CANAIS) 
 export async function retomarDirecoes(pasta = PASTA_CANAIS) {
   for (const canal of await listar(pasta)) {
     if (canal.erro) continue
-    const raiz = join(pasta, canal.id, 'dados', 'videos')
-    for (const e of await readdir(raiz, { withFileTypes: true }).catch(() => [])) {
-      if (!e.isDirectory()) continue
-      const estado = await lerJson(join(raiz, e.name, 'direcao', 'estado.json'), null)
-      const video = await lerJson(join(raiz, e.name, 'video.json'), {})
+    for (const e of await pastasDeVideos(canal.id, pasta)) {
+      const estado = await lerJson(join(e.dir, 'direcao', 'estado.json'), null)
+      const video = await lerJson(join(e.dir, 'video.json'), {})
       if (video.formato && ['alinhando', 'dirigindo', 'buscando'].includes(estado?.etapa)) {
         gerarDirecao(canal.id, video.formato, e.name, {}, pasta).catch((x) => console.error(`direção ${canal.id}/${e.name}: ${x.message}`))
       }

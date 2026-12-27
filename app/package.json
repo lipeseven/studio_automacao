@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": { "@studio/acervo": "*",
     "@studio/canais": "*",
+    "@studio/correcoes": "*",
     "@studio/fila": "*",
     "@studio/maquina": "*",
     "@studio/publicacao": "*",

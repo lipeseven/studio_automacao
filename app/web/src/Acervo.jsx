@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { LicencaNoAcervo } from './Sons.jsx'
 import {
   arquivoDoItem, baixarLinkDoAcervo, buscarAcervo, editarItemDoAcervo, enviarArquivoAoAcervo, estadoDoAcervo,
   etiquetasDoAcervo, excluirItemDoAcervo, miniaturaDoItem,
@@ -398,6 +399,7 @@ function Detalhe({ canal, item, grupos, fechar, trocou, sumiu }) {
               </ul>
             </details>
           ) : <p className="apagado">Momentos ainda não analisados.</p>)}
+          {item.tipo === 'audio' && <LicencaNoAcervo canal={canal} item={item.id} />}
           <label className="acervo-rotulo">Nome do arquivo
             <input value={nome} maxLength={100} onChange={(e) => (setNome(e.target.value), setRenomeado(false))} onBlur={renomear} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
           </label>

@@ -1,9 +1,8 @@
 // Acervo do canal: imagens e vídeos em canais/<id>/acervo/, indexados em .indice.json.
 // Entra por envio na tela, por link ou por arquivo colocado direto na pasta; todo item ganha medidas,
 // miniatura e etiquetas, e a imagem repetida em qualidade pior é recusada e apagada. Não sabe nada do assunto do canal.
-import { spawn } from 'node:child_process'
 import { createWriteStream } from 'node:fs'
-import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, extname, join, relative, sep } from 'node:path'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
@@ -14,10 +13,10 @@ import { buscar, contarEtiquetas, norm } from './busca.mjs'
 import { acompanhar, enfileirar } from '@studio/fila'
 import { cortesDe, descreverTrechos, folhasDe, segmentar } from './trechos.mjs'
 import { canonica, pedirEtiquetas, vocabularioDe } from './etiquetar.mjs'
-import { assinatura, AUDIOS, hashDe, IMAGENS, medir, mesmaImagem, miniatura, tipoDe, VIDEOS } from './midia.mjs'
+import { assinatura, AUDIOS, gifAnimado, hashDe, IMAGENS, medir, mesmaImagem, miniatura, temTransparencia, tipoDe, VIDEOS } from './midia.mjs'
+import { baixarInteiro } from './ytdlp.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
-const PYTHON = join(RAIZ, '.venv', 'Scripts', 'python.exe')
 const LOTE = 8
 const TAMANHO_MAXIMO = 8 * 1024 ** 3 // um vídeo grande ainda cabe; passou disso, é engano
 
@@ -118,7 +117,13 @@ async function analisar(raiz, { rel, bytes }, origens) {
 
 // Põe o item novo no índice; se for a mesma imagem de outro item, fica só a melhor e a outra é recusada e apagada.
 async function juntar(raiz, indice, novo, resumo, marcar) {
-  const par = indice.itens.find((i) => i.hash === novo.hash || (novo.tipo === 'imagem' && i.tipo === 'imagem' && mesmaImagem(i, novo)))
+  let par = indice.itens.find((i) => i.hash === novo.hash)
+  // Item indexado antes de a transparência ser anotada: confere no arquivo, só quando a imagem bate.
+  if (!par && novo.tipo === 'imagem') for (const i of indice.itens) {
+    if (i.tipo !== 'imagem' || !mesmaImagem(i, novo)) continue
+    i.alfa ??= await temTransparencia(join(raiz, i.arquivo))
+    if (i.alfa === novo.alfa) { par = i; break }
+  }
   if (!par) {
     indice.itens.push(novo)
     resumo.novos++
@@ -148,6 +153,7 @@ async function juntar(raiz, indice, novo, resumo, marcar) {
     await recusar(raiz, novo.arquivo)
     if (!exata) await limparCache(raiz, novo.id)
     if (novo.link && !par.link) par.link = novo.link
+    if (novo.credito && !par.credito) par.credito = novo.credito
   }
 }
 
@@ -182,6 +188,8 @@ async function sincronizar(raiz, estado, id) {
     try {
       const lido = await analisar(raiz, a, origens)
       if (estado.daInternet.delete(a.rel)) lido.aConfirmar = true
+      if (estado.creditos.has(a.rel)) lido.credito = estado.creditos.get(a.rel)
+      estado.creditos.delete(a.rel)
       analisados.push(lido)
     } catch (e) {
       console.error(`acervo ${a.rel}: ${e.message}`)
@@ -201,7 +209,7 @@ async function sincronizar(raiz, estado, id) {
     for (const novo of analisados) {
       const velho = atual.itens.find((i) => sumidos.has(i.arquivo) && i.hash === novo.hash)
       if (!velho) continue
-      for (const k of ['etiquetas', 'descricao', 'etiquetado', 'tentativas', 'entrada', 'link', 'aConfirmar', 'trechos', 'trechosTentativas']) if (velho[k] !== undefined) novo[k] = velho[k]
+      for (const k of ['etiquetas', 'descricao', 'etiquetado', 'tentativas', 'entrada', 'link', 'credito', 'aConfirmar', 'trechos', 'trechosTentativas']) if (velho[k] !== undefined) novo[k] = velho[k]
     }
     const voltaram = new Set(analisados.map((n) => n.id))
     for (const s of sumiram) if (!voltaram.has(s.id)) await limparCache(raiz, s.id)
@@ -310,7 +318,7 @@ async function analisarVideos(raiz, canal, id, estado) {
 // ---------------------------------------------------------------- andamento
 const estados = new Map()
 const estadoDe = (raiz) => {
-  if (!estados.has(raiz)) estados.set(raiz, { fase: 'ocioso', feitos: 0, total: 0, aviso: '', ultimo: null, baixando: 0, falhas: [], defeituosos: new Set(), prontos: new Set(), recentes: new Map(), falhasTotal: 0, rodando: null, daInternet: new Set(), deNovo: false, checadoEm: 0, falhouEm: 0 })
+  if (!estados.has(raiz)) estados.set(raiz, { fase: 'ocioso', feitos: 0, total: 0, aviso: '', ultimo: null, baixando: 0, falhas: [], defeituosos: new Set(), prontos: new Set(), recentes: new Map(), falhasTotal: 0, rodando: null, daInternet: new Set(), creditos: new Map(), deNovo: false, checadoEm: 0, falhouEm: 0 })
   return estados.get(raiz)
 }
 
@@ -444,43 +452,28 @@ export async function receberArquivo(id, nome, corpo, pasta = PASTA_CANAIS) {
 // ---------------------------------------------------------------- link
 const privado = (host) => /^(localhost|.*\.local|.*\.internal|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?$|0\.0\.0\.0)/i.test(host)
 const EXT_DE = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/bmp': '.bmp', 'image/avif': '.avif' }
+const EXT_DE_VIDEO = { 'video/webm': '.webm', 'video/mp4': '.mp4' }
 
-function ytdlp(dir, link) {
-  return new Promise((ok, falhou) => {
-    const filho = spawn(PYTHON, ['-m', 'yt_dlp', '--js-runtimes', 'node', '--no-playlist', '--windows-filenames', '-N', '8',
-      '-f', 'bv*[height<=1080]+ba/b[height<=1080]', '--merge-output-format', 'mp4', '--no-simulate', '--print', 'after_move:filepath',
-      '-o', join(dir, '%(title).80B [%(id)s].%(ext)s'), link], { cwd: RAIZ, windowsHide: true })
-    let saida = ''
-    let erros = ''
-    const limite = setTimeout(() => filho.kill(), 60 * 60_000)
-    filho.stdout.setEncoding('utf8').on('data', (p) => (saida += p))
-    filho.stderr.setEncoding('utf8').on('data', (p) => (erros = (erros + p).slice(-3000)))
-    filho.on('error', (e) => (clearTimeout(limite), falhou(e)))
-    filho.on('close', (codigo) => {
-      clearTimeout(limite)
-      const caminho = saida.trim().split(/\r?\n/).pop()
-      if (codigo === 0 && caminho) ok(caminho)
-      else falhou(new Error((erros.trim().split(/\r?\n/).pop() || `parou com código ${codigo}`).replace(/^ERROR:\s*/, '').slice(0, 200)))
-    })
-  })
-}
-
-async function baixarUm(raiz, link, { soImagem = false, aConfirmar = false } = {}) {
+// `soVideo`: o link é o arquivo de um vídeo de fonte livre (nunca passa pelo yt-dlp). `pagina` é a página dele, guardada como origem;
+// `credito` ({ fonte, autor, licenca, licencaUrl, pagina }) acompanha o item, porque a licença costuma exigir.
+async function baixarUm(raiz, link, { soImagem = false, soVideo = false, aConfirmar = false, pagina = null, credito = null } = {}) {
   const dir = join(raiz, 'baixados')
   await mkdir(dir, { recursive: true })
-  const resposta = await fetch(link, { redirect: 'follow', signal: AbortSignal.timeout(60_000), headers: { 'user-agent': 'Mozilla/5.0' } }).catch(() => null)
+  const resposta = await fetch(link, { redirect: 'follow', signal: AbortSignal.timeout(soVideo ? 15 * 60_000 : 60_000), headers: { 'user-agent': soVideo ? 'video-search/1.0' : 'Mozilla/5.0' } }).catch(() => null)
   const tipo = resposta?.headers.get('content-type')?.split(';')[0].trim().toLowerCase() ?? ''
+  const extensao = (soVideo ? EXT_DE_VIDEO : EXT_DE)[tipo]
   let caminho
-  if (resposta?.ok && EXT_DE[tipo]) {
+  if (resposta?.ok && extensao) {
     const base = decodeURIComponent(basename(new URL(link).pathname)).replace(/\.[a-z0-9]{2,5}$/i, '') || 'imagem'
-    const nome = await nomeLivre(dir, `${nomeSeguro(`${base.slice(0, 80)}${EXT_DE[tipo]}`)}`)
+    const nome = await nomeLivre(dir, `${nomeSeguro(`${base.slice(0, 80)}${extensao}`)}`)
+    const maximo = soVideo ? 500 : 80 // MB
     let total = 0
     await pipeline(
       Readable.fromWeb(resposta.body),
       new Transform({
         transform(parte, _, ok) {
           total += parte.length
-          ok(total > 80 * 1024 ** 2 ? new Error('imagem grande demais') : null, parte)
+          ok(total > maximo * 1024 ** 2 ? new Error(soVideo ? 'vídeo grande demais' : 'imagem grande demais') : null, parte)
         },
       }),
       createWriteStream(join(dir, nome)),
@@ -489,19 +482,23 @@ async function baixarUm(raiz, link, { soImagem = false, aConfirmar = false } = {
   } else {
     await resposta?.body?.cancel().catch(() => {})
     if (soImagem) throw new Error('o endereço não é de uma imagem')
-    caminho = await ytdlp(dir, link)
+    if (soVideo) throw new Error(resposta && !resposta.ok ? `o site recusou o download (${resposta.status})` : 'o endereço não é de um vídeo')
+    caminho = await baixarInteiro(dir, link)
   }
-  await exclusivo(raiz, async () => {
-    const origens = await lerOrigens(raiz)
-    const rel = relative(raiz, caminho).split(sep).join('/')
-    origens[rel] = link
-    estadoDe(raiz).recentes.delete(rel) // um nome reaproveitado não herda a situação do arquivo anterior
-    if (aConfirmar) estadoDe(raiz).daInternet.add(rel)
-    estadoDe(raiz).prontos.add(rel)
-    await writeFile(join(raiz, '.origens.json'), JSON.stringify(origens, null, 1))
-  })
-  return relative(raiz, caminho).split(sep).join('/')
+  const rel = relative(raiz, caminho).split(sep).join('/')
+  await anotarOrigem(raiz, rel, { origem: pagina ?? link, aConfirmar, credito })
+  return rel
 }
+
+const anotarOrigem = (raiz, rel, { origem, aConfirmar, credito }) => exclusivo(raiz, async () => {
+  const origens = await lerOrigens(raiz)
+  origens[rel] = origem
+  estadoDe(raiz).recentes.delete(rel) // um nome reaproveitado não herda a situação do arquivo anterior
+  if (aConfirmar) estadoDe(raiz).daInternet.add(rel)
+  if (credito) estadoDe(raiz).creditos.set(rel, credito)
+  estadoDe(raiz).prontos.add(rel)
+  await writeFile(join(raiz, '.origens.json'), JSON.stringify(origens, null, 1))
+})
 
 // Baixa em segundo plano (download roda em paralelo, fora da fila de tarefas pesadas) e devolve na hora.
 function conferirLink(link) {
@@ -529,6 +526,32 @@ export async function baixarLink(id, link, pasta = PASTA_CANAIS) {
   return { ok: true }
 }
 
+// Indexa já e devolve o item quando ele está no acervo (se for repetido, o que ficou).
+async function esperarItem(raiz, canal, id, rel) {
+  agendar(raiz, canal, id, { forcar: true })
+  for (const limite = Date.now() + 5 * 60_000; Date.now() < limite; await new Promise((r) => setTimeout(r, 500))) {
+    const situacao = estadoDe(raiz).recentes.get(rel)
+    if (situacao?.situacao === 'erro') throw new ErroDeCanal(situacao.nota)
+    const indice = await lerIndice(raiz)
+    const achado = indice.itens.find((i) => i.arquivo === rel) ?? (situacao?.situacao === 'repetida' && indice.itens.find((i) => i.id === situacao.item))
+    if (achado) return publico(achado)
+  }
+  throw new ErroDeCanal('O arquivo baixou, mas o acervo não terminou de ler. Ele vai aparecer na tela Acervo.')
+}
+
+// Clipe recortado de um vídeo da internet: entra em baixados/ escondido (a confirmar), com a página de origem e o crédito.
+export async function guardarClipe(id, arquivo, { nome, pagina, credito }, pasta = PASTA_CANAIS) {
+  const { canal, raiz } = await canalDe(id, pasta)
+  const dir = join(raiz, 'baixados')
+  await mkdir(dir, { recursive: true })
+  const final = await nomeLivre(dir, nomeSeguro(nome))
+  const parcial = join(dir, `.${final}.parte`) // com ponto na frente a indexação não o vê pela metade
+  await copyFile(arquivo, parcial)
+  await anotarOrigem(raiz, `baixados/${final}`, { origem: pagina, aConfirmar: true, credito })
+  await trocar(parcial, join(dir, final))
+  return esperarItem(raiz, canal, id, `baixados/${final}`)
+}
+
 // Baixa e só responde quando o item está no acervo, para quem vai usá-lo na hora. Se for imagem repetida, devolve a que ficou.
 export async function baixarParaUso(id, link, pasta = PASTA_CANAIS, opcoes = {}) {
   const { canal, raiz } = await canalDe(id, pasta)
@@ -540,15 +563,7 @@ export async function baixarParaUso(id, link, pasta = PASTA_CANAIS, opcoes = {})
   try {
     const rel = await baixarUm(raiz, url.href, opcoes).catch((e) => Promise.reject(new ErroDeCanal(`Não consegui baixar: ${e.message}`)))
     tarefa.etapa('Lendo o arquivo')
-    agendar(raiz, canal, id, { forcar: true })
-    for (const limite = Date.now() + 5 * 60_000; Date.now() < limite; await new Promise((r) => setTimeout(r, 500))) {
-      const situacao = estado.recentes.get(rel)
-      if (situacao?.situacao === 'erro') throw new ErroDeCanal(situacao.nota)
-      const indice = await lerIndice(raiz)
-      const achado = indice.itens.find((i) => i.arquivo === rel) ?? (situacao?.situacao === 'repetida' && indice.itens.find((i) => i.id === situacao.item))
-      if (achado) return publico(achado)
-    }
-    throw new ErroDeCanal('O arquivo baixou, mas o acervo não terminou de ler. Ele vai aparecer na tela Acervo.')
+    return await esperarItem(raiz, canal, id, rel)
   } catch (e) {
     erro = e.message
     throw e
@@ -657,13 +672,27 @@ export async function itensDoAcervo(id, ids, pasta = PASTA_CANAIS) {
   return (await lerIndice(raiz)).itens.filter((i) => pedidos.has(i.id)).map(publico)
 }
 
+export const tipoMime = (arquivo) => TIPOS[extname(arquivo).toLowerCase()] ?? 'application/octet-stream'
+
+// Origem e licença de um item ({ fonte, autor, licenca, licencaUrl, pagina }), informadas à mão.
+export async function definirCredito(id, item, credito, pasta = PASTA_CANAIS) {
+  const { raiz } = await canalDe(id, pasta)
+  return exclusivo(raiz, async () => {
+    const indice = await lerIndice(raiz)
+    const achado = acharItem(indice, item)
+    achado.credito = credito
+    await gravarIndice(raiz, indice)
+    return publico(achado)
+  })
+}
+
 // Endereço do arquivo ou da miniatura de um item; null se não existir.
 export async function caminhoDoItem(id, item, qual, pasta = PASTA_CANAIS) {
   const { raiz } = await canalDe(id, pasta)
   const achado = (await lerIndice(raiz)).itens.find((i) => i.id === item)
   if (!achado) return null
   if (qual === 'miniatura') return { caminho: join(cacheDe(raiz), 'min', `${achado.id}.jpg`), tipo: 'image/jpeg' }
-  return { caminho: join(raiz, achado.arquivo), tipo: TIPOS[extname(achado.arquivo).toLowerCase()] ?? 'application/octet-stream' }
+  return { caminho: join(raiz, achado.arquivo), tipo: tipoMime(achado.arquivo) }
 }
 
 // Ao ligar o servidor: indexa o que foi colocado na pasta com ele fechado.
@@ -673,4 +702,8 @@ export async function retomarAcervos(pasta = PASTA_CANAIS) {
   }
 }
 
-export { AUDIOS, IMAGENS, VIDEOS }
+export { AUDIOS, gifAnimado, IMAGENS, temTransparencia, VIDEOS }
+export { baixarTrecho, consultar as consultarVideo } from './ytdlp.mjs'
+export { cortar, escolherPrevia, folhasDaPrevia, quadroGrande } from './recorte.mjs'
+export { folhasDe } from './trechos.mjs'
+export { medir } from './midia.mjs'

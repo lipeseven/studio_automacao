@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { publicarVideo } from './api.js'
+import { CreditosDosSons } from './Sons.jsx'
 
 const SELO = { feito: '✓ feito', rodando: 'rodando…', erro: 'falhou', parado: 'na espera' }
 
@@ -60,6 +61,7 @@ export function Publicacao({ canal, formato, video, titulo, pub, recarregar, mud
         </div>
       )}
       {pub.estado === 'erro' && <p className="ruim" role="alert">{pub.erro} Nada foi apagado.</p>}
+      <CreditosDosSons texto={pub.creditos} />
       <ol className="vz-lista">
         {pub.passos.map((p) => (
           <li key={p.id} className={`vz-cap ${{ feito: 'pronto', rodando: 'gerando', erro: 'erro' }[p.estado] ?? ''}`}>
@@ -83,6 +85,7 @@ export function Publicado({ titulo, pub, voltar }) {
       <h2>✓ {titulo} publicado</h2>
       <p>{pub.regras ? `${pub.regras} ${pub.regras === 1 ? 'regra nova espera' : 'regras novas esperam'} você em "Regras aprendidas".` : 'Nenhuma regra nova desta vez.'} {pub.pecas ? `${pub.pecas} ${pub.pecas === 1 ? 'peça entrou' : 'peças entraram'} na biblioteca.` : 'Nenhuma peça nova entrou na biblioteca.'}</p>
       <p>O resumo e a capa ficaram guardados e a pasta do vídeo foi apagada.</p>
+      <CreditosDosSons texto={pub.creditos} />
       <button className="principal" onClick={voltar}>Voltar ao quadro</button>
     </section>
   )

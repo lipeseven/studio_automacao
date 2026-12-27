@@ -2,14 +2,16 @@
 // sem screenshot. Só serve para cena desenhada INTEIRA em canvas.
 //
 // Contrato da página: <canvas id="tela"> e window.quadro(t), com t em segundos.
+// Como peça da Oficina é a pagina.html da pasta dela: renderCena() a monta com os campos da cena em window.DADOS.
 // Opcional: window.pronto (Promise) para fontes e imagens. Os dados chegam em window.DADOS.
 import puppeteer from "puppeteer-core";
-import { appendFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { FPS, normalizar } from "../comum/video.mjs";
 import { chrome } from "../comum/chrome.mjs";
+import { CQ_DO_CLIPE, montarCena } from "../comum/clipe.mjs";
 
 // Roda dentro do navegador.
 async function codificar({ fps, segundos, bitrate }) {
@@ -50,7 +52,7 @@ async function codificar({ fps, segundos, bitrate }) {
   return total;
 }
 
-export async function renderDireto({ pagina, saida, segundos, dados = {}, bitrate = 40_000_000 }) {
+export async function renderDireto({ pagina, saida, segundos, dados = {}, bitrate = 40_000_000, cq }) {
   const bruto = `${saida}.h264`, cru = `${saida}.cru.mp4`;
   writeFileSync(bruto, "");
   const browser = await puppeteer.launch({
@@ -67,12 +69,22 @@ export async function renderDireto({ pagina, saida, segundos, dados = {}, bitrat
     const quadros = await page.evaluate(codificar, { fps: FPS, segundos, bitrate });
     if (erros.length) throw new Error(`erro na cena: ${erros.join("; ")}`);
     execFileSync("ffmpeg", ["-v", "error", "-y", "-r", String(FPS), "-i", bruto, "-c", "copy", cru]);
-    await normalizar(cru, saida, quadros);
+    await normalizar(cru, saida, quadros, cq);
     return quadros;
   } finally {
     await browser.close();
     rmSync(bruto, { force: true });
     rmSync(cru, { force: true });
+  }
+}
+
+export async function renderCena({ peca, campos, quadros, publico, fonte, saida }) {
+  const { dir, remover } = await montarCena({ peca, campos, publico, fonte, prefixo: "oficina-direto-" });
+  try {
+    mkdirSync(dirname(saida), { recursive: true });
+    await renderDireto({ pagina: join(dir, "pagina.html"), saida, segundos: quadros / FPS, dados: { ...campos, duracao: quadros / FPS, fonte }, cq: CQ_DO_CLIPE });
+  } finally {
+    await remover();
   }
 }
 

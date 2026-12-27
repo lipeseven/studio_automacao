@@ -1,0 +1,153 @@
+// Montagem própria: o formato que declara [montagem.<formato>] modulo no canal.toml monta o vídeo do jeito dele, sem peças nem
+// linha do tempo. O núcleo não sabe o que há dentro: chama o Diretor, a fila e o que o módulo do canal entregar.
+//
+// Contrato do módulo:
+//   (dir: a pasta do card; tudo o que o módulo gerar fica dentro dela e some junto com ela)
+//   preparar({ video, dir, titulo, paragrafos, audios, briefing, passo }) -> { codigo, carimbo, duracao }
+//       codigo: pasta (absoluta) em que o Diretor pode escrever; carimbo: muda quando a voz ou o texto mudam.
+//   contexto() -> regras e estilo, texto inteiro
+//   instrucoes({ video, dir, motivo, ajustes, erro, folhas }) -> pedido ao Diretor (motivo: primeira, voz, ajuste ou revisao)
+//   conferir({ video, dir, passo }) -> { marcas, erros, folhas }
+//   renderizar({ video, dir, marcas, tudo, passo }) -> caminho do .mp4 final
+import { copyFile, mkdir, readFile, stat } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { gravarJson, lerJson } from '@studio/base'
+import { ler, pastaDoVideo } from '@studio/canais'
+import { pedirAoClaude } from '@studio/claude'
+import { acompanhar, enfileirar } from '@studio/fila'
+import { esperarMemoria } from '@studio/maquina'
+import { secoesDoRoteiro } from '@studio/roteiro'
+import { caminhoDoAudio } from '@studio/voz'
+import { avancarVideo, limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
+
+const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
+const dirVideo = pastaDoVideo
+
+export async function montagemPropria(id, formato, pasta) {
+  const modulo = (await ler(id, pasta)).montagem?.[formato]?.modulo
+  return modulo ? import(pathToFileURL(join(pasta, id, modulo)).href) : null
+}
+
+export async function verPropria(id, formato, video, pasta, gerando) {
+  const v = await verVideo(id, formato, video, pasta)
+  const dir = join(dirVideo(id, video, pasta), 'edicao')
+  const estado = await lerJson(join(dir, 'estado.json'), { etapa: 'vazio' })
+  const meta = await lerJson(join(dir, 'propria.json'), {})
+  const feito = await stat(join(dir, 'rascunho.mp4')).catch(() => null)
+  const pronta = !gerando && !!feito && estado.etapa === 'pronta'
+  return {
+    propria: true,
+    etapa: gerando ? estado.etapa : estado.etapa === 'erro' ? 'erro' : pronta ? 'pronta' : 'vazio',
+    gerando, mensagem: estado.mensagem ?? '', erro: gerando ? '' : estado.erro ?? '', feitos: estado.pct ?? 0, total: 100,
+    pronta, aprovada: v.atual > v.passos.findIndex((p) => p.id === 'rascunho'),
+    numero: (await lerJson(join(dir, 'versao.json'), { n: 0 })).n, versao: feito ? Math.round(feito.mtimeMs) : 0, segundos: Math.round(meta.duracao ?? 0),
+    ajustes: await lerJson(join(dir, 'ajustes.json'), []),
+    identidade: null, capitulos: [], pecasNovas: [], editados: [], alteracoes: [], som: { ligado: false, sons: [] },
+  }
+}
+
+// O pedido de ajuste é gravado antes de começar: se a Oficina fechar no meio, ele continua pendente.
+export async function guardarAjuste(id, video, pasta, texto) {
+  const dir = join(dirVideo(id, video, pasta), 'edicao')
+  await mkdir(dir, { recursive: true })
+  const lista = await lerJson(join(dir, 'ajustes.json'), [])
+  await gravarJson(join(dir, 'ajustes.json'), [...lista, { texto: String(texto).trim().slice(0, 1500), quando: new Date().toISOString(), feito: false }])
+}
+
+export async function produzirPropria({ id, formato, video, pasta, mod, tudo = false, semClaude = false, meios = {} }) {
+  const base = dirVideo(id, video, pasta)
+  const dir = join(base, 'edicao')
+  await mkdir(dir, { recursive: true })
+  const tarefa = acompanhar({ nome: `Montagem do vídeo: ${video}`, canal: id, tipo: 'rascunho' })
+  let marca = ''
+  let erroFinal = ''
+  const passo = async (etapa, mensagem, pct) => {
+    if (marca) limparRodando(id, video, marca)
+    marca = mensagem
+    marcarRodando(id, video, 'rascunho', mensagem)
+    tarefa.etapa(mensagem, pct)
+    await gravarJson(join(dir, 'estado.json'), { etapa, mensagem, pct: pct ?? 0, erro: '' })
+  }
+  // Trabalho pesado entra na fila única, um por vez.
+  const pesado = (nome, etapa, fazer) => enfileirar(async (fila) => {
+    await esperarMemoria((texto) => fila.etapa(texto, null))
+    return fazer(async (mensagem, pct) => { fila.etapa(mensagem, pct); await passo(etapa, mensagem, pct) })
+  }, { nome: `${nome}: ${video}`, canal: id, tipo: 'render' })
+  try {
+    const { titulo } = await verVideo(id, formato, video, pasta)
+    await passo('preparando', 'Preparando a voz e os tempos das palavras')
+    const secoes = secoesDoRoteiro(await readFile(join(base, 'roteiro', 'roteiro.md'), 'utf8'))
+    const paragrafos = secoes.flatMap((s) => (s.titulo ? [`${s.titulo}.`, ...s.paragrafos] : s.paragrafos))
+    const audios = []
+    for (const [n] of secoes.entries()) {
+      const arquivo = await (meios.audio ?? caminhoDoAudio)(id, video, n, pasta)
+      if (arquivo) audios.push(arquivo)
+    }
+    if (!audios.length) throw new Error('O áudio deste vídeo ainda não foi cortado pelo roteiro.')
+    const briefing = await readFile(join(base, 'roteiro', 'briefing.md'), 'utf8').catch(() => '')
+    const info = await pesado('Preparar a voz', 'preparando', (andar) => mod.preparar({ video, dir: base, titulo, paragrafos, audios, briefing, passo: andar }))
+
+    const meta = await lerJson(join(dir, 'propria.json'), {})
+    const ajustes = await lerJson(join(dir, 'ajustes.json'), [])
+    const pendentes = ajustes.filter((a) => !a.feito)
+    const motivo = !meta.carimbo ? 'primeira' : meta.carimbo !== info.carimbo ? 'voz' : pendentes.length ? 'ajuste' : null
+    if (semClaude && !meta.carimbo) throw new Error('Este vídeo ainda não foi escrito pelo Diretor: o primeiro rascunho precisa do Claude.')
+
+    let conferido = null
+    const conferir = () => pesado('Conferir o vídeo', 'conferindo', (andar) => mod.conferir({ video, dir: base, passo: andar }))
+    if (motivo && !semClaude) {
+      const escrever = [relative(RAIZ, info.codigo).replace(/\\/g, '/')]
+      const contexto = await mod.contexto()
+      const dirigir = async (m, extra, mensagem) => {
+        await passo('capitulos', mensagem)
+        const pedido = mod.instrucoes({ video, dir: base, motivo: m, ajustes: pendentes.map((a) => a.texto), ...extra })
+        await (meios.pedir ?? pedirAoClaude)(pedido, {
+          tarefa: 'montagem-propria', ferramentas: ['Read', 'Glob', 'Grep', 'Write', 'Edit'], escrever, minutos: 90, contexto,
+          aoEsperar: (volta) => passo('capitulos', `Cota do Claude esgotada: retomo sozinho às ${volta}`),
+        })
+        conferido = await conferir()
+      }
+      // Até 3 tentativas: o que a conferência achar volta ao Diretor.
+      const ateDarCerto = async (m, extra, mensagem) => {
+        let erro = ''
+        for (let t = 0; t < 3; t++) {
+          await dirigir(m, { ...extra, erro }, t ? `O Diretor está corrigindo o que a conferência achou (tentativa ${t + 1} de 3)` : mensagem)
+          if (!conferido.erros.length) return
+          erro = conferido.erros.slice(0, 40).join('\n')
+        }
+        throw new Error(`O vídeo não passou na conferência depois de 3 tentativas: ${conferido.erros[0]}`)
+      }
+      await ateDarCerto(motivo, {}, motivo === 'ajuste' ? 'O Diretor está fazendo o ajuste pedido' : motivo === 'voz' ? 'O Diretor está acertando o vídeo à voz nova' : 'O Diretor está escrevendo o vídeo (pode passar de meia hora)')
+      // Primeira montagem: o Diretor ainda olha os quadros e corrige o que só se vê.
+      if (motivo === 'primeira') await ateDarCerto('revisao', { folhas: conferido.folhas }, 'O Diretor está revendo os quadros do vídeo')
+    } else {
+      conferido = await conferir()
+      if (conferido.erros.length) throw new Error(`O vídeo não passou na conferência: ${conferido.erros[0]}`)
+    }
+    await gravarJson(join(dir, 'propria.json'), { ...meta, carimbo: semClaude ? meta.carimbo : info.carimbo, duracao: info.duracao })
+    // Sem o Claude o pedido segue pendente.
+    if (!semClaude) await gravarJson(join(dir, 'ajustes.json'), ajustes.map((a) => ({ ...a, feito: true })))
+
+    const final = await pesado('Render', 'renderizando', (andar) => mod.renderizar({ video, dir: base, marcas: conferido.marcas, tudo, passo: andar }))
+    if (!existsSync(final)) throw new Error('O render terminou sem o arquivo final.')
+    await copyFile(final, join(dir, 'rascunho.mp4'))
+    const { n } = await lerJson(join(dir, 'versao.json'), { n: 0 })
+    await gravarJson(join(dir, 'versao.json'), { n: n + 1 })
+    await gravarJson(join(dir, 'estado.json'), { etapa: 'pronta', mensagem: '', pct: 100, erro: '' })
+    await registrarAtividade(id, formato, video, `Rascunho v${n + 1} pronto`, 'ok', pasta)
+  } catch (e) {
+    erroFinal = e.message
+    await gravarJson(join(dir, 'estado.json'), { etapa: 'erro', mensagem: '', erro: e.message })
+    await registrarAtividade(id, formato, video, `Rascunho: ${e.message}`, 'erro', pasta)
+  } finally {
+    if (marca) limparRodando(id, video, marca)
+    tarefa.fim(erroFinal || undefined)
+  }
+}
+
+export async function aprovarPropria(id, formato, video, pasta) {
+  await registrarAtividade(id, formato, video, 'Rascunho aprovado', 'ok', pasta)
+  await avancarVideo(id, formato, video, 'rascunho', pasta)
+}

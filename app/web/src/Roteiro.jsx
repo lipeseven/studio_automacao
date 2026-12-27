@@ -608,7 +608,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
 
           {r.etapa === 'aprovado' && (
             <p className="roteiro-resumo">
-              {r.capa === 'aprovada' ? 'Capa aprovada.' : 'Falta aprovar a capa: o vídeo só segue para a Voz guia com roteiro e capa aprovados.'}
+              {r.capa === 'aprovada' ? 'Capa aprovada.' : `Falta aprovar a capa: o vídeo só segue para ${formato === 'vertical' ? 'o Rascunho com roteiro, capa e áudio enviado' : 'a Voz guia com roteiro e capa aprovados'}.`}
             </p>
           )}
         </div>

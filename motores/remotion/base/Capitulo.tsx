@@ -5,10 +5,12 @@ import { SemImagem } from './SemImagem'
 import { Imagem } from './Imagem'
 import { VideoSimples } from './VideoSimples'
 import { CameraCapa } from './CameraCapa'
+import { comInicios } from './inicios' // fora-da-chave: não muda o que já foi renderizado
 
 // Cria a composição de um capítulo a partir da linha do tempo (dados) e do registro de peças do canal.
 export function criarCapitulo(registro: Record<string, { Peca: React.ComponentType<any> }>) {
   const pecas: Record<string, React.ComponentType<any>> = { 'sem-imagem': SemImagem, imagem: Imagem, video: VideoSimples, ...Object.fromEntries(Object.entries(registro).map(([id, p]) => [id, p.Peca])) }
+  for (const id in pecas) pecas[id] = comInicios(pecas[id]) // fora-da-chave
   return function Capitulo({ capitulo, identidade, fps, anterior, camera }: PropsDoCapitulo) {
     const frame = useCurrentFrame()
     const [fonteCarregada] = useState(() => delayRender('fonte'))

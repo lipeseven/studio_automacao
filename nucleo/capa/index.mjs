@@ -8,7 +8,7 @@ import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { join, parse } from 'node:path'
 import { caminhoDoItem, listarAcervo } from '@studio/acervo'
 import { criarTranca, gravarJson, lerJson, semAcento, semAcento as sem } from '@studio/base'
-import { ErroDeCanal, FORMATOS, ler, PASTA_CANAIS } from '@studio/canais'
+import { ErroDeCanal, FORMATOS, ler, PASTA_CANAIS, pastaDoVideo } from '@studio/canais'
 import { comTarefa, enfileirar } from '@studio/fila'
 import { definirCapa, secoesDoRoteiro, verRoteiro } from '@studio/roteiro'
 import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
@@ -18,12 +18,15 @@ import { desenharThumb, ESTILOS, MARCAS, motor, VISTAS } from './thumb.mjs'
 
 export { motor } from './thumb.mjs'
 
-const dirDe = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video, 'capa')
+const dirDe = (id, video, pasta) => join(pastaDoVideo(id, video, pasta), 'capa')
 
 const comTranca = criarTranca()
 
 // O formato pode ter capa própria ([capa.horizontal]); o que ele não diz vem do [capa] do canal.
 export const estiloDaCapa = (canal, formato) => ({ ...canal.capa, ...canal.capa?.[formato] })
+
+// A letra dos nomes da grade: a de [capa]; com o arquivo declarado sem a família, vale a família de [video].
+const letraDaGrade = (canal) => ({ fonte: canal.capa?.fonte, familia: canal.capa?.familia ?? canal.video?.familia })
 
 // Títulos que são parte de uma história, não item de catálogo.
 const GENERICOS = /^(introducao|intro|abertura|prologo|contexto|conclusao|encerramento|final|epilogo|outro|consideracoes finais|resumo|(parte|ato|capitulo)\s+\S+)$/
@@ -42,7 +45,7 @@ export function tipoDaCapa(canal, formato, texto) {
 
 // O mesmo, lendo o vídeo do disco. null enquanto não há roteiro.
 export async function tipoDoVideo(id, video, pasta = PASTA_CANAIS) {
-  const dir = join(pasta, id, 'dados', 'videos', video)
+  const dir = pastaDoVideo(id, video, pasta)
   const texto = await readFile(join(dir, 'roteiro', 'roteiro.md'), 'utf8').catch(() => '')
   if (!texto.trim()) return null
   const { formato } = await lerJson(join(dir, 'video.json'), {})
@@ -94,7 +97,7 @@ async function renderizarInterno(id, dir, itens, pasta) {
   const prontos = await Promise.all(itens.map(async (it) => ({ ...it, arquivo: it.item ? (await caminhoDoItem(id, it.item, 'arquivo', pasta))?.caminho ?? null : null })))
   const png = await desenharCapa(prontos, {
     largura: estilo.largura, altura: estilo.altura, fundo: estilo.fundo, corBorda: estilo.cor_borda, corTexto: estilo.cor_texto,
-    borda: estilo.borda, maxColunas: estilo.max_colunas, fonte: estilo.fonte,
+    borda: estilo.borda, maxColunas: estilo.max_colunas, ...letraDaGrade(canal),
   })
   await writeFile(join(dir, 'capa.png'), png)
 }
@@ -452,7 +455,7 @@ export async function cameraDaCapa(id, video, pasta = PASTA_CANAIS) {
   const feita = await stat(arquivo).catch(() => null)
   if (!feita || (origem && feita.mtimeMs < origem.mtimeMs)) {
     const prontos = await Promise.all(dados.itens.map(async (it) => ({ ...it, arquivo: it.item ? (await caminhoDoItem(id, it.item, 'arquivo', pasta))?.caminho ?? null : null })))
-    const png = await comTarefa({ nome: 'Capa: desenhando a câmera em alta', canal: id, tipo: 'capa' }, () => desenharCapa(prontos, { largura: L * escala, altura: A * escala, fundo: estilo.fundo, corBorda: estilo.cor_borda, corTexto: estilo.cor_texto, borda: estilo.borda, maxColunas, fonte: estilo.fonte }))
+    const png = await comTarefa({ nome: 'Capa: desenhando a câmera em alta', canal: id, tipo: 'capa' }, () => desenharCapa(prontos, { largura: L * escala, altura: A * escala, fundo: estilo.fundo, corBorda: estilo.cor_borda, corTexto: estilo.cor_texto, borda: estilo.borda, maxColunas, ...letraDaGrade(canal) }))
     await writeFile(arquivo, png)
   }
   // Mede o que está de fato desenhado (do topo do círculo ao pé das letras do nome): a câmera enquadra isso, com 8 px de margem em cima e embaixo.

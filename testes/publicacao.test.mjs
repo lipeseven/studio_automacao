@@ -38,6 +38,8 @@ async function criarVideo(id, { mudou = true, atual = 6 } = {}) {
   const linha = (cor) => ({ titulo: 'Zoe', duracao: 2, cenas: [cena({ cor })] })
   await registrarEntrega(join(dir, 'edicao'), 0, linha('azul'))
   json(join(dir, 'edicao/cap-01/linha.json'), linha(mudou ? 'vermelho' : 'azul'))
+  mkdirSync(join(dir, 'edicao/renderizado'), { recursive: true })
+  json(join(dir, 'edicao/renderizado/cap-01.som.json'), { assinatura: 'x', som: {}, usados: [{ id: 'a', nome: 'Motor', autor: 'Ana', fonte: 'Freesound', link: 'https://freesound.org/s/1/', licenca: 'CC BY 4.0' }, { id: 'b', nome: 'Golpe', autor: 'Beto', link: 'https://freesound.org/s/2/', licenca: 'CC0 1.0' }] })
   return dir
 }
 const terminar = async (id) => {
@@ -70,6 +72,10 @@ test('publicação: aprende, guarda, promove e só então apaga a pasta', async 
   const resumo = ler(join(canal, 'dados/publicados/inteiro/resumo.json'))
   assert.equal(resumo.roteiro, 'Zoe\n\nolá mundo\n')
   assert.deepEqual(resumo.pecas, ['nova'])
+  assert.equal(resumo.creditosDaDescricao, 'Sons usados neste vídeo:\n"Motor" por Ana (Freesound), CC BY 4.0, editado: https://freesound.org/s/1/')
+  assert.equal(fim.creditos, resumo.creditosDaDescricao)
+  assert.deepEqual(resumo.sons.map((s) => s.id), ['a', 'b'])
+  assert.match(readFileSync(join(canal, 'dados/publicados/inteiro/resumo.md'), 'utf8'), /## Créditos para a descrição do vídeo\n\nSons usados/)
   assert.equal(readFileSync(capaDoPublicado('x', 'inteiro', pasta), 'utf8'), 'PNG')
   assert.deepEqual((await listarPublicados('x', 'horizontal', pasta)).map((v) => v.titulo), ['Vídeo inteiro'])
   assert.equal((await listarRegras('x', 'horizontal', pasta)).pendentes[0].regra, 'Usar vermelho nos destaques')

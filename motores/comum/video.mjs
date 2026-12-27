@@ -19,12 +19,12 @@ const ffmpeg = async (args) => {
 
 /** Converte a saída de qualquer motor para H.264 NVENC, bt709, faixa de TV, sem B-frames. */
 // Passe "quadros": o HyperFrames com --start/--end pode entregar um quadro a mais.
-export async function normalizar(entrada, saida, quadros) {
+export async function normalizar(entrada, saida, quadros, cq = 18) {
   await ffmpeg([
     "-i", entrada, "-an",
     ...(quadros ? ["-frames:v", String(quadros)] : []),
     "-vf", `scale=in_color_matrix=bt709:out_color_matrix=bt709:out_range=tv,format=yuv420p,fps=${FPS}`,
-    "-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "18", "-b:v", "0",
+    "-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", String(cq), "-b:v", "0",
     "-profile:v", "high", "-bf", "0", "-g", String(FPS * 2),
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
     "-video_track_timescale", "90000", saida,

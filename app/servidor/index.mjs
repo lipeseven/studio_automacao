@@ -10,10 +10,11 @@ import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcerv
 import { acharLogo, criar, ErroDeCanal, excluir, listar } from '@studio/canais'
 import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
+import { correcoes } from '@studio/correcoes'
 import { ErroDeConta, adicionarConta, ativarConta, definirAutomatica, desistir, entrarNaConta, enviarCodigo, removerConta, verContas } from '@studio/claude'
-import { aprovarPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
 import { escolherMomento, buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
-import { caminhoDoAudio, gerarVoz, retomarVozes, verVoz } from '@studio/voz'
+import { caminhoDoAudio, gerarVoz, receberAudio, retomarVozes, verVoz } from '@studio/voz'
 import { aprovarCapa, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { alterarRoteiro, aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
@@ -241,7 +242,7 @@ async function atender(req, res) {
       if (acao === 'itens') return json(res, 200, await mudarItensDaCapa(id, formato, video, { adicionar: corpo.adicionar, remover: corpo.remover }))
     }
   }
-  const voz = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/voz\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|audio)(?:\/(\d{1,3}))?)?$/)
+  const voz = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/voz\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|audio|enviar)(?:\/(\d{1,3}))?)?$/)
   if (voz) {
     const [, id, formato, video, acao, numero] = voz
     if (req.method === 'GET' && !acao) return json(res, 200, await verVoz(id, formato, video))
@@ -249,6 +250,15 @@ async function atender(req, res) {
       const arquivo = await caminhoDoAudio(id, video, Number(numero))
       if (!arquivo) return json(res, 404, { erro: 'Esse capítulo ainda não tem áudio.' })
       return servirComFaixa(req, res, arquivo, 'audio/flac', 'no-cache')
+    }
+    if (req.method === 'POST' && acao === 'enviar') {
+      const partes = []
+      let total = 0
+      for await (const parte of req) {
+        if ((total += parte.length) > 600 * 1024 ** 2) throw new ErroDeCanal('Áudio grande demais (máximo 600 MB).')
+        partes.push(parte)
+      }
+      return json(res, 200, await receberAudio(id, formato, video, url.searchParams.get('nome'), Buffer.concat(partes)))
     }
     if (req.method === 'POST' && acao === 'gerar') {
       const corpo = await corpoJson(req)
@@ -265,13 +275,13 @@ async function atender(req, res) {
       if (acao === 'procurar') return json(res, 200, await procurarDeNovo(id, formato, video))
       if (acao === 'confirmar') return json(res, 200, { confirmados: await confirmarTrechos(id, formato, video, { capitulo: Number.isInteger(corpo.capitulo) ? corpo.capitulo : null, trecho: typeof corpo.trecho === 'string' ? corpo.trecho : null }) })
       if (acao === 'descartar' && trecho) return json(res, 200, await descartarImagem(id, formato, video, Number(capitulo), trecho))
-      if (acao === 'internet' && trecho) return json(res, 200, await buscarNaInternet(id, formato, video, Number(capitulo), trecho))
+      if (acao === 'internet' && trecho) return json(res, 200, await buscarNaInternet(id, formato, video, Number(capitulo), trecho, undefined, { so: corpo.so === 'video' ? 'video' : null }))
       if (acao === 'link' && trecho) return json(res, 200, await usarLink(id, formato, video, Number(capitulo), trecho, corpo.link))
       if (acao === 'trecho' && trecho && typeof corpo.inicio === 'number') return json(res, 200, await escolherMomento(id, formato, video, Number(capitulo), trecho, corpo.inicio))
       if (acao === 'trecho' && trecho) return json(res, 200, await trocarImagem(id, formato, video, Number(capitulo), trecho, typeof corpo.item === 'string' ? corpo.item : null))
     }
   }
-  const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video|desfazer|pedido-aprovar|pedido-descartar))?$/)
+  const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video|desfazer|pedido-aprovar|pedido-descartar|pedido-video))?$/)
   if (rascunho) {
     const [, id, formato, video, acao] = rascunho
     if (req.method === 'GET' && !acao) return json(res, 200, await verRascunho(id, formato, video))
@@ -282,21 +292,44 @@ async function atender(req, res) {
     }
     if (req.method === 'POST') {
       const corpo = await corpoJson(req)
-      if (acao === 'gerar') return json(res, 200, await gerarRascunho(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true, semClaude: corpo.semClaude === true }))
+      if (acao === 'gerar') return json(res, 200, await gerarRascunho(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true, semClaude: corpo.semClaude === true, ajuste: typeof corpo.ajuste === 'string' ? corpo.ajuste : '' }))
       if (acao === 'aprovar') return json(res, 200, await aprovarRascunho(id, formato, video))
       if (acao === 'pedido-aprovar') return json(res, 200, await aprovarPedido(id, formato, video, String(corpo.id ?? ''), corpo.modo === 'cena' ? 'cena' : 'reutilizavel'))
       if (acao === 'pedido-descartar') return json(res, 200, await descartarPedido(id, formato, video, String(corpo.id ?? '')))
+      if (acao === 'pedido-video') return json(res, 200, await decidirVideoDoPedido(id, formato, video, String(corpo.id ?? ''), corpo.confirmar === true))
       if (acao === 'desfazer') return json(res, 200, await desfazerAlteracao(id, formato, video, String(corpo.id ?? ''), { dispensar: corpo.dispensar === true }))
     }
   }
-  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter|pedido)\/(\d{1,3})(?:\/([\w-]+))?$/)
+  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter|pedido|som)\/(\d{1,3})(?:\/([\w-]+))?$/)
   if (edicaoManual && req.method === 'POST') {
     const [, id, formato, video, tipo, cap, cena] = edicaoManual
-    const corpo = await corpoJson(req)
+    const corpo = await corpoJson(req, tipo === 'som' ? 200_000 : undefined)
+    if (tipo === 'som' && !cena) return json(res, 200, await editarSom(id, formato, video, Number(cap), corpo.som))
     if (tipo === 'cena' && cena) return json(res, 200, await editarCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'converter' && cena) return json(res, 200, await converterCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'pedido' && cena) return json(res, 200, await pedirParaCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'entrada') return json(res, 200, await editarEntrada(id, formato, video, Number(cap), corpo.entrada ?? null))
+  }
+  // Sons do formato: ouvir, procurar (acervo e Freesound), trazer, confirmar e descartar; e a licença de um áudio do acervo.
+  const licenca = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/licenca\/([0-9a-f]{12})$/)
+  if (licenca && req.method === 'GET') return json(res, 200, await licencaDoAudio(licenca[1], licenca[2]))
+  if (licenca && req.method === 'POST') return json(res, 200, await informarLicenca(licenca[1], licenca[2], await corpoJson(req)))
+  const sons = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/sons\/([a-z]+)\/(?:arquivo\/([a-z0-9-]+)|(buscar|trazer|confirmar|descartar))$/)
+  if (sons) {
+    const [, id, formato, som, acao] = sons
+    if (req.method === 'GET' && som) {
+      const achado = await caminhoDoSom(id, formato, som)
+      if (!achado) return json(res, 404, { erro: 'Esse som não está mais no acervo.' })
+      return servirComFaixa(req, res, achado.caminho, achado.tipo, 'no-cache')
+    }
+    if (req.method === 'POST' && acao) {
+      const corpo = await corpoJson(req)
+      if (acao === 'buscar') return json(res, 200, await buscarSons(id, formato, { texto: corpo.texto, tipo: corpo.tipo, internet: corpo.internet === true }))
+      if (acao === 'trazer') return json(res, 200, await trazerSom(id, formato, corpo))
+      if (acao === 'confirmar') await confirmarSom(id, formato, String(corpo.som ?? ''), { video: typeof corpo.video === 'string' && /^[a-z0-9-]+$/.test(corpo.video) ? corpo.video : null })
+      else await descartarSom(id, formato, String(corpo.som ?? ''))
+      return json(res, 200, {})
+    }
   }
   const videos = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/videos\/([a-z]+)(?:\/([a-z0-9-]+))?$/)
   if (videos) {
@@ -371,6 +404,26 @@ async function atender(req, res) {
       return json(res, 200, {})
     }
   }
+  const correcao = caminho.match(/^\/api\/correcoes(?:\/([0-9a-f]{8})(?:\/(responder|autorizar|tentar)|\/imagem\/(\d\.(?:png|jpg|webp)))?)?$/)
+  if (correcao) {
+    const [, id, acao, imagem] = correcao
+    if (req.method === 'GET' && !id) return json(res, 200, await correcoes.listar())
+    if (req.method === 'GET' && imagem) {
+      const achada = await correcoes.imagem(id, imagem)
+      return servirComFaixa(req, res, achada.caminho, achada.tipo)
+    }
+    // Correção altera o código: só deste computador, mesmo com o acesso pela rede ligado.
+    if (!/^(::ffff:)?127\.|^::1$/.test(req.socket.remoteAddress ?? '')) return json(res, 403, { erro: 'Correções só podem ser pedidas neste computador.' })
+    if (req.method === 'POST' && !id) return json(res, 201, await correcoes.criar(await corpoJson(req, 16_000_000)))
+    if (req.method === 'POST' && acao) {
+      const corpo = await corpoJson(req)
+      return json(res, 200, await (acao === 'responder' ? correcoes.responder(id, corpo.texto) : acao === 'autorizar' ? correcoes.autorizar(id) : correcoes.tentarDeNovo(id)))
+    }
+    if (req.method === 'DELETE' && id && !acao && req.headers['content-type'] === 'application/json') {
+      await correcoes.excluir(id)
+      return json(res, 200, {})
+    }
+  }
   if (req.method === 'GET' && caminho === '/api/fila') {
     const [fila, canais] = await Promise.all([estadoDaFila(), listar()])
     const nomes = Object.fromEntries(canais.map((c) => [c.id, c.nome]))
@@ -436,6 +489,7 @@ servidor.on('listening', () => {
   retomarDirecoes().catch((e) => console.error(e))
   retomarRascunhos().catch((e) => console.error(e))
   retomarPublicacoes().catch((e) => console.error(e))
+  correcoes.retomar().catch((e) => console.error(e))
   console.log(`Oficina em http://localhost:${porta}`)
   if (REDE) for (const lista of Object.values(networkInterfaces())) for (const a of lista ?? []) if (a.family === 'IPv4' && !a.internal) console.log(`Na rede: http://${a.address}:${porta}`)
   abrir()

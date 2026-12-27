@@ -4,6 +4,7 @@ import { Inicio } from './Inicio.jsx'
 import { Canal } from './Canal.jsx'
 import { Chat } from './Chat.jsx'
 import { Fila } from './Fila.jsx'
+import { AtalhoCorrecoes, Correcoes } from './Correcoes.jsx'
 import { Indicadores } from './Indicadores.jsx'
 import { Contas } from './Contas.jsx'
 import { telasDe } from './telas.js'
@@ -89,6 +90,7 @@ export function App() {
           Fila
         </button>
       )}
+      {!tela && <AtalhoCorrecoes ativo={rota === '/correcoes'} abrir={() => ir('/correcoes')} />}
       {tela && (
         <nav aria-label="Seções do canal">
           {SECOES.map((s) => (
@@ -145,7 +147,9 @@ export function App() {
       )}
       <main>
         {erro && <p className="aviso">Sem resposta do servidor ({erro}). Tentando de novo.</p>}
-        {!canais ? null : filaGeral && !tela ? (
+        {!canais ? null : rota === '/correcoes' ? (
+          <Correcoes />
+        ) : filaGeral && !tela ? (
           <>
             <header className="cabecalho"><h1>Fila</h1><em>todos os canais</em></header>
             <Fila />

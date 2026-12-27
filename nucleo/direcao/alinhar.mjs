@@ -1,8 +1,8 @@
 // Prende o texto do roteiro ao áudio: o que o Whisper ouviu é alinhado, palavra a palavra, ao que está escrito.
 // O roteiro manda: as palavras do resultado são as do roteiro; só os tempos vêm do áudio.
-const normalizar = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+export const normalizar = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
 
-function distancia(a, b) {
+export function distancia(a, b) {
   if (a === b) return 0
   if (!a || !b) return 1
   const m = Array.from({ length: a.length + 1 }, (_, i) => [i])

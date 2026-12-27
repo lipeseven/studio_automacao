@@ -9,10 +9,10 @@ import { copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs
 import { join } from 'node:path'
 import { itensDoAcervo } from '@studio/acervo'
 import { gravarJson, lerJson, sha } from '@studio/base'
-import { ErroDeCanal, exigirCanal, listar, PASTA_CANAIS, pastaDoEstilo } from '@studio/canais'
+import { ErroDeCanal, exigirCanal, listar, PASTA_CANAIS, pastaDoEstilo, pastaDoVideo, pastaDoPublicado, pastasDeVideos } from '@studio/canais'
 import { imagemDaCapa } from '@studio/capa'
 import { pedirAoClaude } from '@studio/claude'
-import { promoverPecasDoVideo } from '@studio/edicao'
+import { creditosDoVideo, promoverPecasDoVideo } from '@studio/edicao'
 import { comTarefa } from '@studio/fila'
 import { propor, regrasConhecidas } from '@studio/regras'
 import { excluirVideo, limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
@@ -25,8 +25,8 @@ export const PASSOS_DA_PUBLICACAO = [
   { id: 'apagar', nome: 'Apagar a pasta do vídeo' },
 ]
 const nome2 = (n) => String(n + 1).padStart(2, '0')
-const dirVideo = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video)
-const dirPublicado = (id, video, pasta) => join(pasta, id, 'dados', 'publicados', video)
+const dirVideo = pastaDoVideo
+const dirPublicado = pastaDoPublicado
 const texto = (arq) => readFile(arq, 'utf8').catch((e) => { if (e.code === 'ENOENT') return ''; throw e })
 const rodandoAgora = new Set()
 
@@ -37,7 +37,7 @@ export async function verPublicacao(id, formato, video, pasta = PASTA_CANAIS) {
   if (!existsSync(dir)) {
     const resumo = await lerJson(join(dirPublicado(id, video, pasta), 'resumo.json'), null)
     if (!resumo) throw new ErroDeCanal('Esse vídeo não existe mais.')
-    return { estado: 'publicado', erro: '', regras: resumo.regrasPropostas ?? 0, pecas: resumo.pecas?.length ?? 0, passos: PASSOS_DA_PUBLICACAO.map((p) => ({ ...p, estado: 'feito' })) }
+    return { estado: 'publicado', erro: '', regras: resumo.regrasPropostas ?? 0, pecas: resumo.pecas?.length ?? 0, creditos: resumo.creditosDaDescricao ?? '', passos: PASSOS_DA_PUBLICACAO.map((p) => ({ ...p, estado: 'feito' })) }
   }
   const e = await lerJson(join(dir, 'publicacao.json'), { estado: 'parado', feitos: {} })
   const rodando = rodandoAgora.has(`${id}/${video}`)
@@ -45,17 +45,17 @@ export async function verPublicacao(id, formato, video, pasta = PASTA_CANAIS) {
   return {
     estado, erro: rodando ? '' : e.estado === 'rodando' ? 'A Oficina fechou no meio. Continue de onde parou.' : e.erro ?? '',
     regras: e.feitos?.aprender?.regras ?? 0, pecas: e.feitos?.pecas?.promovidas?.length ?? 0,
+    creditos: (await creditosDoVideo(id, video, pasta)).texto, // para colar na descrição do vídeo
     passos: PASSOS_DA_PUBLICACAO.map((p) => ({ ...p, estado: e.feitos?.[p.id] ? 'feito' : e.passo === p.id && estado !== 'parado' ? estado : 'parado' })),
   }
 }
 
 export async function listarPublicados(id, formato, pasta = PASTA_CANAIS) {
   await exigirCanal(id, formato, pasta)
-  const raiz = join(pasta, id, 'dados', 'publicados')
-  const nomes = (await readdir(raiz, { withFileTypes: true }).catch(() => [])).filter((e) => e.isDirectory() && !e.name.startsWith('.'))
+  const nomes = (await pastasDeVideos(id, pasta, 'publicados')).filter((e) => !e.name.startsWith('.'))
   const lista = await Promise.all(nomes.map(async (e) => {
     if (existsSync(dirVideo(id, e.name, pasta))) return null // ainda publicando: o card é o do vídeo
-    const r = await lerJson(join(raiz, e.name, 'resumo.json'), null)
+    const r = await lerJson(join(e.dir, 'resumo.json'), null)
     if (r?.formato !== formato) return null
     return { id: r.id, titulo: r.titulo, publicado: r.publicado, segundos: r.segundos, capitulos: r.capitulos.map((c) => c.titulo), regras: r.regrasPropostas ?? 0, pecas: r.pecas?.length ?? 0 }
   }))
@@ -68,6 +68,9 @@ export const resumoDoPublicado = (id, video, pasta = PASTA_CANAIS) => join(dirPu
 async function lerMaterial(id, video, pasta) {
   const dir = dirVideo(id, video, pasta)
   const direcao = await lerJson(join(dir, 'direcao', 'direcao.json'), null)
+  // Montagem própria do canal (nucleo/edicao/propria.mjs): não há direção nem linha do tempo para comparar.
+  const propria = await lerJson(join(dir, 'edicao', 'propria.json'), null)
+  if (propria) return { dir, capitulos: [], propria }
   if (!direcao?.capitulos?.length) throw new Error('A direção do vídeo não foi encontrada: sem ela não há o que guardar.')
   const capitulos = []
   for (const c of direcao.capitulos) {
@@ -108,6 +111,8 @@ export async function relatorioDasAlteracoes(id, video, pasta = PASTA_CANAIS) {
   const FIM = { feito: 'aprovado', descartado: 'plano recusado', desfeito: 'feito e depois desfeito por ele' }
   const pedidos = (await lerJson(join(dir, 'edicao', 'pedidos.json'), [])).filter((p) => p.texto)
   if (pedidos.length) partes.push(`## Pedidos que ele escreveu ao Diretor\n${pedidos.map((p) => `- "${p.texto}" (${FIM[p.estado] ?? p.estado})${p.plano?.resumo ? `; proposta do Diretor: ${p.plano.resumo}` : ''}`).join('\n')}`)
+  const ajustes = await lerJson(join(dir, 'edicao', 'ajustes.json'), [])
+  if (ajustes.length) partes.push(`## Ajustes que ele pediu ao Diretor\n${ajustes.map((a) => `- "${a.texto}"`).join('\n')}`)
   const notas = (await texto(join(dir, 'edicao', 'notas.txt'))).trim()
   if (notas) partes.push(`## Notas dele para o vídeo\n${notas}`)
 
@@ -174,7 +179,7 @@ async function aprender({ id, formato, video, pasta, canal, pedir }) {
 
 // ---------------------------------------------------------------- 2. resumo
 async function guardarResumo({ id, video, pasta, v, regras }) {
-  const { dir, capitulos } = await lerMaterial(id, video, pasta)
+  const { dir, capitulos, propria } = await lerMaterial(id, video, pasta)
   const roteiro = await texto(join(dir, 'roteiro', 'roteiro.md'))
   if (!roteiro.trim()) throw new Error('O roteiro do vídeo não foi encontrado.')
   const destino = dirPublicado(id, video, pasta)
@@ -186,14 +191,16 @@ async function guardarResumo({ id, video, pasta, v, regras }) {
   const itens = new Map((await itensDoAcervo(id, [...new Set(capitulos.flatMap((c) => c.takes.map((t) => t.item)).filter(Boolean))], pasta)).map((i) => [i.id, i]))
   const creditos = capitulos.flatMap((c) => c.takes.filter((t) => t.item).map((t) => {
     const i = itens.get(t.item)
-    return { capitulo: c.titulo, inicio: t.inicio, fim: t.fim, fala: t.texto, item: t.item, nome: i?.nome ?? '', tipo: i?.tipo ?? '', origem: i?.link || t.fonte || 'acervo do canal' }
+    return { capitulo: c.titulo, inicio: t.inicio, fim: t.fim, fala: t.texto, item: t.item, nome: i?.nome ?? '', tipo: i?.tipo ?? '', origem: i?.link || t.fonte || 'acervo do canal', ...(i?.credito && { autor: i.credito.autor, licenca: i.credito.licenca }) }
   }))
+  const som = await creditosDoVideo(id, video, pasta)
   const resumo = {
     id: video, titulo: v.titulo, formato: v.formato, criado: v.criado, publicado: new Date().toISOString(),
-    segundos: Math.round(capitulos.reduce((s, c) => s + (c.linha.duracao ?? 0), 0)),
+    segundos: Math.round(propria?.duracao ?? capitulos.reduce((s, c) => s + (c.linha.duracao ?? 0), 0)),
     capitulos: capitulos.map((c) => ({ titulo: c.titulo, duracao: c.linha.duracao })),
     roteiro, identidade: await lerJson(join(dir, 'edicao', 'identidade.json'), null),
     linhaDoTempo: capitulos.map((c) => c.linha), capa: await lerJson(join(dir, 'capa', 'capa.json'), null), creditos,
+    sons: som.sons, creditosDaDescricao: som.texto,
     alteracoes: await relatorioDasAlteracoes(id, video, pasta), regrasPropostas: regras, pecas: [],
   }
   await gravarJson(join(destino, 'resumo.json'), resumo)
@@ -212,7 +219,15 @@ ${capitulos.map((c) => `### ${c.titulo}\n${c.linha.cenas.map((x) => `- ${relogio
 
 ## Créditos e origem das imagens e vídeos
 
-${creditos.map((c) => `- ${c.capitulo}, ${relogio(c.inicio)}: ${c.nome || c.item} (${c.origem})`).join('\n') || '- nenhum'}
+${creditos.map((c) => `- ${c.capitulo}, ${relogio(c.inicio)}: ${c.nome || c.item} (${c.origem}${c.licenca ? `; ${c.autor}, ${c.licenca}` : ''})`).join('\n') || '- nenhum'}
+
+## Sons e músicas
+
+${som.sons.map((s) => `- ${s.nome || s.id} (${s.link || 'acervo do canal'}; ${[s.autor, s.licenca].filter(Boolean).join(', ')})`).join('\n') || '- nenhum'}
+
+## Créditos para a descrição do vídeo
+
+${som.texto || 'Nenhum crédito obrigatório.'}
 `)
   return {}
 }
@@ -223,7 +238,7 @@ async function conferirResumo(id, video, pasta) {
   const { dir, capitulos } = await lerMaterial(id, video, pasta)
   const r = JSON.parse(await readFile(join(destino, 'resumo.json'), 'utf8'))
   const [guardada, original] = await Promise.all([stat(join(destino, 'capa.png')), stat(await imagemDaCapa(id, video, pasta))])
-  if (r.roteiro !== (await texto(join(dir, 'roteiro', 'roteiro.md'))) || JSON.stringify(r.linhaDoTempo) !== JSON.stringify(capitulos.map((c) => c.linha)) || !guardada.size || guardada.size !== original.size) {
+  if (r.roteiro !== (await texto(join(dir, 'roteiro', 'roteiro.md'))) || JSON.stringify(r.linhaDoTempo) !== JSON.stringify(capitulos.map((c) => c.linha)) || (r.creditosDaDescricao ?? '') !== (await creditosDoVideo(id, video, pasta)).texto || !guardada.size || guardada.size !== original.size) {
     throw new Error('O resumo guardado não bate com o vídeo. Nada foi apagado.')
   }
 }
@@ -232,7 +247,8 @@ async function conferirResumo(id, video, pasta) {
 // Se o vídeo mudou depois de uma tentativa que falhou, o que já tinha sido feito não vale mais.
 async function marcaDoVideo(id, video, pasta) {
   const { dir, capitulos } = await lerMaterial(id, video, pasta)
-  return sha(JSON.stringify([capitulos.map((c) => [c.linha, c.takes]), await texto(join(dir, 'roteiro', 'roteiro.md')), await texto(join(dir, 'capa', 'capa.json'))]))
+  const { sons } = await creditosDoVideo(id, video, pasta)
+  return sha(JSON.stringify([capitulos.map((c) => [c.linha, c.takes]), await texto(join(dir, 'roteiro', 'roteiro.md')), await texto(join(dir, 'capa', 'capa.json')), ...(sons.length ? [sons] : [])]))
 }
 
 export async function publicarVideo(id, formato, video, pasta = PASTA_CANAIS, { pedir = pedirAoClaude } = {}) {
@@ -301,12 +317,10 @@ async function produzir({ id, formato, video, pasta, v, pedir }) {
 export async function retomarPublicacoes(pasta = PASTA_CANAIS) {
   for (const canal of await listar(pasta)) {
     if (canal.erro) continue
-    const raiz = join(pasta, canal.id, 'dados', 'videos')
-    for (const e of await readdir(raiz, { withFileTypes: true }).catch(() => [])) {
-      if (!e.isDirectory()) continue
-      if (e.name.startsWith('.apagando-')) { await rm(join(raiz, e.name), { recursive: true, force: true, maxRetries: 5 }).catch((x) => console.error(`${e.name}: ${x.message}`)); continue }
-      if ((await lerJson(join(raiz, e.name, 'publicacao.json'), null))?.estado !== 'rodando') continue
-      const { formato } = await lerJson(join(raiz, e.name, 'video.json'), {})
+    for (const e of await pastasDeVideos(canal.id, pasta)) {
+      if (e.name.startsWith('.apagando-')) { await rm(e.dir, { recursive: true, force: true, maxRetries: 5 }).catch((x) => console.error(`${e.name}: ${x.message}`)); continue }
+      if ((await lerJson(join(e.dir, 'publicacao.json'), null))?.estado !== 'rodando') continue
+      const { formato } = await lerJson(join(e.dir, 'video.json'), {})
       await publicarVideo(canal.id, formato, e.name, pasta).catch((x) => console.error(`publicação ${canal.id}/${e.name}: ${x.message}`))
     }
   }

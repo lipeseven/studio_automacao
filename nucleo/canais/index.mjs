@@ -1,7 +1,7 @@
 // Lê, valida e cria canais. Não sabe nada sobre o assunto de nenhum deles.
 import { cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'smol-toml'
 
@@ -126,6 +126,30 @@ export async function excluir(id, pasta = PASTA_CANAIS) {
 
 // Onde ficam CLAUDE.md, regras.md e referencias/ do formato: na raiz do canal, ou na pasta do formato quando há mais de um.
 export const pastaDoEstilo = (canal, formato, pasta = PASTA_CANAIS) => (canal.formatos?.length > 1 ? join(pasta, canal.id, formato) : join(pasta, canal.id))
+
+// [video] do canal com o que o formato troca em [video.<formato>] (letra, letras extras, estilo).
+export function estiloDoVideo(canal, formato) {
+  const geral = Object.fromEntries(Object.entries(canal.video ?? {}).filter(([k]) => !Object.hasOwn(FORMATOS, k)))
+  return { ...geral, ...canal.video?.[formato] }
+}
+
+// Cada card é uma pasta só. Canal com mais de um formato guarda os de cada um na pasta do formato
+// (canais/<canal>/<formato>/dados/videos/<video>): os formatos só dividem o acervo. O mesmo vale para os publicados.
+const AREAS = ['.', ...Object.keys(FORMATOS)]
+const raizes = (id, pasta, area) => AREAS.map((f) => join(pasta, id, f, 'dados', area))
+export const raizDoFormato = (canal, formato, pasta = PASTA_CANAIS, area = 'videos') => join(pastaDoEstilo(canal, formato, pasta), 'dados', area)
+const achada = (id, video, pasta, area) => raizes(id, pasta, area).map((r) => join(r, video)).find((d) => existsSync(d))
+// Onde está o card (o nome dele não se repete entre formatos). Sem pasta nenhuma, a da raiz do canal.
+export const pastaDoVideo = (id, video, pasta = PASTA_CANAIS) => achada(id, video, pasta, 'videos') ?? join(pasta, id, 'dados', 'videos', video)
+// O resumo do publicado fica ao lado de onde o card estava.
+export const pastaDoPublicado = (id, video, pasta = PASTA_CANAIS) => achada(id, video, pasta, 'publicados') ?? join(dirname(dirname(pastaDoVideo(id, video, pasta))), 'publicados', video)
+// Todas as pastas de card (ou de publicado) do canal, de todos os formatos.
+export async function pastasDeVideos(id, pasta = PASTA_CANAIS, area = 'videos') {
+  const listas = await Promise.all(raizes(id, pasta, area).map(async (raiz) =>
+    (await readdir(raiz, { withFileTypes: true }).catch((e) => { if (e.code === 'ENOENT') return []; throw e }))
+      .filter((e) => e.isDirectory()).map((e) => ({ name: e.name, dir: join(raiz, e.name) }))))
+  return listas.flat()
+}
 
 // Para quem recebe canal e formato de fora (URL): só um canal válido que tenha esse formato.
 export async function exigirCanal(id, formato, pasta = PASTA_CANAIS) {

@@ -17,6 +17,7 @@ export const MODELOS = { opus: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' }
 const SISTEMA_SIMPLES = 'Você é um agente da Oficina, um estúdio de vídeos. Cumpra a tarefa pedida usando só as ferramentas disponíveis e responda apenas no formato pedido. Quando houver várias leituras independentes, faça todas na mesma mensagem.'
 
 // tarefa: nome curto para a medição. ferramentas: nomes. escrever: pastas (a partir da raiz) onde pode gravar.
+// cwd: outra pasta de trabalho (a cópia do projeto nas Correções); ler e gravar ficam presos a ela.
 // contexto: texto igual entre chamadas parecidas; vai no prompt de sistema, onde o cache o reaproveita de uma chamada para a outra.
 // simples: troca o prompt de sistema padrão por um curto (tarefas de ler e responder; quem escreve código fica com o padrão).
 export function argumentos({ modelo = 'opus', esforco = 'medium', ferramentas = [], escrever = [], simples = false, arquivoDeContexto = null }) {
@@ -52,9 +53,9 @@ async function anotarUso(tarefa, modelo, conta, r, segundos, erro) {
   }
 }
 
-function executar(args, pedido, minutos, env) {
+function executar(args, pedido, minutos, env, cwd = RAIZ) {
   return new Promise((ok, falha) => {
-    const filho = spawn(EXE, args, { cwd: RAIZ, windowsHide: true, env: { ...env, PYTHONIOENCODING: 'utf-8', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } })
+    const filho = spawn(EXE, args, { cwd, windowsHide: true, env: { ...env, PYTHONIOENCODING: 'utf-8', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } })
     let saida = ''
     let erros = ''
     let estourou = false
@@ -69,7 +70,7 @@ function executar(args, pedido, minutos, env) {
 }
 
 // Devolve o texto da resposta final. Erro vem com o motivo (prazo, cota, login). Cota acabada troca de conta (contas.mjs).
-export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, contexto = '', aoEsperar = null, ...opcoes } = {}) {
+export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, contexto = '', aoEsperar = null, cwd, ...opcoes } = {}) {
   let pasta = null
   try {
     if (contexto) {
@@ -83,7 +84,7 @@ export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, co
       let resultado = null
       let erro = ''
       try {
-        const { codigo, saida, erros, estourou } = await executar(args, pedido, minutos, env)
+        const { codigo, saida, erros, estourou } = await executar(args, pedido, minutos, env, cwd)
         resultado = lerResultado(saida)
         if (estourou) throw new Error(`o Claude passou de ${minutos} min e foi interrompido`)
         if (codigo !== 0 || !resultado || resultado.is_error) {

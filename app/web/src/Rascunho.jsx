@@ -10,7 +10,7 @@ const resumoDosCampos = (props) =>
 
 // Campos que só a janela de edição manual mexe (câmera por pontos e foco no fim): não aparecem na lista de campos da cena.
 const CAMPOS_MANUAIS = ['temposEnquadre', 'pontosEnquadre', 'focoXAte', 'focoYAte']
-export const MIDIA = /^(img|vid)\/([0-9a-f]{12})\.(jpg|mp4)$/
+export const MIDIA = /^(img|vid)\/([0-9a-f]{12})\.(jpg|png|gif|mp4)$/
 const textoDe = (v) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? v.join('\n') : typeof v === 'object' ? JSON.stringify(v, null, 1) : String(v))
 
 // Editor de uma cena: campos do tipo certo (texto, número, sim/não, lista, mídia do acervo) e tempos. Grava direto no linha.json, sem o Claude.
@@ -41,11 +41,11 @@ const segundos = (de) => Math.max(0, Math.round((Date.now() - new Date(de).getTi
 const ROTULO_DO_PEDIDO = { planejando: 'O Claude está lendo a cena e planejando', fazendo: 'O Claude está criando a peça e conferindo' }
 
 // Pedido especial ao Claude para esta cena: ele planeja primeiro; peça nova só é criada depois do OK do Felipe.
-function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, ocupado }) {
+function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, decidirVideo, ocupado }) {
   const [texto, setTexto] = useState('')
   const ativo = pedidos.some((p) => p.estado === 'planejando' || p.estado === 'fazendo')
   const aguardando = pedidos.find((p) => p.estado === 'aguardando')
-  const recentes = pedidos.filter((p) => p.estado !== 'descartado' && p.estado !== 'desfeito' && !p.renderizado).slice(-3).reverse()
+  const recentes = pedidos.filter((p) => p.estado !== 'descartado' && p.estado !== 'desfeito' && (!p.renderizado || p.video?.estado === 'a confirmar')).slice(-3).reverse()
   return (
     <div className="rs-ped">
       <div className="rs-ped-cab"><b>Pedido especial ao Claude</b><em>Usa Claude</em></div>
@@ -62,7 +62,7 @@ function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, ocupado }) {
           {(p.estado === 'planejando' || p.estado === 'fazendo') && (
             <>
               <div className="cp-barra" role="progressbar" aria-label={ROTULO_DO_PEDIDO[p.estado]}><i /></div>
-              <small>{ROTULO_DO_PEDIDO[p.estado]} · {segundos(p.quando)} s</small>
+              <small>{p.etapa ?? ROTULO_DO_PEDIDO[p.estado]} · {segundos(p.quando)} s</small>
             </>
           )}
           {p.estado === 'aguardando' && p === aguardando && (
@@ -80,13 +80,37 @@ function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, ocupado }) {
           )}
           {p.estado === 'feito' && <p className="rs-ped-ok">✓ {p.plano?.abordagem === 'peca-nova' ? `Peça “${p.plano.nome}” criada e posta na cena.` : p.refazer ? 'Cena refeita.' : 'Cena ajustada.'} {p.plano?.resumo} <small>Falta renderizar; dá para desfazer nas alterações pendentes.</small></p>}
           {p.estado === 'erro' && <p className="ruim">{p.erro}</p>}
+          {p.estado === 'feito' && p.video && (
+            <div className="rs-ped-acoes">
+              <small>Vídeo da internet: <a href={p.video.fonte} target="_blank" rel="noreferrer">{p.video.nome}</a>{p.video.estado === 'a confirmar' ? ' · confirme' : ` · ${p.video.estado}`}</small>
+              {p.video.estado === 'a confirmar' && decidirVideo && (
+                <>
+                  <button type="button" className="principal" disabled={ocupado} onClick={() => decidirVideo(p.id, true)}>Confirmar vídeo</button>
+                  <button type="button" disabled={ocupado} title="Devolve a cena como estava e apaga o vídeo baixado." onClick={() => decidirVideo(p.id, false)}>Descartar</button>
+                </>
+              )}
+            </div>
+          )}
         </div>
       ))}
     </div>
   )
 }
 
-export function EditorDeCena({ artes = [], pedidos = [], pedir, aprovarPedido, descartarPedido, soDiretor = [], rotulos = {}, ajuda = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
+// Campo de modelo 3D: a lista do canal no lugar do caminho do arquivo (modelos/<chave>-<conteúdo>.glb).
+function EscolherModelo({ modelos, valor, vazio, aoMudar, ocupado }) {
+  const atual = modelos.find((m) => m.arquivo === valor || new RegExp(`^modelos/${m.chave}-[0-9a-f]{8}\\.glb$`).test(valor))
+  return (
+    <select value={atual?.arquivo ?? ''} disabled={ocupado} onChange={(e) => aoMudar(e.target.value)}>
+      {vazio ? <option value="">Nenhum</option> : !atual && <option value="" disabled>Escolha um modelo</option>}
+      {[...new Set(modelos.map((m) => m.tipo))].map((tipo) => (
+        <optgroup key={tipo} label={tipo}>{modelos.filter((m) => m.tipo === tipo).map((m) => <option key={m.arquivo} value={m.arquivo}>{m.nome}</option>)}</optgroup>
+      ))}
+    </select>
+  )
+}
+
+export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pedidos = [], pedir, aprovarPedido, descartarPedido, decidirVideo, soDiretor = [], rotulos = {}, ajuda = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
   const [convertendo, setConvertendo] = useState(null)
   const [nomeSem, setNomeSem] = useState(cena.props.nome ?? '')
   const [rascunho, setRascunho] = useState({})
@@ -116,8 +140,10 @@ export function EditorDeCena({ artes = [], pedidos = [], pedir, aprovarPedido, d
   const aoSalvar = () => {
     const props = {}
     const midia = {}
+    const novosModelos = {}
     for (const [k, v] of Object.entries(rascunho)) {
       if (v && typeof v === 'object' && 'item' in v) { midia[k] = v.item; continue }
+      if (camposDeModelo.includes(k)) { novosModelos[k] = v; continue }
       const orig = cena.props[k]
       try {
         if (Array.isArray(orig)) props[k] = orig.every((x) => typeof x === 'string') ? String(v).split('\n').filter((l) => l.trim() !== '') : JSON.parse(v)
@@ -127,7 +153,7 @@ export function EditorDeCena({ artes = [], pedidos = [], pedir, aprovarPedido, d
       } catch { setErroJson(`O campo "${k}" não é um JSON válido.`); return }
     }
     setErroJson('')
-    salvar({ props, midia, inicio: Number(inicio), fim: Number(fim) }, () => setRascunho({}))
+    salvar({ props, midia, ...(Object.keys(novosModelos).length && { modelos: novosModelos }), inicio: Number(inicio), fim: Number(fim) }, () => setRascunho({}))
   }
   return (
     <div className="rs-ed">
@@ -152,7 +178,9 @@ export function EditorDeCena({ artes = [], pedidos = [], pedir, aprovarPedido, d
           <Fragment key={k}>
           <label className="rs-ed-campo">
             <span title={ajuda[k] ?? rotulos[k]?.match(/\(([^)]+)\)/)?.[1]}>{rotulos[k] ? rotulos[k].replace(/\s*\([^)]*\)/g, '').trim() : palavras.length && (ehTempoNum(k, orig) || ehTempoLista(k, orig)) ? rotuloGatilho(k) : k}</span>
-            {palavras.length && ehTempoNum(k, orig) ? (
+            {camposDeModelo.includes(k) ? (
+              <EscolherModelo modelos={modelos} valor={v} vazio={orig === ''} ocupado={ocupado} aoMudar={(m) => setRascunho({ ...rascunho, [k]: m })} />
+            ) : palavras.length && ehTempoNum(k, orig) ? (
               <Gatilho palavras={palavras} t={cena.inicio + Number(v)} de={cena.inicio} ate={cena.fim} ocupado={ocupado} aoMudar={(s) => setRascunho({ ...rascunho, [k]: String(Math.max(0, Math.round((s - cena.inicio) * 100) / 100)) })} />
             ) : palavras.length && ehTempoLista(k, orig) ? (
               <GatilhosLista palavras={palavras} cena={cena} valor={v} ocupado={ocupado} aoMudar={(s) => setRascunho({ ...rascunho, [k]: s })} />
@@ -176,9 +204,9 @@ export function EditorDeCena({ artes = [], pedidos = [], pedir, aprovarPedido, d
         <input type="text" placeholder="nome no marcador (opcional)" value={nomeSem} onChange={(e) => setNomeSem(e.target.value)} />
         <button type="button" disabled={ocupado} onClick={() => converter({ para: 'sem-imagem', nome: nomeSem })}>Só o marcador [sem imagem]</button>
       </div>
-      {pedir && <PedidoAoClaude pedidos={pedidos} pedir={pedir} aprovar={aprovarPedido} descartar={descartarPedido} ocupado={ocupado} />}
+      {pedir && <PedidoAoClaude pedidos={pedidos} pedir={pedir} aprovar={aprovarPedido} descartar={descartarPedido} decidirVideo={decidirVideo} ocupado={ocupado} />}
       {convertendo && <Escolher canal={canal} nome="" tipo={convertendo} atual={null} fechar={() => setConvertendo(null)} escolheu={(item) => { setConvertendo(null); converter({ para: convertendo, item }) }} />}
-      {manual && <EdicaoManual canal={canal} cena={cena} palavras={palavras} arte={temEnquadre ? arte : null} aspecto={aspectoDaMoldura} artes={varias} salvar={salvar} fechar={() => setManual(false)} ocupado={ocupado} />}
+      {manual && <EdicaoManual canal={canal} cena={cena} palavras={palavras} arte={temEnquadre ? arte : null} aspecto={aspectoDaMoldura} artes={varias} videos={Object.entries(cena.props).flatMap(([campo, x]) => { const m = typeof x === 'string' && MIDIA.exec(x); return m && m[1] === 'vid' ? [{ campo, arquivo: x, item: m[2], rotulo: rotulos?.[campo] ?? 'Vídeo da cena' }] : [] })} salvar={salvar} fechar={() => setManual(false)} ocupado={ocupado} />}
       {erroJson && <p className="ruim">{erroJson}</p>}
       <div className="rs-ed-acoes">
         <button className="principal" disabled={!mudou || ocupado} onClick={aoSalvar}>Salvar cena</button>
@@ -285,8 +313,8 @@ export function RascunhoNoCard({ canal, formato, video, rasc, dir, recarregar, m
       )}
       {rasc.pecasNovas.length > 0 && (
         <div className="rs-novas">
-          <h3>Peças novas criadas neste vídeo</h3>
-          <p>Elas ficam como candidatas: se o vídeo for publicado com elas, entram na biblioteca do canal.</p>
+          <h3>Peças novas que podem ser reaproveitadas</h3>
+          <p>São moldes candidatos: se o vídeo for publicado com eles, entram na biblioteca do canal. As peças feitas só para uma cena não aparecem aqui.</p>
           <ul>{rasc.pecasNovas.map((p) => <li key={p.id}><b>{p.nome}</b> <code>{p.id}</code> {p.descricao}</li>)}</ul>
         </div>
       )}

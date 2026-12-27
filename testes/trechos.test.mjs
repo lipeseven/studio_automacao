@@ -1,40 +1,36 @@
-// Momentos dos vídeos: separação em trechos, busca pelo momento e troca de momento nas cenas. Sem Claude e sem render.
+// Corte no vídeo de uma cena: onde cada pedaço entra, o que é gravado e o que é recusado. Pasta temporária, sem render.
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { aplicarTrocas } from '@studio/edicao'
-import { buscar } from '../nucleo/acervo/busca.mjs'
-import { segmentar } from '../nucleo/acervo/trechos.mjs'
+import { editarCena } from '@studio/edicao'
+import { emQuadros } from '../motores/remotion/base/trechos.mjs'
 
 const pasta = mkdtempSync(join(tmpdir(), 'oficina-trechos-'))
-after(() => rmSync(pasta, { recursive: true, force: true }))
+after(() => rmSync(pasta, { recursive: true, force: true, maxRetries: 5 }))
+const grava = (arq, d) => { mkdirSync(join(arq, '..'), { recursive: true }); writeFileSync(arq, typeof d === 'string' ? d : JSON.stringify(d)) }
 
-test('momentos: cobrem o vídeo inteiro, juntam cortes colados e dividem plano longo', () => {
-  const t = segmentar([1, 10, 10.5, 58], 60)
-  assert.equal(t[0].de, 0)
-  assert.equal(t.at(-1).ate, 60)
-  assert.ok(t.every((x, n) => !n || x.de === t[n - 1].ate))
-  assert.ok(t.every((x) => x.ate - x.de >= 2 && x.ate - x.de <= 15))
+test('os pedaços entram em sequência, sem buraco, e o último segue até o fim', () => {
+  assert.deepEqual(emQuadros([{ de: 81, ate: 84 }, { de: 130, ate: 131 }], 60), [{ de: 0, quadros: 180, antes: 4860 }, { de: 180, quadros: undefined, antes: 7800 }])
+  const muitos = emQuadros([1, 2, 3, 4].map((n) => ({ de: n * 10, ate: n * 10 + 0.333 })), 60)
+  muitos.slice(1).forEach((t, i) => assert.equal(muitos[i].de + muitos[i].quadros, t.de))
 })
 
-test('momentos: a busca acha o vídeo pelo que acontece nele e diz o segundo', () => {
-  const video = { id: 'v', tipo: 'video', nome: 'x', arquivo: 'x.mp4', etiquetas: [], descricao: '', trechos: [{ de: 0, ate: 5, descricao: 'logotipo', etiquetas: [] }, { de: 5, ate: 9, descricao: 'explosão no laboratório', etiquetas: ['Zaun'] }] }
-  const [achado] = buscar([video], { texto: 'explosão laboratório' }).itens
-  assert.equal(achado.trecho.de, 5)
-  assert.equal(buscar([video], { etiquetas: ['Zaun'] }).total, 1)
-  assert.equal(buscar([video], { texto: 'floresta' }).total, 0)
-})
-
-test('momentos: trocar o momento de uma fala muda o começo do vídeo na cena, sem passar do fim', async () => {
-  const json = (n, d) => writeFileSync(join(pasta, n), JSON.stringify(d))
-  const ler = (n) => JSON.parse(readFileSync(join(pasta, n), 'utf8'))
-  const arquivo = 'vid/aaaaaaaaaaaa.mp4'
-  json('linha.json', { cenas: [{ id: 'c0', peca: 'video', inicio: 0, fim: 8, props: { video: arquivo, videoInicio: 0 } }] })
-  json('meta.json', { itens: { t0: 'aaaaaaaaaaaa' } })
-  const take = { id: 't0', inicio: 0, fim: 8, situacao: 'validado', item: 'aaaaaaaaaaaa', videoInicio: 55 }
-  await aplicarTrocas({ takes: [take] }, pasta, { aaaaaaaaaaaa: { arquivo, tipo: 'video', duracao: 60 } })
-  assert.equal(ler('linha.json').cenas[0].props.videoInicio, 52)
-  assert.equal(ler('meta.json').inicios.t0, 55)
+test('a cena guarda o corte pelo arquivo; um trecho só volta a ser o início', async () => {
+  const arq = 'vid/000000000000.mp4'
+  grava(join(pasta, 'x', 'canal.toml'), 'nome="X"\nformatos=["horizontal"]\nfps=60\n')
+  const video = join(pasta, 'x', 'dados', 'videos', 'v')
+  grava(join(video, 'video.json'), { id: 'v', titulo: 'V', formato: 'horizontal', atual: 2 })
+  const linha = join(video, 'edicao', 'cap-01', 'linha.json')
+  grava(linha, { titulo: 'C', duracao: 5, cenas: [{ id: 'a', peca: 'video', inicio: 0, fim: 5, camada: 0, props: { video: arq, videoInicio: 0 } }] })
+  const salvar = (lista) => editarCena('x', 'horizontal', 'v', 0, 'a', { inicios: { video: lista[0].de }, trechos: { video: lista } }, pasta)
+  const cena = () => JSON.parse(readFileSync(linha, 'utf8')).cenas[0]
+  await salvar([{ de: 81, ate: 84 }, { de: 130, ate: 133 }])
+  assert.deepEqual(cena().trechos, { [arq]: [{ de: 81, ate: 84 }, { de: 130, ate: 133 }] })
+  assert.equal(cena().props.videoInicio, 81)
+  await assert.rejects(salvar([{ de: 5, ate: 5 }, { de: 1, ate: 2 }]), /inválido/)
+  await salvar([{ de: 7, ate: 9 }])
+  assert.equal(cena().trechos, undefined)
+  assert.equal(cena().inicios[arq], 7)
 })

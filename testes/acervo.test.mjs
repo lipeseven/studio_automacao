@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { editarItem, estadoDoAcervo, retomarAcervos } from '@studio/acervo'
+import { editarItem, estadoDoAcervo, retomarAcervos, temTransparencia } from '@studio/acervo'
 import { aplicarTrocas } from '@studio/edicao'
 
 const sharp = createRequire(new URL('../nucleo/capa/index.mjs', import.meta.url))('sharp')
@@ -97,4 +97,24 @@ test('troca: cena com imagens próprias não vira imagem simples', async () => {
   await aplicarTrocas({ takes: [{ id: 't0', inicio: 0, fim: 8, situacao: 'validado', item: 'bbbbbbbbbbbb' }] }, dir, midias)
   assert.deepEqual([ler(join(dir, 'linha.json')).cenas[0].peca, ler(join(dir, 'linha.json')).cenas[0].props.imagem], ['medidor', outra])
   assert.equal(ler(join(dir, 'meta.json')).itens.t0, 'bbbbbbbbbbbb')
+})
+
+test('acervo: a figura de fundo vazado e a mesma com fundo cheio são duas imagens, até para item indexado antes', async () => {
+  const bola = Buffer.from('<svg width="400" height="300"><rect width="180" height="300" fill="#c33"/><circle cx="300" cy="90" r="70" fill="#3c6"/></svg>')
+  const base = { create: { width: 400, height: 300, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }
+  const por = async (nome, imagem) => { const arq = join(enviados, nome); await imagem.toFile(arq); utimesSync(arq, new Date(0), new Date(0)); return arq }
+  const vazada = await por('vazada.png', sharp(base).composite([{ input: bola }]).png())
+  await indexarAte(() => indice().some((i) => i.nome === 'vazada'))
+  assert.equal(indice().find((i) => i.nome === 'vazada').alfa, true)
+  // como no índice de antes, sem a anotação
+  const antigo = ler(join(acervo, '.indice.json'))
+  for (const i of antigo.itens) delete i.alfa
+  json(join(acervo, '.indice.json'), antigo)
+  const cheia = await por('cheia.png', sharp(await sharp(base).composite([{ input: bola }]).png().toBuffer()).flatten({ background: '#000' }).resize(800, 600).png())
+  await indexarAte(() => indice().some((i) => i.nome === 'cheia'))
+  assert.ok(existsSync(vazada) && existsSync(cheia))
+  assert.deepEqual([await temTransparencia(vazada), await temTransparencia(cheia)], [true, false])
+  const opaca = join(pasta, 'opaca.png') // tem canal alfa, mas não deixa ver nada atrás
+  await sharp({ create: { width: 10, height: 10, channels: 4, background: '#fff' } }).png().toFile(opaca)
+  assert.equal(await temTransparencia(opaca), false)
 })

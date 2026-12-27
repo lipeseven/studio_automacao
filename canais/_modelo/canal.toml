@@ -7,14 +7,35 @@ motor_preferido = ""
 [etiquetas]
 
 # Roteiro: assunto do canal e fontes para a conferência de fatos.
-# Vídeo (nucleo/edicao): tamanho, quadros e a fonte do canal. A fonte padrão de todos os canais é a Comic Sans Bold;
-# só troque estas duas linhas se o canal tiver outra (arquivo .ttf).
+# Vídeo (nucleo/edicao): tamanho, quadros e a fonte do canal (arquivo .ttf e o nome da família, sempre os dois).
+# A do modelo é neutra. Canal de catálogo sequencial (e só ele) usa Comic Sans Bold e o manual de catálogo:
+#   estilo = "catalogo"
+#   fonte = "C:/Windows/Fonts/comicbd.ttf"
+#   familia = "Comic Sans MS"
+# (e as mesmas fonte e familia em [capa]). Formato com letra própria: [video.horizontal] ou [video.vertical].
+# Letras extras por papel: [video.<formato>.fontes.<papel>] com familia, peso, largura e uso (ver canais/f1/canal.toml).
 [video]
-fonte = "C:/Windows/Fonts/comicbd.ttf"
-familia = "Comic Sans MS"
+fonte = "C:/Windows/Fonts/segoeuib.ttf"
+familia = "Segoe UI"
 largura = 1920
 altura = 1080
 fps = 60
+
+# Direção (nucleo/direcao): tudo opcional; por formato, use [direcao.horizontal] ou [direcao.vertical].
+# [direcao]
+# memes = "piada"            # meme só quando o roteiro faz a piada (sem isto, o Diretor usa memes à vontade)
+# modelos3d = "modelos3d"    # pasta do acervo com modelos .glb/.gltf: o Diretor pode pedir trecho em 3D
+# canais_oficiais = ["https://www.youtube.com/@canal"]   # canais oficiais do assunto: procurados antes do resto do YouTube quando o trecho pede vídeo
+# videos = ["youtube", "commons"]   # onde procurar vídeo, em ordem (sem isto, só o YouTube; [] desliga; "commons" = Wikimedia Commons, licença livre)
+# bancos = ["pexels", "pixabay"]   # bancos gratuitos de foto e vídeo para o que é genérico (sem isto, os dois; [] desliga); chaves no .env
+
+# Som (nucleo/edicao/som.mjs): efeitos e, às vezes, música de fundo, com os sons de som/catalogo.json do canal (ou do formato, se houver mais
+# de um). Por formato: [som.horizontal] ou [som.vertical]. Sem esta seção não há som; com estilo = "catalogo" em [video], nunca há.
+[som]
+ligado = true
+musica = true              # false: só efeitos
+efeitos_por_minuto = 13    # teto por capítulo
+internet = true            # false: não procura no Freesound (chave FREESOUND_API_KEY no .env)
 
 # Editor da cena: campos de peça que só o Diretor decide (o editor não os mostra).
 # [editor]

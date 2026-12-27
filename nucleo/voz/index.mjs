@@ -11,12 +11,16 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'smol-toml'
 import { criarTranca, gravarJson, lerJson, sha } from '@studio/base'
-import { ErroDeCanal, ler, listar, PASTA_CANAIS } from '@studio/canais'
+import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoVideo, pastasDeVideos } from '@studio/canais'
 import { acompanhar } from '@studio/fila'
 import { secoesDoRoteiro } from '@studio/roteiro'
-import { aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, PASSOS, registrarAtividade, verVideo } from '@studio/videos'
+import { antesDeSair, aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, moverVideo, passosDe, registrarAtividade, verVideo } from '@studio/videos'
+import { enfileirar } from '@studio/fila'
+import { esperarMemoria } from '@studio/maquina'
+import { manter, naoGravadas, pedacos } from './cortar.mjs'
+import { transcrever } from './whisper.mjs'
 
-const dirVideo = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video)
+const dirVideo = pastaDoVideo
 const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'voz')
 const CONCORRENCIA = 2 // o plano gratuito tem limite de uso: poucos pedidos ao mesmo tempo
 const TAMANHO_MAXIMO = 1800 // caracteres por pedido; parágrafos inteiros, nunca cortados no meio
@@ -98,6 +102,7 @@ async function secoesDoVideo(id, video, pasta) {
 // Estado para a tela: capítulos do roteiro de agora, cada um com o que já existe e se ainda vale.
 export async function verVoz(id, formato, video, pasta = PASTA_CANAIS) {
   await verVideo(id, formato, video, pasta)
+  if (formato === 'vertical') return verEnviado(id, video, pasta)
   const dir = dirDe(id, video, pasta)
   const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
   let config = null
@@ -133,6 +138,7 @@ export async function verVoz(id, formato, video, pasta = PASTA_CANAIS) {
 
 // Gera o que falta (ou refaz o capítulo `refazer`, ou tudo com `tudo`). Roda em segundo plano; a tela acompanha por verVoz.
 export async function gerarVoz(id, formato, video, { refazer = null, tudo = false } = {}, pasta = PASTA_CANAIS) {
+  if (formato === 'vertical') throw new ErroDeCanal('No vertical a Oficina não gera voz: envie o áudio pronto.')
   const config = await configDoCanal(id, pasta)
   const motor = await motorDe(config.motor)
   if (!temChave(motor)) throw new ErroDeCanal(`Falta a chave ${motor.precisaDeChave} no arquivo .env da Oficina.`)
@@ -214,9 +220,10 @@ export async function vozesDoVideo(id, video, pasta = PASTA_CANAIS) {
   const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
   const config = await configDoCanal(id, pasta).catch(() => null)
   const vozes = new Map()
-  if (!config) return vozes
+  const vertical = (await lerJson(join(dirVideo(id, video, pasta), 'video.json'), {})).formato === 'vertical'
+  if (!vertical && !config) return vozes
   for (const s of await secoesDoVideo(id, video, pasta)) {
-    const hash = hashDaSecao(config, s)
+    const hash = vertical ? hashDoEnviado(dados.enviado, s) : hashDaSecao(config, s)
     const achado = dados.capitulos.find((c) => c.hash === hash && existsSync(join(dir, c.arquivo ?? '-')))
     if (achado) vozes.set(s.n, { hash, arquivo: join(dir, achado.arquivo) })
   }
@@ -236,14 +243,159 @@ aoEntrarNoPasso('voz-guia', async (id, formato, video, pasta) => {
 export async function retomarVozes(pasta = PASTA_CANAIS) {
   for (const canal of await listar(pasta)) {
     if (canal.erro) continue
-    const raiz = join(pasta, canal.id, 'dados', 'videos')
-    for (const e of await readdir(raiz, { withFileTypes: true }).catch(() => [])) {
-      if (!e.isDirectory()) continue
-      const video = await lerJson(join(raiz, e.name, 'video.json'), {})
-      const dados = await lerJson(join(raiz, e.name, 'voz', 'voz.json'), null)
-      if (video.formato && PASSOS[video.atual]?.id === 'voz-guia' && (dados?.fazendo?.length || (!dados && !video.travado))) {
+    for (const e of await pastasDeVideos(canal.id, pasta)) {
+      const video = await lerJson(join(e.dir, 'video.json'), {})
+      const dados = await lerJson(join(e.dir, 'voz', 'voz.json'), null)
+      // Áudio enviado cujo corte ficou pela metade quando a Oficina fechou: o porteiro do Roteiro recomeça.
+      if (video.formato === 'vertical') {
+        if (dados?.cortando && !video.travado) avancarVideo(canal.id, video.formato, e.name, 'roteiro', pasta).catch((x) => console.error(`áudio ${canal.id}/${e.name}: ${x.message}`))
+      } else if (video.formato && passosDe(video.formato)[video.atual]?.id === 'voz-guia' && (dados?.fazendo?.length || (!dados && !video.travado))) {
         gerarVoz(canal.id, video.formato, e.name, {}, pasta).catch((x) => console.error(`voz ${canal.id}/${e.name}: ${x.message}`))
       }
     }
   }
 }
+
+// ---------------------------------------------------------------- vertical: o áudio pronto, enviado pelo Felipe
+const FORMATOS_DE_AUDIO = /\.(mp3|wav|flac|ogg|opus|m4a|aac|mp4|webm)$/i
+const hashDoEnviado = (enviado, s) => (enviado ? sha(`enviada|${enviado.hash}|${s.paragrafos.join('\n\n')}`) : '')
+const cortando = new Map()
+
+const mudarVoz = (dir, mudanca) => comTranca(dir, async () => gravarJson(join(dir, 'voz.json'), { ...(await lerJson(join(dir, 'voz.json'), { capitulos: [] })), ...mudanca }))
+
+async function capitulosEnviados(dir, id, video, pasta, dados) {
+  return (await secoesDoVideo(id, video, pasta)).map((s) => {
+    const hash = hashDoEnviado(dados.enviado, s)
+    const guardado = dados.capitulos.find((c) => c.hash === hash && existsSync(join(dir, c.arquivo ?? '-')))
+    return { ...s, hash, guardado }
+  })
+}
+
+async function verEnviado(id, video, pasta) {
+  const dir = dirDe(id, video, pasta)
+  const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
+  const caps = await capitulosEnviados(dir, id, video, pasta, dados)
+  const gerando = cortando.has(`${id}/${video}`)
+  const capitulos = caps.map(({ n, titulo, guardado }) => ({ n, titulo, estado: guardado ? 'pronto' : gerando ? 'gerando' : 'pendente', duracao: guardado?.duracao ?? null, versao: guardado?.em ?? null }))
+  const prontos = capitulos.filter((c) => c.estado === 'pronto').length
+  return {
+    enviada: true, arquivo: dados.enviado ? { nome: dados.enviado.nome, em: dados.enviado.em } : null, gerando, etapa: gerando ? (dados.etapa ?? 'Preparando') : '',
+    capitulos, prontos, total: capitulos.length, pronta: capitulos.length > 0 && prontos === capitulos.length,
+    duracao: Math.round(capitulos.reduce((t, c) => t + (c.duracao ?? 0), 0)), original: dados.duracaoOriginal ?? null,
+    erro: gerando ? '' : (dados.erro ?? ''), avisos: dados.avisos ?? [],
+  }
+}
+
+// Guarda o áudio como veio (nunca é alterado nem apagado) e, com roteiro e capa aprovados, o card segue sozinho.
+export async function receberAudio(id, formato, video, nome, conteudo, pasta = PASTA_CANAIS) {
+  const v = await verVideo(id, formato, video, pasta)
+  if (formato !== 'vertical') throw new ErroDeCanal('O envio de áudio pronto é só do formato vertical.')
+  const ext = String(nome ?? '').match(FORMATOS_DE_AUDIO)?.[0].toLowerCase()
+  if (!ext) throw new ErroDeCanal('Envie um áudio: mp3, wav, flac, ogg, opus, m4a ou aac.')
+  if (!conteudo?.length) throw new ErroDeCanal('O arquivo chegou vazio.')
+  const roteiro = await lerJson(join(dirVideo(id, video, pasta), 'roteiro', 'estado.json'), {})
+  if (roteiro.etapa !== 'aprovado') throw new ErroDeCanal('Aprove o roteiro antes de enviar o áudio.')
+  if (cortando.has(`${id}/${video}`)) throw new ErroDeCanal('O áudio anterior ainda está sendo cortado. Espere terminar.')
+  if (v.passos[v.atual]?.estado === 'rodando') throw new ErroDeCanal('Esse vídeo tem trabalho rodando agora. Espere terminar.')
+  const dir = dirDe(id, video, pasta)
+  await mkdir(dir, { recursive: true })
+  const hash = sha(conteudo)
+  const arquivo = `original-${hash.slice(0, 8)}${ext}`
+  await writeFile(join(dir, arquivo), conteudo)
+  await mudarVoz(dir, { enviado: { arquivo, nome: String(nome).slice(-120), hash, em: new Date().toISOString() }, erro: '', avisos: [] })
+  await registrarAtividade(id, formato, video, `Áudio enviado: ${String(nome).slice(-120)}`, 'ok', pasta)
+  if (v.atual === null) return verVoz(id, formato, video, pasta)
+  if (v.atual > 0) await moverVideo(id, formato, video, 'roteiro', pasta) // áudio novo: refaz o que mudar
+  await avancarVideo(id, formato, video, 'roteiro', pasta)
+  return verVoz(id, formato, video, pasta)
+}
+
+// Corta o original pelo roteiro: um .flac por capítulo, como a voz guia, para a Direção e o render seguirem iguais.
+async function cortarEnviado(id, formato, video, pasta) {
+  const dir = dirDe(id, video, pasta)
+  const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
+  const caps = await capitulosEnviados(dir, id, video, pasta, dados)
+  let marca = 'Cortando o áudio pelo roteiro'
+  marcarRodando(id, video, 'roteiro', marca)
+  const andar = async (texto) => { limparRodando(id, video, marca); marca = texto; marcarRodando(id, video, 'roteiro', texto); await mudarVoz(dir, { etapa: texto }) }
+  try {
+    await mudarVoz(dir, { cortando: true, erro: '', avisos: [] })
+    return await enfileirar(async (fila) => {
+      const passo = async (texto, pct) => { fila.etapa(texto, pct); await andar(texto) }
+      await esperarMemoria((texto) => fila.etapa(texto, null))
+      await passo('Ouvindo o áudio enviado', 10)
+      const original = join(dir, dados.enviado.arquivo)
+      const saida = join(dir, '.ouvido-enviado.json')
+      await transcrever([{ audio: original, saida }])
+      const ouvido = await lerJson(saida, null)
+      await rm(saida, { force: true })
+      if (!ouvido?.palavras?.length) throw new Error('Não ouvi nenhuma fala nesse áudio.')
+      const roteiro = caps.flatMap((c) => c.paragrafos.join(' ').split(/\s+/).filter(Boolean))
+      const { ficam, ouvida } = manter(roteiro, ouvido.palavras)
+      // O título do capítulo pode não ter sido falado: não é frase para regravar.
+      const titulos = new Set(caps.map((c) => `${c.titulo}.`))
+      const faltam = naoGravadas(roteiro, ouvida).filter((f) => !titulos.has(f))
+      if (faltam.length) throw new Error(`Faltou gravar: "${faltam.slice(0, 3).join('" / "').slice(0, 300)}". Envie o áudio de novo com ${faltam.length === 1 ? 'essa frase' : `essas ${faltam.length} frases`}.`)
+      await passo('Cortando o que não está no roteiro', 60)
+      const feitos = []
+      let k = 0
+      for (const c of caps) {
+        const quantas = c.paragrafos.join(' ').split(/\s+/).filter(Boolean).length
+        const partes = pedacos(ficam.slice(k, (k += quantas)).flat(), ouvido.palavras, ouvido.duracao)
+        const destino = join(dir, nomeDoArquivo(c.hash))
+        const filtro = partes.map((p, i) => `[0:a]atrim=${p.de.toFixed(3)}:${p.ate.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=${Math.max(0, p.ate - p.de - 0.01).toFixed(3)}:d=0.01[a${i}]`).join(';') + `;${partes.map((_, i) => `[a${i}]`).join('')}concat=n=${partes.length}:v=0:a=1[fim]`
+        const roteiroDoFiltro = join(dir, '.corte.txt')
+        await writeFile(roteiroDoFiltro, filtro) // muitos cortes não cabem na linha de comando
+        await rodar('ffmpeg', ['-v', 'error', '-y', '-i', original, '-/filter_complex', roteiroDoFiltro, '-map', '[fim]', '-c:a', 'flac', destino])
+        await rm(roteiroDoFiltro, { force: true })
+        const duracao = Number(await rodar('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', destino]))
+        feitos.push({ n: c.n, hash: c.hash, arquivo: nomeDoArquivo(c.hash), duracao: Math.round(duracao * 10) / 10, em: Date.now() })
+      }
+      // Confere o que sobrou: transcreve o áudio já cortado.
+      await passo('Conferindo o áudio cortado', 80)
+      const conferencias = feitos.map((f, i) => ({ audio: join(dir, f.arquivo), saida: join(dir, `.conferido-${i}.json`) }))
+      await transcrever(conferencias)
+      const avisos = []
+      for (const [i, c] of caps.entries()) {
+        const palavras = (await lerJson(conferencias[i].saida, { palavras: [] })).palavras
+        await rm(conferencias[i].saida, { force: true })
+        const sobra = palavras.length - c.paragrafos.join(' ').split(/\s+/).filter(Boolean).length
+        if (sobra > Math.max(3, palavras.length * 0.05)) avisos.push(`"${c.titulo}": o áudio cortado ainda tem cerca de ${sobra} palavras a mais que o roteiro. Ouça antes de aprovar.`)
+      }
+      await mudarVoz(dir, { capitulos: feitos, duracaoOriginal: Math.round(ouvido.duracao), avisos })
+      for (const a of avisos) await registrarAtividade(id, formato, video, a, 'aviso', pasta)
+      const total = feitos.reduce((t, f) => t + f.duracao, 0)
+      await registrarAtividade(id, formato, video, `Áudio cortado pelo roteiro: ${Math.round(ouvido.duracao)} s viraram ${Math.round(total)} s (o original fica guardado)`, 'ok', pasta)
+    }, { nome: `Cortar áudio: ${video}`, canal: id, tipo: 'voz' })
+  } finally {
+    await mudarVoz(dir, { cortando: false, etapa: '' })
+    limparRodando(id, video, marca)
+  }
+}
+
+// No vertical o Roteiro só termina com texto, capa e áudio. Com os dois primeiros e o áudio por cortar, corta e então avança.
+antesDeSair('roteiro', async (id, formato, video, pasta) => {
+  if (formato !== 'vertical') return true
+  const roteiro = await lerJson(join(dirVideo(id, video, pasta), 'roteiro', 'estado.json'), {})
+  if (roteiro.etapa !== 'aprovado' || roteiro.capa !== 'aprovada') return false
+  const dir = dirDe(id, video, pasta)
+  const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
+  if (!dados.enviado) return false
+  const caps = await capitulosEnviados(dir, id, video, pasta, dados)
+  if (caps.length && caps.every((c) => c.guardado)) return true
+  const chave = `${id}/${video}`
+  if (caps.length && !cortando.has(chave)) {
+    const trabalho = cortarEnviado(id, formato, video, pasta).then(
+      () => { cortando.delete(chave); return avancarVideo(id, formato, video, 'roteiro', pasta) },
+      async (e) => {
+        cortando.delete(chave)
+        await mudarVoz(dir, { erro: e.message })
+        await registrarAtividade(id, formato, video, `Áudio: ${e.message}`, 'erro', pasta)
+      },
+    ).catch((e) => console.error(`áudio ${chave}: ${e.message}`))
+    cortando.set(chave, trabalho)
+  }
+  return false
+})
+export const esperarCorte = (id, video) => cortando.get(`${id}/${video}`)
+

@@ -12,8 +12,9 @@ import { execSync, spawn } from "node:child_process";
 import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { pipeline } from "node:stream";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import * as esbuild from "esbuild";
+import { gifNoEsbuild, MEDIA, MEDIA_ORIGINAL, ORIGINAL, SHIM } from "./base/gif.mjs";
 import puppeteer from "puppeteer-core";
 import { chrome } from "../comum/chrome.mjs";
 import { FPS, normalizar } from "../comum/video.mjs";
@@ -31,7 +32,7 @@ const BITRATE = 40_000_000;
 // Um render rápido de uma chamada só fica muito mais lento que o dobro quando o bloco é longo (medido: 11,6 mil quadros passaram de 20 min,
 // enquanto pedaços de 1200 quadros levam ~13 ms por quadro, uns 2,5 min no total). Blocos longos saem em pedaços e são juntados sem recodificar.
 const SEGMENTO_RAPIDO = 1200;
-const TIPOS = { ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".json": "application/json" };
+const TIPOS = { ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".json": "application/json", ".gif": "image/gif" };
 
 // Assíncrono para, no prazo estourado, encerrar a árvore inteira: matar só o shell deixa Chrome e FFmpeg rodando.
 const CARREGADORES = { ".png": "file", ".jpg": "file", ".svg": "file", ".ttf": "file", ".woff2": "file", ".mp4": "file" };
@@ -62,7 +63,7 @@ const cli = (args, cwd, prazoMs = 10 * 60_000) => rodar(`npx remotion ${args.map
 async function impressaoDoPacote(canal, publico = join(canal, "public")) {
   const { metafile } = await esbuild.build({
     absWorkingDir: canal, entryPoints: ["src/index.ts"], outdir: "nao-grava", write: false, metafile: true,
-    bundle: true, jsx: "automatic", logLevel: "silent", loader: CARREGADORES,
+    bundle: true, jsx: "automatic", logLevel: "silent", loader: CARREGADORES, plugins: [gifNoEsbuild],
   });
   const soma = createHash("sha1").update(readFileSync(new URL("../../package-lock.json", import.meta.url)));
   for (const arq of Object.keys(metafile.inputs).sort()) {
@@ -101,7 +102,7 @@ async function abrirRapido(canal, obra, publico = join(canal, "public")) {
     },
     bundle: true, format: "iife", jsx: "automatic", outfile: join(obra, "pacote.js"), logLevel: "silent",
     define: { "process.env.NODE_ENV": '"production"' },
-    loader: CARREGADORES,
+    loader: CARREGADORES, plugins: [gifNoEsbuild],
   });
   let destino = null;
   const servidor = http.createServer((req, res) => {
@@ -183,7 +184,8 @@ export async function renderBloco({ canal, composicao, de, ate, saida, props, mo
     if (!existsSync(join(final, "index.html"))) {
       if (chaveSite) rmSync(guardados, { recursive: true, force: true }); // só o pacote atual fica
       const montagem = `${final}.montando`;
-      await cli(["bundle", "src/index.ts", `--out-dir=${montagem}`, `--public-dir=${pastaDoPublico}`, "--log=error"], canal);
+      Object.assign(process.env, { OFICINA_REMOTION: SHIM, OFICINA_REMOTION_ORIGINAL: ORIGINAL, OFICINA_MEDIA: MEDIA, OFICINA_MEDIA_ORIGINAL: MEDIA_ORIGINAL });
+      await cli(["bundle", "src/index.ts", `--config=${fileURLToPath(new URL("remotion.config.js", import.meta.url))}`, `--out-dir=${montagem}`, `--public-dir=${pastaDoPublico}`, "--log=error"], canal);
       renameSync(montagem, final); // pacote pela metade nunca é usado
     }
     return (pacote = final);

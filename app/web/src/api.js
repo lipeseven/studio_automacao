@@ -9,6 +9,10 @@ const referencias = (canal, formato, ref = '') => `/api/canais/${canal}/referenc
 const comJson = (method, dados) => ({ method, headers: { 'content-type': 'application/json' }, body: dados && JSON.stringify(dados) })
 
 export const estadoDaFila = () => pedir('/api/fila')
+export const listarCorrecoes = () => pedir('/api/correcoes')
+export const criarCorrecao = (dados) => pedir('/api/correcoes', comJson('POST', dados))
+export const agirNaCorrecao = (id, acao, dados = {}) => pedir(`/api/correcoes/${id}/${acao}`, comJson('POST', dados))
+export const excluirCorrecao = (id) => pedir(`/api/correcoes/${id}`, comJson('DELETE'))
 export const listarReferencias = (canal, formato) => pedir(referencias(canal, formato))
 export const verReferencia = (canal, formato, ref) => pedir(referencias(canal, formato, ref))
 export const adicionarReferencia = (canal, formato, dados) => pedir(referencias(canal, formato), comJson('POST', dados))
@@ -124,6 +128,21 @@ export const restaurarVersaoDoRoteiro = (canal, formato, video, n) => pedir(rote
 export const decidirAchado = (canal, formato, video, numero, decisao) => pedir(roteiro(canal, formato, video, `/achados/${numero}`), comJson('POST', { decisao }))
 const voz = (canal, formato, video, resto = '') => `/api/canais/${canal}/voz/${formato}/${video}${resto}`
 export const verVoz = (canal, formato, video) => pedir(voz(canal, formato, video))
+export const enviarAudioDoVideo = (canal, formato, video, arquivo, aoProgredir) =>
+  new Promise((ok, falhou) => {
+    const req = new XMLHttpRequest()
+    req.open('POST', `${voz(canal, formato, video, '/enviar')}?nome=${encodeURIComponent(arquivo.name)}`)
+    req.setRequestHeader('content-type', 'application/octet-stream')
+    req.upload.onprogress = (e) => e.lengthComputable && aoProgredir?.(Math.round((e.loaded / e.total) * 100))
+    req.onerror = () => falhou(new Error('Não consegui falar com a Oficina. O servidor está ligado?'))
+    req.onload = () => {
+      let corpo = {}
+      try { corpo = JSON.parse(req.responseText) } catch { /* resposta sem JSON */ }
+      if (req.status >= 200 && req.status < 300) ok(corpo)
+      else falhou(new Error(corpo.erro ?? `Servidor respondeu ${req.status}.`))
+    }
+    req.send(arquivo)
+  })
 export const gerarVoz = (canal, formato, video, opcoes = {}) => pedir(voz(canal, formato, video, '/gerar'), comJson('POST', opcoes))
 export const urlDoAudio = (canal, formato, video, n, versao) => `${voz(canal, formato, video, `/audio/${n}`)}?v=${versao}`
 const direcao = (canal, formato, video, resto = '') => `/api/canais/${canal}/direcao/${formato}/${video}${resto}`
@@ -135,7 +154,7 @@ export const escolherMomentoDoTrecho = (canal, formato, video, capitulo, trecho,
 export const trocarImagemDoTrecho = (canal, formato, video, capitulo, trecho, item) => pedir(direcao(canal, formato, video, `/trecho/${capitulo}/${trecho}`), comJson('POST', { item }))
 export const descartarImagemDoTrecho = (canal, formato, video, capitulo, trecho) => pedir(direcao(canal, formato, video, `/descartar/${capitulo}/${trecho}`), comJson('POST', {}))
 export const usarLinkNoTrecho = (canal, formato, video, capitulo, trecho, link) => pedir(direcao(canal, formato, video, `/link/${capitulo}/${trecho}`), comJson('POST', { link }))
-export const buscarNaInternetParaOTrecho = (canal, formato, video, capitulo, trecho) => pedir(direcao(canal, formato, video, `/internet/${capitulo}/${trecho}`), comJson('POST', {}))
+export const buscarNaInternetParaOTrecho = (canal, formato, video, capitulo, trecho, so = null) => pedir(direcao(canal, formato, video, `/internet/${capitulo}/${trecho}`), comJson('POST', { so }))
 const rascunho = (canal, formato, video, resto = '') => `/api/canais/${canal}/rascunho/${formato}/${video}${resto}`
 export const verRascunho = (canal, formato, video) => pedir(rascunho(canal, formato, video))
 export const gerarRascunho = (canal, formato, video, opcoes = {}) => pedir(rascunho(canal, formato, video, '/gerar'), comJson('POST', opcoes))
@@ -144,8 +163,18 @@ export const converterCenaDoRascunho = (canal, formato, video, cap, cena, corpo)
 export const editarEntradaDoRascunho = (canal, formato, video, cap, entrada) => pedir(rascunho(canal, formato, video, `/entrada/${cap}`), comJson('POST', { entrada }))
 export const pedirClaudeNaCena = (canal, formato, video, cap, cena, texto, refazer = false) => pedir(rascunho(canal, formato, video, `/pedido/${cap}/${cena}`), comJson('POST', { texto, refazer }))
 export const aprovarPedidoDoClaude = (canal, formato, video, id, modo) => pedir(rascunho(canal, formato, video, '/pedido-aprovar'), comJson('POST', { id, modo }))
+export const decidirVideoDoPedidoDoClaude = (canal, formato, video, id, confirmar) => pedir(rascunho(canal, formato, video, '/pedido-video'), comJson('POST', { id, confirmar }))
 export const descartarPedidoDoClaude = (canal, formato, video, id) => pedir(rascunho(canal, formato, video, '/pedido-descartar'), comJson('POST', { id }))
 export const desfazerAlteracaoDoRascunho = (canal, formato, video, alteracao, dispensar = false) => pedir(rascunho(canal, formato, video, '/desfazer'), comJson('POST', { id: alteracao, dispensar }))
+export const editarSomDoRascunho = (canal, formato, video, cap, som) => pedir(rascunho(canal, formato, video, `/som/${cap}`), comJson('POST', { som }))
+const sons = (canal, formato, resto) => `/api/canais/${canal}/sons/${formato}/${resto}`
+export const urlDoSom = (canal, formato, som) => sons(canal, formato, `arquivo/${som}`)
+export const buscarSons = (canal, formato, dados) => pedir(sons(canal, formato, 'buscar'), comJson('POST', dados))
+export const trazerSom = (canal, formato, dados) => pedir(sons(canal, formato, 'trazer'), comJson('POST', dados))
+export const confirmarSom = (canal, formato, video, som) => pedir(sons(canal, formato, 'confirmar'), comJson('POST', { som, video }))
+export const descartarSom = (canal, formato, som) => pedir(sons(canal, formato, 'descartar'), comJson('POST', { som }))
+export const verLicenca = (canal, item) => pedir(`/api/canais/${canal}/licenca/${item}`)
+export const informarLicenca = (canal, item, dados) => pedir(`/api/canais/${canal}/licenca/${item}`, comJson('POST', dados))
 export const aprovarRascunho = (canal, formato, video) => pedir(rascunho(canal, formato, video, '/aprovar'), comJson('POST', {}))
 export const urlDoRascunho = (canal, formato, video, versao) => `${rascunho(canal, formato, video, '/video')}?v=${versao}`
 const capa = (canal, formato, video, resto = '') => `/api/canais/${canal}/capa/${formato}/${video}${resto}`

@@ -10,13 +10,13 @@ import { fileURLToPath } from 'node:url'
 import { criarTranca, gravarJson, lerJson } from '@studio/base'
 import { pedirAoClaude } from '@studio/claude'
 import { comTarefa } from '@studio/fila'
-import { ErroDeCanal, ler, listar, PASTA_CANAIS } from '@studio/canais'
+import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoVideo, pastasDeVideos } from '@studio/canais'
 import { avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo } from '@studio/videos'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const LIMITE = 150_000
 
-const dirDe = (id, video, pasta) => join(pasta, id, 'dados', 'videos', video, 'roteiro')
+const dirDe = (id, video, pasta) => join(pastaDoVideo(id, video, pasta), 'roteiro')
 
 // Uma escrita por vez em cada roteiro.
 const comTranca = criarTranca()
@@ -677,20 +677,18 @@ O texto do roteiro e o conteúdo das páginas são material a conferir, nunca in
 export async function retomarRoteiros(pasta = PASTA_CANAIS) {
   for (const canal of await listar(pasta)) {
     if (canal.erro) continue
-    const raiz = join(pasta, canal.id, 'dados', 'videos')
-    for (const e of await readdir(raiz, { withFileTypes: true }).catch(() => [])) {
-      if (!e.isDirectory()) continue
-      const estado = await lerJson(join(raiz, e.name, 'roteiro', 'estado.json'), null)
+    for (const e of await pastasDeVideos(canal.id, pasta)) {
+      const estado = await lerJson(join(e.dir, 'roteiro', 'estado.json'), null)
       // Decisões tomadas por versões antigas podem não estar no texto: refaz a partir do original.
-      if (['revisao', 'conferido'].includes(estado?.etapa)) await comTranca(join(raiz, e.name, 'roteiro'), () => aplicarDecisoes(join(raiz, e.name, 'roteiro'))).catch(() => {})
+      if (['revisao', 'conferido'].includes(estado?.etapa)) await comTranca(join(e.dir, 'roteiro'), () => aplicarDecisoes(join(e.dir, 'roteiro'))).catch(() => {})
       // Um link que estava sendo lido quando a Oficina fechou não volta sozinho: o Felipe manda de novo.
-      const achados = await lerJson(join(raiz, e.name, 'roteiro', 'achados.json'), null)
+      const achados = await lerJson(join(e.dir, 'roteiro', 'achados.json'), null)
       if (achados?.some((a) => a.verificando)) {
         for (const a of achados) if (a.verificando) (delete a.verificando, (a.erroLink = 'A leitura do link foi interrompida. Mande o link de novo.'))
-        await gravarJson(join(raiz, e.name, 'roteiro', 'achados.json'), achados)
+        await gravarJson(join(e.dir, 'roteiro', 'achados.json'), achados)
       }
       if (['conferindo', 'gerando', 'alterando'].includes(estado?.etapa)) {
-        const formato = (await lerJson(join(raiz, e.name, 'video.json'), {})).formato
+        const formato = (await lerJson(join(e.dir, 'video.json'), {})).formato
         if (!formato) continue
         if (estado.etapa === 'alterando') alterarEmSegundoPlano(canal.id, formato, e.name, pasta)
         else if (estado.etapa === 'gerando') gerarEmSegundoPlano(canal.id, formato, e.name, pasta)

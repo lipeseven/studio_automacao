@@ -1,6 +1,6 @@
 # Guia de escolha do motor
 
-O diretor escolhe por bloco. O `CLAUDE.md` do canal pode contrariar este guia.
+O diretor escolhe por cena. Ele recebe este critério pelo `nucleo/edicao/MANUAL.md` ("Que motor usar"), não por este arquivo: mudou um, mude o outro. O `CLAUDE.md` do canal pode contrariar este guia.
 
 | Ordem | Situação | Caminho |
 |---|---|---|

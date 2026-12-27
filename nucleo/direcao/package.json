@@ -2,6 +2,6 @@
   "name": "@studio/direcao",
   "private": true,
   "type": "module",
-  "exports": "./index.mjs",
+  "exports": { ".": "./index.mjs", "./opcoes": "./opcoes.mjs" },
   "dependencies": { "@studio/base": "*", "@studio/claude": "*", "@studio/acervo": "*", "@studio/capa": "*", "@studio/canais": "*", "@studio/fila": "*", "@studio/maquina": "*", "@studio/roteiro": "*", "@studio/videos": "*", "@studio/voz": "*" }
 }

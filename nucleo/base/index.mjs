@@ -1,5 +1,6 @@
-// Utilidades sem assunto que vários módulos do núcleo usam: JSON em disco, tranca por chave, hash e texto sem acento.
+// Utilidades sem assunto que vários módulos do núcleo usam: JSON em disco, tranca por chave, hash, texto sem acento e a letra do canal.
 import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { copyFile, readFile, rename, rm, writeFile } from 'node:fs/promises'
 
 const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms))
@@ -55,4 +56,14 @@ export function criarTranca() {
 }
 
 export const sha = (t) => createHash('sha1').update(t).digest('hex').slice(0, 16)
+
+// A letra declarada pelo canal ou, sem ela (ou sem o arquivo), uma neutra. Arquivo e família andam sempre juntos: nome de uma letra com
+// arquivo de outra sai errado no desenho. `neutra` diz a quem chama que a do canal não foi usada.
+const LETRAS_NEUTRAS = [['C:/Windows/Fonts/segoeuib.ttf', 'Segoe UI'], ['C:/Windows/Fonts/arialbd.ttf', 'Arial']]
+export function acharFonte(fonte, familia) {
+  if (fonte && existsSync(fonte)) return { arquivo: fonte, familia: familia || 'Fonte do canal', neutra: false }
+  const [arquivo, nome] = LETRAS_NEUTRAS.find(([f]) => existsSync(f)) ?? [null, 'sans']
+  return { arquivo, familia: nome, neutra: true }
+}
+
 export const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()

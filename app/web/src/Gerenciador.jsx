@@ -40,8 +40,8 @@ export function Gerenciador({ canal, formato, abrir }) {
   return (
     <>
       {(falha || erro) && <p className="ruim">{falha || erro}</p>}
-      <div className="quadro-de-producao">
-        {COLUNAS.map((coluna) => {
+      <div className={`quadro-de-producao${formato === 'vertical' ? ' vt-quadro' : ''}`}>
+        {COLUNAS.filter((c) => formato !== 'vertical' || c.id !== 'gravacao').map((coluna) => {
           const daColuna = (videos ?? []).filter((v) => v.etapa === coluna.id)
           const jaPublicados = coluna.id === 'publicado' ? publicados ?? [] : []
           return (

@@ -12,7 +12,8 @@ export type Cena = {
 export type Identidade = {
   nome?: string
   paleta: Record<string, string> // fundo, texto, destaque, etc.
-  fonte: { arquivo: string; familia: string } // arquivo dentro de public/, ex.: fonts/comicbd.ttf
+  fonte: { arquivo: string; familia: string } // a herdada por todo texto; arquivo dentro de public/ (fonts/fonte.ttf)
+  fontes?: Record<string, { familia: string; peso?: number; largura?: string; uso?: string }> // outras letras do canal, por papel (título, dado, anotação); instaladas no Windows
   movimento?: string
   ritmo?: string
   notas?: string
@@ -38,5 +39,5 @@ export type MetaDaPeca = {
   nome: string
   descricao: string
   motor: 'remotion' | 'hyperframes'
-  campos: Record<string, { tipo: 'texto' | 'numero' | 'cor' | 'imagem' | 'video' | 'opcao' | 'booleano'; padrao?: unknown; rotulo: string; opcoes?: string[] }>
+  campos: Record<string, { tipo: 'texto' | 'numero' | 'cor' | 'imagem' | 'video' | 'modelo' | 'opcao' | 'booleano'; padrao?: unknown; rotulo: string; opcoes?: string[] }>
 }

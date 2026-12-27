@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
 import { extname } from 'node:path'
+import sharp from 'sharp'
 
 export const IMAGENS = new Set(['.jpg', '.jpeg', '.jfif', '.jpe', '.png', '.webp', '.gif', '.bmp', '.avif'])
 export const VIDEOS = new Set(['.mp4', '.webm', '.mov', '.mkv', '.avi', '.m4v'])
@@ -50,6 +51,26 @@ export async function medir(arquivo) {
   throw new Error('não consegui ler as medidas')
 }
 
+// Fundo vazado de verdade: algum ponto da imagem deixa ver o que está atrás. Ter o canal alfa todo opaco não conta.
+export async function temTransparencia(arquivo) {
+  try {
+    const imagem = sharp(arquivo, { failOn: 'none' })
+    return (await imagem.metadata()).hasAlpha === true && !(await imagem.stats()).isOpaque
+  } catch {
+    return false // formato que o sharp não lê (bmp)
+  }
+}
+
+// GIF com mais de um quadro: no vídeo ele continua sendo GIF (copiado como está).
+export async function gifAnimado(arquivo) {
+  try {
+    const m = await sharp(arquivo, { failOn: 'none' }).metadata()
+    return m.format === 'gif' && m.pages > 1
+  } catch {
+    return false
+  }
+}
+
 // Impressão visual: dHash de 64 bits (forma) mais as cores médias de uma grade 4x4.
 // O hash comum ignora cor, então a cor entra na comparação para a mesma imagem com outra cor contar como outra.
 export async function assinatura(arquivo) {
@@ -58,7 +79,7 @@ export async function assinatura(arquivo) {
   if (forma.length < 72 || cor.length < 48) throw new Error('assinatura incompleta')
   let bits = 0n
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits = (bits << 1n) | (forma[y * 9 + x] > forma[y * 9 + x + 1] ? 1n : 0n)
-  return { dhash: bits.toString(16).padStart(16, '0'), cor: [...cor.subarray(0, 48)] }
+  return { dhash: bits.toString(16).padStart(16, '0'), cor: [...cor.subarray(0, 48)], alfa: await temTransparencia(arquivo) }
 }
 
 const bitsDiferentes = (a, b) => {
@@ -68,7 +89,7 @@ const bitsDiferentes = (a, b) => {
   return n
 }
 
-// Mesma imagem em qualidades diferentes: forma igual, cor igual e mesma proporção.
+// Mesma imagem em qualidades diferentes: forma igual, cor igual e mesma proporção. A vazada e a de fundo cheio são duas (quem compara o alfa é o acervo).
 export function mesmaImagem(a, b) {
   if (!a.dhash || !b.dhash || !a.cor || !b.cor) return false
   const proporcao = Math.abs(a.largura / a.altura - b.largura / b.altura) / (a.largura / a.altura)

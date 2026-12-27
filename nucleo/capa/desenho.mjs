@@ -1,14 +1,8 @@
 // Desenho da capa em grade: círculos com arte e nome embaixo. Sem nada de assunto; estilo vem dos parâmetros (o canal declara em [capa]).
-import { existsSync } from 'node:fs'
 import sharp from 'sharp'
-
-const FONTES_PADRAO = ['C:/Windows/Fonts/comicbd.ttf', 'C:/Windows/Fonts/arialbd.ttf']
+import { acharFonte } from '@studio/base'
 
 export const escapar = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-
-export function acharFonte(caminho) {
-  return [caminho, ...FONTES_PADRAO].find((f) => f && existsSync(f)) ?? null
-}
 
 // Distribui n itens em linhas de até `maxColunas`, com a última linha centralizada, e acha o maior círculo que cabe.
 export function layout(n, { largura = 1920, altura = 1080, maxColunas = 5, nomes = [] } = {}) {
@@ -79,10 +73,9 @@ export async function circulo(arquivo, d, ajuste, borda, corBorda) {
   return sharp(await figura.png().toBuffer()).composite([{ input: contorno }]).png().toBuffer()
 }
 
-async function nome(texto, { largura, fonte, arquivoFonte, cor }) {
-  const familia = arquivoFonte ? undefined : 'sans bold'
+async function nome(texto, { largura, fonte, letra, cor }) {
   const entrada = {
-    text: { text: `<span foreground="${cor}">${escapar(texto)}</span>`, font: `${arquivoFonte ? 'Comic Sans MS' : familia} Bold ${fonte}`, ...(arquivoFonte ? { fontfile: arquivoFonte } : {}), width: largura, align: 'center', rgba: true, dpi: 72, wrap: 'word', spacing: 0 },
+    text: { text: `<span foreground="${cor}">${escapar(texto)}</span>`, font: `${letra.familia} Bold ${fonte}`, ...(letra.arquivo ? { fontfile: letra.arquivo } : {}), width: largura, align: 'center', rgba: true, dpi: 72, wrap: 'word', spacing: 0 },
   }
   const png = await sharp(entrada).png().toBuffer()
   return png
@@ -90,14 +83,14 @@ async function nome(texto, { largura, fonte, arquivoFonte, cor }) {
 
 // itens: [{ nome, arquivo|null, zoom, x, y }] -> PNG (Buffer)
 export async function desenharCapa(itens, estilo = {}) {
-  const { largura = 1920, altura = 1080, fundo = '#ffffff', corBorda = '#000000', corTexto = '#000000', borda = 0.04, maxColunas = 5, fonte: caminhoFonte } = estilo
-  const arquivoFonte = acharFonte(caminhoFonte)
+  const { largura = 1920, altura = 1080, fundo = '#ffffff', corBorda = '#000000', corTexto = '#000000', borda = 0.04, maxColunas = 5, fonte, familia } = estilo
+  const letra = acharFonte(fonte, familia)
   const g = layout(itens.length, { largura, altura, maxColunas, nomes: itens.map((i) => i.nome) })
   const camadas = []
   const pecas = await Promise.all(itens.map(async (item, i) => {
     const p = g.posicoes[i]
     const bolinha = await circulo(item.arquivo, g.d, { zoom: item.zoom, x: item.x, y: item.y }, borda, corBorda)
-    const rotulo = await nome(item.nome, { largura: g.celula, fonte: g.fonte, arquivoFonte, cor: corTexto })
+    const rotulo = await nome(item.nome, { largura: g.celula, fonte: g.fonte, letra, cor: corTexto })
     const meta = await sharp(rotulo).metadata()
     return [
       { input: bolinha, left: p.x, top: p.y },

@@ -1,0 +1,50 @@
+{
+  "id": "guarda-asa-c01",
+  "nome": "Cartão que dá lugar à peça em 3D",
+  "descricao": "Palavra gigante, foto em cartão e o carro 3D que entra com a câmera indo até a parte citada.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Câmera que desliza pela carroceria até a parte citada",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Foto do cartão",
+      "largura": {
+        "campo": "larguraDaFoto",
+        "padrao": 1100
+      },
+      "altura": {
+        "campo": "alturaDaFoto",
+        "padrao": 680
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "ajuda": {
+    "palavra": "Palavra em letra gigante no alto, atrás do carro.",
+    "nota": "Até quatro palavras à mão, com seta para a peça.",
+    "cartaoFica": "Ligado, o cartão encolhe para o canto quando o carro entra. Desligado, ele sobe para fora.",
+    "azimuteDe": "De onde a câmera olha no começo: 90 é o lado, 180 a traseira.",
+    "azimuteAte": "De onde a câmera olha no fim: 90 é o lado, 180 a traseira.",
+    "aproximacaoAte": "Quanto a câmera chega perto da asa: 1 mostra o carro inteiro.",
+    "virar": "Liga quando o carro aparece de costas para o lado errado."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.410Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "quarto-fila-c01",
+  "nome": "Foto que encolhe até a vaga na fila",
+  "descricao": "A foto em tela cheia encolhe até a vaga dela numa fila de posições; as da frente ficam em tracejado.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Elemento que sobrevive à troca de cena",
+  "ajuda": {
+    "posicao": "Lugar da foto na fila, de 1 a 6. É também o total de vagas mostradas.",
+    "titulo": "Linha no alto que diz o que a fila mede.",
+    "tempoEncolhe": "Palavra em que a foto sai da tela cheia e vai para a vaga dela.",
+    "tempoPosicao": "Palavra em que o número da posição e a borda vermelha aparecem."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.422Z"
+  },
+  "usos": []
+}

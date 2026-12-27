@@ -1,0 +1,51 @@
+{
+  "id": "troca-palavra-c01",
+  "nome": "Palavra que vira outra no horizonte",
+  "descricao": "Foto de céu claro fundida à página, com uma palavra gigante no céu que se embaralha e vira outra.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Palavra que vira outra no mesmo lugar",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Foto",
+      "largura": {
+        "campo": "larguraDaFoto",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaDaFoto",
+        "padrao": 860
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "somDoEfeito": [
+    { "tipo": "embaralhamento", "de": "tempoPalavra2", "ate": "tempoPalavra2Fim", "padraoDe": 2.5, "padraoAte": 3.1 }
+  ],
+  "ajuda": {
+    "tempoPalavra2Fim": "Quando as letras param de trocar; o som de baralho acaba junto.",
+    "imagem": "Foto com céu claro: o topo dela some na página, onde fica a palavra.",
+    "palavra1": "Palavra que aparece primeiro, em tinta escura.",
+    "palavra2": "Palavra em que a primeira se transforma, na cor de destaque.",
+    "alturaDaFoto": "Altura da faixa da foto, em pixels. Menor deixa mais espaço para a palavra."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.430Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "numero-janela-c01",
+  "nome": "Número que vira janela",
+  "descricao": "A página se fecha em volta da foto até sobrar o recorte de um número gigante com a foto dentro.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Mergulho que transforma letra em fundo (invertido)",
+  "ajuda": {
+    "numero": "Número de até três algarismos que recorta a foto.",
+    "legenda": "Tarja que some quando o número se fecha.",
+    "tempoNumero": "Palavra em que a página cobre a foto e deixa só o número."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.414Z"
+  },
+  "usos": []
+}

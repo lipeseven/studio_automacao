@@ -11,7 +11,8 @@
     "tempoArranca": "Instante em que a parte sai voando da foto e o vão aparece.",
     "rotulo2": "Texto à mão dentro do vão."
   },
-  "estado": "candidata",
+  "estado": "reprovada",
+  "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",
     "em": "2026-12-24T02:51:59.685Z"

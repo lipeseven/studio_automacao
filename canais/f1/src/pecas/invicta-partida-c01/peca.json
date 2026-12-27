@@ -1,0 +1,23 @@
+{
+  "id": "invicta-partida-c01",
+  "nome": "Marca do rival cortada ao meio",
+  "descricao": "Foto real com câmera que recua; a marca do rival, em letra gigante, é cortada por uma linha fina e as duas partes escorregam.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Palavra cortada por uma linha",
+  "ajuda": {
+    "faixa": "Uma palavra só, até 8 letras: ela ocupa a largura da tela.",
+    "feito": "Tarja vermelha com o que aconteceu.",
+    "tempoParte": "Palavra em que a marca é cortada.",
+    "dono": "De quem é a marca, pequeno, acima da palavra."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.411Z"
+  },
+  "usos": []
+}

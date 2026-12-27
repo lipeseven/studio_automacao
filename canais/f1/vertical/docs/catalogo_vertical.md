@@ -54,3 +54,18 @@ Sobreposições (opcionais, só o que a fala diz; nunca invente número):
 | ultrapassagem | carro ganha um empurrão azul e passa o outro | equipe | boost |
 | asa | asa traseira: abre e fecha, ar passando | — | abre, fecha |
 | moedas | pilhas de moedas crescendo até um teto vermelho (estúdio claro) | — | teto |
+
+## Repertório do vídeo de Spa (código em `src/videos/spa/`)
+Feito em cima de Suzuka. Para usar num vídeo novo, ler o arquivo e levar o trecho para a pasta do vídeo (nada de importar de lá).
+
+| O que resolve | Onde |
+|---|---|
+| Chuva em um setor só (cilindro no mundo, céu que fecha, menos sol embaixo) e asfalto molhado com reflexo | `luz.ts`, `palco.ts` |
+| Spray e poeira como volume macio (sem pontinhos) e gotas em volta da câmera | `volumes.ts` |
+| Profundidade de campo, névoa, borrão só na borda, passagens entre tomadas (íris, faixa, chicote, fusão) | `luz.ts`, `Filme.tsx` |
+| Filmagem: curvas por chaves, câmera polar no carro, carro no metro da volta, carro inteiro no quadro | `rig.ts` |
+| Conferência de carro tapado ou sem sombra | `palco.ts` (`tapado`, `semSombra`) |
+| Letreiro preso à câmera, letreiro de pé no terreno, placa de lugar visto do alto | `extras.ts` |
+| Vale em volta da pista e traçado antigo no mesmo espaço (dados de mapa e relevo) | `mundo.ts`, `ferramentas/preparar_spa.py`, `ferramentas/preparar_ardenas.py` |
+
+A malha da pista de Spa já convertida está em `dados/videos/spa/public/` (`circuito.*`, `ardenas.*`).

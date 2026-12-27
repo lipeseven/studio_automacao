@@ -1,0 +1,23 @@
+{
+  "id": "segundo-foco-c01",
+  "nome": "Carro na frente, motor sem foco",
+  "descricao": "Foto real ao fundo que perde o foco quando o carro 3D toma a frente.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Troca de foco entre dois planos",
+  "ajuda": {
+    "rotuloFrente": "Tarja vermelha do que ganhou prioridade.",
+    "rotuloFundo": "Tarja clara do que ficou para trás: encolhe e desfoca junto com a foto.",
+    "tempoDesfoca": "Palavra em que a foto do fundo perde o foco e a luz.",
+    "virar": "Liga quando o carro aparece de costas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.426Z"
+  },
+  "usos": []
+}

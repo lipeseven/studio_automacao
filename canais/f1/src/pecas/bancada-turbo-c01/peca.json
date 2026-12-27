@@ -1,0 +1,54 @@
+{
+  "id": "bancada-turbo-c01",
+  "nome": "Bancada: peça que sai e peça que encolhe",
+  "descricao": "Uma peça recortada na frente do ano gigante solta um pedaço; a câmera corre para outra peça, que encolhe na frente da palavra.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Bancadas de trabalho que a câmera percorre",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Foto da segunda bancada",
+      "largura": {
+        "campo": "larguraDaFoto",
+        "padrao": 900
+      },
+      "altura": {
+        "campo": "alturaDaFoto",
+        "padrao": 690
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "ajuda": {
+    "peca": "PNG com fundo vazado: o ano fica atrás da peça, sólido.",
+    "proporcao": "Largura dividida pela altura da foto da peça.",
+    "pedacoX": "Borda esquerda do pedaço que se solta, em % da foto.",
+    "pedacoL": "Largura do pedaço que se solta, em % da foto.",
+    "pedacoY": "Topo do pedaço que se solta, em % da foto.",
+    "pedacoA": "Altura do pedaço que se solta, em % da foto.",
+    "ano": "Número ou palavra em cinza atrás da peça.",
+    "nota": "Até quatro palavras à mão, com seta para a ponta direita da peça.",
+    "tempoSolta": "Palavra em que o pedaço sobe e deixa o contorno tracejado.",
+    "tempoCamera": "Palavra em que a câmera corre para a segunda bancada.",
+    "tempoEncolhe": "Palavra em que a peça encolhe e a palavra gigante fica inteira."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.395Z"
+  },
+  "usos": []
+}

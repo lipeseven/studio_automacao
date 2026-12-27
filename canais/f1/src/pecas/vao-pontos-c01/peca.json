@@ -1,0 +1,26 @@
+{
+  "id": "vao-pontos-c01",
+  "nome": "Foto que se parte e abre o vão",
+  "descricao": "Foto com dois rivais lado a lado se parte ao meio e o número da diferença conta no espaço entre as metades.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Espaço entre os carros como medida da vantagem",
+  "ajuda": {
+    "corteTopo": "Onde a linha do corte cruza o topo da foto, em % da largura.",
+    "corteBase": "Onde a linha do corte cruza a base da foto, em % da largura.",
+    "tarja1": "Primeira tarja sobre a metade da esquerda.",
+    "tarja2": "Segunda tarja, na cor de destaque.",
+    "numero": "Valor a que a contagem chega. Use só número do roteiro.",
+    "tempoAbre": "Palavra em que as metades se separam e a contagem começa.",
+    "tempoFimConta": "Palavra em que a contagem termina e a unidade aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.433Z"
+  },
+  "usos": []
+}

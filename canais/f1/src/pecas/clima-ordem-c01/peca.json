@@ -1,0 +1,71 @@
+{
+  "id": "clima-ordem-c01",
+  "nome": "Da garagem para a disputa",
+  "descricao": "A garagem esquenta em luz vermelha e a câmera corre para dois carros da mesma equipe, separados por uma barra.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Página contínua com empurrão de câmera",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Garagem",
+      "largura": {
+        "campo": "largura1",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "altura1",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Disputa",
+      "largura": {
+        "campo": "largura2",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "altura2",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "ajuda": {
+    "ordem": "Texto em pé dentro da barra vermelha.",
+    "divisa": "Onde a barra corta a foto, em % da largura.",
+    "tempoCalor": "Palavra em que a garagem se enche de luz vermelha.",
+    "tempoTroca": "Palavra em que a câmera corre da garagem para a pista.",
+    "tempoOrdem": "Palavra em que a barra desce e separa os dois carros.",
+    "video": "Vídeo da disputa; quando existe, entra no lugar da foto dos dois carros."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.402Z"
+  },
+  "usos": []
+}

@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { folga, type Palco } from "./palco";
 import type { Ficha } from "./carros";
 import { U, letreiro } from "./mundo";
-import { pessoa3D } from "./corpo";
+import { pessoa3D } from "../../comum/corpo";
 import { colete3D } from "./colete";
 
 const V3 = THREE.Vector3;

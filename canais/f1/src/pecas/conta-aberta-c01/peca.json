@@ -1,0 +1,46 @@
+{
+  "id": "conta-aberta-c01",
+  "nome": "Conta que não cabe",
+  "descricao": "Foto em painel e três fatos que se espremem num espaço tracejado pequeno demais.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Foto",
+      "largura": {
+        "campo": "larguraDaFoto",
+        "padrao": 870
+      },
+      "altura": {
+        "campo": "alturaDaFoto",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "ajuda": {
+    "item3": "Terceiro fato, na cor de destaque.",
+    "espaco": "Nome embaixo do espaço tracejado onde os fatos tentam caber.",
+    "tempoCabe": "Palavra em que os três fatos se juntam dentro do tracejado."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.404Z"
+  },
+  "usos": []
+}

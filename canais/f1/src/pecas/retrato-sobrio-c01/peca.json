@@ -1,0 +1,22 @@
+{
+  "id": "retrato-sobrio-c01",
+  "nome": "Retrato sóbrio",
+  "descricao": "Retrato em tela cheia com luz que se recolhe devagar e uma informação curta ao lado.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "ajuda": {
+    "rotulo": "Linha pequena acima da informação.",
+    "texto": "Uma ou duas palavras, em letra média.",
+    "tempoLuz": "Palavra em que as bordas escurecem e a luz fica só na pessoa."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.425Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "recuo-cartaz-c01",
+  "nome": "Festa dos outros na parede",
+  "descricao": "A foto recua e vira um quadro numa parede escura, com uma opinião declarada ao lado.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Hipótese declarada como leitura própria",
+  "ajuda": {
+    "aviso": "Tarja que avisa que a frase é opinião do canal.",
+    "frase": "Até duas linhas curtas em letra gigante. A barra / quebra a linha.",
+    "tempoRecuo": "Palavra em que a foto deixa a tela cheia e vira quadro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.423Z"
+  },
+  "usos": []
+}

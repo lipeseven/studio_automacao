@@ -4,8 +4,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { agachar, andar, apontar, carregar, neutro, olhar } from "../../../../comum/codigo3d/boneco";
-import { alcancar, malhar, pessoa3D, pisar, tronco, type OpcoesPessoa, type Pessoa } from "./corpo";
-import { capacete3D, type Capacete } from "./capacete";
+import { alcancar, malhar, pessoa3D, pisar, tronco, type OpcoesPessoa, type Pessoa } from "../../comum/corpo";
+import { capacete3D, type Capacete } from "../../comum/capacete";
 import { COBRE, FLUXO, TEMPO, canoCurvo, colete3D, mTubo, unidade3D } from "./colete";
 import { letreiro } from "./mundo";
 

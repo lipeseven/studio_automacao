@@ -1,0 +1,67 @@
+{
+  "id": "cavalo-escudo-c01",
+  "nome": "Detalhe enorme que pousa ao lado",
+  "descricao": "Um detalhe de outra foto invade a cena grande demais, diminui e pousa no espaço livre.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Peça enorme que invade a página anterior",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Foto de fundo",
+      "largura": {
+        "campo": "larguraDoFundo",
+        "padrao": 1920
+      },
+      "altura": {
+        "campo": "alturaDoFundo",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "detalhe",
+      "rotulo": "Detalhe",
+      "largura": {
+        "campo": "larguraDetalhe",
+        "padrao": 520
+      },
+      "altura": {
+        "campo": "alturaDetalhe",
+        "padrao": 700
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "ajuda": {
+    "detalhe": "Foto, ou logo em PNG com fundo vazado (entra solto, sem moldura).",
+    "nota": "Até quatro palavras à mão, com seta para o assunto da foto de fundo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.399Z"
+  },
+  "usos": []
+}

@@ -8,8 +8,8 @@ import { poePilotoNoCarro } from "../../../../comum/codigo3d/freio_cena";
 import type { Mundo } from "../../../../comum/codigo3d/mundo";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Dados } from "./dados";
-import { pessoa3D, type Pessoa } from "./corpo";
-import { capacete3D, type Capacete } from "./capacete";
+import { pessoa3D, type Pessoa } from "../../comum/corpo";
+import { capacete3D, type Capacete } from "../../comum/capacete";
 
 export const SEMENTE = { value: 0 }; // subquadro / total: espalha a trama do fantasma
 export type Traje = { inv: { value: THREE.Matrix4 }; corte: { value: THREE.Vector2 }; fantasma: { value: number }; luz: { value: number }; preenche: { value: number }; corLuz: { value: THREE.Color }; corFantasma: { value: THREE.Color } };
@@ -60,7 +60,7 @@ export function heroi(cena: THREE.Scene, cam: THREE.PerspectiveCamera, r: THREE.
   let velho: THREE.Object3D | null = null; car.traverse((o) => { if (!velho && o.userData.juntas) velho = o; });
   const dono = pessoa3D({ roupa: "macacao", base: "#1d3f9e", faixa: "#ffc814", detalhe: "#ffffff", semCabeca: true }), casco = capacete3D(dupla ? { base: "#ffffff", faixa: "#ffc814", escuro: "#d8362f" } : {});
   { const v = velho as unknown as THREE.Object3D, a = v.userData.juntas as Record<string, THREE.Object3D>, b = dono.userData.juntas; car.add(dono); dono.position.copy(v.position); dono.quaternion.copy(v.quaternion); dono.scale.copy(v.scale);
-    for (const k of Object.keys(b)) { b[k].quaternion.copy(a[k].quaternion); if (k.startsWith("ombro")) b[k].position.x = a[k].position.x; } b.raiz.position.copy(a.raiz.position); casco.position.set(0, -0.025, 0); b.pescoco.add(casco); v.visible = false; v.traverse((o) => { o.visible = false; }); for (const l of ["E", "D"]) dono.userData.maos[l].visible = false; dono.userData.ajuste.cinto.value = 1; }
+    for (const k of Object.keys(b)) { b[k].quaternion.copy(a[k].quaternion); if (k.startsWith("ombro")) b[k].position.x = a[k].position.x; } b.raiz.position.copy(a.raiz.position); casco.position.set(0, 0.018, 0); b.pescoco.add(casco); v.visible = false; v.traverse((o) => { o.visible = false; }); for (const l of ["E", "D"]) dono.userData.maos[l].visible = false; dono.userData.ajuste.cinto.value = 1; }
   // o briefing deste vídeo não quer marca na tela: saem o letreiro dos flancos dos pneus e o nome no volante
   car.traverse((o) => {
     if (o.name === "lateral_pneu") o.visible = false;

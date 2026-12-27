@@ -10,7 +10,8 @@
     "tempoChega": "Instante em que ele alcança a ponta.",
     "marco": "Nome do ponto da pista que chega pela direita no fim."
   },
-  "estado": "candidata",
+  "estado": "reprovada",
+  "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",
     "em": "2026-12-24T02:51:59.701Z"

@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { Palco } from "./palco";
 import { U } from "./mundo";
 import type { Ficha } from "./carros";
-import { alcancar, correr } from "./corpo";
+import { alcancar, correr } from "../../comum/corpo";
 import { neutro } from "../../../../comum/codigo3d/boneco";
 import { rolarRodas } from "../../../../comum/codigo3d/efeitos3d";
 import { FLUXO, TEMPO } from "./colete";

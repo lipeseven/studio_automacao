@@ -12,8 +12,9 @@ const V = join(dirname(fileURLToPath(import.meta.url)), '..')
 const RAIZ = join(V, '../../..')
 const [video, modo] = process.argv.slice(2)
 if (!video) { console.error('uso: node voz.mjs <video> [--so-tempos]'); process.exit(1) }
-const src = join(V, 'src/videos', video)
-const dados = join(V, 'dados/videos', video)
+// A Oficina guarda o vídeo na pasta do card e diz onde por estas variáveis.
+const src = process.env.OFICINA_CODIGO || join(V, 'src/videos', video)
+const dados = process.env.OFICINA_DADOS || join(V, 'dados/videos', video)
 const wav = join(dados, 'public/voz.wav')
 const paragrafos = readFileSync(join(src, 'narracao.txt'), 'utf8').split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean)
 mkdirSync(join(dados, 'public'), { recursive: true })

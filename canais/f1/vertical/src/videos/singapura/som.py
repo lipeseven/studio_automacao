@@ -1,9 +1,9 @@
 """Trilha e mixagem do vídeo de Singapura. python som.py gerar  (Stable Audio local: os efeitos; a música é a do canal, uma vez só)
 python som.py mixar <video mudo> <saida.mp4>   (voz na frente; whooshes, impactos e alertas nas palavras; sem motor)"""
-import json, subprocess, sys
+import json, os, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
-AQUI = Path(__file__).resolve().parent; V = AQUI.parents[2]; SAI = V / "dados/videos" / AQUI.name; AUD = SAI / "audio"; AUD.mkdir(parents=True, exist_ok=True)
+AQUI = Path(__file__).resolve().parent; V = Path(os.environ.get("OFICINA_VERTICAL") or AQUI.parents[2]); SAI = Path(os.environ.get("OFICINA_DADOS") or V / "dados/videos" / AQUI.name); AUD = SAI / "audio"; AUD.mkdir(parents=True, exist_ok=True)
 KIT = V / "sfx/banco"; SR = 48000; DUR = json.loads((AQUI / "video.json").read_text(encoding="utf-8"))["duracao"]
 if sys.argv[1] == "gerar":
     sys.path.insert(0, str(V / "ferramentas"))

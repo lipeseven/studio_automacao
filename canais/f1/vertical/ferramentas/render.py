@@ -4,11 +4,12 @@
   python render.py <video> filme [--am 10] [--de 0 --ate 999]                        blocos que faltam -> blocos/
   python render.py <video> final                                                     junta os blocos e mixa -> <video>_final.mp4
 """
-import argparse, json, math, subprocess, sys, tempfile
+import argparse, json, math, os, subprocess, sys, tempfile
 from pathlib import Path
 AQUI = Path(__file__).resolve().parent; V = AQUI.parent
 if len(sys.argv) < 3: sys.exit(__doc__)
-VIDEO = sys.argv.pop(1); SRC = V / "src/videos" / VIDEO; SAI = V / "dados/videos" / VIDEO
+# A Oficina guarda o vídeo na pasta do card e diz onde por estas variáveis.
+VIDEO = sys.argv.pop(1); SRC = Path(os.environ.get("OFICINA_CODIGO") or V / "src/videos" / VIDEO); SAI = Path(os.environ.get("OFICINA_DADOS") or V / "dados/videos" / VIDEO)
 CFG = json.loads((SRC / "video.json").read_text(encoding="utf-8")); FPS, DUR, BLOCO = 60, CFG["duracao"], CFG.get("bloco", 5.0)
 a = argparse.ArgumentParser(); a.add_argument("modo"); a.add_argument("t", nargs="*", type=float); a.add_argument("--am", type=int, default=None); a.add_argument("--escala", type=float, default=0.35)
 a.add_argument("--nome", default="folha"); a.add_argument("--col", type=int, default=6); a.add_argument("--medir", action="store_true"); a.add_argument("--auditar", action="store_true"); a.add_argument("--provas", action="store_true"); a.add_argument("--de", type=float, default=0); a.add_argument("--ate", type=float, default=999); o = a.parse_args()

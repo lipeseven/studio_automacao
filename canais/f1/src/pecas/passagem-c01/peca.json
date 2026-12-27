@@ -9,7 +9,8 @@
     "inverter": "Faz o objeto atravessar no sentido contrário.",
     "cor": "Pinta as faixas, o filete do pneu e as bordas da cortina."
   },
-  "estado": "candidata",
+  "estado": "reprovada",
+  "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",
     "em": "2026-12-24T02:51:59.694Z"

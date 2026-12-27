@@ -1,0 +1,23 @@
+{
+  "id": "anos-atras-c01",
+  "nome": "Anos que voltam",
+  "descricao": "Contador de ano que gira para trás sobre a foto em cinza até a cor voltar no ano certo.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Contador mecânico",
+  "ajuda": {
+    "anoDe": "Ano que aparece no começo.",
+    "anoAte": "Ano em que o contador para e a foto ganha cor.",
+    "rotulo": "Tarja embaixo do contador.",
+    "tempoChega": "Palavra em que o ano final é dito."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.392Z"
+  },
+  "usos": []
+}

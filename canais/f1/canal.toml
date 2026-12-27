@@ -4,6 +4,53 @@ formatos = [ "horizontal", "vertical" ]
 fps = 60
 motor_preferido = ""
 
+# Dados reais para os vídeos do horizontal (nucleo/edicao/dados.mjs): telemetria histórica e gratuita da OpenF1.
+[dados.horizontal]
+fornecedor = "horizontal/telemetria/index.mjs"
+
+# Letra dos vídeos montados pela Oficina (nucleo/edicao). Cada formato tem a sua: nada em comum entre eles.
+[video.horizontal]
+fonte = "C:/Windows/Fonts/impact.ttf"
+familia = "Impact"
+
+[video.horizontal.fontes.titulo]
+familia = "Impact, 'Arial Black', sans-serif"
+uso = "palavra ou número gigante, em maiúsculas"
+
+[video.horizontal.fontes.dado]
+familia = "Bahnschrift, 'Arial Narrow', Arial, sans-serif"
+peso = 700
+largura = "75%"
+uso = "dado, rótulo, tarja, frase de apoio, cronômetro"
+
+[video.horizontal.fontes.anotacao]
+familia = "'Segoe Print', 'Ink Free', cursive"
+uso = "anotação à mão, no máximo quatro palavras"
+
+# Montagem própria (nucleo/edicao/propria.mjs): o vertical é animação 3D, com código por vídeo.
+[montagem.vertical]
+modulo = "vertical/montagem.mjs"
+
+[video.vertical]
+fonte = "C:/Windows/Fonts/segoeuib.ttf"
+familia = "Segoe UI"
+
+# Direção (nucleo/direcao): o que o Diretor pode pedir neste formato.
+# memes = "piada": só quando o roteiro faz a piada. modelos3d: pasta do acervo com os .glb. videos: onde procurar vídeo na internet, em ordem.
+# canais_oficiais: do assunto, comum aos formatos; procurados antes do resto do YouTube.
+[direcao]
+canais_oficiais = ["https://www.youtube.com/@Formula1"]
+
+[direcao.horizontal]
+memes = "piada"
+modelos3d = "modelos3d"
+videos = ["youtube", "commons"]
+
+# Som (nucleo/edicao/som.mjs): efeitos e música de fundo, só no horizontal. Os sons dele estão em horizontal/som/catalogo.json.
+[som.horizontal]
+musica = true
+efeitos_por_minuto = 13
+
 # Capa (nucleo/capa): o roteiro decide entre grade (catálogo) e thumb (história). Aqui fica só o estilo da thumb do horizontal,
 # tirado das referências (palavra gigante + carro 3D).
 [capa.horizontal]

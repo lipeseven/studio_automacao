@@ -1,0 +1,25 @@
+{
+  "id": "telemetria-tracado",
+  "nome": "Traçado da volta",
+  "descricao": "Só no formato horizontal. Desenho da pista pela posição real do carro numa volta, colorido pela velocidade, com o velocímetro correndo e um trecho destacado. Precisa de um arquivo de dados já buscado (campo \"dados\", caminho dados/<nome>.json); sem ele, não use.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "formatos": ["horizontal"],
+  "ajuda": {
+    "dados": "Arquivo com a telemetria real desta volta, guardado no vídeo. Sem ele a cena não é renderizada.",
+    "titulo": "Palavra ou frase curta em letra grande no topo. Vazio deixa só o nome da pista e da sessão.",
+    "piloto": "Sigla do piloto cuja volta colore a pista e move o velocímetro. Vazio usa o primeiro do arquivo.",
+    "todos": "Liga os marcadores dos outros pilotos do arquivo, cada um no mesmo instante da própria volta.",
+    "rotacao": "Gira o desenho da pista, em graus, para caber melhor na tela.",
+    "destaqueDe": "Começo do trecho contornado, em % da volta. -1 deixa sem destaque.",
+    "destaqueAte": "Fim do trecho contornado, em % da volta.",
+    "anotacao": "Até quatro palavras escritas à mão ao lado do trecho destacado.",
+    "tempoVolta": "Palavra em que o carro sai da linha de largada.",
+    "tempoFimDaVolta": "Palavra em que a volta se completa. A volta real é acelerada para caber entre as duas.",
+    "tempoDestaque": "Palavra em que o trecho destacado aparece.",
+    "imagem": "Foto real atrás do traçado, escurecida e desfocada."
+  },
+  "estado": "disponivel",
+  "origem": null,
+  "usos": []
+}

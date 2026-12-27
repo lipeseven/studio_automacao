@@ -10,7 +10,8 @@
     "tempoPara": "Instante em que a esteira termina de frear.",
     "legenda": "Anotação sob os anos, que diz o que aconteceu naquele."
   },
-  "estado": "candidata",
+  "estado": "reprovada",
+  "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",
     "em": "2026-12-24T02:51:59.686Z"

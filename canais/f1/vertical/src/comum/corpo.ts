@@ -3,7 +3,7 @@
 // em repouso: costura e faixa nítidas em qualquer distância. Piloto sem rosto, com tom de pele (regra do canal).
 // Modelado olhando para -z, como criarPiloto; a raiz gira 180° e a pessoa fica de frente para +z.
 import * as THREE from "three";
-import { neutro } from "../../../../comum/codigo3d/boneco";
+import { neutro } from "../../../comum/codigo3d/boneco";
 
 type V3 = [number, number, number];
 const ABRE = 0.62; // braços abertos (rad) na pose em que a malha é feita
@@ -48,6 +48,8 @@ export function malhar(f: (p: V3) => number, a: V3, b: V3, passo: number): THREE
 
 // ---------------------------------------------------------------- o corpo (metros, em pé, olhando para -z)
 export type Roupa = "atleta" | "macacao" | "camada" | "mecanico";
+/** Junta do pescoço (m do chão). O queixo fica a uns 8 cm da linha dos ombros, como numa pessoa; subir isto deixa o corpo pescoçudo. */
+export const PESCOCO = 1.475;
 const OMB: V3 = [0.188, 1.415, 0.0], QUA: V3 = [0.09, 0.92, 0];
 const noBraco = (t: number): V3 => [OMB[0] + t * sA, OMB[1] - t * cA, 0]; // t metros do ombro para a mão (braço aberto)
 /** Distância ao corpo. `parte`: 0 tronco, 1 braço, 2 perna, 3 pescoço (a menor delas diz o dono do vértice). */
@@ -58,7 +60,7 @@ function corpoSDF(roupa: Roupa) {
     // tronco: quadril, cintura, caixa torácica, peito, trapézio, dorsais, glúteo
     let t = elip(p, [0, 0.955, 0.0], [0.158, 0.105, 0.108]); t = smin(t, elip(p, [0, 1.09, 0.0], [0.132, 0.15, 0.092]), 0.09); t = smin(t, elip(p, [0, 1.285, 0.006], [0.166, 0.17, 0.112]), 0.09);
     t = smin(t, elip(p, [0.074, 1.33, -0.068], [0.083, 0.062, 0.042]), 0.035); t = smin(t, elip(p, [0.075, 0.925, 0.062], [0.082, 0.085, 0.07]), 0.05); t = smin(t, elip(p, [0.105, 1.30, 0.045], [0.075, 0.14, 0.06]), 0.05);
-    t = smin(t, cone(p, [0.0, 1.485, 0.02], [0.160, 1.428, 0.008], 0.050, 0.036), 0.05);
+    t = smin(t, cone(p, [0.0, 1.485, 0.02], [0.160, 1.428, 0.008], 0.050, 0.036), 0.05); t = smin(t, cone(p, [0.040, 1.496, 0.024], [0.135, 1.446, 0.012], 0.040, 0.036), 0.04);
     if (roupa === "atleta") { t = smax(t, -cone(p, [0, 1.36, -0.125], [0, 1.02, -0.108], 0.006, 0.005), 0.02); }
     // braço: deltoide, bíceps, tríceps, antebraço, punho
     const c0 = noBraco(0.0), cE = noBraco(0.29), cP = noBraco(0.535);
@@ -67,14 +69,14 @@ function corpoSDF(roupa: Roupa) {
     // perna: coxa, joelho, panturrilha, canela
     const cJ: V3 = [0.09, 0.49, -0.004], cT: V3 = [0.09, 0.10, 0.012];
     let l = cone(p, [0.092, 0.90, 0.004], cJ, 0.088, 0.053); l = smin(l, elip(p, [0.096, 0.73, -0.026], [0.07, 0.16, 0.062]), 0.04); l = smin(l, elip(p, [0.09, 0.495, -0.012], [0.05, 0.05, 0.05]), 0.03); l = smin(l, cone(p, cJ, cT, 0.047, 0.034), 0.03); l = smin(l, elip(p, [0.094, 0.36, 0.030], [0.049, 0.115, 0.046]), 0.03);
-    let n = cone(p, [0, 1.46, 0.012], [0, 1.62, -0.006], 0.058, 0.052);
+    let n = cone(p, [0, 1.44, 0.016], [0, 1.59, -0.004], 0.061, 0.053);
     t -= folga; b -= folga; l -= folga; if (roupa !== "atleta") n -= 0.007;
     if (vestido) { // pano: mais solto na coxa e no antebraço, dobras no cotovelo, joelho, cintura e barra
       const fo = roupa === "mecanico" ? 1.25 : 1, tb = (p[0] - OMB[0]) * sA - (p[1] - OMB[1]) * cA;
       b -= 0.007 * fo; b -= fo * 0.0045 * Math.sin(tb * 95 + q[2] * 30 + Math.sin(q[2] * 60) * 0.8) * (Math.exp(-(((tb - 0.29) / 0.07) ** 2)) + 0.8 * Math.exp(-(((tb - 0.49) / 0.045) ** 2)) + 0.3);
       l -= 0.008 * fo + 0.007 * suave(0.45, 0.2, p[1]); l -= fo * 0.0055 * Math.sin(p[1] * 80 + q[0] * 22 + Math.sin(q[2] * 45)) * (Math.exp(-(((p[1] - 0.49) / 0.075) ** 2)) + Math.exp(-(((p[1] - 0.17) / 0.06) ** 2)) + 0.22);
       t -= fo * 0.0045 * Math.sin(p[1] * 72 + Math.sin(q[0] * 17) * 1.4) * (Math.exp(-(((p[1] - 1.05) / 0.07) ** 2)) + 0.25);
-      n = smin(n, cone(p, [0, 1.47, 0.012], [0, 1.535, 0.006], 0.068, 0.064), 0.012);
+      n = smin(n, cone(p, [0, 1.45, 0.014], [0, 1.515, 0.006], 0.071, 0.066), 0.012);
     }
     if (roupa === "atleta") { // camiseta de treino e bermuda soltas
 const tb = (p[0] - OMB[0]) * sA - (p[1] - OMB[1]) * cA; t = Math.min(t, smax(t - 0.010 - 0.004 * suave(1.2, 1.0, p[1]) - 0.0025 * Math.sin(p[1] * 60 + Math.sin(q[0] * 20) * 1.5), Math.max(0.965 - p[1], 0.080 - Math.hypot(p[0], (q[2] - 0.014) * 0.92), p[1] - 1.56), 0.006));
@@ -91,13 +93,13 @@ export const tronco = (roupa: Roupa) => { const { partes } = corpoSDF(roupa); re
 const cache = new Map<Roupa, THREE.BufferGeometry>();
 function geoCorpo(roupa: Roupa) {
   const c = cache.get(roupa); if (c) return c;
-  const { f, partes } = corpoSDF(roupa), corte = (p: V3) => Math.max(f(p), 0.115 - p[1], p[1] - 1.60, Math.abs(p[0]) > 0.3 ? (Math.abs(p[0]) - OMB[0]) * sA - (p[1] - OMB[1]) * cA - 0.528 : -1);
+  const { f, partes } = corpoSDF(roupa), corte = (p: V3) => Math.max(f(p), 0.115 - p[1], p[1] - (roupa === "atleta" ? 1.565 : 1.55), Math.abs(p[0]) > 0.3 ? (Math.abs(p[0]) - OMB[0]) * sA - (p[1] - OMB[1]) * cA - 0.528 : -1);
   const g = malhar(corte, [-0.60, 0.09, -0.22], [0.60, 1.63, 0.22], 0.0125), P = g.getAttribute("position"), n = P.count;
   const si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
   // ossos: 0 coluna, 1 pescoço, 2-4 braço E, 5-7 braço D, 8-10 perna E, 11-13 perna D
   for (let i = 0; i < n; i++) {
     const p: V3 = [P.getX(i), P.getY(i), P.getZ(i)], q = partes(p), lado = p[0] < 0 ? 0 : 1, ax = Math.abs(p[0]); const w: [number, number][] = [];
-    const tb = (ax - OMB[0]) * sA - (p[1] - OMB[1]) * cA, bracoE = suave(-0.045, 0.055, tb) * suave(0.02, -0.02, q[1] - Math.min(q[0], q[3]) - 0.03) , pn = suave(0.955, 0.845, p[1]) , pc = suave(1.50, 1.56, p[1]) * suave(0.10, 0.075, ax);
+    const tb = (ax - OMB[0]) * sA - (p[1] - OMB[1]) * cA, bracoE = suave(-0.045, 0.055, tb) * suave(0.02, -0.02, q[1] - Math.min(q[0], q[3]) - 0.03) , pn = suave(0.955, 0.845, p[1]) , pc = suave(PESCOCO - 0.03, PESCOCO + 0.03, p[1]) * suave(0.10, 0.075, ax);
     const B = p[1] > 0.86 ? bracoE : (ax > 0.34 ? 1 : 0), L = B > 0.5 && p[1] < 0.98 && ax > 0.3 ? 0 : pn * (1 - B), C = pc, T = Math.max(0, 1 - B - L - C);
     w.push([0, T], [1, C]); const cot = suave(0.245, 0.335, tb), jo = suave(0.545, 0.435, p[1]); w.push([2 + lado * 3, B * (1 - cot)], [3 + lado * 3, B * cot], [8 + lado * 3, L * (1 - jo)], [9 + lado * 3, L * jo]);
     w.sort((a, b) => b[1] - a[1]); const s = w.slice(0, 4).reduce((a, b) => a + b[1], 0) || 1; for (let k = 0; k < 4; k++) { si[i * 4 + k] = w[k][0]; sw[i * 4 + k] = w[k][1] / s; }
@@ -130,10 +132,10 @@ function calcado(bota: boolean) {
   const g = malhar(f, [-0.07, -0.095, -0.215], [0.07, bota ? 0.14 : 0.07, 0.115], 0.0058); peG.set(ch, g); return g;
 }
 let cabG: THREE.BufferGeometry | null = null, cabeloG: THREE.BufferGeometry | null = null, boneG: THREE.BufferGeometry | null = null;
-/** Cabeça sem rosto: crânio, testa, maçãs, nariz, queixo e orelhas (origem = junta do pescoço, y 1.53 do corpo). */
+/** Cabeça sem rosto: crânio, testa, maçãs, nariz, queixo e orelhas (origem = junta do pescoço, `PESCOCO`). */
 function cabeca() {
-  const f0 = (q: V3) => { const p: V3 = [Math.abs(q[0]), q[1], q[2]]; let d = elip(p, [0, 0.200, 0.012], [0.0765, 0.096, 0.094]); d = smin(d, elip(p, [0, 0.128, -0.022], [0.056, 0.066, 0.066]), 0.05); d = smin(d, elip(p, [0, 0.092, -0.052], [0.027, 0.020, 0.024]), 0.03); d = smin(d, elip(p, [0.033, 0.150, -0.055], [0.024, 0.02, 0.022]), 0.03); d = smin(d, elip(p, [0.018, 0.190, -0.066], [0.036, 0.014, 0.016]), 0.04);
-    d = smin(d, cone(p, [0, 0.182, -0.078], [0, 0.146, -0.098], 0.006, 0.0115), 0.022); d = smin(d, elip(p, [0.078, 0.160, 0.008], [0.009, 0.029, 0.018]), 0.006); d = smin(d, cone(p, [0, 0.0, 0.004], [0, 0.10, 0.0], 0.052, 0.046), 0.03); return d; };
+  const f0 = (q: V3) => { const p: V3 = [Math.abs(q[0]), q[1], q[2]]; let d = elip(p, [0, 0.200, 0.012], [0.0765, 0.096, 0.094]); d = smin(d, elip(p, [0, 0.128, -0.022], [0.060, 0.066, 0.066]), 0.05); d = smin(d, elip(p, [0, 0.092, -0.052], [0.027, 0.020, 0.024]), 0.03); d = smin(d, elip(p, [0.033, 0.150, -0.055], [0.024, 0.02, 0.022]), 0.03); d = smin(d, elip(p, [0.018, 0.190, -0.066], [0.036, 0.014, 0.016]), 0.04);
+    d = smin(d, cone(p, [0, 0.182, -0.078], [0, 0.146, -0.098], 0.006, 0.0115), 0.022); d = smin(d, elip(p, [0.078, 0.160, 0.008], [0.009, 0.029, 0.018]), 0.006); d = smin(d, cone(p, [0, 0.035, 0.008], [0, 0.10, 0.0], 0.044, 0.046), 0.03); return d; };
   cabG ??= malhar(f0, [-0.11, -0.04, -0.14], [0.11, 0.31, 0.13], 0.0062);
   cabeloG ??= malhar((p) => smax(f0(p) - 0.011 - 0.004 * Math.sin(p[0] * 90 + p[2] * 40) * Math.sin(p[2] * 70), -(p[1] - 0.205 - 0.75 * Math.max(-0.05, Math.min(0.045, -p[2] - 0.0)) + 0.075 * suave(0.0, 0.05, p[2])), 0.012), [-0.12, 0.05, -0.12], [0.12, 0.33, 0.14], 0.0066);
   boneG ??= malhar((p) => { const casco = smax(elip(p, [0, 0.215, 0.012], [0.091, 0.098, 0.108]), 0.222 - p[1], 0.004); const aba = Math.max(elip(p, [0, 0.224 - 0.5 * p[0] * p[0] * 6, -0.115], [0.073, 0.012, 0.085]), p[2] + 0.055); return smin(casco, aba, 0.008); }, [-0.12, 0.18, -0.22], [0.12, 0.33, 0.14], 0.0066);
@@ -151,11 +153,11 @@ const REGIAO = `vec4 regiao(vec3 r) { float ax = abs(r.x), u = ax - 0.188, v = r
 const DESENHO: Record<Roupa, string> = {
   // camiseta com ombro e lateral em outra cor, bermuda com faixa; pele de fora
   atleta: `bool br = o.x > 0.5 && o.x < 1.5, per = o.x > 1.5; c = pele; pano = 0.0;
-    if (br ? o.y < 0.152 : (!per && r.y > 0.968 && length(vec2(r.x, (r.z - 0.014) * 0.92)) > 0.079)) { c = base; pano = 1.0; if (br && o.y > 0.128) c = faixa; if (!br && abs(r.x) > 0.138 && r.y < 1.30) c = faixa; if (!br && length(vec2(r.x, (r.z - 0.014) * 0.92)) < 0.092 && r.y > 1.36) c = faixa; if (!br && abs(r.y - 1.225) < 0.014 && r.z < 0.0) c = detalhe; if (!br && abs(r.y - 1.195) < 0.006 && r.z < 0.0) c = detalhe; }
+    if (br ? o.y < 0.152 : (!per && r.y > 0.968 && length(vec2(r.x, (r.z - 0.014) * 0.92)) > 0.0845)) { c = base; pano = 1.0; if (br && o.y > 0.128) c = faixa; if (!br && abs(r.x) > 0.138 && r.y < 1.30) c = faixa; if (!br && length(vec2(r.x, (r.z - 0.014) * 0.92)) < 0.097 && r.y > 1.36) c = faixa; if (!br && abs(r.y - 1.225) < 0.014 && r.z < 0.0) c = detalhe; if (!br && abs(r.y - 1.195) < 0.006 && r.z < 0.0) c = detalhe; }
     else if (!br && r.y < 0.98 && r.y > 0.612) { c = detalhe * 0.10; pano = 1.0; if (abs(r.x) > 0.186) c = faixa; if (r.y < 0.627) c = faixa; }`,
   // macacão de prova: ombro claro, faixa diagonal no peito, lateral e punho, zíper, cinto de pano, costuras
   macacao: `pano = 1.0; c = base; bool br = o.x > 0.5 && o.x < 1.5, per = o.x > 1.5 && o.x < 2.5; if (!br && !per) { float dg = r.y + abs(r.x) * 0.55; if (dg > 1.445 && r.y > 1.3) c = detalhe; else if (dg > 1.425 && r.y > 1.3) c = faixa; if (abs(r.x) > 0.135 && r.y < 1.31) c = faixa; if (abs(r.x) > 0.150 && r.y < 1.31) c = detalhe;
-      if (abs(r.y - 1.035) < 0.021) c = base * 0.45; if (abs(r.y - 1.035) < 0.015 && abs(r.x) < 0.030 && r.z < 0.0) c = detalhe; if (r.y > 1.497) c = base * 0.5; if (abs(r.x) < 0.011 && r.z < 0.0 && r.y > 1.05) c = base * 0.35; if (abs(r.x) < 0.0045 && r.z < 0.0 && r.y > 1.05) c = r.y < mix(1.05, 1.50, ziper) ? vec3(0.62) : vec3(0.05); }
+      if (abs(r.y - 1.035) < 0.021) c = base * 0.45; if (abs(r.y - 1.035) < 0.015 && abs(r.x) < 0.030 && r.z < 0.0) c = detalhe; if (r.y > 1.497 && length(vec2(r.x, r.z - 0.012)) < 0.082) c = base * 0.5; if (abs(r.x) < 0.011 && r.z < 0.0 && r.y > 1.05) c = base * 0.35; if (abs(r.x) < 0.0045 && r.z < 0.0 && r.y > 1.05) c = r.y < mix(1.05, 1.50, ziper) ? vec3(0.62) : vec3(0.05); }
     if (br) { if (o.y < 0.055) c = detalhe; else if (o.y < 0.075) c = faixa; if (abs(o.z) < 0.42 && o.y > 0.075) c = detalhe; else if (abs(o.z) < 0.58 && o.y > 0.075) c = faixa; if (o.y > 0.485) c = faixa; }
     if (per) { if (abs(o.z) < 0.36) c = detalhe; else if (abs(o.z) < 0.52) c = faixa; if (r.y < 0.165) c = faixa; float cs = min(abs(r.y - 0.60), abs(r.y - 0.40)); if (cs < 0.0035) c *= 0.72; }
     if (cinto > 0.5 && !br && !per) { float xc = mix(0.022, 0.082, smoothstep(1.02, 1.36, r.y)), dc = abs(abs(r.x) - xc); if (r.y > 1.02 && dc < 0.026) c = dc > 0.021 ? vec3(0.02) : vec3(0.05, 0.06, 0.10); if (abs(r.y - 1.02) < 0.028 && r.z < 0.0) c = vec3(0.05, 0.06, 0.10); if (length(r.xy - vec2(0.0, 1.03)) < 0.032 && r.z < 0.0) c = vec3(0.75, 0.78, 0.85); }`,
@@ -200,7 +202,7 @@ export type OpcoesPessoa = { roupa: Roupa; base?: string; faixa?: string; detalh
 export function pessoa3D(o: OpcoesPessoa): Pessoa {
   const cores: Cores = { base: o.base ?? "#1d3f9e", faixa: o.faixa ?? "#ffc814", detalhe: o.detalhe ?? "#ffffff", pele: o.pele ?? "#c98d68" }, aj = novoAjuste(), luva = o.roupa === "macacao" || o.roupa === "mecanico";
   const g = new THREE.Group() as Pessoa, B = (nome: string, pai: THREE.Object3D, x: number, y: number, z = 0) => { const b = new THREE.Bone(); b.name = nome; b.position.set(x, y, z); pai.add(b); return b; };
-  const raiz = B("raiz", g, 0, 0), coluna = B("coluna", raiz, 0, 0.92), pescoco = B("pescoco", coluna, 0, 0.61), J: Record<string, THREE.Object3D> = { raiz, coluna, pescoco };
+  const raiz = B("raiz", g, 0, 0), coluna = B("coluna", raiz, 0, 0.92), pescoco = B("pescoco", coluna, 0, PESCOCO - 0.92), J: Record<string, THREE.Object3D> = { raiz, coluna, pescoco };
   const ossos: THREE.Bone[] = [coluna, pescoco];
   for (const [l, s] of [["E", -1], ["D", 1]] as const) { const om = B("ombro" + l, coluna, s * OMB[0], OMB[1] - 0.92), co = B("cotovelo" + l, om, 0, -0.29), pu = B("pulso" + l, co, 0, -0.245); Object.assign(J, { ["ombro" + l]: om, ["cotovelo" + l]: co, ["pulso" + l]: pu }); ossos.push(om, co, pu); om.rotation.z = s * ABRE; }
   for (const [l, s] of [["E", -1], ["D", 1]] as const) { const qu = B("quadril" + l, raiz, s * QUA[0], QUA[1]), jo = B("joelho" + l, qu, 0, -0.43), to = B("tornozelo" + l, jo, 0, -0.415); Object.assign(J, { ["quadril" + l]: qu, ["joelho" + l]: jo, ["tornozelo" + l]: to }); ossos.push(qu, jo, to); }

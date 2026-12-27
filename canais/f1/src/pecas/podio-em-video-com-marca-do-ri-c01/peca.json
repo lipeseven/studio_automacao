@@ -1,0 +1,33 @@
+{
+  "id": "podio-em-video-com-marca-do-ri-c01",
+  "nome": "Pódio em vídeo com marca do rival cortada",
+  "descricao": "Vídeo real da comemoração em tela cheia, com duas tarjas no alto e a marca do rival em letra gigante cortada por uma linha fina. Sem vídeo, mostra a foto.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Palavra cortada por uma linha",
+  "ajuda": {
+    "video": "Ocupa a tela inteira, sem som, no lugar da foto. Escreva acervo:ID do clipe; vazio, a cena mostra a foto. De preferência do canal oficial da Fórmula 1, sem o HUD e com a origem anotada.",
+    "videoInicio": "Segundo do clipe em que a cena começa. Depois dele precisam sobrar pelo menos 9,3 s de vídeo.",
+    "imagem": "Só aparece enquanto o campo de vídeo está vazio.",
+    "local": "Texto da tarja clara, a primeira a entrar no alto à esquerda.",
+    "feito": "Texto da tarja vermelha, logo abaixo da clara. Até uns 24 caracteres para não chegar ao rosto.",
+    "dono": "Nome pequeno que aparece acima da palavra gigante.",
+    "faixa": "Palavra que a linha vermelha corta ao meio. Uma só, até 8 letras: ela ocupa a largura da tela.",
+    "tempoParte": "Instante em que a linha vermelha passa e as duas metades escorregam.",
+    "tempoLimpa": "Instante em que tarjas e palavra se recolhem e fica só a comemoração. Espera pelo menos 0,8 s depois do corte.",
+    "videoZoomDe": "Quão fechado o vídeo começa: 1 mostra o quadro inteiro, 1,1 corta 10%. Maior que o zoom do fim, a câmera recua.",
+    "videoZoomAte": "Quão fechado o vídeo termina: 1 mostra o quadro inteiro.",
+    "videoFocoX": "Lado do vídeo que o zoom preserva: 0 é a esquerda, 1 a direita. Só tem efeito com zoom acima de 1.",
+    "videoFocoY": "Altura do vídeo que o zoom preserva: 0 é o topo, 1 a base. Use para tirar o rosto e o troféu de trás dos textos."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-26T00:27:45.253Z"
+  },
+  "usos": [],
+  "exclusiva": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "duas-pontas-c01",
+  "nome": "Luz que troca de lado",
+  "descricao": "Foto de dois carros lado a lado com a luz passando de um para o outro, junto do ponto forte e do ponto fraco.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Câmera que vai de um rival ao outro",
+  "ajuda": {
+    "ladoDoAssunto": "Lado da foto em que está o carro de que a fala trata: a luz começa nele.",
+    "forte": "Tarja clara com seta para cima.",
+    "fraco": "Tarja vermelha com seta para baixo.",
+    "tempoFraco": "Palavra em que a luz passa para o rival e a tarja vermelha entra."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.405Z"
+  },
+  "usos": []
+}

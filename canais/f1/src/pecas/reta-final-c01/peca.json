@@ -1,0 +1,25 @@
+{
+  "id": "reta-final-c01",
+  "nome": "Mergulho no ponto de fuga",
+  "descricao": "A câmera acelera para o fundo da pista e uma palavra cresce a partir do horizonte.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Palavra curta que nasce no horizonte e enche a tela.",
+    "fugaX": "Onde a pista some no horizonte: 0 é a esquerda da tela, 1 a direita.",
+    "fugaY": "Onde a pista some no horizonte: 0 é o topo da tela, 1 a base.",
+    "tempoAcelera": "Palavra em que as bordas começam a borrar.",
+    "tempoPalavra": "Palavra em que o texto cresce a partir do horizonte.",
+    "video": "Vídeo real da chegada à reta; quando existe, entra no lugar da foto, sem borrão feito."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.424Z"
+  },
+  "usos": []
+}

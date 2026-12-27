@@ -1,0 +1,29 @@
+{
+  "id": "asa-vira-c01",
+  "nome": "Peça que vira",
+  "descricao": "Vídeo real da peça virando, com tarja antes e depois; sem vídeo, um recorte da foto se solta e gira.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "ajuda": {
+    "imagem": "Foto em 16:9: a moldura é medida sobre ela.",
+    "recorteX": "Borda esquerda do recorte: 0 é a esquerda da foto, 1 a direita.",
+    "recorteY": "Topo do recorte: 0 é o topo da foto, 1 a base.",
+    "recorteL": "Largura do recorte, em fração da foto.",
+    "recorteA": "Altura do recorte, em fração da foto.",
+    "tempoSolta": "Palavra em que o recorte vem para o centro e a foto desfoca.",
+    "tempoVira": "Palavra em que o recorte gira de cabeça para baixo.",
+    "tempoAr": "Palavra em que as linhas de ar aparecem.",
+    "video": "Vídeo da peça em funcionamento; quando existe, entra no lugar do recorte da foto.",
+    "video2": "Vídeo que abre a cena, até o corte."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.394Z"
+  },
+  "usos": []
+}

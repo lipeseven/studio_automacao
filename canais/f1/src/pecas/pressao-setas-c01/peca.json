@@ -1,0 +1,25 @@
+{
+  "id": "pressao-setas-c01",
+  "nome": "Setas de pressão sobre o carro",
+  "descricao": "Setas descem sobre o carro real; no momento da perda, as de fora viram contorno tracejado.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Contorno tracejado para o que falta",
+  "ajuda": {
+    "rotulo": "Tarja clara com o nome da força.",
+    "perda": "Tarja vermelha que entra quando parte das setas some.",
+    "centro": "Onde fica o meio do conjunto de setas: 0 é a esquerda da tela, 1 a direita.",
+    "base": "Até onde as setas descem: 0 é o topo da tela, 1 a base.",
+    "abertura": "Espaço entre as setas. Maior espalha o conjunto.",
+    "tempoPerda": "Palavra em que as duas setas de fora viram tracejado e sobem."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.420Z"
+  },
+  "usos": []
+}

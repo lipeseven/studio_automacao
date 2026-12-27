@@ -1,0 +1,22 @@
+{
+  "id": "virada-cortina-c01",
+  "nome": "Cortina da virada",
+  "descricao": "A foto perde a cor e uma cortina escura sobe com um número gigante.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Tela de cor cheia que nega a frase anterior",
+  "ajuda": {
+    "numero": "Um ou dois caracteres em letra gigante.",
+    "tempoCinza": "Palavra em que a foto começa a perder a cor.",
+    "tempoCortina": "Palavra em que a cortina escura sobe e cobre a foto."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-24T11:32:14.434Z"
+  },
+  "usos": []
+}

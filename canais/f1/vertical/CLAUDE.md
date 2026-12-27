@@ -8,20 +8,24 @@ Antes de começar, assistir a `referencias/suzuka/suzuka_final_leve.mp4` (quadro
 (`PROGRESSO.md` conta o que foi feito e o que o Felipe pediu para corrigir) e `docs/folha_de_estilos.md`.
 
 Regras que saíram dos ajustes dele: corte sempre na palavra; o carro sempre com sombra (`render.py <video> quadros 3 --auditar` tem de dar 0);
-sequência de ação contínua em plano-sequência; sem som de motor de carro.
+sequência de ação contínua em plano-sequência; sem som de motor de carro;
+pessoa com pescoço em proporção humana, nunca pescoçuda: usar `src/comum/corpo.ts` (queixo a uns 8 cm da linha dos ombros) e conferir de perto, com e sem capacete.
 
 ## Onde está cada coisa
 | Pasta | O que é |
 |---|---|
 | `src/videos/<video>/` | código do vídeo (`Filme.tsx`, mundo, carros, câmeras, `cenas.ts`), `som.py`, `narracao.txt`, `tempos_voz.json`, `video.json` (duração) |
-| `src/comum/` | kit (legenda, fonte), fonte 3D, logos: compartilhado entre os vídeos verticais |
+| `src/comum/` | kit (legenda, fonte), fonte 3D, logos, pessoas (`corpo.ts`) e capacete (`capacete.ts`): compartilhado entre os vídeos verticais |
 | `src/video/` | cena por plano (`Vertical.tsx`) e infográficos do método anterior; serve de repertório |
 | `ferramentas/` | `render.py`, `voz.mjs`, `preparar.py` (pista no estilo desenho), `gerador.py` (música e efeitos) |
 | `sfx/` | banco de efeitos (`banco/`, só na máquina) e a busca no Freesound: `python sfx/freesound.py buscar` / `baixar` (chave `FREESOUND_API_KEY` no `.env`; só CC0 e CC BY, créditos em `catalogo.json`) |
 | `dados/videos/<video>/` | voz, malhas, sons, blocos e o vídeo final; fora do git |
 | `../comum/` e `../acervo/modelos3d/` | modelos 3D e Assetto Corsa, comuns aos dois formatos (ver `../CLAUDE.md`) |
 
-## Vídeo novo
+## Pela Oficina
+O vídeo é feito só pela Oficina (`montagem.mjs`): o código parte do de Singapura (aceita a folha de quadros e a auditoria), com Suzuka como régua de qualidade; tudo fica na pasta do card (`dados/videos/<card>/codigo/` e `montagem/`), a voz é o áudio do Felipe e só os blocos de 5 s que mudaram são refeitos. O Diretor não roda comandos e não gera áudio (banco e música do canal). Nas pastas `src/videos/` e `dados/videos/` abaixo ficam os vídeos feitos pelo chat.
+
+## Vídeo novo (pelo chat)
 O roteiro chega como **briefing** (`EXPLICANDO F1 — BRIEFING DE PRODUÇÃO`, seções numeradas, sempre o mesmo esqueleto):
 `node ferramentas/briefing.mjs "<arquivo.txt>" <video>` grava `narracao.txt` (só a seção 1, o que é falado) e `briefing.md`.
 Ler o briefing inteiro antes de dirigir: destaques por trecho (7), estilo (9) e evitar (5) mandam nas cenas; pausas (8) na voz;

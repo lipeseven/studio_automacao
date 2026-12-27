@@ -19,26 +19,35 @@ As referências usam três vozes de letra. As fontes abaixo já estão no Window
 | Dado, rótulo, tarja, frase de apoio, cronômetro | `Bahnschrift, 'Arial Narrow', Arial, sans-serif`, com `fontWeight: 700` e `fontStretch: '75%'` | letra condensada, limpa, algarismos alinhados |
 | Anotação à mão | `'Segoe Print', 'Ink Free', cursive` | no máximo quatro palavras, junto de seta ou traço, em tamanho legível no celular |
 
-- Enquanto a identidade do vídeo vier com `Comic Sans MS`, toda peça declara a própria `fontFamily` na raiz e em cada texto de outro papel. Isto substitui, neste formato, a ordem do manual de não trocar a `fontFamily`. Em HyperFrames, vale o mesmo: use estas famílias, não `fonts/fonte.ttf`.
-- Quando a identidade trouxer outra família, use a dela no papel da palavra gigante e mantenha as outras duas vozes.
+- As três vêm do `canal.toml` (`[video.horizontal]`): a Impact é a fonte herdada da identidade, e as três estão em `identidade.fontes` (`titulo`, `dado`, `anotacao`). A palavra gigante herda; todo texto de dado ou de anotação declara a `fontFamily` do seu papel. Em HyperFrames, use estas famílias pelo nome.
+- Vídeo montado antes disso tem `Comic Sans MS` gravada na identidade até ser montado de novo por inteiro. Nele, toda peça nova declara a própria `fontFamily` na raiz e em cada texto de outro papel.
 - O contraste vem do fundo, da sombra suave, do desfoque ou de uma tarja de cor cheia, não de contorno preto em volta das letras.
 
 ## Nada de desenho 2D no lugar da coisa real
 - Carro, piloto, pessoa, peça, motor, asa, pneu, pista, semáforo, garagem e animal nunca são desenhados em SVG, CSS, canvas ou ícone para representar a cena. Carrinho visto de cima feito de formas é proibido, inclusive em faixa de pista, gráfico de posição e ultrapassagem.
 - Também não entra ilustração, imagem gerada por IA nem imagem com cara de gerada por IA.
-- O que pode ser desenhado é a camada de informação sobre o material real: seta, círculo, colchete, sublinhado, contorno tracejado, moldura, linha de chamada, eixo, linha de gráfico, traçado de circuito a partir de dado real, tarja e desenho técnico discreto ao fundo. O desenho explica o objeto; nunca é o objeto.
+- O que pode ser desenhado é a camada de informação sobre o material real: seta, círculo, colchete, sublinhado, contorno tracejado (só para ausência, ver as correções abaixo), moldura, linha de chamada, eixo, linha de gráfico, traçado de circuito a partir de dado real, tarja e desenho técnico discreto ao fundo. O desenho explica o objeto; nunca é o objeto.
 - As técnicas da folha que citam boneco, ícone, metáfora desenhada, pictograma ou metade em desenho só entram dentro deste limite: o assunto principal da cena continua sendo foto, vídeo ou 3D realista.
 
 ## De onde vem a imagem, em ordem de preferência
 1. Vídeo ou foto real do que a frase diz, vindo da direção do vídeo.
-2. Modelo 3D do acervo comum (`acervo/modelos3d/`: carros, pneus e pistas em `.glb`) com acabamento realista, quando a frase trata de forma, peça, posição, comparação ou movimento. Os `.glb` são grandes e só podem ser usados se o sistema os entregar em `public/` do vídeo. Se não estiverem lá, não tente contornar e não desenhe um substituto: passe para o item 3.
+2. Modelo 3D do acervo comum (`acervo/modelos3d/`: carros, pneus e pistas em `.glb`) com acabamento realista, quando a frase trata de forma, peça, posição, comparação ou movimento. A lista vem no pedido do capítulo e o sistema leva para o vídeo o que a cena usar (peça `modelo-3d` ou peça própria com o `Cena3D`). Modelo que não está na lista não existe: não desenhe um substituto, passe para o item 3.
 3. Foto real recortada, com profundidade, sombra, câmera e anotação por cima.
 4. Só dado e tipografia, quando a frase é um número ou uma virada.
 5. `sem-imagem`, quando nada disso serve.
 
-Exemplo do trecho reprovado (ultrapassagem de quarto para primeiro na largada): em vez de carrinhos numa faixa, usar o vídeo ou a foto da largada com o carro destacado e a posição contando de P4 a P1, ou os carros 3D do acervo na pista, com a câmera acompanhando.
+Exemplo do trecho reprovado (ultrapassagem de quarto para primeiro na largada): em vez de carrinhos numa faixa, usar o vídeo ou a foto da largada com o carro destacado e a posição contando de P4 a P1, ou os carros 3D do acervo em estúdio, lado a lado, com a câmera passando de um para o outro.
 
 Meme não é linguagem padrão deste canal. Só entra quando o roteiro faz a piada, como foto ou vídeo real, e nunca como desenho. Isto vale também para a escolha de imagens na direção.
+
+## Correções do Felipe no segundo rascunho
+- **Assunto em movimento pede vídeo.** Largada, ultrapassagem, toque, asa que gira e chegada à reta entram com o vídeo real do fato, não com foto. O clipe vem de preferência do canal oficial, só com o trecho usado, sem áudio, com a origem anotada e o HUD da transmissão fora do quadro. O nome do piloto pode acompanhar o carro.
+- **A imagem bate com a frase inteira:** a equipe, o piloto, o ano e o lugar. Se a frase diz reta, o carro está na reta; se fala da Ferrari, não aparece uma Red Bull.
+- **Quando o assunto é a marca, entra o logo oficial**, recortado. Foto já usada no vídeo só volta quando a repetição tem motivo.
+- **Palavra ou número de fundo é sólido e fica atrás.** O objeto entra recortado, com fundo vazado, e cobre parte da letra. Nada de letra translúcida nem de `mixBlendMode` que deixe a letra aparecer através do objeto.
+- **Tracejado só significa ausência ou espaço reservado** (a vaga de quem ainda não chegou). Não contorna palavra, peça retirada nem objeto que muda de tamanho. Quando couber, é fino (cerca de 4 px), de pontas redondas, parado depois de se desenhar, e a silhueta é um preenchimento suave.
+- **Texto inteiro e dentro da margem** de 60 px, com til e acento completos, durante toda a cena. Marca presa a um ponto da imagem para na margem quando a câmera se move. Só sai da tela o texto cuja saída é o próprio efeito.
+- **Efeito com acabamento de motion design.** Faixa rasgada, dente de serra e pedaço que cai girando ficam com cara de IA. Prefira máscara, corte reto e fino, deslocamento curto e curva de aceleração suave.
 
 ## Linguagem visual das 6 referências
 Para calibrar o olhar, não para virar cota. Nos cinco vídeos sobre equipes, a página gráfica ocupa de 42% a 58% do tempo, a pista em 3D de 22% a 26% e o estúdio com carro ou peça de 12% a 18%. O vídeo sobre patrocínio é a exceção: 34% de página, 25% de imagem real e 18% de 3D.
@@ -50,8 +59,21 @@ Para calibrar o olhar, não para virar cota. Nos cinco vídeos sobre equipes, a 
 - **Dado com prova.** Gráfico, telemetria e cronômetro só com número real e fonte. Gráfico "ilustrativo" não entra.
 - **Pouco texto.** Uma palavra gigante por vez e apoio curto; a tela não repete a frase falada.
 
+## Som: efeitos e música de fundo
+Decisão do Felipe: o horizontal tem efeitos sonoros e, vez ou outra, música de fundo. Os números vêm das seis referências; o timbre foi rotulado por máquina, então o ouvido decide.
+- **Origem:** só gravação ou música de banco gratuito, com o Freesound (API) em primeiro lugar. Nada de áudio feito por código nem marcado como gerado por IA. Baixar só o que o vídeo vai usar, direto para o acervo, com link, autor e licença. Vale CC0; CC BY entra com o crédito na descrição do vídeo; NC nunca. A licença se confere no item, pela API, não no resultado de busca. Antes de baixar, procurar em `som/catalogo.json`.
+- **Quantidade:** de 6 a 13 efeitos por minuto. O efeito marca o que muda na tela: página ou câmera que corre, palavra ou número gigante, item de lista (um golpe por item), peça que se move. Corte seco comum fica sem som.
+- **Sincronia:** o ponto forte do som cai no instante do movimento, com até 0,3 s de folga. Cada efeito aponta para o campo de tempo da cena, nunca para um segundo solto.
+- **Volume contra a voz:** golpe de página de 3 a 9 dB abaixo; tarja, clique e som ambiente de 9 a 14 dB abaixo. O golpe mais forte fica para duas ou três viradas do vídeo.
+- **Som real do assunto primeiro:** vídeo de pista leva som de carro da mesma era do motor (V6 híbrido de 2014 em diante para carro atual), porque o público percebe. O som do clipe da transmissão não é usado.
+- **Digitação e embaralhamento:** usar, quando a frase pedir, o efeito de digitação (o texto ou a imagem se escreve na tela) com som de teclado, e o embaralhamento de letras com som de baralho embaralhando. O som começa e termina junto com o efeito. Sons reais de banco gratuito, como os demais.
+- **Música em trechos, não no vídeo inteiro:** leito de tensão discreto, de 16 a 30 dB abaixo da voz, um pouco mais presente na abertura, na virada boa e no fecho. Ela some na má notícia, na dúvida e no assunto pessoal; o silêncio é parte do efeito. Os cortes não precisam seguir a batida.
+- **Dosar o golpe (correção do Felipe):** o golpe de página ou palavra gigante (`golpe`) entra no máximo cerca de uma vez por minuto, e o forte (`golpe-forte`) só em duas ou três viradas. Palavra ou número comum entra sem som ou com som leve.
+- **Variar:** não repetir o mesmo golpe em cenas seguidas quando houver outro que sirva, nem a mesma sequência de sons de um vídeo para o outro.
+- Os sons de cada capítulo ficam em `edicao/cap-NN/som.json` (cena, campo de tempo, som do catálogo, nível contra a voz). Enquanto o núcleo não mistura o som, `som/mixar.mjs <video>` gera uma prévia para ouvir.
+
 ## Peças do primeiro rascunho
-As 23 peças abaixo, do vídeo `teste-243ab5e4`, nasceram antes destas regras, com Comic Sans herdada e, quase todas, contorno preto grosso. Não as reaproveite nem as use como modelo de estilo, mesmo que apareçam como disponíveis: `abismo-pontos-c01`, `asa-macarena-c01`, `asa-tunel-c01`, `comemoracao-pausada-c01`, `conta-murcha-c01`, `degraus-c01`, `espera-motor-c01`, `esteira-anos-c01`, `festa-apaga-c01`, `garagem-racha-c01`, `luzes-largada-c01`, `numero-devolvido-c01`, `passagem-c01`, `pergunta-riscada-c01`, `posto-vazio-c01`, `preco-turbo-c01`, `quarto-a-primeiro-c01`, `segundo-plano-c01`, `segura-placa-c01`, `semaforo-rodovia-c01`, `turbo-menor-c01`, `um-ponto-fila-c01`, `vidro-invicto-c01`. Peça nova usa um id que ainda não existe.
+As 23 peças abaixo, do vídeo `teste-243ab5e4`, nasceram antes destas regras, com Comic Sans herdada e, quase todas, contorno preto grosso. O Felipe as reprovou (`"estado": "reprovada"` no `peca.json`): o sistema não as oferece e recusa a cena nova que as use. Não as reaproveite nem as use como modelo de estilo: `abismo-pontos-c01`, `asa-macarena-c01`, `asa-tunel-c01`, `comemoracao-pausada-c01`, `conta-murcha-c01`, `degraus-c01`, `espera-motor-c01`, `esteira-anos-c01`, `festa-apaga-c01`, `garagem-racha-c01`, `luzes-largada-c01`, `numero-devolvido-c01`, `passagem-c01`, `pergunta-riscada-c01`, `posto-vazio-c01`, `preco-turbo-c01`, `quarto-a-primeiro-c01`, `segundo-plano-c01`, `segura-placa-c01`, `semaforo-rodovia-c01`, `turbo-menor-c01`, `um-ponto-fila-c01`, `vidro-invicto-c01`. Peça nova usa um id que ainda não existe.
 
 ## Antes de entregar
 Congele cada cena no meio e confira: há Comic Sans? O assunto principal é um desenho? Poderia estar num canal de games? Se alguma resposta for sim, refaça a cena.

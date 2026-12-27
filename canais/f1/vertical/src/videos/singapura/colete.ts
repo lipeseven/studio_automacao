@@ -1,7 +1,7 @@
 // O sistema de resfriamento do piloto: colete com serpentina de tubos, mangueiras, bomba e reservatório térmico. Peça genérica,
 // sem marca. `FLUXO` 0..1 acende o fluido correndo; `FRIO` pinta de azul (frio) ou de laranja (voltando quente) conforme o caminho.
 import * as THREE from "three";
-import { malhar, tronco } from "./corpo";
+import { malhar, tronco } from "../../comum/corpo";
 type P3 = [number, number, number];
 export const FLUXO = { value: 0 }, TEMPO = { value: 0 }, /** abaixo desta altura (m do corpo) o colete já está coberto pelo macacão */ COBRE = { value: -9 };
 export function mTubo(passo: number, cor = "#9fe2ff", opaco = true) {

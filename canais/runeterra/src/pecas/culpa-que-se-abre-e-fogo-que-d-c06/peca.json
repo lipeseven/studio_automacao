@@ -1,0 +1,66 @@
+{
+  "id": "culpa-que-se-abre-e-fogo-que-d-c06",
+  "nome": "Culpa que se abre e fogo que desce",
+  "descricao": "Do céu ao chão num plano só: a figura celeste em cima e a cidade embaixo. Um círculo à mão marca um ponto da multidão, se abre até cercar tudo, e o fogo desce da mão dela sobre a praça.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "exclusiva": true,
+  "ajuda": {
+    "imagem": "Ocupa a parte de cima da tela e some em nuvem na divisa. Se trocar a arte, ajuste também a posição da mão.",
+    "imagem2": "Ocupa a parte de baixo da tela; é onde o círculo marca a multidão e o fogo se espalha.",
+    "divisa": "Onde o céu encontra a cidade: 0.58 dá 58% da tela para o céu. Maior mostra mais céu e menos cidade.",
+    "maoX": "De onde a luz pulsa e o fogo sai, medido na arte do céu: 0 é a borda esquerda, 1 a direita.",
+    "maoY": "De onde a luz pulsa e o fogo sai, medido na arte do céu: 0 é o topo, 1 a base.",
+    "pontoX": "Lugar da multidão que o círculo marca e onde o fogo cai, medido na arte da cidade: 0 é a esquerda, 1 a direita.",
+    "pontoY": "Lugar da multidão que o círculo marca e onde o fogo cai, medido na arte da cidade: 0 é o topo, 1 a base.",
+    "corCirculo": "Pinta o traço à mão e tinge de leve quem está dentro dele, até o fogo chegar.",
+    "corFogo": "Tom principal das chamas, do jato e do clarão; o miolo claro e as brasas escuras acompanham.",
+    "tempoCirculo": "O traço começa a ser desenhado em volta de um ponto da multidão (palavra \"culpada\").",
+    "tempoAbre": "O círculo pequeno começa a crescer (palavra \"cidade\").",
+    "tempoCerca": "O círculo termina de crescer e a cidade toda fica dentro dele (fim de \"inteira\").",
+    "tempoInvoca": "O jato deixa a mão; a luz dela cresce um pouco antes (palavra \"invoca\").",
+    "tempoImpacto": "O jato toca o chão, com clarão e tremor, e as chamas começam a se espalhar (palavra \"divino\").",
+    "tempoToma": "As chamas alcançam as bordas da praça e o círculo vira um anel de fogo (palavra \"Demacia\")."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Céu (Kayle)",
+      "largura": 1920,
+      "altura": 690,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Chão (cidade)",
+      "largura": 1920,
+      "altura": 594,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T02:10:45.838Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "facho-que-chega-ao-culpado-c07",
+  "nome": "Facho que chega ao culpado",
+  "descricao": "A luz da espada varre uma fila de culpados, que se curvam um a um, até parar no pai com as duas filhas no colo; depois se abre e revela a mãe de braços estendidos enquanto ele se afasta.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "exclusiva": true,
+  "ajuda": {
+    "imagem": "Ocupa a tela inteira atrás das figuras; se trocar, reposicione a origem da luz.",
+    "fonteX": "De onde o facho sai, da esquerda (0) à direita (1), com a arte sem zoom; ele acompanha a câmera sozinho.",
+    "fonteY": "De onde o facho sai, do topo (0) ao pé da tela (1), com a arte sem zoom.",
+    "tempoFacho": "A luz brota da espada e desce até o primeiro da fila.",
+    "temposCulpados": "Quatro instantes separados por espaço, da esquerda para a direita; cada figura se curva quando a luz a alcança.",
+    "tempoBusca": "A luz deixa o último da fila e tateia o escuro; o pai entra pela direita pouco antes disso.",
+    "tempoInclui": "A luz dispara na direção do pai; quanto mais perto da chegada, mais rápida.",
+    "tempoPai": "Ele recua flagrado, a luz começa a tremer sobre ele e a fila levanta a cabeça para olhar.",
+    "tempoTira": "O facho se alarga, a mãe aparece à direita e o pai anda para a esquerda com as filhas.",
+    "tempoMae": "A mãe se inclina para a frente e as meninas esticam os braços.",
+    "corLuz": "Tinge o facho, a poça no chão e o contorno de quem está iluminado.",
+    "corContorno": "Linha fina que separa os culpados do fundo enquanto a luz não chega.",
+    "corFilha1": "Pinta o laço e a faixa da menina da esquerda.",
+    "corFilha2": "Pinta o laço e a faixa da menina da direita, a mais perto da mãe."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T13:41:21.994Z"
+  },
+  "usos": []
+}

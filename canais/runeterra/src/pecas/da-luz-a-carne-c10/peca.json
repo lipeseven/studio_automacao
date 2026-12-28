@@ -1,0 +1,28 @@
+{
+  "id": "da-luz-a-carne-c10",
+  "nome": "Da luz à carne",
+  "descricao": "A personagem desce do céu como figura de luz e estrelas, passa direto pelos corpos vazios que se oferecem, larga a casca imortal aos pedaços e cai na página, onde ganha cor. A constelação dela fica no céu.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Nome escrito em preto no topo da página branca.",
+    "esfera": "Arquivo do círculo do capítulo, que fica no canto superior esquerdo por cima da quina do céu.",
+    "esferaEntra": "Ligado, o título e a esfera surgem no começo da cena; desligado, já estão na tela.",
+    "imagem": "Arte de corpo inteiro em fundo branco. O fundo é retirado sozinho e a mesma arte vira a figura de luz e a colorida. As estrelas da constelação foram marcadas para a arte atual da Soraka.",
+    "corCeu": "Pinta a faixa de céu, o contorno dos corpos vazios e as rachaduras da casca.",
+    "tempoOferece": "Os três corpos vazios levantam do chão de braços abertos, um logo depois do outro.",
+    "tempoDispensa": "Os corpos vazios começam a murchar, um a um, enquanto ela passa direto.",
+    "tempoLarga": "A figura de luz termina a descida e racha; os pedaços sobem e a constelação volta para o céu.",
+    "tempoCorpo": "Instante em que os cascos batem no chão; a cor começa a subir pelo corpo logo em seguida.",
+    "texto": "Frase preta à direita da personagem, na página branca. Texto comprido diminui para caber.",
+    "tempoTexto": "A frase sobe e assenta ao lado da personagem."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T18:06:12.960Z"
+  },
+  "usos": []
+}

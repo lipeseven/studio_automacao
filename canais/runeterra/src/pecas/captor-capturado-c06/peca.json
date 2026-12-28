@@ -1,0 +1,41 @@
+{
+  "id": "captor-capturado-c06",
+  "nome": "Captor capturado",
+  "descricao": "Um cavaleiro desenhado laça o quadro da personagem com uma corrente de ferro e puxa; ela responde pela mesma corrente, que muda de cor elo por elo, enrola o atacante e o derruba. Para a captura que se volta contra quem tentou.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Fica centralizado no topo da página; vazio, some.",
+    "esfera": "Círculo da capa que fica preso no canto superior esquerdo.",
+    "esferaEntra": "Ligado, título e esfera surgem em fusão no começo; use quando a cena anterior é de tela cheia.",
+    "imagem": "Arte do quadro que é laçado; funciona melhor com a mão estendida para a direita.",
+    "maoX": "De onde a cor nova começa a correr pela corrente: 0 é a borda esquerda do quadro, 1 a direita. Acompanha o zoom.",
+    "maoY": "Altura em que a corrente cruza o quadro: 0 é o topo, 1 a base. Evite passar sobre o rosto.",
+    "nome": "Palavra grande embaixo do cavaleiro; vazio, não aparece.",
+    "corElmo": "Pinta o elmo e as ombreiras do cavaleiro.",
+    "corCapa": "Pinta a capa atrás do cavaleiro; perde a cor quando ele morre.",
+    "corPenacho": "Pinta a pluma no alto do elmo.",
+    "corFerro": "Como a corrente é enquanto ainda pertence ao atacante.",
+    "corResposta": "Cor que toma a corrente elo por elo, brilha na mão da arte e fica nas voltas em torno dele.",
+    "corRisco": "Cor do traço à mão que corta o nome no fim.",
+    "tempoEntra": "Ele dá três passos pesados a partir daqui; o quadro treme a cada um.",
+    "tempoNome": "O nome sobe por baixo e assenta sob o cavaleiro.",
+    "tempoBate": "Punho no peito duas vezes, com os olhos acendendo.",
+    "tempoGira": "Ele ergue o braço e o laço roda acima da cabeça até o lançamento.",
+    "tempoLaca": "A corrente voa da mão dele e dá duas voltas no quadro.",
+    "tempoPuxa": "O quadro inclina e é arrastado na direção dele.",
+    "tempoResposta": "A cor nova sai da mão da personagem e corre até ele, chegando quando a corrente o enrola.",
+    "tempoEnrola": "O quadro volta ao lugar e quatro voltas de corrente prendem os braços dele.",
+    "tempoMorre": "As voltas se fecham, ele cai de joelhos, perde a cor e os olhos viram X.",
+    "tempoCai": "O corpo vai ao chão, ainda acorrentado, e levanta poeira.",
+    "tempoRisco": "Um traço à mão corta o nome; use -1 para não riscar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T02:04:10.656Z"
+  },
+  "usos": []
+}

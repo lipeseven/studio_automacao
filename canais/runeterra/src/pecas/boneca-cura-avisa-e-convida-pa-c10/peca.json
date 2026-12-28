@@ -1,0 +1,39 @@
+{
+  "id": "boneca-cura-avisa-e-convida-pa-c10",
+  "nome": "Boneca cura, avisa e convida para o chá",
+  "descricao": "Continuação da boneca mordida: o lobo curado vai embora, a menina chega com os braços congelados, a Soraka derrete o gelo, barra o caminho da montanha com o cajado e oferece uma xícara de chá.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Fica centralizado no topo da página; vazio, some.",
+    "esfera": "Círculo da capa que fica preso no canto superior esquerdo.",
+    "esferaEntra": "Deixe desligado: a cena continua a anterior, e título e esfera já estão na tela.",
+    "tempoCura": "As mãos da Soraka alcançam a menina, a luz passa para os braços dela e o gelo começa a rachar. Antes de 0.8 a menina ainda está chegando.",
+    "tempoSolta": "Os blocos se partem, caem e derretem no chão; a menina para de tremer, dá um pulinho e olha as mãos.",
+    "tempoAvisa": "Soraka fica séria e bate o cajado no chão entre ela e a menina, enquanto a montanha nasce atrás.",
+    "tempoCaminho": "Uma trilha tracejada sobe a montanha até perto do cume, e termina quando a caveira surge.",
+    "tempoMorte": "A caveira salta no cume, a menina se assusta e recua, e Soraka balança a cabeça em não.",
+    "tempoConvida": "O cajado volta para trás, a montanha afunda, Soraka sorri e tira a xícara de trás da saia.",
+    "tempoCha": "As mãos da menina chegam à xícara e ela fecha os olhos, contente. Deixe pelo menos 0.7 s depois do convite.",
+    "zoomFinal": "Começa em 1.06, igual ao fim da cena anterior, e vai até este valor durante o convite. Acima de 1.15 o cajado chega perto do título.",
+    "corPele": "Pinta o rosto, as orelhas, os braços e as coxas. Use a mesma da cena anterior.",
+    "corCabelo": "Pinta a franja e o rabo de cavalo comprido. Use a mesma da cena anterior.",
+    "corVestido": "Pinta o tronco e a saia. Use a mesma da cena anterior.",
+    "corOuro": "Pinta o chifre, a lua do cajado, os braceletes e os enfeites do vestido. Use a mesma da cena anterior.",
+    "corCabeloMenina": "Pinta a franja e a mecha comprida nas costas da menina.",
+    "corCasaco": "Pinta o casaco e as mangas; a lã das bordas fica creme.",
+    "corGelo": "Pinta os blocos que prendem os braços da menina e os cacos que caem.",
+    "corXicara": "Pinta a xícara, a asa e o pires; o chá fica cor de caramelo.",
+    "corLobo": "Pinta o lobo que sai no começo. Use a mesma da cena anterior.",
+    "corFerida": "Pinta as marcas de dente que continuam no braço da Soraka.",
+    "corCura": "Pinta o brilho nas mãos dela e os sinais que voam até a menina."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T18:13:02.863Z"
+  },
+  "usos": []
+}

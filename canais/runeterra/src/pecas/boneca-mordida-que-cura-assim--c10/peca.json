@@ -1,0 +1,32 @@
+{
+  "id": "boneca-mordida-que-cura-assim--c10",
+  "nome": "Boneca mordida que cura assim mesmo",
+  "descricao": "Boneca da Soraka entra, finca o cajado, ajoelha e estende o braço ao lobo ferido; leva a mordida, faz cara de dor e, com a outra mão, cura o lobo mesmo assim.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Fica centralizado no topo da página; vazio, some.",
+    "esfera": "Círculo da capa que fica preso no canto superior esquerdo.",
+    "esferaEntra": "Ligado, título e esfera surgem em fusão no começo; use quando a cena anterior é de tela cheia.",
+    "tempoVai": "Soraka termina de chegar, bate o cajado no chão, cai de joelhos e oferece a mão ao lobo. Quanto menor, mais rápida a entrada.",
+    "tempoRosna": "O lobo arma o bote mostrando os dentes, e ela se assusta.",
+    "tempoMorde": "O lobo crava os dentes no antebraço dela, que joga a cabeça para trás com cara de dor.",
+    "tempoCura": "Ela solta o cajado e manda a luz com a outra mão; as feridas somem e o lobo larga o braço.",
+    "zoomFinal": "1 deixa a câmera parada; 1.06 fecha de leve nos dois. Acima de 1.15 o chifre e o cajado chegam perto do título.",
+    "corPele": "Pinta o rosto, as orelhas, os braços e as coxas.",
+    "corCabelo": "Pinta a franja e o rabo de cavalo comprido.",
+    "corVestido": "Pinta o tronco e a saia.",
+    "corOuro": "Pinta o chifre, a lua do cajado, os braceletes e os enfeites do vestido.",
+    "corLobo": "Pinta o corpo e a cabeça; patas e queixo ficam num cinza mais escuro fixo.",
+    "corFerida": "Pinta os três cortes no lobo e as marcas de dente no braço dela.",
+    "corCura": "Pinta o brilho na mão dela, os sinais que voam e a luz sobre o lobo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T16:59:02.006Z"
+  },
+  "usos": []
+}

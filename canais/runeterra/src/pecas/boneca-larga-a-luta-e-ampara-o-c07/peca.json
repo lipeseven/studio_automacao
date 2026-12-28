@@ -1,0 +1,40 @@
+{
+  "id": "boneca-larga-a-luta-e-ampara-o-c07",
+  "nome": "Boneca larga a luta e ampara o caído",
+  "descricao": "Duas bonecas aladas se encaram; a da esquerda atira a meia espada na outra, mergulha até os escombros e pega no colo o homem caído, que toca o rosto dela enquanto a luz dele se apaga.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Fica centralizado no topo da página; vazio, some.",
+    "esfera": "Círculo da capa que fica preso no canto superior esquerdo.",
+    "esferaEntra": "Ligado, título e esfera surgem em fusão no começo; use quando a cena anterior é de tela cheia.",
+    "tempoAtira": "Morgana leva a espada para trás e olha de relance para Kilam, preparando o golpe.",
+    "tempoSolta": "A espada sai da mão dela e voa girando; quanto mais perto do acerto, mais rápido o voo.",
+    "tempoAcerta": "Kayle é jogada para trás, solta penas, e a espada ricocheteia e crava nos escombros.",
+    "tempoMergulha": "Morgana fecha as asas e desce de braços estendidos na direção de Kilam.",
+    "tempoChao": "Ela pousa de joelhos, levanta pedras, e a câmera começa a se aproximar dos dois.",
+    "tempoSegura": "O tronco dele é erguido até o peito dela, com a asa por cima.",
+    "tempoToque": "A mão dele sobe até a bochecha dela, e uma lágrima desce em seguida.",
+    "tempoApaga": "O brilho no peito dele sobe e some, e ele vai perdendo a cor.",
+    "tempoMorre": "A mão dele cai, os olhos fecham e a cabeça tomba.",
+    "zoomFinal": "1 deixa a câmera parada; 1.25 fecha nos dois ainda mostrando Kayle ao fundo. Acima de 1.35 ela sai do quadro.",
+    "corVestido": "Pinta o vestido e as mangas.",
+    "corCabelo": "Pinta o cabelo longo e os sapatos.",
+    "corAsas": "Pinta as penas grandes; as menores saem num tom mais claro da mesma cor.",
+    "corLamina": "Pinta a lâmina que é atirada e metade das faíscas do choque.",
+    "corArmadura": "Pinta o peitoral, os braços, as pernas e a tiara.",
+    "corCabelo2": "Pinta o cabelo na altura do ombro.",
+    "corAsas2": "Pinta as penas grandes das asas dela.",
+    "corLamina2": "Pinta a lâmina que ela segura do começo ao fim.",
+    "corRoupa": "Pinta a túnica dele, que vai ficando cinza conforme a luz apaga.",
+    "corLuz": "Pinta o brilho no peito dele e a outra metade das faíscas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+    "em": "2026-12-27T05:06:15.170Z"
+  },
+  "usos": []
+}

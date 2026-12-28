@@ -128,10 +128,11 @@ export const restaurarVersaoDoRoteiro = (canal, formato, video, n) => pedir(rote
 export const decidirAchado = (canal, formato, video, numero, decisao) => pedir(roteiro(canal, formato, video, `/achados/${numero}`), comJson('POST', { decisao }))
 const voz = (canal, formato, video, resto = '') => `/api/canais/${canal}/voz/${formato}/${video}${resto}`
 export const verVoz = (canal, formato, video) => pedir(voz(canal, formato, video))
-export const enviarAudioDoVideo = (canal, formato, video, arquivo, aoProgredir) =>
+export const enviarAudioDoVideo = (canal, formato, video, arquivo, aoProgredir) => enviarBinario(`${voz(canal, formato, video, '/enviar')}?nome=${encodeURIComponent(arquivo.name)}`, arquivo, aoProgredir)
+const enviarBinario = (url, arquivo, aoProgredir) =>
   new Promise((ok, falhou) => {
     const req = new XMLHttpRequest()
-    req.open('POST', `${voz(canal, formato, video, '/enviar')}?nome=${encodeURIComponent(arquivo.name)}`)
+    req.open('POST', url)
     req.setRequestHeader('content-type', 'application/octet-stream')
     req.upload.onprogress = (e) => e.lengthComputable && aoProgredir?.(Math.round((e.loaded / e.total) * 100))
     req.onerror = () => falhou(new Error('Não consegui falar com a Oficina. O servidor está ligado?'))
@@ -145,11 +146,21 @@ export const enviarAudioDoVideo = (canal, formato, video, arquivo, aoProgredir) 
   })
 export const gerarVoz = (canal, formato, video, opcoes = {}) => pedir(voz(canal, formato, video, '/gerar'), comJson('POST', opcoes))
 export const urlDoAudio = (canal, formato, video, n, versao) => `${voz(canal, formato, video, `/audio/${n}`)}?v=${versao}`
+// Gravação (horizontal): a voz do Felipe, um arquivo por capítulo.
+const gravacao = (canal, formato, video, resto = '') => `/api/canais/${canal}/gravacao/${formato}/${video}${resto}`
+export const verGravacao = (canal, formato, video) => pedir(gravacao(canal, formato, video))
+export const verGravacaoDoCapitulo = (canal, formato, video, n) => pedir(gravacao(canal, formato, video, `/${n}`))
+export const agirNaGravacao = (canal, formato, video, n, acao, dados = {}) => pedir(gravacao(canal, formato, video, `/${n}/${acao}`), comJson('POST', dados))
+export const ressincronizarVideo = (canal, formato, video) => pedir(gravacao(canal, formato, video, '/ressincronizar'), comJson('POST', {}))
+export const urlDaEscuta = (canal, formato, video, n, versao) => `${gravacao(canal, formato, video, `/${n}/escuta`)}?v=${versao}`
+export const enviarGravacao = (canal, formato, video, n, arquivo, complemento, aoProgredir) =>
+  enviarBinario(`${gravacao(canal, formato, video, `/${n}/enviar`)}?nome=${encodeURIComponent(arquivo.name)}${complemento ? '&complemento=1' : ''}`, arquivo, aoProgredir)
 const direcao = (canal, formato, video, resto = '') => `/api/canais/${canal}/direcao/${formato}/${video}${resto}`
 export const verDirecao = (canal, formato, video) => pedir(direcao(canal, formato, video))
 export const gerarDirecao = (canal, formato, video, opcoes = {}) => pedir(direcao(canal, formato, video, '/gerar'), comJson('POST', opcoes))
 export const procurarDirecaoDeNovo = (canal, formato, video) => pedir(direcao(canal, formato, video, '/procurar'), comJson('POST', {}))
 export const confirmarTrechosDaDirecao = (canal, formato, video, corpo) => pedir(direcao(canal, formato, video, '/confirmar'), comJson('POST', corpo))
+export const segurarCorDoCartao = (canal, formato, video, corpo) => pedir(direcao(canal, formato, video, '/cor'), comJson('POST', corpo))
 export const escolherMomentoDoTrecho = (canal, formato, video, capitulo, trecho, inicio) => pedir(direcao(canal, formato, video, `/trecho/${capitulo}/${trecho}`), comJson('POST', { inicio }))
 export const trocarImagemDoTrecho = (canal, formato, video, capitulo, trecho, item) => pedir(direcao(canal, formato, video, `/trecho/${capitulo}/${trecho}`), comJson('POST', { item }))
 export const descartarImagemDoTrecho = (canal, formato, video, capitulo, trecho) => pedir(direcao(canal, formato, video, `/descartar/${capitulo}/${trecho}`), comJson('POST', {}))

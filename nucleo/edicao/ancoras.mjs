@@ -4,6 +4,7 @@
 // Âncora = { w: índice da palavra no capítulo, r: posição dentro dela (0 = começo da palavra, 1 = fim; pode passar de 1 numa pausa) }.
 // Os campos de tempo das peças são relativos ao início da cena; aqui tudo é calculado em segundos do capítulo e depois devolvido a relativo.
 
+const ABRE = 0.3
 const arredonda = (x) => Math.round(x * 1000) / 1000
 const duracaoDe = (p) => Math.max(0.05, p.f - p.i)
 
@@ -16,9 +17,12 @@ export function ancora(palavras, t) {
   return { w, r: arredonda((t - palavras[w].i) / duracaoDe(palavras[w])) }
 }
 
+// Instante numa pausa (r > 1) nunca passa do começo da palavra seguinte, mesmo que a palavra tenha ficado bem mais longa na voz nova.
 export const tempoDaAncora = (palavras, a) => {
   const p = palavras[Math.min(a.w, palavras.length - 1)]
-  return p.i + a.r * duracaoDe(p)
+  const t = p.i + a.r * duracaoDe(p)
+  const seguinte = a.r > 1 && palavras[a.w + 1]
+  return seguinte ? Math.min(t, Math.max(seguinte.i, p.f)) : t
 }
 
 const lista = (v) => String(v).split(/\s+/).filter(Boolean).map(Number).filter(Number.isFinite)
@@ -49,15 +53,19 @@ export function reancorar(linha, palavras, duracaoNova) {
   for (const c of nova.cenas) {
     const a = linha.ancoras[c.id]
     if (!a) continue
-    const ini = Math.max(0, tempoDaAncora(palavras, a.inicio))
+    // A cena que abre o capítulo continua abrindo, mesmo que a fala nova comece um pouco depois.
+    const ini = c.inicio <= ABRE ? c.inicio : Math.max(0, tempoDaAncora(palavras, a.inicio))
     let fim = a.fim === 'capitulo' ? duracaoNova : tempoDaAncora(palavras, a.fim)
     fim = Math.min(duracaoNova, Math.max(fim, ini + 0.1))
+    // Tempo fora da cena é a peça dizendo que aquilo não acontece (-1 e 99, por exemplo): segue fora, do mesmo lado, em vez de virar um instante dela.
+    const durava = c.fim - c.inicio
+    const levar = (valor, an) => (valor < 0 ? valor : valor > durava + 0.02 ? r2(fim - ini + valor - durava) : r2(Math.max(0, tempoDaAncora(palavras, an) - ini)))
     c.inicio = r2(ini)
     c.fim = r2(fim)
     for (const [k, an] of Object.entries(a.props)) {
       if (!(k in c.props)) continue // a cena virou outra peça: o campo não existe mais
-      if (Array.isArray(an)) c.props[k] = an.map((x) => r2(Math.max(0, tempoDaAncora(palavras, x) - ini))).join(' ')
-      else c.props[k] = r2(Math.max(0, tempoDaAncora(palavras, an) - ini))
+      if (Array.isArray(an)) { const antes = lista(c.props[k]); c.props[k] = an.map((x, i) => levar(antes[i] ?? 0, x)).join(' ') }
+      else c.props[k] = levar(c.props[k], an)
     }
   }
   nova.duracao = duracaoNova

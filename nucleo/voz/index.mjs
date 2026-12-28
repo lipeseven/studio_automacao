@@ -6,19 +6,22 @@
 // então trocar capítulos de ordem não troca os áudios. (Os cap-NN.flac de antes continuam valendo pelo voz.json.)
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'smol-toml'
 import { criarTranca, gravarJson, lerJson, sha } from '@studio/base'
 import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoVideo, pastasDeVideos } from '@studio/canais'
 import { acompanhar } from '@studio/fila'
-import { secoesDoRoteiro } from '@studio/roteiro'
 import { antesDeSair, aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, moverVideo, passosDe, registrarAtividade, verVideo } from '@studio/videos'
 import { enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
 import { manter, naoGravadas, pedacos } from './cortar.mjs'
+import { gravadaDaSecao } from './gravacao.mjs'
+import { secoesDoVideo } from './secoes.mjs'
 import { transcrever } from './whisper.mjs'
+
+export { aprovarGravacao, caminhoDaEscuta, descartarEnvio, desfazerGravacao, editarGravacao, gravacaoAprovada, prepararDeNovo, prepararGravadas, receberGravacao, retomarGravacoes, usarGravadas, verGravacao, verGravacaoDoCapitulo, voltarAoAutomatico } from './gravacao.mjs'
 
 const dirVideo = pastaDoVideo
 const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'voz')
@@ -93,11 +96,6 @@ async function gerarCapitulo({ dir, n, hash, texto, config, motor, chave }) {
 }
 
 const temChave = (motor) => !motor.precisaDeChave || !!process.env[motor.precisaDeChave]
-
-async function secoesDoVideo(id, video, pasta) {
-  const texto = await readFile(join(dirVideo(id, video, pasta), 'roteiro', 'roteiro.md'), 'utf8').catch(() => '')
-  return secoesDoRoteiro(texto).map((s, n) => ({ n, titulo: s.titulo ?? 'Roteiro', paragrafos: s.titulo ? [`${s.titulo}.`, ...s.paragrafos] : s.paragrafos })).filter((s) => s.paragrafos.length)
-}
 
 // Estado para a tela: capítulos do roteiro de agora, cada um com o que já existe e se ainda vale.
 export async function verVoz(id, formato, video, pasta = PASTA_CANAIS) {
@@ -215,14 +213,17 @@ async function produzir({ id, formato, video, pasta, dir, config, motor, secoes,
 }
 
 // O áudio que vale para cada capítulo do roteiro de agora, achado pelo texto (nunca pela posição). Map n -> { hash, arquivo }.
-export async function vozesDoVideo(id, video, pasta = PASTA_CANAIS) {
+// No horizontal, a voz gravada pelo Felipe (já aprovada e ressincronizada) toma o lugar da voz guia; `guia` pede só a guia.
+export async function vozesDoVideo(id, video, pasta = PASTA_CANAIS, { guia = false } = {}) {
   const dir = dirDe(id, video, pasta)
   const dados = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
   const config = await configDoCanal(id, pasta).catch(() => null)
   const vozes = new Map()
   const vertical = (await lerJson(join(dirVideo(id, video, pasta), 'video.json'), {})).formato === 'vertical'
-  if (!vertical && !config) return vozes
   for (const s of await secoesDoVideo(id, video, pasta)) {
+    const gravada = !vertical && !guia && gravadaDaSecao(dados, dir, s)
+    if (gravada) { vozes.set(s.n, gravada); continue }
+    if (!vertical && !config) continue
     const hash = vertical ? hashDoEnviado(dados.enviado, s) : hashDaSecao(config, s)
     const achado = dados.capitulos.find((c) => c.hash === hash && existsSync(join(dir, c.arquivo ?? '-')))
     if (achado) vozes.set(s.n, { hash, arquivo: join(dir, achado.arquivo) })
@@ -230,7 +231,7 @@ export async function vozesDoVideo(id, video, pasta = PASTA_CANAIS) {
   return vozes
 }
 
-export const caminhoDoAudio = async (id, video, n, pasta = PASTA_CANAIS) => (await vozesDoVideo(id, video, pasta)).get(n)?.arquivo ?? null
+export const caminhoDoAudio = async (id, video, n, pasta = PASTA_CANAIS, opcoes) => (await vozesDoVideo(id, video, pasta, opcoes)).get(n)?.arquivo ?? null
 
 // O vídeo chegou no passo Voz guia: começa sozinho se a voz do canal estiver pronta para uso.
 aoEntrarNoPasso('voz-guia', async (id, formato, video, pasta) => {

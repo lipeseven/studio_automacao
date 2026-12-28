@@ -3,9 +3,9 @@
 // Na linha do tempo o Diretor escreve o caminho da lista (relativo ao acervo) e o sistema o troca pelo arquivo do vídeo: modelos/<nome>-<conteúdo>.glb.
 import { createHash } from 'node:crypto'
 import { createReadStream, existsSync } from 'node:fs'
-import { copyFile, mkdir, open, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, open, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { semAcento } from '@studio/base'
+import { semAcento, trocar } from '@studio/base'
 import { modelosDaDirecao, opcoesDaDirecao } from '@studio/direcao/opcoes'
 
 export const PECA_3D = 'modelo-3d' // peça do sistema, só nos canais com modelos
@@ -44,7 +44,7 @@ export async function trazerModelo({ id, pasta, pub, modelo }) {
     await mkdir(join(pub, 'modelos'), { recursive: true })
     const parcial = join(pub, `${destino}.${process.pid}.parcial`)
     await copyFile(origem, parcial)
-    await rename(parcial, join(pub, destino)).catch(async (e) => { await rm(parcial, { force: true }); if (!existsSync(join(pub, destino))) throw e })
+    await trocar(parcial, join(pub, destino)).catch(async (e) => { await rm(parcial, { force: true }); if (!existsSync(join(pub, destino))) throw e })
   }
   return destino
 }

@@ -284,6 +284,12 @@ export function Acervo({ canal }) {
         {andamento?.baixando > 0 && <span className="ocupado"> · baixando {andamento.baixando}</span>}
         {!ocupado && andamento?.ultimo?.repetidas > 0 && <span> · {andamento.ultimo.repetidas} repetida(s) recusada(s) e apagada(s) (ficou a de melhor qualidade)</span>}
       </p>
+      {!etiquetavel && (
+        <p className="ac-sem-etiquetas" role="alert">
+          <b>Este canal não etiqueta o acervo sozinho.</b> Falta a seção <code>[etiquetas]</code>, com ao menos um grupo, no <code>canais/{canal}/canal.toml</code>.
+          Enquanto isso, item novo entra sem etiqueta e os momentos dos vídeos não são analisados. Dá para etiquetar à mão em cada item.
+        </p>
+      )}
       {(erro || andamento?.aviso) && <p className="ruim">{erro || andamento.aviso}</p>}
       {andamento?.falhas?.length > 0 && <p className="ruim">Não baixou: {andamento.falhas.join(' · ')}</p>}
 

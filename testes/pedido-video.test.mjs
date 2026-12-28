@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { listarAcervo } from '@studio/acervo'
-import { decidirVideoDoPedido, pedirParaCena } from '@studio/edicao'
+import { decidirVideoDoPedido, descartarPedido, pedirParaCena } from '@studio/edicao'
 
 const pasta = mkdtempSync(join(tmpdir(), 'oficina-pedido-'))
 after(() => rmSync(pasta, { recursive: true, force: true, maxRetries: 5 }))
@@ -63,4 +63,27 @@ test('vídeo trazido entra na cena "a confirmar", e descartar devolve a cena', a
   assert.ok(existsSync(join(video, 'edicao', 'public', cena.props.video)))
   await decidirVideoDoPedido('x', 'horizontal', 'v', p.id, false, pasta)
   semVideo()
+})
+
+test('com um pedido em andamento, o seguinte entra na fila e roda depois; o que sai da fila não roda', async () => {
+  const arq = join(video, 'edicao', 'pedidos.json')
+  let soltar
+  const trava = new Promise((r) => { soltar = r })
+  const chamadas = []
+  const pedirUm = (texto, esperar) => pedirParaCena('x', 'horizontal', 'v', 0, 'a', { texto }, pasta, {
+    perguntar: async () => { chamadas.push(texto); await esperar; return JSON.stringify({ abordagem: 'peca-nova', resumo: 'r', nome: 'n', como: 'c' }) },
+  })
+  const doTexto = (texto) => ler(arq).find((p) => p.texto === texto)
+  await pedirUm('primeiro pedido da fila', trava)
+  await pedirUm('segundo pedido da fila')
+  await pedirUm('terceiro pedido da fila')
+  assert.equal(doTexto('segundo pedido da fila').estado, 'na-fila')
+  await descartarPedido('x', 'horizontal', 'v', doTexto('terceiro pedido da fila').id, pasta)
+  soltar()
+  for (let i = 0; i < 200 && doTexto('segundo pedido da fila').estado !== 'aguardando'; i++) await new Promise((r) => setTimeout(r, 50))
+  await new Promise((r) => setTimeout(r, 200))
+  assert.deepEqual(chamadas, ['primeiro pedido da fila', 'segundo pedido da fila'])
+  assert.equal(doTexto('primeiro pedido da fila').estado, 'aguardando')
+  assert.equal(doTexto('segundo pedido da fila').estado, 'aguardando')
+  assert.equal(doTexto('terceiro pedido da fila').estado, 'descartado')
 })

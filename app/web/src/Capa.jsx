@@ -3,22 +3,50 @@ import { ajustarCapa, aprovarCapa, buscarAcervo, miniaturaDoItem, mudarItensDaCa
 import { Thumb } from './Thumb.jsx'
 import { useAtualizado } from './useAtualizado.js'
 
+const PAGINA = 60
+
 // Escolha de outra imagem do acervo para um item da capa.
 export function Escolher({ canal, nome, atual, fechar, escolheu, tipo = 'imagem' }) {
   const [texto, setTexto] = useState(nome)
   const [achados, setAchados] = useState(null)
   const [erro, setErro] = useState('')
+  const [total, setTotal] = useState(0)
+  const [carregando, setCarregando] = useState(false)
+  const [novos, setNovos] = useState(() => new Set())
+  const busca = useRef(0) // número da busca atual: página que chega de uma busca antiga é ignorada
+  const filtros = () => ({ texto, tipo, limite: PAGINA, ordem: texto.trim() ? '' : 'recentes' })
   useEffect(() => {
     let vivo = true
+    busca.current++
     setAchados(null)
+    setNovos(new Set())
+    setCarregando(false)
     const t = setTimeout(() => {
-      buscarAcervo(canal, { texto, tipo, limite: 40, ordem: texto.trim() ? '' : 'recentes' }).then(
-        (r) => vivo && (setAchados(r.itens), setErro('')),
+      buscarAcervo(canal, filtros()).then(
+        (r) => vivo && (setAchados(r.itens), setTotal(r.total), setErro('')),
         (e) => vivo && setErro(e.message),
       )
     }, 250)
     return () => { vivo = false; clearTimeout(t) }
   }, [canal, texto, tipo])
+  const mostrarMais = async () => {
+    const minha = busca.current
+    setCarregando(true)
+    try {
+      const r = await buscarAcervo(canal, { ...filtros(), pular: achados.length })
+      if (minha !== busca.current) return
+      const tem = new Set(achados.map((i) => i.id))
+      const chegaram = r.itens.filter((i) => !tem.has(i.id))
+      // O que já está na tela não muda de lugar: o que chega vai para o fim, marcado como novo.
+      setAchados([...achados, ...chegaram])
+      setNovos(new Set([...novos, ...chegaram.map((i) => i.id)]))
+      setTotal(r.total)
+      setErro('')
+    } catch (e) {
+      if (minha === busca.current) setErro(e.message)
+    }
+    if (minha === busca.current) setCarregando(false)
+  }
   return (
     <div className="cp-escolher">
       <div className="cp-escolher-topo">
@@ -30,7 +58,7 @@ export function Escolher({ canal, nome, atual, fechar, escolheu, tipo = 'imagem'
       {achados?.length === 0 && <p className="vazio">Nada no acervo passa da nota mínima para essa busca.</p>}
       <ul>
         {achados?.map((i) => (
-          <li key={i.id}>
+          <li key={i.id} className={novos.has(i.id) ? 'cp-novo' : undefined}>
             <button className={i.id === atual ? 'cp-atual' : ''} onClick={() => escolheu(i.id)} title={i.descricao || i.nome}>
               <img src={miniaturaDoItem(canal, i.id)} alt={i.descricao || i.nome} loading="lazy" />
               <span>{i.nome}</span>
@@ -38,6 +66,13 @@ export function Escolher({ canal, nome, atual, fechar, escolheu, tipo = 'imagem'
           </li>
         ))}
       </ul>
+      {carregando && <div className="cp-barra" role="progressbar" aria-label="Buscando mais no acervo"><i /></div>}
+      {achados?.length > 0 && (
+        <div className="cp-escolher-rodape">
+          <span>{achados.length} de {total}</span>
+          {achados.length < total && <button disabled={carregando} onClick={mostrarMais}>{carregando ? 'Buscando…' : `Mostrar mais (${total - achados.length})`}</button>}
+        </div>
+      )}
     </div>
   )
 }

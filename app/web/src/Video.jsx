@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { excluirVideo, travarVideo, verDirecao, verPublicacao, verRascunho, verRoteiro, verVideo, verVoz } from './api.js'
+import { excluirVideo, travarVideo, verDirecao, verGravacao, verPublicacao, verRascunho, verRoteiro, verVideo, verVoz } from './api.js'
 import { Barras, feitos, Menu, pendencias, quando } from './Card.jsx'
 import { Icone } from './Icone.jsx'
 import { Capa } from './Capa.jsx'
@@ -9,6 +9,7 @@ import { MontagemPropria } from './MontagemPropria.jsx'
 import { Roteiro } from './Roteiro.jsx'
 import { sonsAConfirmar } from './Sons.jsx'
 import { Voz } from './Voz.jsx'
+import { Gravacao } from './Gravacao.jsx'
 import { AudioEnviado } from './AudioEnviado.jsx'
 import { COLUNAS, seguir } from './telas.js'
 import { useAtualizado } from './useAtualizado.js'
@@ -51,12 +52,42 @@ function Atividade({ itens }) {
 }
 
 // O que está esperando uma ação do Felipe, no passo em que o vídeo está. O resto segue sozinho.
-function avisosDe(video, r, voz, dir, rasc, pub) {
+// Gravação e ressincronização: o que falta da voz dele.
+function avisosDaVoz(passo, g, rasc) {
+  if (!g) return { itens: [], andamento: '' }
+  const itens = []
+  const ir = { etapa: passo === 'gravacao' ? 'gravação' : 'ressincronização', botao: 'Ir para a gravação', alvo: 'painel-gravacao' }
+  const re = g.ressincronizacao
+  if (passo === 'ressincronizacao') {
+    if (re.rodando || rasc?.gerando) return { itens, andamento: `Levando o vídeo para a sua voz: ${(rasc?.gerando && rasc.mensagem) || re.etapa || 'preparando'}` }
+    if (re.travado && !g.noVideo) return { itens, andamento: 'O vídeo está travado: a ressincronização começa quando você destravar.' }
+    if (re.erro || rasc?.erro) itens.push({ titulo: 'A ressincronização parou', texto: re.erro || rasc.erro, ...ir })
+    else if (rasc?.editados?.length) itens.push({ titulo: 'Renderize as alterações', texto: 'Há mudanças que ainda não estão no vídeo. Depois do render ele segue sozinho até a Publicação.', etapa: 'ressincronização', botao: 'Abrir o storyboard', alvo: 'storyboard' })
+    return { itens, andamento: 'Preparando a ressincronização.' }
+  }
+  const de = (e) => g.capitulos.filter((c) => c.estado === e)
+  const nomes = (l) => l.slice(0, 3).map((c) => `“${c.titulo}”`).join(', ') + (l.length > 3 ? ` e mais ${l.length - 3}` : '')
+  if (g.pronta) itens.push({ titulo: 'Finalize o vídeo', texto: 'O áudio de todos os capítulos está aprovado. O botão leva o vídeo até a Publicação.', ...ir })
+  if (de('erro').length) itens.push({ titulo: 'Uma gravação não deu certo', texto: `${de('erro')[0].titulo}: ${de('erro')[0].erro}`, ...ir })
+  if (de('revisar').length + de('mudou').length) itens.push({ titulo: `Ouça e aprove ${de('revisar').length + de('mudou').length} ${de('revisar').length + de('mudou').length === 1 ? 'capítulo' : 'capítulos'}`, texto: nomes([...de('revisar'), ...de('mudou')]), ...ir })
+  const faltam = g.capitulos.reduce((t, c) => t + (c.estado === 'aprovado' ? 0 : c.faltam), 0)
+  if (faltam) itens.push({ titulo: `${faltam} ${faltam === 1 ? 'frase não foi gravada' : 'frases não foram gravadas'}`, texto: 'Envie um complemento só com elas, ou a gravação do capítulo de novo.', ...ir })
+  if (de('vazio').length) itens.push({ titulo: `Grave ${de('vazio').length} ${de('vazio').length === 1 ? 'capítulo' : 'capítulos'}`, texto: `Um arquivo por capítulo, o vídeo do OBS mesmo: ${nomes(de('vazio'))}.`, ...ir })
+  return { itens, andamento: de('preparando')[0]?.etapa ?? '' }
+}
+
+function avisosDe(video, r, voz, dir, rasc, pub, g) {
   const itens = []
   let andamento = ''
   if (video.atual === null) return { itens, andamento }
   const passo = video.passos[video.atual]?.id
   const noRascunho = video.atual >= video.passos.findIndex((p) => p.id === 'rascunho')
+  const sons = noRascunho ? sonsAConfirmar(rasc).length : 0
+  const avisoDosSons = sons ? [{ titulo: `Confirme ${sons} ${sons === 1 ? 'som' : 'sons'} da internet`, texto: 'Ouça e confirme ou descarte no Storyboard. O vídeo não espera por isso.', etapa: 'rascunho', botao: 'Abrir o storyboard', alvo: 'storyboard' }] : []
+  if (passo === 'gravacao' || passo === 'ressincronizacao') {
+    const daVoz = avisosDaVoz(passo, g, rasc)
+    return { ...daVoz, itens: [...daVoz.itens, ...avisoDosSons] }
+  }
   if (passo === 'roteiro' && voz?.enviada && r?.etapa === 'aprovado') {
     if (voz.erro) itens.push({ titulo: 'O áudio não serviu', texto: voz.erro, etapa: 'áudio', botao: 'Ir para o áudio', alvo: 'painel-audio' })
     else if (!voz.arquivo) itens.push({ titulo: 'Envie o áudio', texto: 'O áudio pronto é a voz final do vídeo. O Rascunho começa com roteiro, capa e áudio.', etapa: 'áudio', botao: 'Ir para o áudio', alvo: 'painel-audio' })
@@ -85,8 +116,8 @@ function avisosDe(video, r, voz, dir, rasc, pub) {
     if (r.etapa === 'gerando') andamento = 'O Sonnet está escrevendo o roteiro.'
   } else if (passo === 'voz-guia' && voz && (voz.aviso || voz.erro) && !voz.gerando) {
     itens.push({ titulo: voz.erro ? 'A voz guia falhou' : 'A voz guia não pode ser gerada', texto: voz.erro || voz.aviso, etapa: 'voz-guia', botao: 'Ir para a voz guia', alvo: 'painel-voz' })
-  } else if (passo === 'rascunho' && rasc?.erro && !rasc.gerando) {
-    itens.push({ titulo: 'O rascunho falhou', texto: rasc.erro, etapa: 'rascunho', botao: 'Ir para o rascunho', alvo: 'painel-rascunho' })
+  } else if ((passo === 'rascunho' || passo === 'render') && rasc?.erro && !rasc.gerando) {
+    itens.push({ titulo: passo === 'render' ? 'O render final parou' : 'O rascunho falhou', texto: rasc.erro, etapa: passo, botao: 'Ir para o rascunho', alvo: 'painel-rascunho' })
   } else if (passo === 'rascunho' && dir?.erro && !dir.gerando) {
     itens.push({ titulo: 'A direção falhou', texto: dir.erro, etapa: 'direcao', botao: 'Abrir o storyboard', alvo: 'storyboard' })
   } else if (video.passos[video.atual]?.id === 'publicacao') {
@@ -97,14 +128,13 @@ function avisosDe(video, r, voz, dir, rasc, pub) {
     if (rasc?.propria && p?.id === 'rascunho' && p.estado === 'voce') itens.push({ titulo: 'Assista e aprove o vídeo', texto: 'Assista no painel Rascunho. Peça um ajuste por escrito ou aprove.', etapa: p.id, botao: 'Ir para o rascunho', alvo: 'painel-rascunho' })
     else if (p?.estado === 'voce') itens.push({ titulo: p.acao, texto: dir && p.id === 'direcao' ? `${dir.resumo.semImagem} ${dir.resumo.semImagem === 1 ? 'trecho está' : 'trechos estão'} sem imagem/vídeo e ${dir.resumo.naoValidados} para confirmar. Troque o que quiser e aprove.` : p.ajuda, etapa: p.id, ...(p.id === 'direcao' && { botao: 'Ir para a direção', alvo: 'painel-direcao' }), ...(p.id === 'rascunho' && { botao: 'Abrir o storyboard', alvo: 'storyboard' }) })
   }
-  const sons = noRascunho ? sonsAConfirmar(rasc).length : 0
-  if (sons) itens.push({ titulo: `Confirme ${sons} ${sons === 1 ? 'som' : 'sons'} da internet`, texto: 'Ouça e confirme ou descarte no Storyboard. O vídeo não espera por isso.', etapa: 'rascunho', botao: 'Abrir o storyboard', alvo: 'storyboard' })
+  itens.push(...avisoDosSons)
   return { itens, andamento }
 }
 
 // Quadro de avisos, acima do roteiro: só o que precisa de você.
-function Avisos({ video, r, voz, dir, rasc, pub, abrirStoryboard }) {
-  const { itens, andamento } = avisosDe(video, r, voz, dir, rasc, pub)
+function Avisos({ video, r, voz, dir, rasc, pub, g, abrirStoryboard }) {
+  const { itens, andamento } = avisosDe(video, r, voz, dir, rasc, pub, g)
   const ir = (alvo = 'painel-roteiro') => (alvo === 'storyboard' ? abrirStoryboard?.() : document.getElementById(alvo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   if (!itens.length) {
     return (
@@ -157,6 +187,11 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
 
   const naRascunho = naDirecao
   const [rasc, , recarregarRasc] = useAtualizado(() => (naRascunho ? verRascunho(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naRascunho])
+
+  // A voz do Felipe (só no horizontal: no vertical não existe esse passo).
+  const daGravacao = indiceDe('gravacao')
+  const naGravacao = !!video && daGravacao >= 0 && video.alcancado >= daGravacao
+  const [grav, , recarregarGrav] = useAtualizado(() => (naGravacao ? verGravacao(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naGravacao])
 
   const naPublicacao = video?.passos[video.atual]?.id === 'publicacao'
   const [pub, , recarregarPub] = useAtualizado(() => (naPublicacao ? verPublicacao(canal, formato, id) : Promise.resolve(null)), [canal, formato, id, naPublicacao])
@@ -234,7 +269,8 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
           {/* Abaixo da esteira: o trabalho do passo à esquerda e o diário à direita. */}
           <div className="video-layout">
             <div className="video-principal">
-              <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} pub={pub} abrirStoryboard={abrirStoryboard} />
+              <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} pub={pub} g={grav} abrirStoryboard={abrirStoryboard} />
+              {naGravacao && grav && video.atual >= daGravacao && pub?.estado !== 'rodando' && <Gravacao canal={canal} formato={formato} video={id} passo={video.passos[video.atual]?.id} g={grav} rasc={rasc} recarregar={recarregarGrav} mudou={() => { recarregar(); recarregarRasc() }} abrirStoryboard={abrirStoryboard} />}
               {naPublicacao && pub && <Publicacao canal={canal} formato={formato} video={id} titulo={video.titulo} pub={pub} recarregar={recarregarPub} mudou={recarregar} />}
               {/* Publicando, o vídeo sai da tela: tocando, ele prende o arquivo e a pasta não pode ser apagada. */}
               {video.atual !== null && video.atual >= doRascunho && rasc && pub?.estado !== 'rodando' && rasc.propria && <MontagemPropria canal={canal} formato={formato} video={id} rasc={rasc} recarregar={recarregarRasc} mudou={recarregar} />}

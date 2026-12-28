@@ -77,12 +77,18 @@ async function paraALixeira(raiz, rel) {
 }
 
 // ---------------------------------------------------------------- indexação
-async function varrer(raiz, sub = '') {
+// A pasta de modelos 3D ([direcao] modelos3d, do canal ou de um formato) não é acervo: as texturas soltas dela não viram imagem.
+const pastasDeModelos = (canal) => new Set([canal.direcao, ...(canal.formatos ?? []).map((f) => canal.direcao?.[f])]
+  .map((d) => String(d?.modelos3d ?? '').replace(/\\/g, '/').replace(/^(\.?\/)+|\/+$/g, '').toLowerCase())
+  .filter(Boolean))
+
+async function varrer(raiz, fora, sub = '') {
   const achados = []
   for (const e of await readdir(join(raiz, sub), { withFileTypes: true }).catch(() => [])) {
     if (e.name.startsWith('.') || (sub === '' && e.name === 'lixeira')) continue
     const rel = sub ? `${sub}/${e.name}` : e.name
-    if (e.isDirectory()) achados.push(...(await varrer(raiz, rel)))
+    if (e.isDirectory() && fora.has(rel.toLowerCase())) continue
+    if (e.isDirectory()) achados.push(...(await varrer(raiz, fora, rel)))
     else if (tipoDe(e.name)) {
       const info = await stat(join(raiz, rel)).catch(() => null)
       if (info) achados.push({ rel, bytes: info.size, mtimeMs: info.mtimeMs })
@@ -164,8 +170,8 @@ async function emParalelo(lista, quantos, tarefa) {
   }))
 }
 
-async function sincronizar(raiz, estado, id) {
-  const arquivos = await varrer(raiz)
+async function sincronizar(raiz, canal, id, estado) {
+  const arquivos = await varrer(raiz, pastasDeModelos(canal))
   const indice = await lerIndice(raiz)
   const noDisco = new Set(arquivos.map((a) => a.rel))
   const conhecidos = new Set(indice.itens.map((i) => i.arquivo))
@@ -334,7 +340,7 @@ function agendar(raiz, canal, id, { forcar = false } = {}) {
     try {
       do {
         estado.deNovo = false
-        await sincronizar(raiz, estado, id)
+        await sincronizar(raiz, canal, id, estado)
         await etiquetarPendentes(raiz, canal, id, estado)
       } while (estado.deNovo)
       if (!estado.analisando && Date.now() - (estado.analiseFalhouEm ?? 0) > 30 * 60_000) {

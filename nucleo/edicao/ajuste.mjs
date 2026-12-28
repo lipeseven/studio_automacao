@@ -59,8 +59,6 @@ export function ajustarLinha(linha, velhas, novas, duracaoNova) {
     return mexidas.some((w) => w >= a.inicio.w && (w < ate || w === a.inicio.w))
   }).map((c) => c.id)
   const nova = reancorar({ ...linha, ancoras }, novas, duracaoNova)
-  // A primeira cena continua cobrindo o começo do capítulo.
-  for (const [i, c] of nova.cenas.entries()) if (linha.cenas[i].inicio <= 0.3) c.inicio = linha.cenas[i].inicio
   nova.ancoras = ancoras
   return { linha: nova, afetadas, mudou: saiu + entrou > 0, fracao }
 }

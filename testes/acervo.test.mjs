@@ -118,3 +118,18 @@ test('acervo: a figura de fundo vazado e a mesma com fundo cheio são duas image
   await sharp({ create: { width: 10, height: 10, channels: 4, background: '#fff' } }).png().toFile(opaca)
   assert.equal(await temTransparencia(opaca), false)
 })
+
+test('acervo: a pasta de modelos 3D do canal não é indexada', async () => {
+  writeFileSync(join(canal, 'canal.toml'), 'nome="X"\nformatos=["horizontal"]\nfps=60\n[direcao.horizontal]\nmodelos3d="modelos3d"\n')
+  const por = async (rel, cor) => {
+    const arq = join(acervo, rel)
+    mkdirSync(join(arq, '..'), { recursive: true })
+    await sharp({ create: { width: 120, height: 90, channels: 3, background: cor } }).png().toFile(arq)
+    utimesSync(arq, new Date(0), new Date(0))
+  }
+  await por('modelos3d/pistas/mod/textura.png', '#0f0')
+  await por('enviados/modelos3d/foto.png', '#00f') // só a pasta declarada fica de fora, não qualquer uma com o mesmo nome
+  await indexarAte(() => indice().some((i) => i.arquivo === 'enviados/modelos3d/foto.png'))
+  assert.ok(!indice().some((i) => i.arquivo.startsWith('modelos3d/')))
+  assert.ok(existsSync(join(acervo, 'modelos3d/pistas/mod/textura.png')), 'o arquivo do modelo tem de continuar no disco')
+})

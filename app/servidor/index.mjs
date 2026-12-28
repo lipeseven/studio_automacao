@@ -12,9 +12,9 @@ import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
 import { correcoes } from '@studio/correcoes'
 import { ErroDeConta, adicionarConta, ativarConta, definirAutomatica, desistir, entrarNaConta, enviarCodigo, removerConta, verContas } from '@studio/claude'
-import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
-import { escolherMomento, buscarNaInternet, confirmarTrechos, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
-import { caminhoDoAudio, gerarVoz, receberAudio, retomarVozes, verVoz } from '@studio/voz'
+import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, aprovarVoz, pedirRessincronizacao, verRessincronizacao, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { escolherMomento, buscarNaInternet, confirmarTrechos, segurarCor, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
+import { caminhoDaEscuta, caminhoDoAudio, descartarEnvio, desfazerGravacao, editarGravacao, gerarVoz, prepararDeNovo, receberAudio, receberGravacao, retomarGravacoes, retomarVozes, verGravacao, verGravacaoDoCapitulo, verVoz, voltarAoAutomatico } from '@studio/voz'
 import { aprovarCapa, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { alterarRoteiro, aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
@@ -247,7 +247,7 @@ async function atender(req, res) {
     const [, id, formato, video, acao, numero] = voz
     if (req.method === 'GET' && !acao) return json(res, 200, await verVoz(id, formato, video))
     if (req.method === 'GET' && acao === 'audio' && numero !== undefined) {
-      const arquivo = await caminhoDoAudio(id, video, Number(numero))
+      const arquivo = await caminhoDoAudio(id, video, Number(numero), undefined, { guia: true })
       if (!arquivo) return json(res, 404, { erro: 'Esse capítulo ainda não tem áudio.' })
       return servirComFaixa(req, res, arquivo, 'audio/flac', 'no-cache')
     }
@@ -265,6 +265,39 @@ async function atender(req, res) {
       return json(res, 200, await gerarVoz(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
     }
   }
+  // Gravação (horizontal): a voz do Felipe por capítulo, a revisão dos cortes e a ressincronização.
+  const gravacao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/gravacao\/([a-z]+)\/([a-z0-9-]+)(?:\/(ressincronizar)|\/(\d{1,3})(?:\/(escuta|enviar|editar|desfazer|automatico|aprovar|preparar|descartar))?)?$/)
+  if (gravacao) {
+    const [, id, formato, video, doVideo, numero, acao] = gravacao
+    const n = Number(numero)
+    if (req.method === 'GET' && !doVideo && numero === undefined) return json(res, 200, { ...(await verGravacao(id, formato, video)), ressincronizacao: await verRessincronizacao(id, formato, video) })
+    if (req.method === 'GET' && numero !== undefined && !acao) return json(res, 200, await verGravacaoDoCapitulo(id, formato, video, n))
+    if (req.method === 'GET' && acao === 'escuta') {
+      const arquivo = await caminhoDaEscuta(id, video, n)
+      if (!arquivo) return json(res, 404, { erro: 'Esse capítulo ainda não tem gravação.' })
+      return servirComFaixa(req, res, arquivo, 'audio/flac', 'no-cache')
+    }
+    // Exigir o tipo binário obriga o navegador a barrar envio vindo de outra página.
+    if (req.method === 'POST' && acao === 'enviar' && req.headers['content-type'] === 'application/octet-stream') {
+      try {
+        return json(res, 200, await receberGravacao(id, formato, video, n, url.searchParams.get('nome'), req, { complemento: url.searchParams.get('complemento') === '1' }))
+      } catch (e) {
+        // Recusado: lê o resto do envio e joga fora, senão o navegador perde a conexão antes de ler o motivo.
+        if (!req.destroyed) for await (const _ of req);
+        throw e
+      }
+    }
+    if (req.method === 'POST' && (doVideo || acao)) {
+      const corpo = await corpoJson(req, 400_000)
+      if (doVideo === 'ressincronizar') return json(res, 200, await pedirRessincronizacao(id, formato, video))
+      if (acao === 'editar') return json(res, 200, await editarGravacao(id, formato, video, n, corpo))
+      if (acao === 'desfazer') return json(res, 200, await desfazerGravacao(id, formato, video, n))
+      if (acao === 'automatico') return json(res, 200, await voltarAoAutomatico(id, formato, video, n))
+      if (acao === 'aprovar') return json(res, 200, await aprovarVoz(id, formato, video, n, { aprovar: corpo.aprovar !== false, mesmoFaltando: corpo.mesmoFaltando === true, revisao: Number.isInteger(corpo.revisao) ? corpo.revisao : null }))
+      if (acao === 'preparar') return json(res, 200, await prepararDeNovo(id, formato, video, n))
+      if (acao === 'descartar') return json(res, 200, await descartarEnvio(id, formato, video, n))
+    }
+  }
   const direcao = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/direcao\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|procurar|trecho|confirmar|descartar|link|internet)(?:\/(\d{1,3})\/(t\d{1,4}))?)?$/)
   if (direcao) {
     const [, id, formato, video, acao, capitulo, trecho] = direcao
@@ -273,6 +306,7 @@ async function atender(req, res) {
       const corpo = await corpoJson(req)
       if (acao === 'gerar') return json(res, 200, await gerarDirecao(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
       if (acao === 'procurar') return json(res, 200, await procurarDeNovo(id, formato, video))
+      if (acao === 'cor') { await segurarCor(id, formato, video, Number(corpo.capitulo), String(corpo.trecho), corpo.cor); return json(res, 200, {}) }
       if (acao === 'confirmar') return json(res, 200, { confirmados: await confirmarTrechos(id, formato, video, { capitulo: Number.isInteger(corpo.capitulo) ? corpo.capitulo : null, trecho: typeof corpo.trecho === 'string' ? corpo.trecho : null }) })
       if (acao === 'descartar' && trecho) return json(res, 200, await descartarImagem(id, formato, video, Number(capitulo), trecho))
       if (acao === 'internet' && trecho) return json(res, 200, await buscarNaInternet(id, formato, video, Number(capitulo), trecho, undefined, { so: corpo.so === 'video' ? 'video' : null }))
@@ -486,6 +520,7 @@ servidor.on('listening', () => {
   retomarAcervos().catch((e) => console.error(e))
   retomarRoteiros().catch((e) => console.error(e))
   retomarVozes().catch((e) => console.error(e))
+  retomarGravacoes().catch((e) => console.error(e))
   retomarDirecoes().catch((e) => console.error(e))
   retomarRascunhos().catch((e) => console.error(e))
   retomarPublicacoes().catch((e) => console.error(e))

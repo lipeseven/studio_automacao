@@ -12,6 +12,7 @@ import { dirname, isAbsolute, join } from 'node:path'
 import { criarTranca, gravarJson, lerJson } from '@studio/base'
 import { ErroDeCanal, estiloDoVideo, FORMATOS, PASTA_CANAIS, pastaDoEstilo } from '@studio/canais'
 import { ehTempo } from './ancoras.mjs'
+import { gravarNoVolume } from './volume.mjs'
 
 const nome2 = (n) => String(n + 1).padStart(2, '0')
 const num = (v) => typeof v === 'number' && Number.isFinite(v)
@@ -358,8 +359,28 @@ async function juntarSons(lote, saida) {
   return { arquivo: saida, quando: t0 }
 }
 
+// A voz de cada capítulo é completada até o fim da imagem dele, para os capítulos seguintes não adiantarem.
+const vozesEmFila = (capitulos, fps) => [
+  ...capitulos.map((c, i) => `[${i}:a]${FORMATO},apad=whole_dur=${(Math.ceil(c.linha.duracao * fps) / fps).toFixed(4)}[v${i}]`),
+  `${capitulos.map((_, i) => `[v${i}]`).join('')}concat=n=${capitulos.length}:v=0:a=1`,
+]
+
+// Vídeo sem efeito nem música: a voz de todos os capítulos, no volume final.
+export async function porSoAVoz({ capitulos, video, saida, fps = 60, aoAndar = () => {} }) {
+  const tmp = join(dirname(saida), '.som')
+  await rm(tmp, { recursive: true, force: true })
+  await mkdir(tmp, { recursive: true })
+  try {
+    const audio = join(tmp, 'voz.wav')
+    await ffmpeg([...capitulos.flatMap((c) => ['-i', c.voz]), '-filter_complex', `${vozesEmFila(capitulos, fps).join(';')}[fim]`, '-map', '[fim]', '-c:a', 'pcm_f32le', '-rf64', 'auto', audio])
+    return await gravarNoVolume({ video, audio, saida, aoAndar })
+  } finally {
+    await rm(tmp, { recursive: true, force: true }).catch(() => {})
+  }
+}
+
 // Mistura efeitos e música com a voz e grava `saida` com a imagem de `video` copiada. capitulos: [{ n, titulo, linha, som, voz }].
-// Devolve { feita, avisos, usados: Map(n → [som do catálogo]) }; feita = false quando não há nada para tocar (quem chama põe só a voz).
+// O volume final (-14 LUFS) é acertado sobre a mistura inteira. Devolve { feita, avisos, volume, usados: Map(n → [som do catálogo]) }; feita = false quando não há nada para tocar (quem chama põe só a voz).
 export async function misturarVideo({ canal, pasta = PASTA_CANAIS, sons, capitulos, video, saida, fps = 60, musica = true, aoAndar = () => {} }) {
   const { eventos, avisos } = planejarSons(capitulos, sons, { fps, musica })
   const usados = new Map(capitulos.map((c) => [c.n, []]))
@@ -391,12 +412,11 @@ export async function misturarVideo({ canal, pasta = PASTA_CANAIS, sons, capitul
         grupos[tipo].push(await juntarSons(lista.slice(i, i + POR_VEZ), join(tmp, `${tipo}-${i}.wav`)))
       }
     }
-    aoAndar('Juntando a voz, os efeitos e a música ao vídeo')
-    const entradas = ['-i', video, ...capitulos.flatMap((c) => ['-i', c.voz])]
-    // A voz de cada capítulo é completada até o fim da imagem dele, para os capítulos seguintes não adiantarem.
-    const filtros = capitulos.map((c, i) => `[${i + 1}:a]${FORMATO},apad=whole_dur=${(Math.ceil(c.linha.duracao * fps) / fps).toFixed(4)}[v${i}]`)
-    filtros.push(`${capitulos.map((_, i) => `[v${i}]`).join('')}concat=n=${capitulos.length}:v=0:a=1${grupos.musica.length ? ',asplit=2[voz][chave]' : '[voz]'}`)
-    let k = capitulos.length + 1
+    aoAndar('Juntando a voz, os efeitos e a música')
+    const entradas = capitulos.flatMap((c) => ['-i', c.voz])
+    const filtros = vozesEmFila(capitulos, fps)
+    filtros.push(`${filtros.pop()}${grupos.musica.length ? ',asplit=2[voz][chave]' : '[voz]'}`)
+    let k = capitulos.length
     const somar = (lista, nome) => {
       const partes = lista.map((g) => { entradas.push('-i', g.arquivo); filtros.push(`[${k}:a]${atraso(g.quando)}[g${k}]`); return `[g${k++}]` })
       filtros.push(amix(partes, 'longest', nome))
@@ -411,10 +431,12 @@ export async function misturarVideo({ canal, pasta = PASTA_CANAIS, sons, capitul
       filtros.push(`[leito]apad[leitoTodo];[leitoTodo][chave]sidechaincompress=threshold=${limiar.toFixed(4)}:ratio=2:attack=30:release=450[musica]`)
       mistura.push('[musica]')
     }
-    filtros.push(`${mistura.join('')}amix=inputs=${mistura.length}:normalize=0:duration=first,alimiter=limit=0.89:level=false[fim]`)
-    await ffmpeg([...entradas, '-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[fim]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', saida])
+    filtros.push(`${mistura.join('')}amix=inputs=${mistura.length}:normalize=0:duration=first[fim]`)
+    const audio = join(tmp, 'mistura.wav') // em ponto flutuante: pico acima de 0 não se perde antes do acerto do volume
+    await ffmpeg([...entradas, '-filter_complex', filtros.join(';'), '-map', '[fim]', '-c:a', 'pcm_f32le', '-rf64', 'auto', audio])
+    const volume = await gravarNoVolume({ video, audio, saida, aoAndar })
     for (const e of tocam) if (!usados.get(e.n).some((s) => s.id === e.som.id)) usados.get(e.n).push(e.som)
-    return { feita: true, avisos, usados }
+    return { feita: true, avisos, usados, volume }
   } finally {
     await rm(tmp, { recursive: true, force: true }).catch(() => {})
   }

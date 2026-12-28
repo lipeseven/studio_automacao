@@ -322,7 +322,7 @@ export async function gerarDirecao(id, formato, video, { refazer = null, tudo = 
   return verDirecao(id, formato, video, pasta)
 }
 
-const CAMPOS_DA_ESCOLHA = ['item', 'manual', 'situacao', 'nota', 'motivo', 'fonte', 'automatico', 'anterior', 'recusadas', 'linksRecusados', 'buscou', 'buscouVideo']
+const CAMPOS_DA_ESCOLHA = ['item', 'manual', 'situacao', 'nota', 'motivo', 'fonte', 'automatico', 'anterior', 'recusadas', 'linksRecusados', 'buscou', 'buscouVideo', 'cor']
 // Traz para a direção nova o estado de agora de cada trecho: no capítulo que não foi refeito, tudo; no refeito, só o que o Felipe
 // escolheu à mão, no trecho com o mesmo texto narrado.
 export function manterEscolhas(novos, atuais, refeitos = new Set()) {
@@ -809,6 +809,21 @@ async function completarNaInternet(id, formato, video, pasta, avisar) {
   await Promise.all([trabalhador(), trabalhador(), trabalhador()])
 }
 
+const CORES = ['validado', 'nao_validado', 'nao_encontrado']
+
+// Antes de uma alteração do Felipe, o cartão guarda a cor que tem: ela só muda quando ele clica em Confirmar. A primeira guardada vale.
+export async function segurarCor(id, formato, video, capitulo, trechoId, cor, pasta = PASTA_CANAIS) {
+  if (!CORES.includes(cor)) throw new ErroDeCanal('Cor desconhecida.')
+  const dir = dirDe(id, video, pasta)
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'direcao.json'), null)
+    const t = dados?.capitulos.find((c) => c.n === capitulo)?.takes.find((x) => x.id === trechoId)
+    if (!t || t.cor) return
+    t.cor = cor
+    await gravarJson(join(dir, 'direcao.json'), dados)
+  })
+}
+
 // O Felipe confirma que a imagem escolhida serve (trecho "Confirme"): um trecho, um capítulo ou todos. Não muda o vídeo, só a situação do trecho;
 // a confirmação conta como escolha dele (nunca é refeita sozinha).
 export async function confirmarTrechos(id, formato, video, { capitulo = null, trecho = null } = {}, pasta = PASTA_CANAIS) {
@@ -820,9 +835,15 @@ export async function confirmarTrechos(id, formato, video, { capitulo = null, tr
     for (const c of dados?.capitulos ?? []) {
       if (capitulo !== null && c.n !== capitulo) continue
       for (const t of c.takes) {
-        if (t.situacao !== 'nao_validado' || !t.item || (trecho && t.id !== trecho)) continue
-        Object.assign(t, { situacao: 'validado', manual: true, nota: 1, motivo: 'Confirmada por você.' })
-        confirmados.push(t.item)
+        const aConfirmar = t.situacao === 'nao_validado' && t.item
+        const segurada = t.item && t.cor && t.cor !== 'validado' // alterado por ele e ainda com a cor de antes
+        const esteCartao = trecho === t.id && t.situacao !== 'capa' && (t.cor ?? t.situacao) !== 'validado' // clicou nele: vale como está
+        if ((trecho && t.id !== trecho) || (!aConfirmar && !segurada && !esteCartao)) continue
+        delete t.cor
+        if (t.item) {
+          Object.assign(t, { situacao: 'validado', manual: true, nota: 1, motivo: 'Confirmada por você.' })
+          confirmados.push(t.item)
+        } else t.cor = 'validado' // sem imagem da direção (cena vazia ou com imagem própria): só o cartão fica verde
         n++
       }
     }
@@ -862,6 +883,25 @@ export async function garantirDirecao(id, formato, video, pasta = PASTA_CANAIS) 
   estado = await verDirecao(id, formato, video, pasta)
   if (!estado.pronta) throw new ErroDeCanal(`A direção falhou: ${estado.erro || 'sem detalhe'}`)
   return estado
+}
+
+// Voz trocada com o mesmo texto (ressincronização): os trechos e as escolhas ficam, só os segundos mudam. Sem o Diretor.
+// capitulos: [{ n, vozHash, palavras, duracao, takes }], com `takes` já nos tempos novos.
+export async function aplicarVozNaDirecao(id, video, capitulos, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'direcao.json'), null)
+    for (const c of capitulos) {
+      const alvo = dados?.capitulos.find((x) => x.n === c.n)
+      if (!alvo) throw new ErroDeCanal('A direção deste vídeo não tem todos os capítulos.')
+      // Só os tempos: o que o Felipe escolheu enquanto isso continua valendo.
+      const tempos = new Map(c.takes.map((t) => [t.id, t]))
+      for (const t of alvo.takes) if (tempos.has(t.id)) Object.assign(t, { inicio: tempos.get(t.id).inicio, fim: tempos.get(t.id).fim })
+      Object.assign(alvo, { hash: hashDaDirecao({ vozHash: c.vozHash }), duracao: c.duracao })
+      await gravarJson(join(dir, 'alinhamento', nomeCap(c.n)), { hash: c.vozHash, duracao: c.duracao, acertos: c.palavras.filter((p) => p.ok).length, total: c.palavras.length, palavras: c.palavras })
+    }
+    await gravarJson(join(dir, 'direcao.json'), { ...dados, atualizado: new Date().toISOString() })
+  })
 }
 
 // Ao ligar: uma direção que estava sendo feita recomeça (o alinhamento já feito fica guardado).

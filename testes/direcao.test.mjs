@@ -9,7 +9,7 @@ import { after, test } from 'node:test'
 import { listarAcervo } from '@studio/acervo'
 import { ler } from '@studio/canais'
 import { medir } from '../nucleo/acervo/midia.mjs'
-import { buscarNaInternet, completarComVideos, confirmarTrechos, descartarImagem, montarTrechos, procurarDeNovo, promptDoDiretor, trocarImagem, verDirecao } from '@studio/direcao'
+import { buscarNaInternet, completarComVideos, confirmarTrechos, descartarImagem, segurarCor, montarTrechos, procurarDeNovo, promptDoDiretor, trocarImagem, verDirecao } from '@studio/direcao'
 import { modelosDaDirecao, opcoesDaDirecao } from '../nucleo/direcao/opcoes.mjs'
 import { baixarTrecho, programa } from '../nucleo/acervo/ytdlp.mjs'
 import { acharVideos, conferirPelosQuadros, fontesDeVideo, lerConferencia, lerDoCommons, lerDoYoutube, procurarNoCommons, procurarNosOficiais } from '../nucleo/direcao/videos.mjs'
@@ -276,4 +276,25 @@ fs.appendFileSync(r,'(');setTimeout(()=>{fs.writeFileSync(a[a.indexOf('-o')+1].r
 test('vídeo: o canal ou o formato pode desligar a busca', async () => {
   criarVideo('vert', [take()])
   await assert.rejects(buscarNaInternet('x', 'vertical', 'vert', 0, 't1', pasta, { so: 'video' }), /desligada neste canal/)
+})
+
+test('cartão: alterar não muda a cor; só o Confirmar muda', async () => {
+  const foto = await fotoDoAcervo()
+  criarVideo('cor', [take({ item: foto, situacao: 'nao_validado' })])
+  await segurarCor(...alvo('cor'), 0, 't1', 'nao_validado', pasta)
+  await trocarImagem(...alvo('cor'), 0, 't1', foto, pasta)
+  await segurarCor(...alvo('cor'), 0, 't1', 'validado', pasta) // a primeira cor guardada vale
+  let t = await trechoDe('cor')
+  assert.deepEqual([t.situacao, t.cor], ['validado', 'nao_validado'])
+  await confirmarTrechos(...alvo('cor'), { trecho: 't1' }, pasta)
+  t = await trechoDe('cor')
+  assert.deepEqual([t.situacao, t.cor], ['validado', undefined])
+})
+
+test('cartão sem imagem: confirmar assim deixa verde; confirmar o capítulo não mexe nele', async () => {
+  criarVideo('vazio', [take({ item: null, situacao: 'nao_encontrado' })])
+  await assert.rejects(confirmarTrechos(...alvo('vazio'), { capitulo: 0 }, pasta), /Não há trecho/)
+  await confirmarTrechos(...alvo('vazio'), { trecho: 't1' }, pasta)
+  const t = await trechoDe('vazio')
+  assert.deepEqual([t.situacao, t.cor], ['nao_encontrado', 'validado'])
 })

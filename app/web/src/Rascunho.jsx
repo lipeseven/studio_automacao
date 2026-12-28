@@ -43,17 +43,19 @@ const ROTULO_DO_PEDIDO = { planejando: 'O Claude está lendo a cena e planejando
 // Pedido especial ao Claude para esta cena: ele planeja primeiro; peça nova só é criada depois do OK do Felipe.
 function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, decidirVideo, ocupado }) {
   const [texto, setTexto] = useState('')
-  const ativo = pedidos.some((p) => p.estado === 'planejando' || p.estado === 'fazendo')
-  const aguardando = pedidos.find((p) => p.estado === 'aguardando')
-  const recentes = pedidos.filter((p) => p.estado !== 'descartado' && p.estado !== 'desfeito' && (!p.renderizado || p.video?.estado === 'a confirmar')).slice(-3).reverse()
+  const vivos = pedidos.filter((p) => p.estado !== 'descartado' && p.estado !== 'desfeito' && (!p.renderizado || p.video?.estado === 'a confirmar'))
+  const pendente = (p) => ['na-fila', 'planejando', 'fazendo', 'aguardando'].includes(p.estado)
+  // O que está na fila, rodando ou esperando resposta aparece sempre; do resto, os 3 últimos.
+  const antigos = new Set(vivos.filter((p) => !pendente(p)).slice(-3))
+  const recentes = vivos.filter((p) => pendente(p) || antigos.has(p)).reverse()
   return (
     <div className="rs-ped">
       <div className="rs-ped-cab"><b>Pedido especial ao Claude</b><em>Usa Claude</em></div>
       <small>Descreva o que você quer nesta cena. O Claude planeja primeiro e só mexe nesta cena.</small>
-      <textarea rows={2} value={texto} maxLength={700} disabled={ocupado || ativo} onChange={(e) => setTexto(e.target.value)} placeholder="Ex.: uma lousa onde o texto aparece em giz, ou uma blueprint de invenção com ele fazendo planos" />
+      <textarea rows={2} value={texto} maxLength={700} disabled={ocupado} onChange={(e) => setTexto(e.target.value)} placeholder="Ex.: uma lousa onde o texto aparece em giz, ou uma blueprint de invenção com ele fazendo planos" />
       <div className="rs-ped-acoes">
-        <button type="button" className="principal" disabled={ocupado || ativo || texto.trim().length < 8} onClick={() => pedir(texto.trim(), () => setTexto(''))}>Pedir ao Claude</button>
-        <button type="button" disabled={ocupado || ativo} title="Sem texto: o Claude refaz esta cena do zero com outra solução, decidida pelo que a frase diz (peça e disposição diferentes, sem repetir as vizinhas). Usa Claude. Dá para desfazer nas alterações pendentes." onClick={() => pedir('', null, true)}>Refazer esta cena</button>
+        <button type="button" className="principal" disabled={ocupado || texto.trim().length < 8} onClick={() => pedir(texto.trim(), () => setTexto(''))}>Pedir ao Claude</button>
+        <button type="button" disabled={ocupado} title="Sem texto: o Claude refaz esta cena do zero com outra solução, decidida pelo que a frase diz (peça e disposição diferentes, sem repetir as vizinhas). Usa Claude. Dá para desfazer nas alterações pendentes." onClick={() => pedir('', null, true)}>Refazer esta cena</button>
         <small>{texto.trim().length}/700</small>
       </div>
       {recentes.map((p) => (
@@ -65,7 +67,13 @@ function PedidoAoClaude({ pedidos, pedir, aprovar, descartar, decidirVideo, ocup
               <small>{p.etapa ?? ROTULO_DO_PEDIDO[p.estado]} · {segundos(p.quando)} s</small>
             </>
           )}
-          {p.estado === 'aguardando' && p === aguardando && (
+          {p.estado === 'na-fila' && (
+            <div className="rs-ped-acoes">
+              <small>Na fila: começa sozinho quando o trabalho anterior deste vídeo terminar.</small>
+              <button type="button" disabled={ocupado} onClick={() => descartar(p.id)}>Tirar da fila</button>
+            </div>
+          )}
+          {p.estado === 'aguardando' && (
             <div className="rs-ped-plano">
               <b>Plano do Claude: peça nova “{p.plano.nome}”</b>
               <p>{p.plano.resumo}</p>
@@ -299,7 +307,7 @@ export function RascunhoNoCard({ canal, formato, video, rasc, dir, recarregar, m
       {(falha || rasc.erro) && !gerando && <p className="ruim">{falha || rasc.erro}</p>}
       <div className="dr-botoes">
         {!gerando && !rasc.pronta && !rasc.capitulos.length && <button className="principal" disabled={ocupado} onClick={() => fazer('O Diretor começou a montar o rascunho', () => gerarRascunho(canal, formato, video))}>Montar rascunho</button>}
-        {rasc.erro && !gerando && <button disabled={ocupado} onClick={() => fazer('Continuando de onde parou', () => gerarRascunho(canal, formato, video))}>Tentar de novo</button>}
+        {rasc.erro && !gerando && <button disabled={ocupado} onClick={() => fazer('Continuando de onde parou', () => gerarRascunho(canal, formato, video, { semClaude: rasc.aprovada }))}>Tentar de novo</button>}
       </div>
       {id && (
         <div className="rs-identidade">

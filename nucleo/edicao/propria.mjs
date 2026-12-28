@@ -9,7 +9,7 @@
 //   instrucoes({ video, dir, motivo, ajustes, erro, folhas }) -> pedido ao Diretor (motivo: primeira, voz, ajuste ou revisao)
 //   conferir({ video, dir, passo }) -> { marcas, erros, folhas }
 //   renderizar({ video, dir, marcas, tudo, passo }) -> caminho do .mp4 final
-import { copyFile, mkdir, readFile, stat } from 'node:fs/promises'
+import { mkdir, readFile, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -20,6 +20,7 @@ import { acompanhar, enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
 import { secoesDoRoteiro } from '@studio/roteiro'
 import { caminhoDoAudio } from '@studio/voz'
+import { normalizarVideo, textoDoVolume } from './volume.mjs'
 import { avancarVideo, limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
@@ -132,11 +133,12 @@ export async function produzirPropria({ id, formato, video, pasta, mod, tudo = f
 
     const final = await pesado('Render', 'renderizando', (andar) => mod.renderizar({ video, dir: base, marcas: conferido.marcas, tudo, passo: andar }))
     if (!existsSync(final)) throw new Error('O render terminou sem o arquivo final.')
-    await copyFile(final, join(dir, 'rascunho.mp4'))
+    // O som deste formato é do módulo do canal; o volume final é o de todos.
+    const volume = await pesado('Volume final', 'renderizando', (andar) => (meios.volume ?? normalizarVideo)(final, dir, (texto) => andar(texto, 97)))
     const { n } = await lerJson(join(dir, 'versao.json'), { n: 0 })
     await gravarJson(join(dir, 'versao.json'), { n: n + 1 })
     await gravarJson(join(dir, 'estado.json'), { etapa: 'pronta', mensagem: '', pct: 100, erro: '' })
-    await registrarAtividade(id, formato, video, `Rascunho v${n + 1} pronto`, 'ok', pasta)
+    await registrarAtividade(id, formato, video, `Rascunho v${n + 1} pronto${textoDoVolume(volume)}`, 'ok', pasta)
   } catch (e) {
     erroFinal = e.message
     await gravarJson(join(dir, 'estado.json'), { etapa: 'erro', mensagem: '', erro: e.message })

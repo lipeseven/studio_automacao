@@ -1,6 +1,6 @@
 """Vale das Ardenas em volta de Spa e o traçado antigo pelas estradas, no mesmo espaço (metros) da pista convertida por preparar_spa.py.
-Uso: python preparar_ardenas.py <pasta geo-spa do acervo> <pasta public do vídeo (com circuito.bin/json)>
-Fontes (baixadas em acervo/baixados/geo-spa):
+Uso: python preparar_ardenas.py <…/acervo/modelos3d/pistas/spa/geo-spa> <pasta public do vídeo (com circuito.bin/json)>
+Fontes (baixadas em acervo/modelos3d/pistas/spa/geo-spa):
 - osm.json e osm_casas.json: estradas, bosques, vilas e casas do OpenStreetMap (Overpass, dados sob ODbL, © colaboradores do OpenStreetMap).
 - dem/: relevo Terrarium (elevation-tiles-prod, AWS Open Data; SRTM e outros), zoom 13.
 O que faz: encaixa o mapa na pista do mod (giro, escala e posição pela linha ideal), traça o circuito antigo pelas estradas de hoje

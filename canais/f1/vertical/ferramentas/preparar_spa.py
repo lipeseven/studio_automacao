@@ -1,5 +1,5 @@
 """Converte o circuito de Spa-Francorchamps 2026 (mod do Assetto Corsa, só leitura) para o vídeo, no estilo desenho animado.
-Uso: python preparar_spa.py <pasta do mod (…/.fontes/spa/pista)> <pasta public>
+Uso: python preparar_spa.py <pasta do mod (…/modelos3d/pistas/spa/pista)> <pasta public>
 Saída: circuito.bin + circuito.json, no formato que dados.ts lê (o mesmo de Suzuka), e as imagens de conferência em <public>/../conferencia.
 Nenhuma altura é mexida: todo y é o do mod, em metros. A volta e os metros são medidos na horizontal, pela linha ideal.
 

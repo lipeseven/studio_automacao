@@ -31,30 +31,31 @@ import * as p28 from './passagem-c01/peca'
 import * as p29 from './pergunta-nao-c01/peca'
 import * as p30 from './pergunta-riscada-c01/peca'
 import * as p31 from './plano-marcado-c01/peca'
-import * as p32 from './podio-em-video-com-marca-do-ri-c01/peca'
-import * as p33 from './posicao-rolando-c01/peca'
-import * as p34 from './posto-vazio-c01/peca'
-import * as p35 from './preco-peca-c01/peca'
-import * as p36 from './preco-turbo-c01/peca'
-import * as p37 from './pressao-setas-c01/peca'
-import * as p38 from './quarto-a-primeiro-c01/peca'
-import * as p39 from './quarto-fila-c01/peca'
-import * as p40 from './recuo-cartaz-c01/peca'
-import * as p41 from './reta-final-c01/peca'
-import * as p42 from './retrato-sobrio-c01/peca'
-import * as p43 from './segundo-foco-c01/peca'
-import * as p44 from './segundo-plano-c01/peca'
-import * as p45 from './segura-placa-c01/peca'
-import * as p46 from './semaforo-rodovia-c01/peca'
-import * as p47 from './telemetria-tracado/peca'
-import * as p48 from './telemetria-velocidade/peca'
-import * as p49 from './troca-palavra-c01/peca'
-import * as p50 from './turbo-menor-c01/peca'
-import * as p51 from './um-ponto-fila-c01/peca'
-import * as p52 from './vaga-aberta-c01/peca'
-import * as p53 from './vao-pontos-c01/peca'
-import * as p54 from './vidro-invicto-c01/peca'
-import * as p55 from './virada-cortina-c01/peca'
+import * as p32 from './plano-pressao-3d-c01/peca'
+import * as p33 from './podio-em-video-com-marca-do-ri-c01/peca'
+import * as p34 from './posicao-rolando-c01/peca'
+import * as p35 from './posto-vazio-c01/peca'
+import * as p36 from './preco-peca-c01/peca'
+import * as p37 from './preco-turbo-c01/peca'
+import * as p38 from './pressao-setas-c01/peca'
+import * as p39 from './quarto-a-primeiro-c01/peca'
+import * as p40 from './quarto-fila-c01/peca'
+import * as p41 from './recuo-cartaz-c01/peca'
+import * as p42 from './reta-final-c01/peca'
+import * as p43 from './retrato-sobrio-c01/peca'
+import * as p44 from './segundo-foco-c01/peca'
+import * as p45 from './segundo-plano-c01/peca'
+import * as p46 from './segura-placa-c01/peca'
+import * as p47 from './semaforo-rodovia-c01/peca'
+import * as p48 from './telemetria-tracado/peca'
+import * as p49 from './telemetria-velocidade/peca'
+import * as p50 from './troca-palavra-c01/peca'
+import * as p51 from './turbo-menor-c01/peca'
+import * as p52 from './um-ponto-fila-c01/peca'
+import * as p53 from './vaga-aberta-c01/peca'
+import * as p54 from './vao-pontos-c01/peca'
+import * as p55 from './vidro-invicto-c01/peca'
+import * as p56 from './virada-cortina-c01/peca'
 import * as modelo3d from '../../../../motores/remotion/base/PecaModelo3D'
 export const registro: Record<string, { Peca: any; meta: any }> = {
   'abismo-pontos-c01': { Peca: p0.Peca, meta: p0.meta },
@@ -89,29 +90,30 @@ export const registro: Record<string, { Peca: any; meta: any }> = {
   'pergunta-nao-c01': { Peca: p29.Peca, meta: p29.meta },
   'pergunta-riscada-c01': { Peca: p30.Peca, meta: p30.meta },
   'plano-marcado-c01': { Peca: p31.Peca, meta: p31.meta },
-  'podio-em-video-com-marca-do-ri-c01': { Peca: p32.Peca, meta: p32.meta },
-  'posicao-rolando-c01': { Peca: p33.Peca, meta: p33.meta },
-  'posto-vazio-c01': { Peca: p34.Peca, meta: p34.meta },
-  'preco-peca-c01': { Peca: p35.Peca, meta: p35.meta },
-  'preco-turbo-c01': { Peca: p36.Peca, meta: p36.meta },
-  'pressao-setas-c01': { Peca: p37.Peca, meta: p37.meta },
-  'quarto-a-primeiro-c01': { Peca: p38.Peca, meta: p38.meta },
-  'quarto-fila-c01': { Peca: p39.Peca, meta: p39.meta },
-  'recuo-cartaz-c01': { Peca: p40.Peca, meta: p40.meta },
-  'reta-final-c01': { Peca: p41.Peca, meta: p41.meta },
-  'retrato-sobrio-c01': { Peca: p42.Peca, meta: p42.meta },
-  'segundo-foco-c01': { Peca: p43.Peca, meta: p43.meta },
-  'segundo-plano-c01': { Peca: p44.Peca, meta: p44.meta },
-  'segura-placa-c01': { Peca: p45.Peca, meta: p45.meta },
-  'semaforo-rodovia-c01': { Peca: p46.Peca, meta: p46.meta },
-  'telemetria-tracado': { Peca: p47.Peca, meta: p47.meta },
-  'telemetria-velocidade': { Peca: p48.Peca, meta: p48.meta },
-  'troca-palavra-c01': { Peca: p49.Peca, meta: p49.meta },
-  'turbo-menor-c01': { Peca: p50.Peca, meta: p50.meta },
-  'um-ponto-fila-c01': { Peca: p51.Peca, meta: p51.meta },
-  'vaga-aberta-c01': { Peca: p52.Peca, meta: p52.meta },
-  'vao-pontos-c01': { Peca: p53.Peca, meta: p53.meta },
-  'vidro-invicto-c01': { Peca: p54.Peca, meta: p54.meta },
-  'virada-cortina-c01': { Peca: p55.Peca, meta: p55.meta },
+  'plano-pressao-3d-c01': { Peca: p32.Peca, meta: p32.meta },
+  'podio-em-video-com-marca-do-ri-c01': { Peca: p33.Peca, meta: p33.meta },
+  'posicao-rolando-c01': { Peca: p34.Peca, meta: p34.meta },
+  'posto-vazio-c01': { Peca: p35.Peca, meta: p35.meta },
+  'preco-peca-c01': { Peca: p36.Peca, meta: p36.meta },
+  'preco-turbo-c01': { Peca: p37.Peca, meta: p37.meta },
+  'pressao-setas-c01': { Peca: p38.Peca, meta: p38.meta },
+  'quarto-a-primeiro-c01': { Peca: p39.Peca, meta: p39.meta },
+  'quarto-fila-c01': { Peca: p40.Peca, meta: p40.meta },
+  'recuo-cartaz-c01': { Peca: p41.Peca, meta: p41.meta },
+  'reta-final-c01': { Peca: p42.Peca, meta: p42.meta },
+  'retrato-sobrio-c01': { Peca: p43.Peca, meta: p43.meta },
+  'segundo-foco-c01': { Peca: p44.Peca, meta: p44.meta },
+  'segundo-plano-c01': { Peca: p45.Peca, meta: p45.meta },
+  'segura-placa-c01': { Peca: p46.Peca, meta: p46.meta },
+  'semaforo-rodovia-c01': { Peca: p47.Peca, meta: p47.meta },
+  'telemetria-tracado': { Peca: p48.Peca, meta: p48.meta },
+  'telemetria-velocidade': { Peca: p49.Peca, meta: p49.meta },
+  'troca-palavra-c01': { Peca: p50.Peca, meta: p50.meta },
+  'turbo-menor-c01': { Peca: p51.Peca, meta: p51.meta },
+  'um-ponto-fila-c01': { Peca: p52.Peca, meta: p52.meta },
+  'vaga-aberta-c01': { Peca: p53.Peca, meta: p53.meta },
+  'vao-pontos-c01': { Peca: p54.Peca, meta: p54.meta },
+  'vidro-invicto-c01': { Peca: p55.Peca, meta: p55.meta },
+  'virada-cortina-c01': { Peca: p56.Peca, meta: p56.meta },
   'modelo-3d': { Peca: modelo3d.Peca, meta: modelo3d.meta },
 }

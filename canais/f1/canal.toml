@@ -59,3 +59,14 @@ fonte = "C:/Windows/Fonts/ariblk.ttf"
 familia = "Arial Black"
 modelos = "modelos3d/carros"
 destaque = "#1dff4a"
+
+# Vocabulário do acervo (comum aos dois formatos). Grupo com lista vazia é aberto e aceita nomes próprios.
+[etiquetas]
+pessoas = []
+equipes = ["ferrari", "mercedes", "red bull", "mclaren", "aston martin", "williams", "alpine", "haas", "racing bulls", "audi", "cadillac"]
+assunto = ["carro", "piloto", "chefe de equipe", "mecânico", "torcida", "box", "muro dos boxes", "fábrica", "pódio", "logo", "meme"]
+pecas = ["asa dianteira", "asa traseira", "asa macarena", "motor", "turbo", "pneu", "volante", "assoalho", "difusor", "suspensão", "freio", "capacete"]
+momento = ["largada", "ultrapassagem", "toque", "chegada", "comemoração", "pit stop", "onboard", "reta", "curva", "teste"]
+pista = ["bahrein", "austrália", "barcelona", "mônaco", "montreal", "silverstone", "spa", "monza", "suzuka", "interlagos", "las vegas", "abu dhabi"]
+formato = ["foto", "vídeo", "recorte", "fundo vazado", "arte"]
+ano = ["2021", "2022", "2023", "2024", "2025", "2026"]

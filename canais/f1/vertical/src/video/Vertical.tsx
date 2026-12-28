@@ -1,6 +1,6 @@
 // Vídeo vertical montado pelo diretor do painel: os planos chegam por props (direcao/vertical.json do vídeo).
-// Cada plano traz o CÓDIGO da cena, escrito pelo diretor para este vídeo com a API abaixo (Canais/F1/vertical/docs/api_cenas.md), ou o nome
-// de uma cena pronta (	ipo, Canais/F1/vertical/docs/catalogo_vertical.md). O código roda aqui (new Function): nada dele fica no projeto.
+// Cada plano traz o CÓDIGO da cena, escrito pelo diretor para este vídeo com a API abaixo (Canais/F1/vertical/Diretrizes de Arte/docs/api_cenas.md), ou o nome
+// de uma cena pronta (	ipo, Canais/F1/vertical/Diretrizes de Arte/docs/catalogo_vertical.md). O código roda aqui (new Function): nada dele fica no projeto.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";

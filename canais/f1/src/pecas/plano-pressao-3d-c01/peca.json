@@ -1,0 +1,36 @@
+{
+  "id": "plano-pressao-3d-c01",
+  "nome": "Plano sequência: peça em 3D e a pressão sobre ela",
+  "descricao": "Cartão e palavra gigante dão lugar ao carro 3D; sem corte, a câmera segue até a traseira e setas presas ao carro mostram a pressão. Na perda, parte delas se solta e sobe.",
+  "motor": "remotion",
+  "tecnica": "Plano sequência sobre o mesmo modelo 3D, com o efeito preso à geometria",
+  "ajuda": {
+    "palavra": "Palavra em letra gigante no alto, atrás do carro. Sai quando a câmera parte para a traseira.",
+    "nota": "Até quatro palavras à mão, com seta que acompanha a ponta da asa.",
+    "rotulo": "Tarja clara, à esquerda, com o nome da força.",
+    "perda": "Tarja de destaque, à direita, que entra quando parte das setas vai embora.",
+    "tempoVirada": "Palavra em que o cartão, a palavra gigante e a anotação saem e a câmera segue para a traseira, sem corte.",
+    "tempoSetas": "Palavra em que as setas descem até o carro. A câmera chega à traseira logo depois.",
+    "tempoPerda": "Palavra em que as duas setas das pontas da asa ficam vermelhas, se soltam e sobem.",
+    "azimuteDe": "De onde a câmera olha no começo: 90 é o lado, 180 a traseira.",
+    "azimuteMeio": "Ângulo da câmera no momento da virada: 180 é a traseira.",
+    "azimuteAte": "Ângulo da câmera quando as setas encostam: 180 é a traseira.",
+    "azimuteFim": "Até onde a câmera desliza devagar, com as setas já no carro.",
+    "aproximacaoMeio": "Quanto a câmera está perto da asa na virada: 1 mostra o carro inteiro.",
+    "aproximacaoAte": "Quanto a câmera está perto quando as setas encostam: 1 mostra o carro inteiro.",
+    "elevacaoAte": "Graus acima do chão: maior mostra mais o carro por cima.",
+    "alturaDasSetas": "Comprimento das setas na escala do carro, que tem 5,6 de comprimento.",
+    "alturaDasTarjas": "Onde ficam as duas tarjas: 0 é o topo da tela, 1 a base.",
+    "virar": "Liga quando o carro aparece de frente em vez de costas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "formatos": [
+    "horizontal"
+  ],
+  "origem": {
+    "video": "teste-243ab5e4",
+    "em": "2026-12-28T02:29:35.876Z"
+  },
+  "usos": []
+}

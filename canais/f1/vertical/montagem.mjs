@@ -17,8 +17,8 @@ const AMOSTRA = 0.5 // um quadro a cada meio segundo diz o que mudou
 
 const codigoDe = (dir) => join(dir, 'codigo')
 const dadosDe = (dir) => join(dir, 'montagem')
-const BASE_CODIGO = join(V, 'src/videos', BASE)
-const BASE_DADOS = join(V, 'dados/videos', BASE)
+const BASE_DADOS = join(V, 'Diretrizes de Arte/base') // malhas e sons
+const BASE_CODIGO = join(BASE_DADOS, 'codigo')
 const barras = (c) => c.replace(/\\/g, '/')
 // As ferramentas do chat procuram o vídeo em src/videos e dados/videos: aqui elas recebem as pastas do card.
 const pastas = (dir) => ({ OFICINA_CODIGO: codigoDe(dir), OFICINA_DADOS: dadosDe(dir) })
@@ -91,7 +91,7 @@ export async function preparar({ video, dir, titulo, paragrafos, audios, briefin
 }
 
 export async function contexto() {
-  const partes = [['Regras do canal', '../CLAUDE.md'], ['Regras do formato', 'CLAUDE.md'], ['Regras aprendidas', 'regras.md'], ['Folha de estilo', 'docs/folha_de_estilos.md'], ['Como as cenas são escritas', 'docs/api_cenas.md'], ['Catálogo do vertical', 'docs/catalogo_vertical.md']]
+  const partes = [['Regras do canal', '../CLAUDE.md'], ['Regras do formato', 'CLAUDE.md'], ['Regras aprendidas', 'regras.md'], ['Folha de estilo', 'Diretrizes de Arte/docs/folha_de_estilos.md'], ['Como as cenas são escritas', 'Diretrizes de Arte/docs/api_cenas.md'], ['Catálogo do vertical', 'Diretrizes de Arte/docs/catalogo_vertical.md']]
   return (await Promise.all(partes.map(async ([nome, arq]) => [nome, (await texto(join(V, arq))).trim()]))).filter(([, t]) => t).map(([nome, t]) => `# ${nome}\n\n${t}`).join('\n\n')
 }
 
@@ -99,7 +99,7 @@ export function instrucoes({ video, dir, motivo, ajustes = [], erro = '', folhas
   const pasta = barras(relative(RAIZ, codigoDe(dir)))
   const sons = barras(relative(RAIZ, join(dadosDe(dir), 'audio')))
   const tarefa = {
-    primeira: `Escreva o vídeo novo. A pasta já tem uma cópia do código do vídeo de ${BASE}: troque tudo que é do assunto dele (tomadas, cenários, textos, carros, provas, trilha e efeitos do som.py) pelo assunto de agora. Nada do vídeo-base pode sobrar na tela nem no som. O vídeo de suzuka (canais/f1/vertical/src/videos/suzuka/ e canais/f1/vertical/referencias/suzuka/docs/) é a régua de qualidade: no mínimo naquele nível.`,
+    primeira: `Escreva o vídeo novo. A pasta já tem uma cópia do código do vídeo de ${BASE}: troque tudo que é do assunto dele (tomadas, cenários, textos, carros, provas, trilha e efeitos do som.py) pelo assunto de agora. Nada do vídeo-base pode sobrar na tela nem no som. O vídeo de suzuka (canais/f1/vertical/Diretrizes de Arte/suzuka/codigo/ e canais/f1/vertical/Diretrizes de Arte/suzuka/docs/) é a régua de qualidade: no mínimo naquele nível.`,
     voz: 'A voz ou o texto mudaram. Acerte as tomadas, os cortes (sempre na palavra) e os sons aos tempos novos de tempos_voz.json, mudando o mínimo no resto.',
     ajuste: `Faça o que o Felipe pediu, e só isso:\n${ajustes.map((a) => `- ${a}`).join('\n')}`,
     revisao: `O vídeo já passa na conferência. Abra as folhas de quadros (um quadro a cada 2 s, o segundo está escrito em cada um) e corrija o que está errado ou fraco ao olho: sobreposição, texto cortado, carro sem sombra, pessoa de pescoço comprido, tela vazia, cena repetida, coisa que não mostra o que a fala diz.\n${folhas.map((f) => `- ${f}`).join('\n')}`,

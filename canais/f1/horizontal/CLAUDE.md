@@ -47,6 +47,7 @@ Meme não é linguagem padrão deste canal. Só entra quando o roteiro faz a pia
 - **Palavra ou número de fundo é sólido e fica atrás.** O objeto entra recortado, com fundo vazado, e cobre parte da letra. Nada de letra translúcida nem de `mixBlendMode` que deixe a letra aparecer através do objeto.
 - **Tracejado só significa ausência ou espaço reservado** (a vaga de quem ainda não chegou). Não contorna palavra, peça retirada nem objeto que muda de tamanho. Quando couber, é fino (cerca de 4 px), de pontas redondas, parado depois de se desenhar, e a silhueta é um preenchimento suave.
 - **Texto inteiro e dentro da margem** de 60 px, com til e acento completos, durante toda a cena. Marca presa a um ponto da imagem para na margem quando a câmera se move. Só sai da tela o texto cuja saída é o próprio efeito.
+- **Plano sequência quando o objeto continua.** Cenas vizinhas sobre o mesmo carro ou peça, em ângulo parecido, viram uma cena só: o modelo 3D fica na tela, a câmera segue até o ângulo seguinte e o efeito da segunda frase (seta, fluxo, destaque) acontece sobre o próprio modelo, em vez de cortar para uma foto do mesmo assunto.
 - **Efeito com acabamento de motion design.** Faixa rasgada, dente de serra e pedaço que cai girando ficam com cara de IA. Prefira máscara, corte reto e fino, deslocamento curto e curva de aceleração suave.
 
 ## Linguagem visual das 6 referências

@@ -1,11 +1,10 @@
-# Roteiro do F1 horizontal — repertório do roteirista (2026-12-05)
+# Roteiro do F1 horizontal — repertório do roteirista
 
-Entra no prompt do roteirista SÓ nos cards horizontais (`Sistema/servidor/roteirista.py`, formato `horizontal_doc`), depois do
-`Canais/F1/comum/docs/estilo_roteiro.md`. O vertical não lê isto. É **repertório, não checklist**: use o que o tema pede.
-Fonte: folha de estilo (seções 5, 8.21, 8.23) e as análises de roteiro das referências que viralizaram; nunca copie frase,
-piada ou gancho de referência (só a mecânica). Ordem do Felipe: RETENÇÃO > HOOKS/REHOOKS > CONTEÚDO > FACILIDADE DE TRADUÇÃO.
+Vale só para o horizontal. É **repertório, não checklist**: use o que o tema pede.
+Fonte: folha de estilo (seção Roteiro) e as análises de roteiro das referências que viralizaram; nunca copie frase,
+piada ou gancho de referência (só a mecânica). Ordem do Felipe: RETENÇÃO > HOOKS/REHOOKS > CONTEÚDO.
 
-## Três níveis de retenção (documento do Felipe, 2026-12-05)
+## Três níveis de retenção (documento do Felipe)
 1. **Mecânico:** premissa clara e estrutura comprovada; o espectador **nunca se pergunta por que um trecho está ali**.
 2. **Experiencial:** cada bloco de 5 a 10 s entrega valor prático (informação nova) ou emocional (tensão, humor, surpresa).
    Dois momentos iguais ou parecidos demais são desperdício, inclusive a repetição IMPLÍCITA (o mesmo significado dito com
@@ -15,7 +14,7 @@ piada ou gancho de referência (só a mecânica). Ordem do Felipe: RETENÇÃO > 
 - Cada trecho tem uma **emoção definida** (curiosidade, tensão, alívio, ironia, admiração, indignação) e os vizinhos variam.
 - **Pico e fim:** o espectador lembra do momento mais forte e do final. Planeje os dois; o fecho paga a abertura.
 - **Apelo amplo dentro do nicho:** corte referência que exclui quem não acompanha F1 de perto ou que é alheia ao tema
-  (vale para piada e meme). Tudo precisa funcionar em PT-BR, alemão e italiano.
+  (vale para piada e meme).
 
 ## Aberturas
 - **Abertura a frio** no gancho, sem "olá". Opções: **paradoxo** (quem tem o melhor carro reclama), **anticlímax**
@@ -51,7 +50,7 @@ piada ou gancho de referência (só a mecânica). Ordem do Felipe: RETENÇÃO > 
 
 ## Humor como tempero (C28–C30)
 - Quando o tema pede: motivo cômico plantado no gancho e pago 3–4×, apelido leve que volta, palavra-reação seca, rádio ou
-  entrevista real como punchline, ironia seca logo depois de um pico. Sempre sobre fato verificável e que traduza nos 3 idiomas.
+  entrevista real como punchline, ironia seca logo depois de um pico. Sempre sobre fato verificável.
 - Fora: palavrão, sexo, violência, família de piloto, política, ofensa a fã.
 
 ## Moldes (inspiração de estrutura, nunca texto)
@@ -65,6 +64,3 @@ piada ou gancho de referência (só a mecânica). Ordem do Felipe: RETENÇÃO > 
 ## Notas para o diretor
 `[colchetes]` com moderação para o que a imagem deve mostrar (ex.: `[telemetria da curva 1]`, `[rádio real]`, `[documento da FIA]`).
 O que o vídeo precisa de som real (rádio, multidão) também vai em colchete.
-
-## Vídeo curto (piloto de 60 a 90 s)
-Mesmas regras em escala: gancho na 1ª frase, uma pergunta, um payoff, fecho que paga a abertura. Sem encher.

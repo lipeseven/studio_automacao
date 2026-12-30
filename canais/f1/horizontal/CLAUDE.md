@@ -9,6 +9,19 @@ Canal técnico de Fórmula 1. Não é canal de games nem catálogo sequencial. O
 - Não se aplicam aqui: página branca com título do capítulo no topo, esfera do capítulo, texto branco com contorno preto grosso como padrão, letra de quadrinhos e visual de colagem infantil.
 - "Vivo", no manual, aqui quer dizer câmera, profundidade, luz, continuidade e dado que se transforma. Não quer dizer objeto quicando, balançando ou caindo de lado como brinquedo.
 
+## Roteiro
+Para quem escreve ou altera o roteiro do horizontal.
+- **Antes de escrever, leia `referencias/roteiro_horizontal.md`** (aberturas, ganchos, plantios, ritmo da frase) e, em `referencias/BZ91HEqkr40/analise.md`, a seção "Roteiro" (estrutura de retenção; só a mecânica, nunca o texto).
+- **Duração: 8 minutos é o piso, sem teto.** São pelo menos 1.500 palavras. O assunto decide: 10, 20 ou 30 minutos, enquanto houver o que entretenha o público. Nunca encher. Esta regra vale acima do tamanho padrão do pedido; só a orientação do Felipe a muda.
+- **Telemetria real (OpenF1, api.openf1.org) é um trunfo do canal: procure onde ela conta a história.** O vídeo consegue mostrar, de 2023 em diante, de 1 a 3 pilotos em uma volta (a mais rápida ou uma volta escolhida) de treino, classificação, sprint ou corrida: velocidade, acelerador, freio, marcha, rotação e o traçado na pista. Serve para velocidade de reta ou de curva, ponto de freada, onde um ganha do outro. Não serve para consumo, asa, pressão, temperatura de pneu nem para antes de 2023.
+- O trecho que pede telemetria diz na própria fala o ano, a prova, a sessão e os pilotos, de forma natural, ou deixa isso sem dúvida pelo contexto. Confira na OpenF1 que a sessão e os pilotos existem e não diga número que não tenha conferido. Não force: sem assunto para telemetria, não há telemetria.
+
+## Ritmo visual
+Cena rápida, cena lenta e mudança dentro da própria cena são todas bem-vindas. O que não pode é o **ritmo acelerado constante**, que cansa a vista: o vídeo é informativo e o espectador precisa absorver.
+- Alterne trechos rápidos com trechos que respiram. Depois de uma sequência de cortes ou de muita coisa mudando, segure um plano.
+- Gráfico, telemetria, número e peça explicada ficam na tela tempo suficiente para ler e entender, com a imagem calma enquanto a voz explica.
+- Para calibrar, sem virar cota: nos vídeos do Formula Addict a cena dura em média de 9 a 12 s.
+
 ## Fonte: nunca Comic Sans
 Comic Sans é exclusiva dos canais de catálogo sequencial. No horizontal ela não aparece em nenhum texto, nem herdada.
 As referências usam três vozes de letra. As fontes abaixo já estão no Windows desta máquina e cumprem esses papéis:

@@ -1,0 +1,24 @@
+{
+  "id": "objeto-palavra-c01",
+  "nome": "Objeto recortado e palavra na página",
+  "descricao": "Página clara com palavra ou número gigante e um objeto recortado que entra de lado e pode cobrir a ponta da letra.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Palavra gigante que se decifra atrás do objeto",
+  "ajuda": {
+    "fundoBranco": "Ligue para foto de fundo branco: o branco some na página. Nesse caso, afaste o objeto da palavra para um não tocar o outro.",
+    "corpo": "Tamanho da letra em pixels.",
+    "objetoX": "Posição do centro do objeto na largura da tela (0 a 1920).",
+    "objetoY": "Posição do centro do objeto na altura da tela (0 a 1080).",
+    "objetoA": "Altura do objeto em pixels."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.532Z"
+  },
+  "usos": []
+}

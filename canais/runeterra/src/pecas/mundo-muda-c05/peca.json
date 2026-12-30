@@ -12,10 +12,15 @@
     "alvoY": "Onde o cometa bate: 0 é o topo da tela, 1 a base.",
     "matiz": "De 0 (nada muda) a 360; 150 leva o azul para o vermelho."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:36:54.135Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.562Z"
+    }
+  ]
 }

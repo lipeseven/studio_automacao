@@ -1,0 +1,23 @@
+{
+  "id": "conta-escrita-c01",
+  "nome": "Conta que se monta na fala",
+  "descricao": "Vídeo real com uma conta simples que ganha cada termo na palavra em que é dito e o resultado em destaque.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Hipótese declarada como leitura própria",
+  "ajuda": {
+    "termo1": "Curto, como 4% ou 400 kW; a conta inteira cabe em uma linha.",
+    "igual": "Use ≈ quando o resultado é aproximado.",
+    "nota": "Até quatro palavras, avisando de quem é a conta.",
+    "resultado": "Entra em destaque. Use só o número dito no roteiro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.511Z"
+  },
+  "usos": []
+}

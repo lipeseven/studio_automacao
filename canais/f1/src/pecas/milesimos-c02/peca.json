@@ -1,0 +1,22 @@
+{
+  "id": "milesimos-c02",
+  "nome": "Diferença de tempo sobre a cena",
+  "descricao": "Foto ou vídeo com uma diferença de tempo gigante, uma segunda para comparar e uma palavra final.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Número que muda de estado diante do espectador",
+  "ajuda": {
+    "primeira": "Diferença como deve aparecer na tela, com a unidade (ex.: 0,009 s).",
+    "segundo": "Segunda diferença, menor e embaixo da primeira. Vazio: não aparece.",
+    "final": "Palavra que toma o lugar dos números no fim. Vazio: os números ficam até o fim."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.528Z"
+  },
+  "usos": []
+}

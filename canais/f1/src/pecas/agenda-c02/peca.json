@@ -1,0 +1,21 @@
+{
+  "id": "agenda-c02",
+  "nome": "Agenda no rodapé (por cima das cenas)",
+  "descricao": "Sobreposição sem fundo: trilho de até quatro datas no rodapé que avança enquanto as imagens mudam. Use em camada 1.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Linha do tempo com paradas",
+  "ajuda": {
+    "data1": "Data curta, em letra grande (ex.: 17 FEV). Vazio: a parada não aparece.",
+    "nome1": "O que acontece nessa data. Até umas 18 letras."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.502Z"
+  },
+  "usos": []
+}

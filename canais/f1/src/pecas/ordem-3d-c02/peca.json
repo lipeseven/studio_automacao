@@ -1,0 +1,22 @@
+{
+  "id": "ordem-3d-c02",
+  "nome": "Ordem de forças em estúdio",
+  "descricao": "Três modelos 3D em diagonal; a câmera passa por um de cada vez, acende a posição e recua para a fila inteira.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Câmera que vai de um rival ao outro",
+  "ajuda": {
+    "destacado": "Posição (1 a 3) cuja etiqueta fica na cor de destaque; 0 não destaca nenhuma.",
+    "nome3": "Aceita dois nomes na mesma posição, quando a disputa é entre eles.",
+    "tempoRecuo": "Palavra em que a câmera recua e mostra os três carros."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.534Z"
+  },
+  "usos": []
+}

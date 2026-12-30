@@ -10,10 +10,15 @@
     "tempoCai": "Instante em que ele despenca e a arte perde um pouco da cor.",
     "legenda": "Frase preta embaixo do quadro."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.883Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.506Z"
+    }
+  ]
 }

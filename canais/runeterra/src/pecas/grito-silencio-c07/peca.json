@@ -10,10 +10,15 @@
     "bocaX": "De onde saem as ondas do grito, da esquerda (0) à direita (1).",
     "bocaY": "Altura de onde saem as ondas: 0 é o topo."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.099Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.624Z"
+    }
+  ]
 }

@@ -1,0 +1,22 @@
+{
+  "id": "espera-linha-c02",
+  "nome": "Espera entre a promessa e o resultado",
+  "descricao": "Foto que cede a base da tela para um fio que corre da promessa até o resultado e mostra a demora.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "ajuda": {
+    "lugarDoMeio": "Onde fica o marco do meio no fio: 0 é o começo, 1 é o fim.",
+    "tempoCorre": "Palavra em que o fio sai do começo.",
+    "tempoFim": "Palavra em que o fio chega ao fim e o resultado aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.516Z"
+  },
+  "usos": []
+}

@@ -10,10 +10,15 @@
     "cobreX": "O reboco cobre do ponto X para a direita: 0.4 deixa livres os 40% da esquerda.",
     "cobreY": "O reboco cobre do ponto Y para baixo; o rodapé fica sempre coberto."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.141Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.640Z"
+    }
+  ]
 }

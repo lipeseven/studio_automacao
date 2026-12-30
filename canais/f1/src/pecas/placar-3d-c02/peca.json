@@ -1,0 +1,22 @@
+{
+  "id": "placar-3d-c02",
+  "nome": "Placar atrás do modelo",
+  "descricao": "Número gigante conta atrás do modelo 3D; ao lado, a unidade e a diferença em destaque.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Palavra gigante sólida atrás do objeto recortado",
+  "ajuda": {
+    "numero": "Valor final; o número conta de zero até ele. Até três algarismos.",
+    "unidade": "Texto ao lado do número: o que ele conta.",
+    "diferenca": "Tarja na cor de destaque, embaixo da unidade. Vazio: não aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.539Z"
+  },
+  "usos": []
+}

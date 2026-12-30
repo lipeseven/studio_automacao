@@ -9,8 +9,8 @@ export const meta: MetaDaPeca = {
   motor: 'remotion',
   campos: {
     imagem: { tipo: 'imagem', rotulo: 'Foto' },
-    anoDe: { tipo: 'numero', rotulo: 'Ano inicial', padrao: 2026 },
-    anoAte: { tipo: 'numero', rotulo: 'Ano final', padrao: 2008 },
+    anoDe: { tipo: 'numero', rotulo: 'Ano inicial', padrao: 0 },
+    anoAte: { tipo: 'numero', rotulo: 'Ano final', padrao: 0 },
     rotulo: { tipo: 'texto', rotulo: 'Rótulo', padrao: '' },
     tempoVolta: { tipo: 'numero', rotulo: 'Ano começa a girar', padrao: 0.7 },
     tempoChega: { tipo: 'numero', rotulo: 'Ano chega', padrao: 3 },

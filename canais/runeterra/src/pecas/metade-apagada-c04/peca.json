@@ -10,10 +10,15 @@
     "brilhoX": "Posição horizontal da lua que brilha por baixo da tinta: ponha onde a lua da arte está.",
     "brilhoY": "Posição vertical da lua que brilha por baixo da tinta."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.893Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.513Z"
+    }
+  ]
 }

@@ -1,0 +1,55 @@
+{
+  "id": "nota-digitada-c02",
+  "nome": "Nota que se escreve ao lado do retrato",
+  "descricao": "Retrato em painel que perde a cor e, ao lado, a notícia escrita como nota oficial: data, frase e motivo.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Efeito de digitação para anúncio",
+  "somDoEfeito": [
+    {
+      "tipo": "digitacao",
+      "de": "tempoDigitacao",
+      "ate": "tempoDigitacaoFim",
+      "padraoDe": 2,
+      "padraoAte": 4,
+      "campo": "texto"
+    }
+  ],
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Retrato",
+      "largura": {
+        "campo": "larguraDaFoto",
+        "padrao": 980
+      },
+      "altura": {
+        "campo": "alturaDaFoto",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "ajuda": {
+    "texto": "Frase que se escreve letra a letra, com som de teclado. Até umas 30 letras.",
+    "motivo": "Linha menor que entra depois da notícia."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.529Z"
+  },
+  "usos": []
+}

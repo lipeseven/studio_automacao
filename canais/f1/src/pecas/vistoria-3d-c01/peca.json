@@ -1,0 +1,24 @@
+{
+  "id": "vistoria-3d-c01",
+  "nome": "Lista de vistoria ao lado do carro 3D",
+  "descricao": "Carro 3D em estúdio com a câmera em percurso e uma lista de conferência que ganha um visto por item.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "ajuda": {
+    "item1": "Texto do item; curto, até uns 16 caracteres.",
+    "azimuteDe": "Graus: 0 vê a frente, 90 o lado, 180 a traseira.",
+    "azimuteAte": "Ângulo em que a câmera chega no fim da cena.",
+    "aproximacaoDe": "1 mostra o carro inteiro; 2 é duas vezes mais perto.",
+    "virar": "Ligue se o carro aparecer de costas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.564Z"
+  },
+  "usos": []
+}

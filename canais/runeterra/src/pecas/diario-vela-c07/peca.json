@@ -12,10 +12,15 @@
     "chamaY": "Altura da chama na tela no fim do movimento.",
     "tamanho": "Tamanho da letra da citação, em pixels."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.084Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.644Z"
+    }
+  ]
 }

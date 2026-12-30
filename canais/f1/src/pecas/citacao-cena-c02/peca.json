@@ -1,0 +1,24 @@
+{
+  "id": "citacao-cena-c02",
+  "nome": "Fala ao lado de quem falou",
+  "descricao": "Foto ou vídeo de quem falou e a frase curta ao lado, com opção de uma ideia descartada e riscada antes.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Citação ao lado de quem falou, com correção por risco",
+  "ajuda": {
+    "velocidade": "1 é a velocidade normal; 0,85 deixa o vídeo um pouco mais lento, para o clipe curto cobrir a frase.",
+    "lado": "Onde a frase fica. Escolha o lado que não cobre o rosto.",
+    "descartada": "Ideia que aparece antes e é riscada. Vazio: a cena fica só com a frase.",
+    "frase": "Escreva as aspas quando for fala literal.",
+    "corpo": "Tamanho da letra da frase, em px."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.509Z"
+  },
+  "usos": []
+}

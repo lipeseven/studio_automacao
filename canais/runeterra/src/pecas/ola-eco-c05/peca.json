@@ -10,10 +10,15 @@
     "tempoVai": "Ele começa a sair pela direita; chega à borda no fim da cena.",
     "tempoChateia": "Perde a cor e ganha a nuvem de chuva."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:36:54.137Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.570Z"
+    }
+  ]
 }

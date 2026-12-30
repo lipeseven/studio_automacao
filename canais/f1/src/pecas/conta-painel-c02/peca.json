@@ -1,0 +1,47 @@
+{
+  "id": "conta-painel-c02",
+  "nome": "Contagem ao lado do vídeo",
+  "descricao": "Vídeo (até vertical) ou foto em painel de altura inteira e um número gigante que conta na página ao lado.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Foto",
+      "largura": {
+        "campo": "larguraDoPainel",
+        "padrao": 1100
+      },
+      "altura": {
+        "campo": "alturaDoPainel",
+        "padrao": 1080
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "ajuda": {
+    "larguraDoPainel": "Largura do vídeo na tela, em px. Vídeo vertical inteiro usa cerca de 608; o número ocupa o que sobra.",
+    "numero": "Valor final; conta de zero até ele.",
+    "unidade": "O que o número conta, embaixo dele.",
+    "conclusao": "Tarja em destaque no fim. Vazio: não aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.513Z"
+  },
+  "usos": []
+}

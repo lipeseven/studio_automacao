@@ -1,0 +1,21 @@
+{
+  "id": "tarja-nome-c02",
+  "nome": "Tarja de nome (por cima da cena)",
+  "descricao": "Sobreposição sem fundo com nome e cargo no canto de baixo. Use em camada 1, por cima de foto ou vídeo.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "ajuda": {
+    "lado": "Canto de baixo em que a tarja fica. Escolha o que não cobre o rosto.",
+    "cargo": "Segunda linha: cargo ou contexto. Vazio: só o nome."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.555Z"
+  },
+  "usos": []
+}

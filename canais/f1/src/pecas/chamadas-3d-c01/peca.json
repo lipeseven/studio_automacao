@@ -1,0 +1,26 @@
+{
+  "id": "chamadas-3d-c01",
+  "nome": "Percurso no carro 3D com chamadas",
+  "descricao": "Plano sequência no carro 3D por três pontos de vista, com até duas chamadas presas a partes do carro.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Câmera que desliza pela carroceria até a parte citada",
+  "ajuda": {
+    "chamada1": "Texto da primeira tarja; ela se recolhe quando a segunda entra.",
+    "lado1": "Onde a chamada encosta: de -1 a 1, do lado direito ao esquerdo do carro.",
+    "altura1": "Altura do ponto: 0 é o chão, 1,2 é o topo do carro.",
+    "comprimento1": "Ponto ao longo do carro: 2,8 é o bico, -2,8 a traseira.",
+    "tempoVira": "Quando a câmera deixa o ponto do meio e segue para o último.",
+    "azimuteDe": "Graus: 0 vê a frente, 90 o lado, 180 a traseira.",
+    "alvoDe": "Parte olhada: 0,5 é a frente, -0,5 a traseira."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.507Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "veredito-3d-c02",
+  "nome": "Pergunta e veredito atrás do modelo",
+  "descricao": "Modelo 3D firme no centro; atrás dele a pergunta gigante dá lugar à resposta em destaque.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Palavra que vira outra no mesmo lugar",
+  "ajuda": {
+    "pergunta": "Palavra gigante do começo. Até 6 letras, com o ponto de interrogação.",
+    "resposta": "Palavra que toma o lugar da pergunta, na cor de destaque.",
+    "luz": "Claro para o sim, escuro para o não: a luz muda o clima do veredito."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.558Z"
+  },
+  "usos": []
+}

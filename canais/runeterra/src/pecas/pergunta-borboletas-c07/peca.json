@@ -7,10 +7,15 @@
   "ajuda": {
     "posX": "Onde a interrogação é riscada, da esquerda (0) à direita (1); deixe o rosto livre."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.130Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.626Z"
+    }
+  ]
 }

@@ -43,11 +43,16 @@
       }
     }
   ],
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-24T19:04:10.960Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.588Z"
+    }
+  ]
 }

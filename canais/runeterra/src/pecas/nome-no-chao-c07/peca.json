@@ -7,10 +7,15 @@
   "ajuda": {
     "nome": "Nome curto do lugar; cada letra cai separada, da esquerda para a direita."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:43:51.938Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.618Z"
+    }
+  ]
 }

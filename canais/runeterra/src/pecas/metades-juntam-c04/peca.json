@@ -9,10 +9,15 @@
     "palavra": "Palavra preta no vão branco, espremida para cima quando as metades se fecham.",
     "tempoJunta": "Instante em que as metades começam a se fechar (0,4 s até o encaixe)."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.894Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.525Z"
+    }
+  ]
 }

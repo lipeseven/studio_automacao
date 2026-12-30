@@ -13,11 +13,16 @@
     "fraco": "Tarja vermelha com seta para baixo.",
     "tempoFraco": "Palavra em que a luz passa para o rival e a tarja vermelha entra."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",
     "em": "2026-12-24T11:32:14.405Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "teste-243ab5e4",
+      "em": "2026-12-29T00:18:50.125Z"
+    }
+  ]
 }

@@ -1,0 +1,25 @@
+{
+  "id": "radar-duelo-c01",
+  "nome": "Duelo no radar",
+  "descricao": "Dois vídeos reais dividem a tela, cada um com a velocidade no radar; aceita uma segunda medição no mesmo lugar.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Metade da tela que troca e metade que fica",
+  "ajuda": {
+    "tempoDivide": "Quando o segundo vídeo entra e divide a tela. 0 já começa dividida.",
+    "valor1": "Velocidade em km/h; use só número do roteiro ou com fonte.",
+    "radarB": "Se preenchido, há uma segunda medição: os números mudam no lugar.",
+    "tempoSegunda": "Quando o nome da medição vira o da segunda e os números antigos se apagam.",
+    "diferenca": "Placa no meio da tela com a diferença entre os dois.",
+    "velocidade": "Velocidade do vídeo: 1 é normal; menor que 1 é câmera lenta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.550Z"
+  },
+  "usos": []
+}

@@ -32,7 +32,13 @@
     }
   ],
   "somDoEfeito": [
-    { "tipo": "embaralhamento", "de": "tempoPalavra2", "ate": "tempoPalavra2Fim", "padraoDe": 2.5, "padraoAte": 3.1 }
+    {
+      "tipo": "embaralhamento",
+      "de": "tempoPalavra2",
+      "ate": "tempoPalavra2Fim",
+      "padraoDe": 2.5,
+      "padraoAte": 3.1
+    }
   ],
   "ajuda": {
     "tempoPalavra2Fim": "Quando as letras param de trocar; o som de baralho acaba junto.",
@@ -41,11 +47,16 @@
     "palavra2": "Palavra em que a primeira se transforma, na cor de destaque.",
     "alturaDaFoto": "Altura da faixa da foto, em pixels. Menor deixa mais espaço para a palavra."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",
     "em": "2026-12-24T11:32:14.430Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "teste-243ab5e4",
+      "em": "2026-12-29T00:18:50.164Z"
+    }
+  ]
 }

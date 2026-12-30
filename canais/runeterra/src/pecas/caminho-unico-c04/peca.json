@@ -13,10 +13,15 @@
     "tempoEmpurra": "Instante em que o quadro avança e joga a pedra para fora da tela.",
     "legenda": "Frase preta embaixo da estrada."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:24:22.817Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.538Z"
+    }
+  ]
 }

@@ -13,7 +13,7 @@ export const meta: MetaDaPeca = {
     corteBase: { tipo: 'numero', rotulo: 'Corte na base (%)', padrao: 48 },
     tarja1: { tipo: 'texto', rotulo: 'Tarja 1', padrao: '' },
     tarja2: { tipo: 'texto', rotulo: 'Tarja 2', padrao: '' },
-    numero: { tipo: 'numero', rotulo: 'Número', padrao: 191 },
+    numero: { tipo: 'numero', rotulo: 'Número', padrao: 0 },
     unidade: { tipo: 'texto', rotulo: 'Unidade', padrao: 'PONTOS' },
     apoio: { tipo: 'texto', rotulo: 'Linha de apoio', padrao: '' },
     tempoTarja1: { tipo: 'numero', rotulo: 'Tarja 1 entra', padrao: 1 },

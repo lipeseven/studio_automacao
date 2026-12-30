@@ -9,10 +9,15 @@
     "castigo": "Palavra branca escrita na pedra; vazio deixa só o sol.",
     "tempoPedra": "Instante em que a pedra cai, amassa o balão e entorta o quadro da arte."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.899Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.515Z"
+    }
+  ]
 }

@@ -10,10 +10,15 @@
     "linha1": "Primeira linha do texto branco no vazio da direita.",
     "linha2": "Segunda linha do texto branco no vazio da direita."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.865Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.517Z"
+    }
+  ]
 }

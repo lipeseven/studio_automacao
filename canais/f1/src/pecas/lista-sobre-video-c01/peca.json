@@ -1,0 +1,22 @@
+{
+  "id": "lista-sobre-video-c01",
+  "nome": "Três fatos sobre o vídeo",
+  "descricao": "Vídeo real com até três fatos que entram um a um; o da vez fica aceso e os anteriores recuam.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Um golpe de som por item da lista",
+  "ajuda": {
+    "item1": "Fato curto, até umas 26 letras.",
+    "lado": "Lado da tela em que a lista fica; escolha o oposto ao assunto do vídeo.",
+    "velocidade": "1 é a velocidade normal; menor que 1 é câmera lenta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.525Z"
+  },
+  "usos": []
+}

@@ -13,10 +13,15 @@
     "tempoFora": "O calor cresce do peito para a tela inteira.",
     "tempoAceita": "O fogo baixa para uma brasa que continua pulsando."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:48:32.158Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.693Z"
+    }
+  ]
 }

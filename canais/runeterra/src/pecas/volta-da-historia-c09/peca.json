@@ -10,10 +10,15 @@
     "elmoY": "Posição do elmo na tela: 0 é o topo, 1 a base.",
     "tempoGolpe": "O corte atravessa o elmo, a tela treme e as metades caem."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:43:09.223Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.677Z"
+    }
+  ]
 }

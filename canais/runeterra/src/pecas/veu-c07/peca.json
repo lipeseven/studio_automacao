@@ -11,10 +11,15 @@
     "rostoX": "Centro do rosto na tela, na horizontal: é onde o véu cai.",
     "rostoY": "Altura do rosto na tela; a auréola fica logo acima."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.157Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.636Z"
+    }
+  ]
 }

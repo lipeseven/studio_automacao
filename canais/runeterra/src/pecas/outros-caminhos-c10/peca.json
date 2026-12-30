@@ -10,10 +10,15 @@
     "deY": "Lugar do mapa de onde as trilhas partem e onde a menina fica (0 topo, 1 base).",
     "destinos": "Um par x,y para cada destino, de 0 a 1, separados por ponto e vírgula. Cada par vira uma trilha."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:48:32.145Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.706Z"
+    }
+  ]
 }

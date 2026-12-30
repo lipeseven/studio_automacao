@@ -9,11 +9,16 @@
     "temposDestaque": "Um instante por palavra em vermelho, na ordem em que são ditas.",
     "luzX": "Ponto da tela onde a luz acende: ponha sobre o rosto da personagem."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-24T19:05:54.149Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.610Z"
+    }
+  ]
 }

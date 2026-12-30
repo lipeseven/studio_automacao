@@ -1,0 +1,22 @@
+{
+  "id": "numero-guardado-c01",
+  "nome": "Número guardado no canto",
+  "descricao": "Número gigante que encolhe até uma etiqueta no canto, ou sai dela e volta a ocupar a tela.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Peça plantada no começo e cobrada no meio",
+  "ajuda": {
+    "modo": "Guardar: o número vai da tela cheia para o canto. Abrir: sai do canto e cresce.",
+    "tempoMuda": "Palavra em que o número vai para o canto ou sai dele.",
+    "video": "Se preenchido, toca no lugar da foto."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.531Z"
+  },
+  "usos": []
+}

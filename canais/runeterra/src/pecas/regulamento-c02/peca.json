@@ -11,10 +11,15 @@
     "carimbo": "Palavra carimbada na folha grande; até 13 letras cabem bem.",
     "inclinacao": "Giro do carimbo: negativo sobe para a direita, positivo desce."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:11:24.423Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.450Z"
+    }
+  ]
 }

@@ -12,10 +12,15 @@
     "queixoY": "0 é o topo da arte, 1 a base.",
     "tempoCai": "A gota se solta do rosto e cai na linha do som."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.102Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.663Z"
+    }
+  ]
 }

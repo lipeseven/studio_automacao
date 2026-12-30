@@ -11,10 +11,15 @@
     "tempoArmadura": "Quando a cor volta à figura, de baixo para cima.",
     "tempoSaber": "Quando os símbolos entram em órbita em volta dela."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.885Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.492Z"
+    }
+  ]
 }

@@ -9,10 +9,15 @@
     "tempoOlha": "O quadro se inclina para olhar o sol escolhido.",
     "tempoDesdem": "O sol encolhe de volta para a fila e a palavra do desdém toma o lugar do nome."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:43:09.216Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.671Z"
+    }
+  ]
 }

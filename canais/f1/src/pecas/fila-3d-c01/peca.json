@@ -1,0 +1,25 @@
+{
+  "id": "fila-3d-c01",
+  "nome": "Câmera que corre de um carro ao outro",
+  "descricao": "Dois carros 3D em fila no mesmo estúdio e no mesmo ângulo; a câmera corre de um ao outro, cada um com o seu número gigante atrás.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Comparação no mesmo ângulo com a peça acesa",
+  "ajuda": {
+    "palavra1": "Número ou palavra gigante atrás do primeiro carro.",
+    "nome1": "Tarja pequena no canto: de quem é o número.",
+    "tempoCorre": "Palavra em que a câmera sai do primeiro carro para o segundo.",
+    "azimute": "Graus: 90 vê os carros de lado. Fique entre 70 e 100 para um não tapar o outro.",
+    "aproximacao": "1 mostra um carro inteiro por vez.",
+    "virar": "Ligue se o carro aparecer de costas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.520Z"
+  },
+  "usos": []
+}

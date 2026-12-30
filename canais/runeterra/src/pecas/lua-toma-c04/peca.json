@@ -12,10 +12,15 @@
     "palavra1": "Primeira linha do texto branco que se acumula embaixo, à esquerda.",
     "tempoCrescente": "Instante em que um risco de luz em crescente percorre a espada."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.890Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.527Z"
+    }
+  ]
 }

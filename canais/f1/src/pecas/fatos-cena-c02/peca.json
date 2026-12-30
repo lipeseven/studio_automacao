@@ -1,0 +1,23 @@
+{
+  "id": "fatos-cena-c02",
+  "nome": "Fatos que se somam sobre a cena",
+  "descricao": "Foto ou vídeo em tela cheia e até três fatos curtos, em coluna de um dos lados ou num trilho embaixo.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "original",
+  "ajuda": {
+    "velocidade": "1 é a velocidade normal; 0,85 deixa o vídeo um pouco mais lento, para o clipe curto cobrir a frase.",
+    "disposicao": "Esquerda e direita põem os fatos em coluna de tarjas; trilho põe os fatos lado a lado embaixo.",
+    "topo": "Distância da coluna até o alto da tela, em px. Não vale para o trilho.",
+    "destacado": "Número do fato que fica na cor de destaque (1 a 3); 0 não destaca nenhum."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.518Z"
+  },
+  "usos": []
+}

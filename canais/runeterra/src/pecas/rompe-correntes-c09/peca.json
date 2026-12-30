@@ -10,10 +10,15 @@
     "luzX": "Centro do clarão: 0 é a esquerda da tela, 1 a direita.",
     "luzY": "Centro do clarão: 0 é o topo da tela, 1 a base."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:43:09.212Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.682Z"
+    }
+  ]
 }

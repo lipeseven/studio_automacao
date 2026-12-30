@@ -9,10 +9,15 @@
     "destaque2": "Palavra da citação que fica vermelha quando a metade direita escurece. Escreva igual à citação.",
     "divisa": "Onde a arte se rasga: 0 é a esquerda da tela, 1 a direita."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.891Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.500Z"
+    }
+  ]
 }

@@ -13,11 +13,16 @@
     "cargo": "Segunda tarja, menor, embaixo do nome.",
     "tempoSaida": "Palavra em que o retrato deixa a tela e o contorno tracejado aparece."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",
     "em": "2026-12-24T11:32:14.396Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "teste-243ab5e4",
+      "em": "2026-12-29T00:18:50.114Z"
+    }
+  ]
 }

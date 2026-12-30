@@ -9,10 +9,15 @@
     "tempoBuraco": "Instante em que o buraco se abre no papel e o quadro da arte se inclina para ele.",
     "legenda": "Frase preta embaixo do pergaminho."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.902Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.511Z"
+    }
+  ]
 }

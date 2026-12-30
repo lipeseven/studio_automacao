@@ -13,10 +13,15 @@
     "destaque2": "Palavras vermelhas da segunda metade.",
     "tamanho": "Tamanho da letra das duas tarjas, em pixels."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.074Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.633Z"
+    }
+  ]
 }

@@ -15,10 +15,15 @@
     "maoX": "Onde a luz vira arma: 0 esquerda, 1 direita.",
     "maoY": "0 é o topo da arte, 1 a base."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.134Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.655Z"
+    }
+  ]
 }

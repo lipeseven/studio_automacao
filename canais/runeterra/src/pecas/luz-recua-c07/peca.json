@@ -12,11 +12,16 @@
     "palavraX": "Centro da palavra na tela, da esquerda (0) à direita (1).",
     "palavraY": "Altura da palavra: 0 é o topo, 1 é a base."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-24T19:04:10.968Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.638Z"
+    }
+  ]
 }

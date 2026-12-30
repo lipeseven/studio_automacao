@@ -12,7 +12,7 @@ export const meta: MetaDaPeca = {
     item1: { tipo: 'texto', rotulo: 'Fato 1', padrao: '' },
     item2: { tipo: 'texto', rotulo: 'Fato 2', padrao: '' },
     item3: { tipo: 'texto', rotulo: 'Fato 3', padrao: '' },
-    espaco: { tipo: 'texto', rotulo: 'Nome do espaço', padrao: '2026' },
+    espaco: { tipo: 'texto', rotulo: 'Nome do espaço', padrao: '' },
     tempoCabe: { tipo: 'numero', rotulo: 'Fatos se espremem', padrao: 0.9 },
     zoomDe: { tipo: 'numero', rotulo: 'Zoom no começo', padrao: 1 },
     zoomAte: { tipo: 'numero', rotulo: 'Zoom no fim', padrao: 1.15 },

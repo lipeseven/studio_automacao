@@ -15,7 +15,7 @@
     "abertura": "Espaço entre as setas. Maior espalha o conjunto.",
     "tempoPerda": "Palavra em que as duas setas de fora viram tracejado e sobem."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",

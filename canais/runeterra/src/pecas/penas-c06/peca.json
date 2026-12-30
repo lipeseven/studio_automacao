@@ -11,10 +11,15 @@
     "pontoY": "Ponto de onde as penas explodem, do topo (0) à base (1).",
     "quantas": "Mais penas = explosão mais cheia (20 a 50)."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:36:54.144Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.591Z"
+    }
+  ]
 }

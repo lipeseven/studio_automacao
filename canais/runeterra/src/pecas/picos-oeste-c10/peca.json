@@ -10,10 +10,15 @@
     "casaY": "Onde fica o pico na arte (0 topo, 1 base).",
     "raio": "Raio do círculo à mão, em pixels, antes do zoom da câmera."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:48:32.150Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.409Z"
+    }
+  ]
 }

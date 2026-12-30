@@ -11,10 +11,15 @@
     "tempoRecusa": "A pessoa vira as costas para a luz e sai pela esquerda.",
     "temposTenta": "Cada instante solta mais luzes que o anterior e devolve a cor à arte."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:48:32.101Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.710Z"
+    }
+  ]
 }

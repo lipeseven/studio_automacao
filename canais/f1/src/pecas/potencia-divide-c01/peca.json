@@ -1,0 +1,24 @@
+{
+  "id": "potencia-divide-c01",
+  "nome": "Duas partes que mudam de tamanho",
+  "descricao": "Duas fotos dividem a tela com valores que mudam; no fim viram um conjunto só, e a linha da divisão anda conforme a porcentagem.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Partes que mudam de tamanho com a porcentagem",
+  "ajuda": {
+    "de1": "Valor da primeira parte antes da mudança.",
+    "ate1": "Valor da primeira parte depois da mudança.",
+    "parteDe": "Porcentagem da primeira parte antes; a segunda é o que falta para 100.",
+    "parteAte": "Porcentagem da primeira parte depois. A linha da divisão anda até ela.",
+    "imagem3": "Foto do conjunto inteiro: a segunda parte deve estar à esquerda e a primeira à direita."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.544Z"
+  },
+  "usos": []
+}

@@ -9,10 +9,15 @@
     "temposComentarios": "Segundo em que cada caixa sobe, na mesma ordem dos comentários.",
     "digitado": "Texto da última caixa, que aparece letra por letra (até umas 18 letras)."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:24:22.820Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.541Z"
+    }
+  ]
 }

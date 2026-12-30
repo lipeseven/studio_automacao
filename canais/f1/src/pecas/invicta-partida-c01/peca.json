@@ -13,7 +13,7 @@
     "tempoParte": "Palavra em que a marca é cortada.",
     "dono": "De quem é a marca, pequeno, acima da palavra."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "formato": "horizontal",
   "origem": {
     "video": "teste-243ab5e4",

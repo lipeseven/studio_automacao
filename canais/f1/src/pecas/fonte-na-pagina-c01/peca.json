@@ -1,0 +1,65 @@
+{
+  "id": "fonte-na-pagina-c01",
+  "nome": "Notícia com fonte à vista",
+  "descricao": "Foto que recua até virar cartão, com a fonte nomeada e os pontos da notícia escritos ao lado.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Fala simples com a fonte na tela",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Foto",
+      "largura": {
+        "campo": "larguraDaFoto",
+        "padrao": 900
+      },
+      "altura": {
+        "campo": "alturaDaFoto",
+        "padrao": 700
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "somDoEfeito": [
+    {
+      "tipo": "digitacao",
+      "de": "tempoItem1",
+      "ate": "tempoItem1Fim",
+      "padraoDe": 3,
+      "padraoAte": 4.5,
+      "campo": "item1"
+    },
+    {
+      "tipo": "digitacao",
+      "de": "tempoItem2",
+      "ate": "tempoItem2Fim",
+      "padraoDe": 6,
+      "padraoAte": 7.5,
+      "campo": "item2"
+    }
+  ],
+  "ajuda": {
+    "fonte": "Nome de quem publicou; fica na tela a cena toda.",
+    "aviso": "Palavra curta que diz o que aquilo é, como BOATO.",
+    "item1": "Primeiro ponto da notícia, em poucas palavras; ele se escreve com som de teclado.",
+    "tempoItem1Fim": "Quando o primeiro ponto termina de se escrever; o som acaba junto."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.523Z"
+  },
+  "usos": []
+}

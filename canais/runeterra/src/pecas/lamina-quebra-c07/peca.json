@@ -11,10 +11,15 @@
     "alvo2X": "Onde batem o 2º e o 4º golpe.",
     "alvo2Y": "Altura do 2º e do 4º golpe."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.103Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.629Z"
+    }
+  ]
 }

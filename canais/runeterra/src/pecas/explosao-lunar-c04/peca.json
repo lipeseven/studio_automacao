@@ -11,10 +11,15 @@
     "tempoSois": "Instante em que a fila de sóis sobe na parte de baixo.",
     "tempoRastro": "Instante em que o primeiro sol se apaga; os outros seguem em cadeia."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:24:22.827Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.534Z"
+    }
+  ]
 }

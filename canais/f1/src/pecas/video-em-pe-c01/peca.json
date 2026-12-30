@@ -1,0 +1,22 @@
+{
+  "id": "video-em-pe-c01",
+  "nome": "Vídeo em pé na frente da palavra",
+  "descricao": "Página clara com número ou palavra gigante e um vídeo vertical em painel na frente.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Palavra gigante que se decifra atrás do objeto",
+  "ajuda": {
+    "palavra": "Texto gigante da página. Curto: até quatro letras ou algarismos.",
+    "lado": "Lado em que o vídeo fica; a palavra ocupa o outro.",
+    "larguraDoPainel": "Largura do painel do vídeo, em pixels; a altura é fixa (1000)."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.561Z"
+  },
+  "usos": []
+}

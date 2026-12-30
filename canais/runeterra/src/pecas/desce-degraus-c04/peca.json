@@ -9,10 +9,15 @@
     "palavra": "Texto preto que corre à frente do quadro em direção aos sacerdotes.",
     "tempoSacerdotes": "Instante em que os sacerdotes entram pela direita e fazem o quadro e a palavra recuarem."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.870Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.529Z"
+    }
+  ]
 }

@@ -8,10 +8,15 @@
     "tempoDesliga": "Daqui em diante a onda perde força até virar uma linha reta e a arte perde a cor.",
     "palavra": "Aparece sob a linha reta. Vazio = só a linha."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T11:32:51.150Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.652Z"
+    }
+  ]
 }

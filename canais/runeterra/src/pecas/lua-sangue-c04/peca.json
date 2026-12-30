@@ -10,10 +10,15 @@
     "raio": "Tamanho da lua: metade da largura dela em pixels.",
     "tempoSangue": "Instante em que o vermelho começa a escorrer (cerca de 1 s até cobrir)."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:24:22.831Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.536Z"
+    }
+  ]
 }

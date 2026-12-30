@@ -1,0 +1,25 @@
+{
+  "id": "placar-tempos-c01",
+  "nome": "Duas voltas e a diferença",
+  "descricao": "Vídeo real com duas linhas de cronometragem e a diferença entre elas em número gigante.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Carros sobrepostos com um cronômetro por piloto",
+  "ajuda": {
+    "marca1": "Tempo de volta da primeira linha. Use só número com fonte.",
+    "marca2": "Tempo de volta da segunda linha. Use só número com fonte.",
+    "diferenca": "Número gigante do lado oposto ao placar.",
+    "video2": "Se preenchido, substitui o primeiro vídeo por fusão no instante escolhido.",
+    "fonte": "De onde vêm os tempos; fica sempre na tela.",
+    "velocidade": "1 é a velocidade normal; menor que 1 é câmera lenta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.542Z"
+  },
+  "usos": []
+}

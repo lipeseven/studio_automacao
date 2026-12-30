@@ -1,0 +1,26 @@
+{
+  "id": "medida-encurta-c02",
+  "nome": "Medida que encurta sobre a foto",
+  "descricao": "Faixa presa à peça real encurta de uma medida para outra; sem corte, a câmera segue até um segundo ponto, onde uma contagem cai.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Plano sequência com contorno tracejado para o que falta",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura da foto original; mantém as marcas presas ao lugar certo.",
+    "x1": "Onde a medida começa na foto, de 0 (esquerda) a 1 (direita). É a ponta que não se mexe.",
+    "x2": "Onde a medida antiga termina na foto, de 0 a 1.",
+    "larguraDaFaixa": "Largura da faixa colorida, em fração da largura da foto.",
+    "raio3": "Raio do círculo do segundo ponto, em fração da largura da foto.",
+    "nome2": "Nome da contagem no segundo ponto. Vazio: a cena fica só com a medida.",
+    "tempoTroca": "Palavra em que a medida sai e a contagem entra; combine com o ponto da câmera."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-29T05:48:30.526Z"
+  },
+  "usos": []
+}

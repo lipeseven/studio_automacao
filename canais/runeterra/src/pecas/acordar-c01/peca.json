@@ -11,10 +11,15 @@
     "nomeX": "Posição do nome na horizontal: 0 esquerda, 1 direita.",
     "nomeY": "Posição do nome na vertical: 0 topo, 1 base."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:11:24.394Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.421Z"
+    }
+  ]
 }

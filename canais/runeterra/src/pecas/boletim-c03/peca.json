@@ -11,10 +11,15 @@
     "grupo": "Nome escrito embaixo da foto quando os guerreiros se erguem.",
     "tempoSaudacao": "Quando os guerreiros levantam as lanças."
   },
-  "estado": "candidata",
+  "estado": "disponivel",
   "origem": {
     "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
     "em": "2026-12-23T05:21:56.863Z"
   },
-  "usos": []
+  "usos": [
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-28T20:17:51.479Z"
+    }
+  ]
 }

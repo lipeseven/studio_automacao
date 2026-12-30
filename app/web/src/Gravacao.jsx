@@ -90,7 +90,7 @@ export function Gravacao({ canal, formato, video, passo, g, rasc, recarregar, mu
           {rasc.editados?.length > 0 && <p className="ruim">Há alterações que ainda não estão neste vídeo. Renderize no Storyboard.</p>}
           <div className="gv-acoes">
             <button type="button" onClick={abrirStoryboard}>Abrir storyboard</button>
-            <small>Assista se quiser: não há mais o que aprovar. Algo na voz? Abra o capítulo abaixo, acerte e aprove de novo: só ele é refeito.</small>
+            <small>Assista se quiser: não há mais o que aprovar. Capítulo já renderizado com a sua voz fica travado.</small>
           </div>
         </div>
       )}
@@ -103,7 +103,7 @@ export function Gravacao({ canal, formato, video, passo, g, rasc, recarregar, mu
 
       <ul className="gv-lista">
         {g.capitulos.map((c) => (
-          <Capitulo key={c.n} {...{ c, ocupado: ocupado || rodando, escolher, enviar, agir }} envio={enviando[c.n]} aberto={aberto === c.n} abrir={() => setAberto(aberto === c.n ? null : c.n)}>
+          <Capitulo key={c.n} {...{ c, re, ocupado: ocupado || rodando, escolher, enviar, agir }} envio={enviando[c.n]} aberto={aberto === c.n} abrir={() => setAberto(aberto === c.n ? null : c.n)}>
             <RevisaoDaVoz {...{ canal, formato, video, avisar }} ultimo={passo === 'gravacao' && g.capitulos.every((x) => x.n === c.n || x.estado === 'aprovado')} resumo={c} mudou={atualizar} complementar={() => escolher(c, true)} />
           </Capitulo>
         ))}
@@ -119,12 +119,31 @@ export function Gravacao({ canal, formato, video, passo, g, rasc, recarregar, mu
   )
 }
 
-function Capitulo({ c, envio, ocupado, aberto, abrir, escolher, enviar, agir, children }) {
+// O caminho do áudio aprovado até o vídeo.
+function NoVideo({ c, re }) {
+  if (c.travado) return <div className="vz-barra gv-caminho pronto" role="status"><i style={{ width: '100%' }} /><span>✓ Renderizado com a sua voz · travado</span></div>
+  if (re.ativo === undefined) return null
+  const r = re.capitulos?.[c.n]
+  const pronto = c.noVideo && (r?.feito || (!r && re.renderizado))
+  const pct = pronto ? 100 : c.noVideo && r ? r.pct : null
+  const texto = pronto ? '✓ Renderizado no vídeo com a sua voz'
+    : !c.noVideo ? (re.ativo ? 'Aplicando a sua voz ao vídeo' : 'Aprovado: esperando para entrar no vídeo')
+    : r?.etapa ?? (re.ativo ? 'Na fila do render' : 'Falta renderizar')
+  const vaivem = !pronto && pct === null && re.ativo
+  return (
+    <div className={`vz-barra gv-caminho${pronto ? ' pronto' : ''}`} role="progressbar" aria-label={texto} {...(pct !== null && { 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 })}>
+      <i className={vaivem ? 'gv-vaivem' : ''} style={{ width: `${vaivem ? 30 : (pct ?? 0)}%` }} />
+      <span>{texto}{!pronto && pct > 0 ? ` · ${pct}%` : ''}</span>
+    </div>
+  )
+}
+
+function Capitulo({ c, re, envio, ocupado, aberto, abrir, escolher, enviar, agir, children }) {
   const [alvo, setAlvo] = useState(false)
   const [, relogio] = useState(0)
   const preparando = c.estado === 'preparando'
   useEffect(() => { if (!preparando) return; const t = setInterval(() => relogio((x) => x + 1), 1000); return () => clearInterval(t) }, [preparando])
-  const livre = !envio && !preparando && !ocupado
+  const livre = !envio && !preparando && !ocupado && !c.travado
   const soltar = (e) => { e.preventDefault(); setAlvo(false); if (livre) enviar(c, e.dataTransfer.files[0]) }
   return (
     <li className={`gv-cap ${c.estado}${alvo ? ' alvo' : ''}`} onDragOver={(e) => { e.preventDefault(); if (livre) setAlvo(true) }} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setAlvo(false)} onDrop={soltar}>
@@ -142,15 +161,16 @@ function Capitulo({ c, envio, ocupado, aberto, abrir, escolher, enviar, agir, ch
       {preparando && <div className="vz-barra" role="progressbar" aria-label={c.etapa}><i className="gv-vaivem" style={{ width: '30%' }} /><span>{c.etapa} · {tempo(Math.max(0, (Date.now() - c.desde) / 1000))}</span></div>}
       {c.estado === 'erro' && <p className="ruim" role="alert">{c.erro}</p>}
       {c.estado === 'mudou' && <p className="gv-nota">O texto deste capítulo mudou depois da gravação. Corte de novo a mesma gravação ou envie outra.</p>}
-      <div className="gv-acoes">
+      {!c.travado && <div className="gv-acoes">
         {c.temAudio && c.estado !== 'mudou' && <button type="button" className={aberto || c.estado === 'aprovado' ? '' : 'principal'} disabled={preparando} onClick={abrir}>{aberto ? 'Fechar' : c.estado === 'aprovado' ? 'Ouvir e ajustar' : 'Ouvir e revisar'}</button>}
         {c.estado === 'erro' && <button type="button" disabled={!livre} onClick={() => agir(c, 'preparar', 'Tentando de novo')}>Tentar de novo</button>}
         {c.estado === 'erro' && <button type="button" disabled={!livre} onClick={() => agir(c, 'descartar', c.temAudio ? 'Envio descartado: vale a gravação anterior' : 'Envio descartado')}>Descartar este envio</button>}
         {c.estado === 'mudou' && <button type="button" className="principal" disabled={!livre} onClick={() => agir(c, 'preparar', 'Cortando de novo pelo roteiro de agora')}>Cortar de novo</button>}
         <button type="button" className={c.temAudio || c.estado === 'erro' ? '' : 'principal'} disabled={!livre} onClick={() => escolher(c, false)}>{c.temAudio ? 'Trocar a gravação' : 'Enviar a gravação'}</button>
         {c.temAudio && ['revisar', 'aprovado'].includes(c.estado) && <button type="button" disabled={!livre} title="Um arquivo só com as frases que faltaram ou que você quer refazer. O resto fica como está." onClick={() => escolher(c, true)}>Enviar complemento</button>}
-      </div>
-      {aberto && c.temAudio && !preparando && c.estado !== 'mudou' && children}
+      </div>}
+      {c.estado === 'aprovado' && !envio && <NoVideo c={c} re={re} />}
+      {aberto && !c.travado && c.temAudio && !preparando && c.estado !== 'mudou' && children}
     </li>
   )
 }

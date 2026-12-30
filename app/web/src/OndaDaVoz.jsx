@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { contem, fundir } from '../../../nucleo/voz/pedacos.mjs'
 
-const ALTURA = 150
+const ALTURA = 130
 const MINI = 34
 const PEGA = 7 // pixels em volta da borda que contam como "peguei a borda"
 const FICA = '#2fe3ff'
@@ -25,7 +25,7 @@ export function OndaDaVoz({ cap, pedacos, vista, setVista, marcado, setMarcado, 
   const [puxando, setPuxando] = useState(null) // { indice, lado, t }
   const [sobre, setSobre] = useState(null)
   const [largura, setLargura] = useState(0)
-  const { nivel, duracao, limiar, ouvidas } = cap
+  const { nivel, duracao, limiar } = cap
   const teto = Math.max(...nivel.slice(0, 200_000), 1)
   const piso = Math.max(0, limiar - 14)
   const alto = (v) => Math.max(0.02, Math.min(1, Math.max(0, (v - piso) / Math.max(1, teto - piso)) ** 2))
@@ -48,13 +48,13 @@ export function OndaDaVoz({ cap, pedacos, vista, setVista, marcado, setMarcado, 
       c.fillStyle = 'rgb(47 227 255 / 0.09)'
       c.fillRect(a, 0, b - a, ALTURA)
     }
-    const meio = (ALTURA - 26) / 2
+    const meio = ALTURA / 2 + 4
     for (let x = 0; x < w; x += 2) {
       const de = vista.de + (x / w) * vista.dura
       const [k0, k1] = [Math.floor(de * 100), Math.max(Math.floor(de * 100) + 1, Math.floor((de + (2 / w) * vista.dura) * 100))]
       let v = 0
       for (let k = k0; k < k1; k++) v = Math.max(v, nivel[k] ?? 0)
-      const h = alto(v) * (meio - 6)
+      const h = alto(v) * (ALTURA - meio - 4)
       c.fillStyle = contem(mostrados, de) ? FICA : SAI
       c.fillRect(x, meio - h, 1.4, h * 2)
     }
@@ -64,26 +64,10 @@ export function OndaDaVoz({ cap, pedacos, vista, setVista, marcado, setMarcado, 
       if (x < -4 || x > w + 4) continue
       const vivo = (puxando ?? sobre)?.indice === i && (puxando ?? sobre)?.lado === lado
       c.fillStyle = vivo ? '#ffd666' : '#b9f6ff'
-      c.fillRect(x - (vivo ? 1.5 : 0.75), 0, vivo ? 3 : 1.5, ALTURA - 24)
+      c.fillRect(x - (vivo ? 1.5 : 0.75), 0, vivo ? 3 : 1.5, ALTURA)
       c.beginPath()
       c.roundRect(lado === 'de' ? x : x - 7, meio - 14, 7, 28, 3)
       c.fill()
-    }
-    // As palavras embaixo da onda, quando há espaço para ler.
-    if (vista.dura < 40) {
-      c.font = '12px "Segoe UI", sans-serif'
-      c.textBaseline = 'middle'
-      let livre = 0
-      for (const p of [...ouvidas].sort((a, b) => a.i - b.i)) {
-        const x = px(p.i)
-        if (x < -80 || x > w || x < livre) continue
-        const fica = contem(pedacos, (p.i + p.f) / 2)
-        c.fillStyle = fica ? '#dff9ff' : '#ff9c9c'
-        c.fillText(p.p, x, ALTURA - 11)
-        const m = c.measureText(p.p).width
-        if (!fica) c.fillRect(x, ALTURA - 11, m, 1)
-        livre = x + m + 5
-      }
     }
     // Posição no tempo.
     c.fillStyle = 'rgb(255 255 255 / 0.35)'

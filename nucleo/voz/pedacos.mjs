@@ -66,6 +66,27 @@ export function bordaFinal(nivel, limiar, f, depois, duracao, folga = MARGEM_DEP
   return Math.min(duracao, t)
 }
 
+// O Whisper costuma dar à palavra a pausa que vem antes dela: o começo anda até onde a voz começa de fato.
+const PAUSA_ENGOLIDA = 0.25
+const SOBRA_ANTES = 0.2 // o fim da palavra anterior ainda pode soar no começo do tempo desta
+export function noComecoDaFala(ouvidas, nivel, limiar) {
+  if (!nivel?.length) return ouvidas
+  // três medidas seguidas acima do limiar: um estalo sozinho não é começo de fala
+  const voz = (k) => nivel[k] >= limiar && nivel[k + 1] >= limiar && nivel[k + 2] >= limiar
+  return ouvidas.map((w) => {
+    const inicio = casa(nivel, w.i)
+    const fim = casa(nivel, w.f)
+    let k = inicio
+    while (k < fim && k - inicio <= SOBRA_ANTES / PASSO && nivel[k] >= limiar) k++
+    if (nivel[k] >= limiar) return w
+    const calou = k
+    while (k < fim && !voz(k)) k++
+    const comeco = k * PASSO - MARGEM_ANTES
+    const engolida = k < fim && (k - calou) * PASSO > PAUSA_ENGOLIDA
+    return engolida && comeco > w.i ? { ...w, i: ms(comeco) } : w
+  })
+}
+
 // ---------------------------------------------------------------- o que o Felipe faz
 // Tira um intervalo da gravação de todos os pedaços.
 export const tirar = (pedacos, de, ate) => grandes(pedacos.flatMap((p) => (ate <= p.de || de >= p.ate ? [p] : [{ ...p, ate: Math.min(p.ate, de) }, { ...p, de: Math.max(p.de, ate) }].filter((x) => x.ate > x.de))))
@@ -123,6 +144,12 @@ export function conferirPedacos(lista, duracao) {
 // ---------------------------------------------------------------- situação de agora
 const meio = (w) => (w.i + w.f) / 2
 
+// O Whisper às vezes junta à palavra um barulho colado nela (fungada, clique): cortado o barulho, o meio do tempo dela cai no corte e a fala
+// continua no áudio. Vale também a palavra de que ficou um pedaço inteiro no fim (ou, com folga maior, no começo).
+const FIM_QUE_BASTA = 0.18
+const COMECO_QUE_BASTA = 0.25
+const ficou = (pedacos, w) => contem(pedacos, meio(w)) || pedacos.some((p) => (p.de <= w.f - FIM_QUE_BASTA && p.ate >= w.f - 0.01) || (p.de <= w.i + 0.01 && p.ate >= w.i + COMECO_QUE_BASTA))
+
 // Intervalo da gravação que corresponde a algumas palavras ouvidas (posições em `ouvidas`), com as bordas no silêncio.
 export function faixaDasPalavras({ ouvidas, nivel, limiar, duracao }, indices) {
   const ordem = ouvidas.map((w, k) => ({ ...w, k })).sort((a, b) => a.i - b.i)
@@ -136,7 +163,7 @@ export function faixaDasPalavras({ ouvidas, nivel, limiar, duracao }, indices) {
 
 // Cada frase do roteiro com o que ficou dela no áudio, e o que ficou no áudio sem estar no roteiro.
 export function situacao({ frases, ouvidas }, pedacos) {
-  const dentro = ouvidas.map((w) => contem(pedacos, meio(w)))
+  const dentro = ouvidas.map((w) => ficou(pedacos, w))
   const doRoteiro = new Set()
   const lista = frases.map((f) => {
     const palavras = f.texto.split(' ')

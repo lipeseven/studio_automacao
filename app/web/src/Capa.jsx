@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ajustarCapa, aprovarCapa, buscarAcervo, miniaturaDoItem, mudarItensDaCapa, urlDaCapa, verCapa } from './api.js'
+import { ajustarCapa, aprovarCapa, buscarAcervo, decidirImagemDaCapa, miniaturaDoItem, mudarItensDaCapa, urlDaCapa, verCapa } from './api.js'
+import { ImagemAConfirmar, useCorrecaoDaCapa } from './CorrecaoDaCapa.jsx'
 import { Thumb } from './Thumb.jsx'
 import { useAtualizado } from './useAtualizado.js'
 
@@ -125,7 +126,7 @@ function Recorte({ canal, item, n, ocupado, vivo, final }) {
 }
 
 // Ajuste de um item: arraste o círculo sobre a arte e use o zoom.
-function Item({ canal, item, n, ocupado, ajustar, vivo, remover, piscando, capaUrl }) {
+function Item({ canal, item, n, ocupado, ajustar, vivo, remover, piscando, capaUrl, decidir }) {
   const [aberto, setAberto] = useState(false)
   const [trocando, setTrocando] = useState(false)
   return (
@@ -136,6 +137,7 @@ function Item({ canal, item, n, ocupado, ajustar, vivo, remover, piscando, capaU
         <small>{item.item ? (item.manual ? 'ajustado por você' : 'escolhida automaticamente') : 'sem imagem no acervo'}</small>
         <span className="cp-seta" aria-hidden="true">{aberto ? '▴' : '▾'}</span>
       </button>
+      {item.aConfirmar && <ImagemAConfirmar pagina={item.aConfirmar.pagina} ocupado={ocupado} decidir={(ok) => decidir(n, ok, `${item.nome}: imagem ${ok ? 'confirmada' : 'descartada'}`)} />}
       {aberto && (
         <div className="cp-editor">
           {item.item && (
@@ -191,6 +193,7 @@ export function Capa({ canal, formato, video, mudou }) {
       setOcupado('')
     }
   }
+  const decidir = (n, aceitar, texto) => fazer(texto, () => decidirImagemDaCapa(canal, formato, video, n, aceitar), n)
   const ajustar = (n, mudanca, texto) => fazer(texto, () => ajustarCapa(canal, formato, video, n, mudanca), n)
   // Enquanto arrasta: refaz a capa em silêncio, um pedido por vez, sempre com a última posição.
   const fila = useRef({ rodando: false, proximo: null })
@@ -208,6 +211,14 @@ export function Capa({ canal, formato, video, mudou }) {
     })()
   }
   const irParaCapa = () => document.getElementById('cp-previa')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const correcao = useCorrecaoDaCapa({
+    canal, formato, video, capa, recarregar, fazer, ocupado: !!ocupado, exemplo: 'a arte do K/DA não mostra o grupo; faltam imagens.',
+    terminou: (c) => {
+      setPiscou({ n: null, t: Date.now() })
+      avisar(c.estado === 'erro' ? c.erro : 'Correção da capa terminada', c.estado === 'erro' ? { erro: true, titulo: 'Não deu certo', ms: 10000 } : { ir: true })
+      mudou?.()
+    },
+  })
 
   if (erro && !capa) return <section className="roteiro cartao-roteiro cp-painel" id="painel-capa"><p className="ruim">{erro}</p></section>
   if (!capa) return null
@@ -219,7 +230,7 @@ export function Capa({ canal, formato, video, mudou }) {
       </section>
     )
   }
-  if (capa.tipo === 'thumb') return <Thumb canal={canal} formato={formato} video={video} capa={capa} recarregar={recarregar} mudou={mudou} />
+  if (capa.tipo === 'thumb') return <Thumb key={`${canal}/${video}`} canal={canal} formato={formato} video={video} capa={capa} recarregar={recarregar} mudou={mudou} />
   return (
     <section className="roteiro cartao-roteiro cp-painel" id="painel-capa" aria-label="Capa do vídeo">
       <header className="cp-topo">
@@ -228,6 +239,7 @@ export function Capa({ canal, formato, video, mudou }) {
           <p>Um círculo por capítulo, com a arte do acervo. Cada capítulo do vídeo nasce deste item.</p>
         </div>
         <span className={`cp-selo ${capa.aprovada ? 'ok' : ''}`}>{capa.aprovada ? '✓ Capa aprovada' : 'Aguardando aprovação'}</span>
+        {correcao.botao}
         {capa.aprovada ? (
           <button disabled={!!ocupado} onClick={() => fazer('Aprovação da capa desfeita', () => aprovarCapa(canal, formato, video, false))}>Desfazer aprovação</button>
         ) : (
@@ -236,6 +248,7 @@ export function Capa({ canal, formato, video, mudou }) {
       </header>
       {ocupado && <div className="cp-barra" role="progressbar" aria-label="Refazendo a capa"><i /><span>Refazendo a capa…</span></div>}
       {falha && <p className="ruim">{falha}</p>}
+      {correcao.painel}
       {capa.tem ? (
         <div id="cp-previa" className={`cp-previa${piscou ? ' cp-piscou' : ''}`} key={piscou?.t ?? 0}>
           <img src={urlDaCapa(canal, formato, video, capa.versao)} alt="Prévia da capa em grade" />
@@ -246,7 +259,7 @@ export function Capa({ canal, formato, video, mudou }) {
       <h3 className="cp-sub">Itens ({capa.itens.length})</h3>
       <ul className="cp-itens">
         {capa.itens.map((it, n) => (
-          <Item key={`${it.nome}-${n}`} canal={canal} item={it} n={n} ocupado={!!ocupado} ajustar={ajustar} vivo={vivo} capaUrl={urlDaCapa(canal, formato, video, capa.versao)} piscando={piscou?.n === n}
+          <Item key={`${it.nome}-${n}`} canal={canal} item={it} n={n} ocupado={!!ocupado} ajustar={ajustar} vivo={vivo} capaUrl={urlDaCapa(canal, formato, video, capa.versao)} piscando={piscou?.n === n} decidir={decidir}
             remover={(i) => fazer(`Item "${it.nome}" tirado da capa`, () => mudarItensDaCapa(canal, formato, video, { remover: i }))} />
         ))}
       </ul>

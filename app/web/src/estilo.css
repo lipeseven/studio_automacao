@@ -117,7 +117,7 @@ fieldset { border: 0; display: flex; gap: 16px; }
 legend { margin-bottom: 6px; }
 fieldset label { display: flex; gap: 6px; text-transform: capitalize; }
 .acoes { display: flex; gap: 8px; margin-top: 6px; }
-.principal { background: linear-gradient(90deg, #7b5cff, #00b8e6); border-color: transparent; font-weight: 600; }
+.principal { background: linear-gradient(90deg, #7b5cff, #00b8e6); border-color: transparent; font-weight: 600; color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -1267,6 +1267,13 @@ em.gv-video { --h: 150; }
 .gv-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .gv-acoes button, .gv-editor button { padding: 5px 13px; font-size: 13px; }
 .gv-acoes button.principal { padding: 7px 16px; font-size: inherit; }
+.sb-travavel { display: block; border: 0; min-width: 0; margin: 0; padding: 0; }
+.sb-travado { padding: 8px 12px; margin-bottom: 8px; border: 1px solid hsl(150 80% 55% / 0.4); border-radius: 12px; background: hsl(150 80% 50% / 0.06); color: #6dffb0; font-size: 13px; }
+.gv-caminho { margin-top: 0; height: 18px; }
+.gv-caminho span { line-height: 16px; font-size: 11px; }
+.gv-caminho.pronto { border-color: hsl(150 80% 55% / 0.4); background: hsl(150 80% 50% / 0.06); }
+.gv-caminho.pronto i { background: hsl(150 80% 45%); opacity: 0.3; box-shadow: none; }
+.gv-caminho.pronto span { color: #6dffb0; }
 .gv-vaivem { animation: gv-vaivem 1.6s ease-in-out infinite alternate; }
 @keyframes gv-vaivem { from { left: 0; } to { left: 70%; } }
 .gv-chamada { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid hsl(150 80% 55% / 0.5); border-radius: 14px; background: hsl(150 80% 50% / 0.06); box-shadow: 0 0 22px hsl(150 90% 50% / 0.15); }
@@ -1326,3 +1333,11 @@ em.gv-video { --h: 150; }
 .gv-fim { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .gv-fim p { flex-basis: 100%; }
 .gv-ok { color: #6dffb0; }
+
+/* Capa: pedido de correção ao Claude */
+.cp-pedido { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.cp-pedido textarea { width: 100%; resize: vertical; font: inherit; color: inherit; background: #0b0d14; border: 1px solid var(--borda); border-radius: 8px; padding: 8px 10px; }
+.cp-pedido textarea:focus { outline: none; border-color: hsl(var(--h) 100% 60%); box-shadow: 0 0 12px hsl(var(--h) 100% 60% / .3); }
+.cp-resposta { margin: 10px 0; padding: 10px 14px; border: 1px solid hsl(var(--h) 80% 60% / .35); border-radius: 12px; line-height: 1.5; }
+.cp-resposta-erro { border-color: hsl(0 80% 60% / .6); }
+.cp-confirmar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid hsl(38 90% 60% / .5); color: hsl(38 90% 70%); }

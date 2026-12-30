@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { join, parse } from 'node:path'
-import { caminhoDoItem, listarAcervo } from '@studio/acervo'
+import { apagarNaoAprovados, caminhoDoItem, listarAcervo } from '@studio/acervo'
 import { criarTranca, gravarJson, lerJson, semAcento, semAcento as sem } from '@studio/base'
 import { ErroDeCanal, FORMATOS, ler, PASTA_CANAIS, pastaDoVideo } from '@studio/canais'
 import { comTarefa, enfileirar } from '@studio/fila'
@@ -15,8 +15,10 @@ import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@stu
 import sharp from 'sharp'
 import { circulo, desenharCapa, layout } from './desenho.mjs'
 import { desenharThumb, ESTILOS, MARCAS, motor, VISTAS } from './thumb.mjs'
+import { verCorrecao } from './correcao.mjs'
 
 export { motor } from './thumb.mjs'
+export { decidirImagem, esperarCorrecoes, pedirCorrecao } from './correcao.mjs'
 
 const dirDe = (id, video, pasta) => join(pastaDoVideo(id, video, pasta), 'capa')
 
@@ -102,7 +104,7 @@ async function renderizarInterno(id, dir, itens, pasta) {
   await writeFile(join(dir, 'capa.png'), png)
 }
 
-const ajustes = (it) => ({ nome: it.nome, item: it.item ?? null, zoom: it.zoom ?? 1, x: it.x ?? null, y: it.y ?? null, manual: !!it.manual, extra: !!it.extra })
+const ajustes = (it) => ({ nome: it.nome, item: it.item ?? null, zoom: it.zoom ?? 1, x: it.x ?? null, y: it.y ?? null, manual: !!it.manual, extra: !!it.extra, ...(it.aConfirmar && { aConfirmar: it.aConfirmar }) })
 
 // Ver (e manter em dia) a capa do vídeo: acompanha os capítulos do roteiro, guardando o que o Felipe já escolheu.
 export async function verCapa(id, formato, video, pasta = PASTA_CANAIS) {
@@ -144,7 +146,7 @@ export async function verCapa(id, formato, video, pasta = PASTA_CANAIS) {
     }
     const feita = await stat(join(dir, 'capa.png')).catch(() => null)
     const situacao = (await verRoteiro(id, formato, video, pasta)).capa
-    return { disponivel: true, itens: lista.map(ajustes), aprovada: situacao === 'aprovada', versao: feita ? Math.round(feita.mtimeMs) : 0, tem: !!feita && lista.length > 0 }
+    return { disponivel: true, correcao: await verCorrecao(dir), itens: lista.map(ajustes), aprovada: situacao === 'aprovada', versao: feita ? Math.round(feita.mtimeMs) : 0, tem: !!feita && lista.length > 0 }
   })
 }
 
@@ -170,6 +172,9 @@ export async function editarCapa(id, formato, video, n, mudanca, pasta = PASTA_C
     const dados = await lerJson(join(dir, 'capa.json'), { itens: [] })
     const it = dados.itens[n]
     if (!it) throw new ErroDeCanal('Esse item da capa não existe.')
+    // Imagem da internet ainda não confirmada que sai do círculo é apagada.
+    const sobra = it.aConfirmar && (mudanca.automatico || mudanca.item !== undefined) ? it.item : null
+    if (sobra) delete it.aConfirmar
     if (mudanca.automatico) {
       const usados = new Set(dados.itens.filter((_, i) => i !== n).map((i) => i.item).filter(Boolean))
       Object.assign(it, { item: await escolherArte(id, it.nome, usados, pasta), zoom: 1, x: null, y: null, manual: false })
@@ -185,6 +190,7 @@ export async function editarCapa(id, formato, video, n, mudanca, pasta = PASTA_C
     }
     await gravarJson(join(dir, 'capa.json'), dados)
     await renderizar(id, dir, dados.itens, pasta)
+    if (sobra && !dados.itens.some((i) => i.item === sobra)) await apagarNaoAprovados(id, [sobra], pasta)
   })
   const roteiro = await verRoteiro(id, formato, video, pasta)
   if (roteiro.capa === 'aprovada') await definirCapa(id, formato, video, 'pendente', pasta)
@@ -207,7 +213,8 @@ export async function mudarItensDaCapa(id, formato, video, { adicionar, remover 
     if (remover != null) {
       if (!dados.itens[remover]) throw new ErroDeCanal('Esse item da capa não existe.')
       if (!dados.itens[remover].extra) throw new ErroDeCanal('Só dá para tirar um item acrescentado à mão. Os outros vêm dos capítulos do roteiro.')
-      dados.itens.splice(remover, 1)
+      const [fora] = dados.itens.splice(remover, 1)
+      if (fora.aConfirmar && !dados.itens.some((i) => i.item === fora.item)) await apagarNaoAprovados(id, [fora.item], pasta)
     }
     await gravarJson(join(dir, 'capa.json'), dados)
     if (dados.itens.length) await renderizar(id, dir, dados.itens, pasta)
@@ -220,8 +227,34 @@ export async function aprovarCapa(id, formato, video, aprovar = true, pasta = PA
   const capa = await verCapa(id, formato, video, pasta)
   if (aprovar && capa.renderizando) throw new ErroDeCanal('A capa ainda está sendo renderizada.')
   if (!capa.disponivel || (aprovar && !capa.tem)) throw new ErroDeCanal('Ainda não há capa para aprovar.')
+  if (aprovar && (capa.thumb?.aConfirmar || capa.itens.some((i) => i.aConfirmar))) throw new ErroDeCanal('Há imagem da internet esperando você confirmar ou descartar.')
   await definirCapa(id, formato, video, aprovar ? 'aprovada' : 'pendente', pasta)
   await registrarAtividade(id, formato, video, aprovar ? 'Capa aprovada' : 'Aprovação da capa desfeita', aprovar ? 'ok' : 'info', pasta)
+  return verCapa(id, formato, video, pasta)
+}
+
+// Uso do pedido de correção (correcao.mjs): muda os itens da grade sob a mesma tranca e redesenha.
+export async function mexerNaGrade(id, formato, video, mexer, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'capa.json'), { itens: [] })
+    await mexer(dados.itens)
+    await gravarJson(join(dir, 'capa.json'), dados)
+    if (dados.itens.length) await renderizar(id, dir, dados.itens, pasta)
+  })
+  if ((await verRoteiro(id, formato, video, pasta)).capa === 'aprovada') await definirCapa(id, formato, video, 'pendente', pasta)
+}
+
+export const pastaDaCapa = dirDe
+
+// A marca de "a confirmar" da thumb (posta pela correção; tirada ao confirmar ou descartar).
+export async function mexerNaThumb(id, formato, video, mexer, pasta = PASTA_CANAIS) {
+  const dir = dirDe(id, video, pasta)
+  await comTranca(dir, async () => {
+    const dados = await lerJson(join(dir, 'capa.json'))
+    await mexer(dados.thumb)
+    await gravarJson(join(dir, 'capa.json'), dados)
+  })
   return verCapa(id, formato, video, pasta)
 }
 
@@ -358,7 +391,7 @@ async function verThumb(ctx) {
     }
     const situacao = (await verRoteiro(id, formato, video, pasta)).capa
     return {
-      disponivel: true, tipo: 'thumb', itens: [], thumb: dados.thumb, caixas: dados.caixas ?? {}, aprovada: situacao === 'aprovada',
+      disponivel: true, tipo: 'thumb', correcao: await verCorrecao(dir), itens: [], thumb: dados.thumb, caixas: dados.caixas ?? {}, aprovada: situacao === 'aprovada',
       versao: imagem ? Math.round(imagem.mtimeMs) : 0, temImagem: !!imagem, tem: !!imagem && !falta && dados.feita === chaveDaThumb(dados.thumb, estilo),
       renderizando: emRender.has(fig.arquivo), erro: (falta && falhas.get(fig.arquivo)) || '',
       estilos: Object.entries(ESTILOS).map(([k, v]) => ({ id: k, nome: v.nome })), vistas: VISTAS, tiposDeMarca: MARCAS,
@@ -378,6 +411,7 @@ export async function editarThumb(id, formato, video, mudanca, pasta = PASTA_CAN
   const estilo = estiloDaThumb(canal, formato)
   const dir = dirDe(id, video, pasta)
   let mudou = false
+  let sobra = null // imagem da internet não confirmada que deixou de ser a figura
   await comTranca(dir, async () => {
     const dados = await lerJson(join(dir, 'capa.json'))
     if (mudanca.tentar) {
@@ -419,9 +453,15 @@ export async function editarThumb(id, formato, video, mudanca, pasta = PASTA_CAN
         t.marcas = [].concat(mudanca.marcas).slice(0, 8).filter((m) => MARCAS[m?.tipo]).map((m) => ({ tipo: m.tipo, x: entre(m.x, 0, 1, 0.5), y: entre(m.y, 0, 1, 0.5), t: entre(m.t, 0.4, 2.5, 1) }))
       }
     }
+    const antiga = dados.thumb
+    if (antiga.aConfirmar && (mudanca.automatico || (mudanca.item !== undefined && t.item !== antiga.item))) {
+      sobra = antiga.item
+      delete t.aConfirmar
+    }
     mudou = JSON.stringify(t) !== JSON.stringify(dados.thumb)
     if (mudou) await gravarJson(join(dir, 'capa.json'), { ...dados, thumb: t })
   })
+  if (sobra) await apagarNaoAprovados(id, [sobra], pasta)
   if (mudou) {
     if ((await verRoteiro(id, formato, video, pasta)).capa === 'aprovada') await definirCapa(id, formato, video, 'pendente', pasta)
     await registrarAtividade(id, formato, video, 'Thumb ajustada', 'info', pasta)

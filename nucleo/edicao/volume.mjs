@@ -32,7 +32,7 @@ const doLoudnorm = (texto) => {
 export const medirVolume = async (arquivo) => doLoudnorm(await ffmpeg(['-i', arquivo, '-map', '0:a:0', '-af', `loudnorm=I=${ALVO}:TP=${PICO}:LRA=11:print_format=json`, '-f', 'null', '-']))
 
 // Quanto dura a imagem: o áudio é completado ou cortado para terminar junto com ela, e nenhum quadro se perde.
-async function duracaoDaImagem(video) {
+export async function duracaoDaImagem(video) {
   const { stdout } = await promisify(execFile)('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=start_time,duration', '-of', 'json', video], { windowsHide: true })
   const s = JSON.parse(stdout).streams?.[0]
   if (!(Number(s?.duration) > 0)) throw new Error('Não consegui ler a duração do vídeo.')

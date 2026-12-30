@@ -11,7 +11,7 @@ import { avancarVideo, moverVideo, travarVideo, verVideo } from '@studio/videos'
 import { aprovarGravacao, desfazerGravacao, editarGravacao, verGravacao, verGravacaoDoCapitulo } from '@studio/voz'
 import { levarAlteracoes } from '../nucleo/edicao/ressincronizar.mjs'
 import { cortarPeloRoteiro, conferirCorte, naGravacao } from '../nucleo/voz/tomadas.mjs'
-import { bordaFinal, bordaInicial, conferirPedacos, devolver, duracaoDe, faixaDasPalavras, fundir, moverBorda, situacao, tirar, usarTomada } from '../nucleo/voz/pedacos.mjs'
+import { bordaFinal, bordaInicial, conferirPedacos, devolver, duracaoDe, faixaDasPalavras, fundir, moverBorda, noComecoDaFala, situacao, tirar, usarTomada } from '../nucleo/voz/pedacos.mjs'
 
 // "|" é uma pausa de 0,7 s na fala; cada palavra dura 0,3 s.
 export const falar = (texto) => {
@@ -300,4 +300,39 @@ test('o que o Desfazer guarda passa para os tempos novos uma vez só', () => {
   const uma = levarAlteracoes(lista, 1, 'h', velhas, 9, novas, 4.5)
   assert.deepEqual([uma[0].antes.inicio, uma[0].antes.fim, uma[1].antes.inicio], [3, 4.5, 6])
   assert.deepEqual(levarAlteracoes(uma, 1, 'h', velhas, 9, novas, 4.5), uma)
+})
+
+test('barulho junto da palavra: cortado o barulho, a palavra que continua no áudio conta como presente', () => {
+  const frases = [{ n: 0, texto: 'Um aspecto.', tomadas: [{ id: 'a', partes: [], palavras: [[0], [1]], avisos: [], completa: true }] }]
+  const ouvidas = [{ p: 'Um', i: 1, f: 1.58 }, { p: 'aspecto.', i: 1.58, f: 2.2 }]
+  // fungada entre 1.0 e 1.37 cortada: o meio do tempo de "Um" (1.29) caiu no corte
+  assert.deepEqual(situacao({ frases, ouvidas }, [{ de: 1.37, ate: 2.3, frase: 0 }]).dentro, [true, true])
+  // cortada a palavra inteira, a margem do pedaço seguinte não a traz de volta
+  assert.deepEqual(situacao({ frases, ouvidas }, [{ de: 1.5, ate: 2.3, frase: 0 }]).dentro, [false, true])
+})
+
+test('pausa que o Whisper junta à palavra: o começo dela vai para onde a voz começa', () => {
+  const nivel = [...Array(100).fill(10), ...Array(30).fill(70)]
+  const [so, junto] = noComecoDaFala([{ p: 'Só', i: 0.2, f: 1.3 }, { p: 'que', i: 1.0, f: 1.3 }], nivel, 44)
+  assert.equal(so.i, 0.92)
+  assert.equal(junto.i, 1.0)
+  const comSobra = [...Array(26).fill(70), ...Array(74).fill(10), ...Array(30).fill(70)]
+  assert.equal(noComecoDaFala([{ p: "Só", i: 0.2, f: 1.3 }], comSobra, 44)[0].i, 0.92)
+})
+
+test('capítulo aprovado é adiantado ainda na Gravação; no final não se renderiza de novo', async (t) => {
+  const { pasta, dir, passo, ler, gravar } = await videoGravado(t, { aprovado: true })
+  let renders = 0
+  const render = async () => { renders++; await renderDeMentira(dir, gravar)() }
+  await ressincronizar('c', 'horizontal', 'v', pasta, { ouvir, renderizarVideo: render, parcial: true })
+  assert.equal(renders, 1)
+  assert.equal(await passo(), 'gravacao')
+  assert.deepEqual(await ler('edicao/ressincronizacao.json').then((e) => [e.etapa, e.renderizar]), ['parcial', false])
+  assert.equal((await verGravacao('c', 'horizontal', 'v', pasta)).noVideo, true)
+  assert.equal((await verGravacao('c', 'horizontal', 'v', pasta)).capitulos[0].travado, true)
+  await assert.rejects(aprovarGravacao('c', 'horizontal', 'v', 0, { aprovar: false }, pasta), /travado/)
+  await gravar('video.json', { titulo: 'v', formato: 'horizontal', criado: '2026-01-01', atual: 4, alcancado: 4 })
+  await ressincronizar('c', 'horizontal', 'v', pasta, { ouvir, renderizarVideo: render })
+  assert.equal(renders, 1)
+  assert.ok(await ateQue(async () => (await passo()) === 'publicacao'), await passo())
 })

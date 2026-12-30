@@ -35,6 +35,10 @@ largura = 1920
 altura = 1080
 fps = 60
 
+# Encerramento padrão: entra sozinho no fim da versão final (depois que o áudio de todos os capítulos é aprovado).
+[encerramento]
+arquivo = "encerramento/encerramento.mp4"
+
 # Campos de peça que só o Diretor decide: o editor da cena não os mostra.
 [editor]
 so_diretor = ["esferaEntra"]

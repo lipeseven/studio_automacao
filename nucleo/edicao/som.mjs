@@ -391,7 +391,7 @@ export async function misturarVideo({ canal, pasta = PASTA_CANAIS, sons, capitul
   try {
     aoAndar('Medindo a voz e os sons')
     const daVoz = []
-    for (const c of capitulos) for (const x of await janelas(c.voz)) daVoz.push(x)
+    for (const c of capitulos.filter((x) => !x.fim)) for (const x of await janelas(c.voz)) daVoz.push(x)
     const voz = nivelForte(daVoz)
     const medidas = new Map()
     for (const e of eventos) {

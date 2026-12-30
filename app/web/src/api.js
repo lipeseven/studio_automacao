@@ -193,6 +193,8 @@ export const verCapa = (canal, formato, video) => pedir(capa(canal, formato, vid
 export const urlDaCapa = (canal, formato, video, versao) => `${capa(canal, formato, video, '/imagem')}?v=${versao}`
 export const ajustarCapa = (canal, formato, video, n, mudanca) => pedir(capa(canal, formato, video, `/itens/${n}`), comJson('POST', mudanca))
 export const mudarItensDaCapa = (canal, formato, video, mudanca) => pedir(capa(canal, formato, video, '/itens'), comJson('POST', mudanca))
+export const corrigirCapa = (canal, formato, video, texto) => pedir(capa(canal, formato, video, '/correcao'), comJson('POST', { texto }))
+export const decidirImagemDaCapa = (canal, formato, video, n, aceitar) => pedir(capa(canal, formato, video, n == null ? '/confirmar' : `/confirmar/${n}`), comJson('POST', { aceitar }))
 export const ajustarThumb = (canal, formato, video, mudanca) => pedir(capa(canal, formato, video, '/thumb'), comJson('POST', mudanca))
 export const aprovarCapa = (canal, formato, video, aprovar = true) => pedir(capa(canal, formato, video, '/aprovar'), comJson('POST', { aprovar }))
 export const aprovarRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/aprovar'), comJson('POST', {}))

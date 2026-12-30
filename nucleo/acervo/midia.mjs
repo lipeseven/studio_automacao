@@ -2,6 +2,8 @@
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
+// Para o sharp a imagem vai na memória: aberta pelo caminho, o Windows segura o arquivo e a repetida não pode ser apagada (EBUSY).
+import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
 import sharp from 'sharp'
 
@@ -54,7 +56,7 @@ export async function medir(arquivo) {
 // Fundo vazado de verdade: algum ponto da imagem deixa ver o que está atrás. Ter o canal alfa todo opaco não conta.
 export async function temTransparencia(arquivo) {
   try {
-    const imagem = sharp(arquivo, { failOn: 'none' })
+    const imagem = sharp(await readFile(arquivo), { failOn: 'none' })
     return (await imagem.metadata()).hasAlpha === true && !(await imagem.stats()).isOpaque
   } catch {
     return false // formato que o sharp não lê (bmp)
@@ -64,7 +66,7 @@ export async function temTransparencia(arquivo) {
 // GIF com mais de um quadro: no vídeo ele continua sendo GIF (copiado como está).
 export async function gifAnimado(arquivo) {
   try {
-    const m = await sharp(arquivo, { failOn: 'none' }).metadata()
+    const m = await sharp(await readFile(arquivo), { failOn: 'none' }).metadata()
     return m.format === 'gif' && m.pages > 1
   } catch {
     return false

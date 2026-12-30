@@ -530,7 +530,9 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
             {(contagem.video > 0 || filtro === 'video') && <button className={filtro === 'video' ? 'ativa' : ''} title="O trecho pediu vídeo e recebeu foto" onClick={() => setFiltro('video')}>Pediu vídeo ({contagem.video})</button>}
             {contagem.confirmar > 0 && <button className={`sb-confirmar-todas${confirmar2 ? ' sb-confirma' : ''}`} disabled={semConfirmar} title="Confirma as imagens que o sistema escolheu para as cenas deste capítulo" onClick={() => (confirmar2 ? (setConfirmar2(false), confirmarCapitulo(cap.n, contagem.confirmar)) : setConfirmar2(true))}>{confirmar2 ? `Clique de novo: confirmar ${contagem.confirmar}` : `✓ Confirmar todas deste capítulo (${contagem.confirmar})`}</button>}
           </div>
+          {cap?.travado && <p className="sb-travado" role="status">Capítulo travado: já renderizado com a sua voz. Dá para ver e ouvir, não para mudar.</p>}
           <div className="sb-lista" ref={listaRef}>
+            <fieldset className="sb-travavel" disabled={!!cap?.travado}>
             {cap && cap.n > 0 && !cap.camera && (
               <details className="sb-entrada"><summary>Entrada do capítulo</summary>
                 <EditorDeEntrada key={JSON.stringify(cap.entrada)} cap={cap} salvar={salvarEntrada(cap.n)} ocupado={ocupado || trabalhando} />
@@ -564,6 +566,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
               })}
               {!linhas.length && <li className="sb-vazio">{caps.length ? 'Nenhuma cena neste filtro.' : 'O vídeo ainda não tem cenas.'}</li>}
             </ul>
+          </fieldset>
           </div>
         </section>
       </div>

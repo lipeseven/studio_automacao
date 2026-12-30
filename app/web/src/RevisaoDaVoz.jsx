@@ -83,18 +83,7 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
     return [{ ...r[i], de: Math.max(r[i].de, t) }, ...r.slice(i + 1)]
   }
   const tocarOuParar = (nome, lista) => (som.tocando === nome ? som.parar() : som.tocar(lista, nome))
-  // Um segundo e meio de cada lado da emenda, como vai ficar no vídeo.
-  const ouvirEmenda = async (novos, t) => {
-    const r = fundir(novos)
-    const i = r.reduce((m, x, k) => (Math.min(Math.abs(x.de - t), Math.abs(x.ate - t)) < Math.min(Math.abs(r[m].de - t), Math.abs(r[m].ate - t)) ? k : m), 0)
-    const noFim = Math.abs(r[i].ate - t) < Math.abs(r[i].de - t)
-    const [a, b] = noFim ? [r[i], r[i + 1]] : [r[i - 1], r[i]]
-    som.tocar([a && { de: Math.max(a.de, a.ate - 1.5), ate: a.ate }, b && { de: b.de, ate: Math.min(b.ate, b.de + 1.5) }].filter(Boolean), 'emenda')
-  }
-  const puxarBorda = async (indice, lado, t) => {
-    const novos = moverBorda(pedacos, indice, lado, t, duracao)
-    if (await mudar(novos, 'Corte ajustado')) ouvirEmenda(novos, t)
-  }
+  const puxarBorda = (indice, lado, t) => mudar(moverBorda(pedacos, indice, lado, t, duracao), 'Corte ajustado')
 
   // ---------------------------------------------------------------- texto do que foi ouvido: clicar ou arrastar marca palavras
   const arraste = useRef(null)
@@ -145,7 +134,7 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
       await agirNaGravacao(canal, formato, video, n, 'aprovar', { aprovar: aprova, mesmoFaltando: confirmar, revisao: cap.revisao })
       setCap((c) => ({ ...c, aprovado: aprova }))
       setConfirmar(false)
-      avisar(aprova ? (ultimo ? 'Era o último: o vídeo está sendo finalizado com a sua voz e segue sozinho até a Publicação.' : `Áudio de “${cap.titulo}” aprovado`) : `“${cap.titulo}” voltou para revisão`, { titulo: aprova ? 'Capítulo aprovado' : undefined })
+      avisar(aprova ? (ultimo ? 'Era o último: o vídeo está sendo finalizado com a sua voz e segue sozinho até a Publicação.' : `Áudio de “${cap.titulo}” aprovado. Ele já está sendo aplicado e renderizado; acompanhe na Fila.`) : `“${cap.titulo}” voltou para revisão`, { titulo: aprova ? 'Capítulo aprovado' : undefined })
       mudou()
     } catch (e) {
       avisar(e.message, { erro: true, titulo: 'Não deu certo' })
@@ -192,20 +181,6 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
           </>
         ) : <span>Marque um pedaço na onda ou no texto para ouvir, tirar ou devolver.</span>}
       </div>
-
-      {atencao.length > 0 && (
-        <ul className="gv-atencao" aria-label="Pontos para conferir">
-          {atencao.map((a) => (
-            <li key={a.chave} className={a.tipo}>
-              <div><b>{a.titulo}</b><p>{a.texto}</p></div>
-              {(a.ouvir || a.faixa) && <button type="button" disabled={!som.pronto} onClick={() => { const f = a.faixa ?? a.ouvir; irPara(f.de); tocarOuParar(a.chave, [a.ouvir ?? f]) }}>{som.tocando === a.chave ? '■ Parar' : '▶ Ouvir'}</button>}
-              {a.faixa && <button type="button" className="gv-devolver" disabled={ocupado} onClick={() => devolverFaixa(a.faixa)}>Devolver o que ouvi</button>}
-              {a.tirar && <button type="button" className="gv-tirar" disabled={ocupado} onClick={() => tirarFaixa(a.tirar)}>Tirar</button>}
-              {a.tipo === 'falta' && <button type="button" onClick={complementar}>Enviar complemento</button>}
-            </li>
-          ))}
-        </ul>
-      )}
 
       <div className="gv-abas" role="tablist">
         <button type="button" role="tab" aria-selected={aba === 'ouvido'} onClick={() => setAba('ouvido')}>O que foi ouvido</button>
@@ -257,6 +232,20 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
             )
           })}
         </ol>
+      )}
+
+      {atencao.length > 0 && (
+        <ul className="gv-atencao" aria-label="Pontos para conferir">
+          {atencao.map((a) => (
+            <li key={a.chave} className={a.tipo}>
+              <div><b>{a.titulo}</b><p>{a.texto}</p></div>
+              {(a.ouvir || a.faixa) && <button type="button" disabled={!som.pronto} onClick={() => { const f = a.faixa ?? a.ouvir; irPara(f.de); tocarOuParar(a.chave, [a.ouvir ?? f]) }}>{som.tocando === a.chave ? '■ Parar' : '▶ Ouvir'}</button>}
+              {a.faixa && <button type="button" className="gv-devolver" disabled={ocupado} onClick={() => devolverFaixa(a.faixa)}>Devolver o que ouvi</button>}
+              {a.tirar && <button type="button" className="gv-tirar" disabled={ocupado} onClick={() => tirarFaixa(a.tirar)}>Tirar</button>}
+              {a.tipo === 'falta' && <button type="button" onClick={complementar}>Enviar complemento</button>}
+            </li>
+          ))}
+        </ul>
       )}
 
       <footer className="gv-fim">

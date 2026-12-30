@@ -15,7 +15,7 @@ import { comTarefa, enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
 import { antesDeSair, aoEntrarNoPasso, limparRodando, marcarRodando, moverVideo, passosDe, registrarAtividade, verVideo } from '@studio/videos'
 import { emendarNoFim, extrairAudio, gravarCorte, medirNivel, prepararEscuta } from './audio.mjs'
-import { bordaFinal, bordaInicial, conferirPedacos, duracaoDe, situacao, tirar, usarTomada } from './pedacos.mjs'
+import { bordaFinal, bordaInicial, conferirPedacos, duracaoDe, noComecoDaFala, situacao, tirar, usarTomada } from './pedacos.mjs'
 import { secoesDoVideo } from './secoes.mjs'
 import { conferirCorte, cortarPeloRoteiro, naGravacao } from './tomadas.mjs'
 import { transcrever } from './whisper.mjs'
@@ -64,6 +64,24 @@ async function capitulosDe(id, video, pasta) {
 
 const aprovada = (s) => !!s.cap?.pedacos && !s.cap.chegando && s.cap.textoHash === s.textoHash && s.cap.aprovado === hashDaEdicao(s.cap)
 
+// Renderizado com a voz dele, o capítulo trava: não se mexe mais. Só o roteiro mudar o solta.
+const travada = (s) => aprovada(s) && s.cap.travado === s.cap.aprovado
+const exigirSolto = (s) => { if (travada(s)) throw new ErroDeCanal('Esse capítulo já foi renderizado com a sua voz e está travado.') }
+
+export const capitulosTravados = async (id, video, pasta = PASTA_CANAIS) => new Set((await capitulosDe(id, video, pasta)).filter(travada).map((s) => s.n))
+
+// Chamado quando um render termina bem: trava os aprovados cuja voz já está no vídeo.
+export async function travarRenderizados(id, video, pasta = PASTA_CANAIS) {
+  const noVideo = new Set((await gravadasDe(id, video, pasta)).map((g) => g.hash))
+  for (const s of await capitulosDe(id, video, pasta)) {
+    if (!aprovada(s) || travada(s) || !noVideo.has(hashDaEdicao(s.cap))) continue
+    await comTranca(s.dir, async () => {
+      const cap = await lerJson(join(s.dir, 'cap.json'), null)
+      await gravarJson(join(s.dir, 'cap.json'), { ...cap, travado: cap.aprovado })
+    })
+  }
+}
+
 async function exigirCapitulo(id, video, n, pasta, { comAudio = true } = {}) {
   const s = (await capitulosDe(id, video, pasta)).find((x) => x.n === n)
   if (!s) throw new ErroDeCanal('Esse capítulo não existe no roteiro de agora.')
@@ -90,6 +108,7 @@ export async function verGravacao(id, formato, video, pasta = PASTA_CANAIS) {
       duracao: cap?.pedacos ? duracaoDe(cap.pedacos) : null, gravado: cap?.duracao ?? null, arquivos: (cap?.fontes ?? []).map((f) => ({ nome: f.nome, duracao: f.duracao, em: f.em })),
       faltam: sit?.faltam ?? 0, incompletas: sit?.incompletas ?? 0, sobras: sit ? sit.sobras.length : 0, revisao: cap?.revisao ?? 0,
       noVideo: ok && noVideo.some((g) => g.hash === hashDaEdicao(cap)),
+      travado: travada(s),
     }
   })
   const conta = (e) => capitulos.filter((c) => c.estado === e).length
@@ -108,7 +127,7 @@ export async function verGravacaoDoCapitulo(id, formato, video, n, pasta = PASTA
   const { nivel } = await lerJson(join(s.dir, 'nivel.json'), { nivel: [] })
   const { ouvidas, frases, pedacos, limiar, duracao, revisao, conferencia, original, fontes } = s.cap
   return {
-    n, titulo: s.titulo, ouvidas, frases, pedacos, limiar, duracao, revisao, conferencia, versao: original, nivel, emendas: fontes.map((f) => f.desde).filter(Boolean),
+    n, titulo: s.titulo, ouvidas: noComecoDaFala(ouvidas, nivel, limiar), frases, pedacos, limiar, duracao, revisao, conferencia, versao: original, nivel, emendas: fontes.map((f) => f.desde).filter(Boolean),
     mudou: s.cap.textoHash !== s.textoHash, aprovado: aprovada(s), desfazer: passado.length, automatico: hashDosPedacos(s.cap.automatico) === hashDosPedacos(pedacos),
   }
 }
@@ -144,6 +163,7 @@ export async function receberGravacao(id, formato, video, n, nome, corpo, { comp
   const ext = nome.match(ACEITOS)?.[0].toLowerCase()
   if (!ext) throw new ErroDeCanal('Envie o vídeo do OBS (mp4, mkv, mov) ou um áudio (wav, flac, mp3, m4a).')
   const s = await exigirCapitulo(id, video, n, pasta, { comAudio: complemento })
+  exigirSolto(s)
   if (complemento && s.cap.textoHash !== s.textoHash) throw new ErroDeCanal('O roteiro deste capítulo mudou. Corte de novo antes de enviar um complemento.')
   const dir = s.dir ?? join(dirDe(id, video, pasta), `cap-${randomUUID().slice(0, 8)}`)
   if (andamento.has(dir)) throw new ErroDeCanal('A gravação anterior deste capítulo ainda está sendo preparada. Espere terminar.')
@@ -180,6 +200,7 @@ export async function receberGravacao(id, formato, video, n, nome, corpo, { comp
 export async function prepararDeNovo(id, formato, video, n, pasta = PASTA_CANAIS) {
   const { voltar } = await podeMexer(id, formato, video, pasta)
   const s = await exigirCapitulo(id, video, n, pasta, { comAudio: false })
+  exigirSolto(s)
   if (!s.cap) throw new ErroDeCanal('Esse capítulo ainda não tem gravação.')
   if (andamento.has(s.dir)) return verGravacao(id, formato, video, pasta)
   await comTranca(s.dir, async () => {
@@ -278,6 +299,7 @@ async function preparar({ id, formato, video, dir, titulo, pasta, andar }) {
     }
     passo('Medindo o volume e preparando a escuta', 40)
     const [{ nivel, limiar }] = await Promise.all([medirNivel(join(dir, original)), prepararEscuta(join(dir, original), join(dir, '.escuta-nova.flac'), duracao)])
+    ouvidas = noComecoDaFala(ouvidas, nivel, limiar)
     // 3. O corte pelo roteiro.
     passo('Cortando pelo roteiro', 55)
     const corte = cortarPeloRoteiro(s.palavras, ouvidas, { nivel, limiar, duracao })
@@ -353,7 +375,9 @@ export function limparSobras({ frases, ouvidas, nivel, limiar, duracao, palavras
 // ---------------------------------------------------------------- edição e aprovação
 async function mudarEdicao(id, formato, video, n, pasta, mudar) {
   const { voltar } = await podeMexer(id, formato, video, pasta)
-  const { dir } = await exigirCapitulo(id, video, n, pasta)
+  const s = await exigirCapitulo(id, video, n, pasta)
+  exigirSolto(s)
+  const { dir } = s
   if (andamento.has(dir)) throw new ErroDeCanal('Essa gravação está sendo preparada. Espere terminar.')
   await comTranca(dir, async () => {
     const cap = await lerJson(join(dir, 'cap.json'), null)
@@ -391,6 +415,7 @@ export const voltarAoAutomatico = (id, formato, video, n, pasta = PASTA_CANAIS) 
 export async function aprovarGravacao(id, formato, video, n, { aprovar = true, mesmoFaltando = false, revisao = null } = {}, pasta = PASTA_CANAIS) {
   const { voltar } = await podeMexer(id, formato, video, pasta)
   const s = await exigirCapitulo(id, video, n, pasta)
+  exigirSolto(s)
   if (andamento.has(s.dir) || s.cap.chegando) throw new ErroDeCanal('Há uma gravação nova chegando neste capítulo. Espere terminar ou descarte o envio.')
   if (s.cap.textoHash !== s.textoHash) throw new ErroDeCanal('O roteiro deste capítulo mudou depois da gravação. Corte de novo antes de aprovar.')
   await comTranca(s.dir, async () => {
@@ -408,9 +433,11 @@ export async function aprovarGravacao(id, formato, video, n, { aprovar = true, m
 // ---------------------------------------------------------------- para a ressincronização (nucleo/edicao)
 // O áudio final de cada capítulo aprovado: [{ n, titulo, textoHash, hash, arquivo, caminho, duracao, palavras, ouvido }]. `ouvido` é o que o Whisper já
 // ouviu exatamente deste áudio (sem edição depois da conferência), ou null.
-export async function prepararGravadas(id, video, pasta = PASTA_CANAIS) {
-  const lista = await capitulosDe(id, video, pasta)
-  if (!lista.length || !lista.every(aprovada)) throw new ErroDeCanal('Falta aprovar o áudio de algum capítulo.')
+// `soAprovadas`: os capítulos já aprovados, para adiantar o render deles enquanto o Felipe revisa os outros.
+export async function prepararGravadas(id, video, pasta = PASTA_CANAIS, { soAprovadas = false } = {}) {
+  const todos = await capitulosDe(id, video, pasta)
+  const lista = soAprovadas ? todos.filter(aprovada) : todos
+  if (!soAprovadas && (!lista.length || !lista.every(aprovada))) throw new ErroDeCanal('Falta aprovar o áudio de algum capítulo.')
   const guardadas = await gravadasDe(id, video, pasta)
   return Promise.all(lista.map(async ({ n, titulo, textoHash, palavras, dir, cap }) => {
     const hash = hashDaEdicao(cap)
@@ -428,11 +455,15 @@ export async function prepararGravadas(id, video, pasta = PASTA_CANAIS) {
 }
 
 // A partir daqui a voz do vídeo é a do Felipe. É a última escrita da ressincronização: antes dela, o vídeo segue com a voz que tinha.
-export async function usarGravadas(id, video, gravadas, pasta = PASTA_CANAIS) {
+// `manter`: entram só estes capítulos; os que já estavam com a voz dele continuam com ela.
+export async function usarGravadas(id, video, gravadas, pasta = PASTA_CANAIS, { manter = false } = {}) {
   const dir = dirVoz(id, video, pasta)
   const arq = join(dir, 'voz.json')
-  await gravarJson(arq, { ...(await lerJson(arq, { capitulos: [] })), gravadas: gravadas.map(({ textoHash, hash, arquivo, duracao }) => ({ texto: textoHash, hash, arquivo, duracao })) })
-  const valem = new Set(gravadas.map((g) => g.arquivo))
+  const dados = await lerJson(arq, { capitulos: [] })
+  const novas = gravadas.map(({ textoHash, hash, arquivo, duracao }) => ({ texto: textoHash, hash, arquivo, duracao }))
+  const ficam = manter ? (dados.gravadas ?? []).filter((v) => !novas.some((g) => g.texto === v.texto)) : []
+  await gravarJson(arq, { ...dados, gravadas: [...ficam, ...novas] })
+  const valem = new Set([...ficam, ...novas].map((g) => g.arquivo))
   for (const a of await readdir(dir)) if (/^gravada-.*\.flac$/.test(a) && !valem.has(a)) await rm(join(dir, a), { force: true }).catch(() => {}) // refeito do original quando preciso
 }
 

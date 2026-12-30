@@ -15,7 +15,7 @@ import { ErroDeConta, adicionarConta, ativarConta, definirAutomatica, desistir, 
 import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, aprovarVoz, pedirRessincronizacao, verRessincronizacao, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
 import { escolherMomento, buscarNaInternet, confirmarTrechos, segurarCor, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
 import { caminhoDaEscuta, caminhoDoAudio, descartarEnvio, desfazerGravacao, editarGravacao, gerarVoz, prepararDeNovo, receberAudio, receberGravacao, retomarGravacoes, retomarVozes, verGravacao, verGravacaoDoCapitulo, verVoz, voltarAoAutomatico } from '@studio/voz'
-import { aprovarCapa, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
+import { aprovarCapa, decidirImagem, pedirCorrecao, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
 import { alterarRoteiro, aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
@@ -225,7 +225,7 @@ async function atender(req, res) {
       if (acao === 'conferir') return json(res, 200, await conferirDeNovo(id, formato, video, corpo.tudo === true))
     }
   }
-  const capa = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/capa\/([a-z]+)\/([a-z0-9-]+)(?:\/(imagem|aprovar|itens|thumb))?(?:\/(\d{1,3}))?$/)
+  const capa = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/capa\/([a-z]+)\/([a-z0-9-]+)(?:\/(imagem|aprovar|itens|thumb|correcao|confirmar))?(?:\/(\d{1,3}))?$/)
   if (capa) {
     const [, id, formato, video, acao, numero] = capa
     if (req.method === 'GET' && !acao) return json(res, 200, await verCapa(id, formato, video))
@@ -237,6 +237,8 @@ async function atender(req, res) {
     if (req.method === 'POST') {
       const corpo = await corpoJson(req)
       if (acao === 'aprovar') return json(res, 200, await aprovarCapa(id, formato, video, corpo.aprovar !== false))
+      if (acao === 'correcao') return json(res, 200, await pedirCorrecao(id, formato, video, corpo.texto))
+      if (acao === 'confirmar') return json(res, 200, await decidirImagem(id, formato, video, numero === undefined ? null : Number(numero), corpo.aceitar === true))
       if (acao === 'thumb') return json(res, 200, await editarThumb(id, formato, video, corpo))
       if (acao === 'itens' && numero !== undefined) return json(res, 200, await editarCapa(id, formato, video, Number(numero), corpo))
       if (acao === 'itens') return json(res, 200, await mudarItensDaCapa(id, formato, video, { adicionar: corpo.adicionar, remover: corpo.remover }))

@@ -21,7 +21,7 @@ import { gravadaDaSecao } from './gravacao.mjs'
 import { secoesDoVideo } from './secoes.mjs'
 import { transcrever } from './whisper.mjs'
 
-export { aprovarGravacao, caminhoDaEscuta, descartarEnvio, desfazerGravacao, editarGravacao, gravacaoAprovada, prepararDeNovo, prepararGravadas, receberGravacao, retomarGravacoes, usarGravadas, verGravacao, verGravacaoDoCapitulo, voltarAoAutomatico } from './gravacao.mjs'
+export { aprovarGravacao, caminhoDaEscuta, capitulosTravados, travarRenderizados, descartarEnvio, desfazerGravacao, editarGravacao, gravacaoAprovada, prepararDeNovo, prepararGravadas, receberGravacao, retomarGravacoes, usarGravadas, verGravacao, verGravacaoDoCapitulo, voltarAoAutomatico } from './gravacao.mjs'
 
 const dirVideo = pastaDoVideo
 const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'voz')

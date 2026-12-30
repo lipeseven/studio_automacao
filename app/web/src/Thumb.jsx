@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ajustarThumb, aprovarCapa, miniaturaDoItem, urlDaCapa } from './api.js'
+import { ajustarThumb, aprovarCapa, decidirImagemDaCapa, miniaturaDoItem, urlDaCapa } from './api.js'
 import { Escolher } from './Capa.jsx'
+import { ImagemAConfirmar, useCorrecaoDaCapa } from './CorrecaoDaCapa.jsx'
 
 const IMA = 0.01 // a menos disso (fração da imagem) de uma borda ou meio, o elemento gruda
 
@@ -81,6 +82,14 @@ export function Thumb({ canal, formato, video, capa, recarregar, mudou }) {
   }
   const ajustar = (mudanca, texto) => fazer(texto, () => ajustarThumb(canal, formato, video, mudanca))
   const marcas = (lista, texto) => ajustar({ marcas: lista }, texto)
+  const correcao = useCorrecaoDaCapa({
+    canal, formato, video, capa, recarregar, fazer, ocupado: !!ocupado, exemplo: 'a palavra não combina; a figura está pequena; troque a imagem.',
+    terminou: (c) => {
+      setPiscou(Date.now())
+      avisar(c.estado === 'erro' ? c.erro : 'Correção da capa terminada', c.estado === 'erro' ? { erro: true } : { ir: true })
+      mudou?.()
+    },
+  })
 
   const ponto = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -151,6 +160,7 @@ export function Thumb({ canal, formato, video, capa, recarregar, mudou }) {
           <p>O roteiro é uma história (sem capítulos de catálogo): a capa é uma palavra gigante com a figura na frente.</p>
         </div>
         <span className={`cp-selo ${capa.aprovada ? 'ok' : ''}`}>{capa.aprovada ? '✓ Capa aprovada' : 'Aguardando aprovação'}</span>
+        {correcao.botao}
         {capa.aprovada ? (
           <button disabled={!!ocupado} onClick={() => fazer('Aprovação da capa desfeita', () => aprovarCapa(canal, formato, video, false))}>Desfazer aprovação</button>
         ) : (
@@ -163,6 +173,8 @@ export function Thumb({ canal, formato, video, capa, recarregar, mudou }) {
         <p className="ruim">O render falhou: {capa.erro} <button onClick={() => ajustar({ tentar: true }, 'Render pedido de novo')} disabled={!!ocupado}>Tentar de novo</button></p>
       )}
       {falha && <p className="ruim">{falha}</p>}
+      {correcao.painel}
+      {t.aConfirmar && <ImagemAConfirmar pagina={t.aConfirmar.pagina} ocupado={!!ocupado} decidir={(ok) => fazer(`Imagem ${ok ? 'confirmada' : 'descartada'}`, () => decidirImagemDaCapa(canal, formato, video, null, ok))} />}
       {t.figura === 'acervo' && !t.item && <p className="vazio">Sem figura: escolha uma imagem do acervo abaixo, ou aprove só com a palavra.</p>}
 
       {capa.temImagem ? (

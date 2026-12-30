@@ -475,7 +475,7 @@ export function secoesDoRoteiro(texto) {
   paragrafos.forEach((p, i) => {
     const linhaCurta = i < paragrafos.length - 1 && !p.includes('\n') && p.length <= 60 && /^[\p{Lu}\d]/u.test(p)
     // Título comum (sem pontuação final) ou "Nome, epíteto." (o ponto final do epíteto não torna a linha uma frase do texto).
-    const comEpiteto = linhaCurta && /^[^,.!?…:;]{1,30},\s+(o|a|os|as|um|uma)\s[^.!?…:;]+\.$/iu.test(p)
+    const comEpiteto = linhaCurta && /^[^,.!?…:;]{1,30},\s+(o|a|os|as|um|uma)\s[^.!?…:;]+\.$/iu.test(p) && !/\s(é|são|era|eram|foi|foram|está|estão|tem|têm|vai|vão|não)\s/iu.test(p)
     const titulo = linhaCurta && (!/[.!…,;:]$/.test(p) || comEpiteto)
     if (titulo) secoes.push({ titulo: p.replace(/^#+\s*/, '').replace(/\.$/, ''), paragrafos: [] })
     else {

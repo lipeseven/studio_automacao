@@ -133,3 +133,17 @@ test('acervo: a pasta de modelos 3D do canal não é indexada', async () => {
   assert.ok(!indice().some((i) => i.arquivo.startsWith('modelos3d/')))
   assert.ok(existsSync(join(acervo, 'modelos3d/pistas/mod/textura.png')), 'o arquivo do modelo tem de continuar no disco')
 })
+
+test('imagem já lida pelo sharp pode ser apagada: a repetida não fica presa no disco', async () => {
+  const { temTransparencia } = await import('../nucleo/acervo/midia.mjs')
+  const { default: sharp } = await import('sharp')
+  const { rm, mkdtemp } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const pasta = await mkdtemp(join(tmpdir(), 'oficina-trava-'))
+  const arq = join(pasta, 'a.webp')
+  await sharp({ create: { width: 64, height: 64, channels: 3, background: '#f00' } }).webp().toFile(arq)
+  await temTransparencia(arq)
+  await rm(arq)
+  await rm(pasta, { recursive: true, force: true })
+})

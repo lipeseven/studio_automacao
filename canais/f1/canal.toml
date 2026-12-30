@@ -4,6 +4,17 @@ formatos = [ "horizontal", "vertical" ]
 fps = 60
 motor_preferido = ""
 
+# Roteiro (nucleo/roteiro): assunto e fontes do roteirista e da conferência de fatos. Comum aos dois formatos.
+[roteiro]
+assunto = "Fórmula 1: técnica, equipes, pilotos, corridas e história"
+fontes = [
+  "https://www.formula1.com (notícias, resultados e matérias técnicas oficiais)",
+  "https://www.fia.com (regulamentos, decisões e documentos oficiais)",
+  "https://api.openf1.org (dados reais de 2023 em diante: sessões, pilotos, voltas, tempos, telemetria, paradas e rádio)",
+  "sites das equipes e dos fornecedores de motor e pneu (oficial de cada um)",
+  "imprensa especializada como apoio: the-race.com, autosport.com, motorsport.com, racefans.net",
+]
+
 # Dados reais para os vídeos do horizontal (nucleo/edicao/dados.mjs): telemetria histórica e gratuita da OpenF1.
 [dados.horizontal]
 fornecedor = "horizontal/telemetria/index.mjs"

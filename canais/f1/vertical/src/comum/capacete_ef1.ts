@@ -12,6 +12,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
 import { pessoa3D } from "./corpo";
 import type { Capacete } from "./capacete";
+import { IRISADO_RIVAL, TOPO_CASCO, uniformesCasco, uniformesViseira, type PinturaCapacete } from "./pintura_ef1";
 
 type Peca = "casco" | "casco_letreiro" | "viseira" | "transparente" | "friso" | "botao" | "neutro" | "forro";
 type Modelo = Record<Peca, { geo: THREE.BufferGeometry; map: THREE.Texture | null }>;
@@ -44,6 +45,8 @@ function traco(p: THREE.MeshStandardMaterialParameters, contorno: number, preenc
 // cor da viseira pelo ângulo de visão (as mesmas paradas do material do Blender): vinho, vermelho, laranja, dourado, roxo na borda
 const VISEIRA = `uniform float noite, corre, passa, calor; float faixaV = 0.0, vidroV = 0.0; vec3 corV = vec3(0.0);
   vec3 irisado(float t) { vec3 c = mix(vec3(0.45, 0.003, 0.02), vec3(0.68, 0.008, 0.006), smoothstep(0.02, 0.18, t)); c = mix(c, vec3(0.80, 0.07, 0.005), smoothstep(0.18, 0.45, t)); c = mix(c, vec3(0.85, 0.24, 0.008), smoothstep(0.45, 0.65, t)); return mix(c, vec3(0.14, 0.004, 0.09), smoothstep(0.65, 0.88, t)); }`;
+// o vidro dos rivais: a mesma conta, com as cores do piloto
+const VISEIRA_RIVAL = VISEIRA.slice(0, VISEIRA.indexOf("vec3 irisado")) + IRISADO_RIVAL;
 // preto perolado: onde não há pintura (alfa 0) a cor ganha um tom azulado conforme o ângulo
 const ARTE = "diffuseColor.rgb += mix(vec3(0.0010, 0.0010, 0.0022), vec3(0.016, 0.014, 0.040), smoothstep(0.15, 0.85, bd)) * (1.0 - texture2D(map, vMapUv).a);";
 
@@ -52,15 +55,15 @@ const DESCE = 0.035, INCLINA = -0.07, EIXO = 0.15, FRENTE_SENTADO = 0.02;
 
 /** `sentado`: no carro, 2 cm à frente para a nuca não encostar na tampa do motor.
  *  `cabeca`: balaclava e pele por dentro, para a viseira transparente não mostrar um capacete vazio (use com `semCabeca` no corpo). */
-export function capaceteEF1(o: { noite?: boolean; sentado?: boolean; cabeca?: boolean; pele?: string; balaclava?: string } = {}): CapaceteEF1 {
+export function capaceteEF1(o: { noite?: boolean; sentado?: boolean; cabeca?: boolean; pele?: string; balaclava?: string; /** outro piloto: casco, viseira e faixa nas cores dele, sem os letreiros do canal */ pintura?: PinturaCapacete } = {}): CapaceteEF1 {
   if (!modelo) throw new Error("capacete_ef1: chame carregarCapaceteEF1() antes");
   const M = modelo, g = new THREE.Group() as CapaceteEF1, noite = { value: o.noite ? 1 : 0 }, corre = { value: 0 }, passa = { value: 0.25 }, calor = { value: 0 };
   const enc = new THREE.Group(); enc.rotation.x = INCLINA; enc.position.set(0, EIXO * (1 - Math.cos(INCLINA)) - DESCE, -EIXO * Math.sin(INCLINA) - (o.sentado ? FRENTE_SENTADO : 0)); g.add(enc);
   const poe = (p: Peca, m: THREE.Material, sombra = true) => { const q = new THREE.Mesh(M[p].geo, m); q.name = "ef1_" + p; q.castShadow = sombra; q.receiveShadow = true; q.frustumCulled = false; enc.add(q); return q; };
-  for (const p of ["casco", "casco_letreiro"] as const) poe(p, traco({ map: M[p].map, roughness: 0.2, envMapIntensity: 0.6, side: THREE.DoubleSide }, 0.34, 0.12, { chave: "casco", cor: ARTE }));
+  for (const p of ["casco", "casco_letreiro"] as const) poe(p, o.pintura ? traco({ color: "#ffffff", roughness: 0.2, envMapIntensity: 0.6, side: THREE.DoubleSide }, 0.3, 0.12, { chave: "casco_rival", topo: TOPO_CASCO, cor: "diffuseColor.rgb = pintaCasco(vH);", u: uniformesCasco(o.pintura) }) : traco({ map: M[p].map, roughness: 0.2, envMapIntensity: 0.6, side: THREE.DoubleSide }, 0.34, 0.12, { chave: "casco", cor: ARTE }));
   poe("friso", traco({ color: "#0b0b0f", roughness: 0.25, envMapIntensity: 0.6 }, 0.3, 0.1, { chave: "liso" }));
   poe("neutro", traco({ color: "#2b2c33", roughness: 0.5, envMapIntensity: 0.5 }, 0.25, 0.1, { chave: "liso" }));
-  poe("botao", traco({ color: "#d3131a", roughness: 0.18, metalness: 0.35, envMapIntensity: 0.8 }, 0.25, 0.25, { chave: "liso" }));
+  poe("botao", traco({ color: o.pintura?.cores[2] ?? "#d3131a", roughness: 0.18, metalness: 0.35, envMapIntensity: 0.8 }, 0.25, 0.25, { chave: "liso" }));
   poe("forro", traco({ color: "#14151c", roughness: 0.95, envMapIntensity: 0.05, side: THREE.DoubleSide }, 0, 0.05, { chave: "forro" }));
   if (o.cabeca !== false) {
     const cab = pessoa3D({ roupa: "macacao", cabelo: null }).userData.cabeca, geo = (cab.children[0] as THREE.Mesh).geometry, d = new THREE.Group(); d.scale.copy(cab.scale);
@@ -69,8 +72,8 @@ export function capaceteEF1(o: { noite?: boolean; sentado?: boolean; cabeca?: bo
     for (const q of [pele, pano]) { q.receiveShadow = true; q.frustumCulled = false; d.add(q); } enc.add(d);
   }
   const vidro = poe("viseira", traco({ map: M.viseira.map, roughness: 0.08, envMapIntensity: 0.75, transparent: true }, 0.12, 0, {
-    chave: "viseira", topo: VISEIRA, u: { noite, corre, passa, calor },
-    cor: `{ vec4 ad = texture2D(map, vMapUv); vec2 dn = step(vec2(0.0), vMapUv) * step(vMapUv, vec2(1.0)); faixaV = ad.a * dn.x * dn.y; vidroV = noite * (1.0 - faixaV);
+    chave: o.pintura ? "viseira_rival" : "viseira", topo: o.pintura ? VISEIRA_RIVAL : VISEIRA, u: { noite, corre, passa, calor, ...(o.pintura ? uniformesViseira(o.pintura) : {}) },
+    cor: `{ vec4 ad = texture2D(map, vMapUv); ${o.pintura ? "ad.rgb = vF;" : ""} vec2 dn = step(vec2(0.0), vMapUv) * step(vMapUv, vec2(1.0)); faixaV = ad.a * dn.x * dn.y; vidroV = noite * (1.0 - faixaV);
       float alt = clamp(((vH.y - 0.068) / 0.122 - 0.878) * 1.475 + 0.105, 0.0, 1.0), ry = inverseTransformDirection(reflect(-normalize(vViewPosition), normal), viewMatrix).y;
       float br = 0.62 + 0.38 * smoothstep(-0.45, -0.1, ry) - 0.28 * smoothstep(-0.12, -0.04, ry) * (1.0 - smoothstep(0.02, 0.10, ry)) + 0.15 * smoothstep(0.05, 0.15, ry);
       corV = irisado(0.85 * bd + 0.18 * (alt - 0.5)) * br * 1.25; diffuseColor.rgb = mix(mix(corV, vec3(0.02, 0.03, 0.05), vidroV), ad.rgb, faixaV); diffuseColor.a = mix(1.0, 0.07 + 0.5 * pow(bd, 3.0), vidroV); }`,

@@ -11,6 +11,15 @@ Regras que saíram dos ajustes dele: corte sempre na palavra; o carro sempre com
 sequência de ação contínua em plano-sequência; sem som de motor de carro;
 pessoa com pescoço em proporção humana, nunca pescoçuda: usar `src/comum/corpo.ts` (queixo a uns 8 cm da linha dos ombros) e conferir de perto, com e sem capacete.
 
+## Carros na pista
+Nosso carro é sempre o do canal. Os rivais são o mesmo modelo, com cores diferentes em tudo (carro, capacete e viseira), um desenho por dupla (equipe é par), e pneus variados: duro, médio e macio; com chuva, os de chuva. Nem todo take precisa do grid cheio (22), mas largada, ultrapassagens e disputas levam mais carros, para não parecer pista vazia. O grid está em `src/comum/grid_ef1.ts` (exemplo em `src/videos/teste_grid/`).
+
+## Volante
+O carro usa o volante do RB22 adaptado ao nosso traço (`src/comum/volante_ef1.ts`; refazer com `dados/modelos3d/volante/fazer.ps1`). Botões e seletores só se mexem quando o briefing pedir.
+
+## Efeitos de corrida
+`src/comum/efeitos_ef1/`: spray e asfalto molhado só com chuva; gotas na lente só na perseguição com chuva; freio em brasa também no seco; faísca é rara e preciosa (rajada de meio segundo, uma ou duas no vídeo, só em fim de reta ou compressão); placar de posição e km/h nas disputas. O uso está no `index.ts`.
+
 ## Onde está cada coisa
 | Pasta | O que é |
 |---|---|

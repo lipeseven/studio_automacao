@@ -1,12 +1,11 @@
 # Diretrizes de Arte (F1 vertical)
 
-Material para criar vídeos no mesmo estilo. Suzuka é o piso de qualidade.
+A régua de qualidade é `../direcao_de_arte.md`. Aqui ficam o vídeo-base e o material de estudo.
 
 | Pasta | O que é |
 |---|---|
-| `suzuka/` | vídeo de referência e o que foi pedido para corrigir |
-| `docs/` | folha de estilos, catálogo do vertical, como as cenas são escritas |
-| `videos/` | Singapura e Baku finais, em versão leve |
-| `codigo/` | código de Baku e Spa, só como repertório (não renderiza daqui) |
+| `base/codigo/` | vídeo-base: o código do último vídeo iterado (hoje, Monza). Todo vídeo novo parte dele |
+| `base/folha_de_quadros.jpg` | o vídeo-base num quadro a cada 2 s, para ver o nível antes de dirigir |
+| `docs/` | folha de estilos (estudo das referências), catálogo do vertical e o que as cenas podem fazer |
 
-Vídeo novo parte de `base/` (Oficina: código, malhas e sons de Singapura) ou de `suzuka/codigo/` (pelo chat).
+As malhas da pista do vídeo-base ficam em `../dados/modelos3d/pistas/monza/` (só na máquina). `montagem.mjs` junta tudo na pasta do card.

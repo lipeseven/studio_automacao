@@ -1,0 +1,45 @@
+{
+  "id": "monitor-de-tempos-com-a-lista--c01",
+  "nome": "Monitor de tempos com a lista certa",
+  "descricao": "Foto real de um monitor com a tela trocada por duas linhas de tempos, em perspectiva. A diferença sai da segunda linha, cresce na tela e fica guardada numa etiqueta no canto.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Peça plantada no começo e cobrada no meio",
+  "ajuda": {
+    "imagem": "Foto em que o monitor aparece. Ao trocar, ajuste também a proporção e os quatro cantos.",
+    "proporcaoFoto": "Largura dividida pela altura do arquivo (2560x1700 dá 1.506). Se estiver errada, a lista desencaixa da tela.",
+    "cantoSupEsq": "Onde a tela do monitor começa na foto: dois números de 0 a 1, da esquerda e do topo, separados por espaço.",
+    "cantoSupDir": "Prende a lista a esse canto da tela na foto: esquerda e topo, de 0 a 1, separados por espaço.",
+    "cantoInfDir": "Prende a lista a esse canto da tela na foto: esquerda e topo, de 0 a 1, separados por espaço.",
+    "cantoInfEsq": "Prende a lista a esse canto da tela na foto: esquerda e topo, de 0 a 1, separados por espaço.",
+    "cabecalho": "Diz de que sessão e prova são os tempos. Até uns 30 caracteres, para não chegar perto da etiqueta.",
+    "nome1": "Quem está na frente. Use a sigla de três letras, que cabe grande.",
+    "nome2": "Quem está atrás. Use a sigla de três letras, que cabe grande.",
+    "marca1": "Tempo de volta de quem está na frente, no formato 1:16,514.",
+    "marca2": "Tempo de volta de quem está atrás, no formato 1:16,523.",
+    "diferenca": "Aparece no fim da segunda linha; é desse ponto que o número gigante nasce.",
+    "fonteDoDado": "Texto pequeno na base da tela dizendo de onde vieram os tempos. Vazio, some.",
+    "numero": "Cresce até o meio da tela e depois encolhe para a etiqueta. Vazio, fica só a lista.",
+    "tempoNumero": "Palavra em que o número se solta da segunda linha e cresce.",
+    "tempoMuda": "Palavra em que o número encolhe e vira etiqueta; a lista volta a ficar clara.",
+    "etiquetaX": "Leva a etiqueta para os lados: 0 é a esquerda do quadro, 1 a direita.",
+    "etiquetaY": "Sobe ou desce a etiqueta: 0 é o topo do quadro, 1 a base.",
+    "tamanhoLinhas": "Altura das letras das duas linhas. Acima de 165 as colunas podem se encostar.",
+    "escurecer": "Quanto a foto e a lista escurecem enquanto o número está grande: 0 nada, 1 preto.",
+    "reflexo": "Força da faixa de luz que passa pela tela: 0 tira, 0.06 é suave, acima de 0.15 atrapalha a leitura.",
+    "brilho": "Luz em volta das letras, como em monitor ligado: 0 tira, 1 é forte.",
+    "corTela": "Fundo opaco que cobre o que o monitor mostrava na foto.",
+    "corMarcas": "Pinta os tempos de volta das duas linhas.",
+    "corDiferenca": "Pinta a diferença, o traço embaixo dela e o número gigante no instante em que ele nasce.",
+    "corFilete": "Pinta a barra fina no lado esquerdo da etiqueta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-30T16:29:01.098Z"
+  },
+  "usos": []
+}

@@ -1,5 +1,5 @@
 // Capacete NOVO do canal (preto perolado, riscos, letreiro "Explicando F1", carrinho atrás e adesivo das redes na viseira).
-// É um modelo à parte: o capacete genérico (capacete.ts) e o carro azul continuam como estão.
+// É um modelo à parte: o capacete genérico (capacete.ts) continua como está.
 // Arquivo: acervo/modelos3d/capacetes/capacete_ef1.glb, copiado para a pasta `public` do vídeo. Só a forma e a arte vêm dele; o traço
 // de desenho (contorno de luz, cor cheia, viseira que muda de cor com o ângulo) é feito aqui.
 // Mesmo encaixe do capacete antigo: origem na junta do pescoço da pessoa3D (metros), frente -z, já na escala do corpo. Uso:

@@ -1,0 +1,45 @@
+{
+  "id": "lista-de-vistoria-com-o-carro--c01",
+  "nome": "Lista de vistoria com o carro 3D assentado no chão",
+  "descricao": "Carro 3D em estúdio com piso visível, sombra firme e escuro de contato sob cada pneu; a câmera anda em um só movimento e a lista de conferência ganha um visto por item.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "formato": "horizontal",
+  "tecnica": "original",
+  "ajuda": {
+    "modelo": "O carro que aparece à direita, apoiado no piso.",
+    "luz": "Claro usa parede e piso neutros; escuro apaga o estúdio e deixa a lista em letra clara.",
+    "item1": "Primeira linha da lista; curta, até uns 16 caracteres. Vazio tira a linha.",
+    "item2": "Segunda linha da lista; vazio tira a linha.",
+    "item3": "Terceira linha da lista; vazio tira a linha.",
+    "item4": "Quarta linha da lista; vazio tira a linha.",
+    "azimuteDe": "Graus: 0 vê a frente, 90 o lado, 180 a traseira.",
+    "azimuteAte": "De que lado a câmera termina de ver o carro, em graus.",
+    "elevacaoDe": "Graus acima do chão na partida da câmera: 0 é rente ao piso, 90 é de cima.",
+    "elevacaoAte": "Graus acima do chão na chegada. Abaixo de 9 a sombra achata e o apoio das rodas some.",
+    "aproximacaoDe": "1 mostra o carro inteiro; 2 é duas vezes mais perto.",
+    "aproximacaoAte": "Quão perto a câmera termina: 1 mostra o carro inteiro.",
+    "virar": "Ligue se o carro aparecer de costas.",
+    "forcaSombra": "Escurece a sombra que o carro projeta no piso, de 0 (sem sombra) a 1 (a mais escura).",
+    "forcaContato": "Escurece as manchas bem embaixo de cada pneu e, mais fraco, do assoalho; de 0 a 0,95. É o que prende o carro ao chão.",
+    "alturaDoCarro": "Sobe ou desce o carro em relação ao piso. 0 encosta o ponto mais baixo do modelo; se sobrar vão sob os pneus, use valores pequenos e negativos, como -0,02.",
+    "corDoFundo": "Pinta a parede atrás do carro. Vazio usa a cor de fundo do vídeo.",
+    "corDoPiso": "Pinta o chão do estúdio. Um pouco mais escura que a parede deixa o piso visível; vazio escolhe conforme o estúdio.",
+    "corDaSombra": "Tom das manchas sob os pneus. Prefira um escuro quente, não preto puro.",
+    "corDoVisto": "Pinta a marca que confere cada item. Vazio usa a cor de destaque do vídeo.",
+    "raioDoPiso": "Distância do carro até a parede: maior sobe a linha do piso na tela, menor desce. Entre 5 e 12.",
+    "eixoDianteiro": "Leva as manchas dianteiras para a frente (maior) ou para trás. O carro mede 5,6, com o meio em 0.",
+    "eixoTraseiro": "Leva as manchas traseiras para trás (mais negativo) ou para a frente. O carro mede 5,6, com o meio em 0.",
+    "ladoDianteiro": "Distância do meio do carro até o centro de cada pneu da frente; acerte se a mancha sair de baixo dele.",
+    "ladoTraseiro": "Distância do meio do carro até o centro de cada pneu de trás; acerte se a mancha sair de baixo dele.",
+    "medidaAltura": "Altura do modelo quando ele mede 5,6 de comprimento. Só mude ao trocar de carro, se as manchas ficarem acima ou abaixo dos pneus."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-30T16:12:29.136Z"
+  },
+  "usos": []
+}

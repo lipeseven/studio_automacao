@@ -1,5 +1,5 @@
 import React from 'react'
-import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from 'remotion'
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
 import { Video } from '@remotion/media'
 import type { MetaDaPeca, PropsDaPeca } from '../../../../../motores/remotion/base/tipos'
 import { enquadre } from '../../../../../motores/remotion/base/enquadre'
@@ -10,7 +10,8 @@ export const meta: MetaDaPeca = {
   descricao: 'Vídeo real em tela cheia com um número ou palavra gigante e uma linha de apoio, em cinco disposições. A palavra pode se embaralhar e virar outra.',
   motor: 'remotion',
   campos: {
-    video: { tipo: 'video', rotulo: 'Vídeo' },
+    video: { tipo: 'video', rotulo: 'Vídeo', padrao: '' },
+    imagem: { tipo: 'imagem', rotulo: 'Foto (quando não há vídeo)', padrao: '' },
     videoInicio: { tipo: 'numero', rotulo: 'Vídeo: começa no segundo', padrao: 0 },
     velocidade: { tipo: 'numero', rotulo: 'Velocidade', padrao: 1 },
     disposicao: { tipo: 'opcao', rotulo: 'Disposição', padrao: 'canto', opcoes: ['canto', 'direita', 'centro', 'topo', 'tarja'] },
@@ -60,7 +61,9 @@ export function Peca({ campos: c, quadros, fps, identidade }: PropsDaPeca<any>) 
   return (
     <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
       <div style={{ width: '100%', height: '100%', transform: `scale(${z})`, transformOrigin: origem }}>
-        <Video src={staticFile(c.video)} muted playbackRate={c.velocidade || 1} trimBefore={Math.round((c.videoInicio ?? 0) * fps)} objectFit="cover" style={{ width: '100%', height: '100%', objectPosition: origem }} />
+        {c.video
+          ? <Video src={staticFile(c.video)} muted playbackRate={c.velocidade || 1} trimBefore={Math.round((c.videoInicio ?? 0) * fps)} objectFit="cover" style={{ width: '100%', height: '100%', objectPosition: origem }} />
+          : <Img src={staticFile(c.imagem)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: origem }} />}
       </div>
       <AbsoluteFill style={{ background: lugar.sombra, opacity: luz }} />
       <div style={{ position: 'absolute', ...lugar.bloco, display: 'flex', flexDirection: 'column', alignItems: lugar.alinhar, gap: 14, transform: `translateX(${deriva}px)` }}>

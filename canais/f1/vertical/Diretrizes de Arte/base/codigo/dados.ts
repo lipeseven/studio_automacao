@@ -44,12 +44,7 @@ export async function carregar(): Promise<Dados> {
     return (q(0, 0) * (1 - a) + q(1, 0) * a) * (1 - b) + (q(0, 1) * (1 - a) + q(1, 1) * a) * b;
   };
   const vazio = (x: number, z: number) => { const i = Math.round((x - x0) / passo), j = Math.round((z - z0) / passo); return i < 0 || j < 0 || i >= W || j >= H || vz[j * W + i] > 0.5; };
-  const carro = f(man.carro).slice(), n = carro.length / 7;
-  { // velocidade pela curva: aderência lateral, freada forte e retomada mais lenta (a do mod não serve: lenta até na reta)
-    const v = Float64Array.from({ length: n }, (_, i) => Math.min(80, Math.sqrt(27 / Math.max(1e-4, Math.abs(carro[i * 7 + 5]))))), ds = man.ds;
-    for (let q = 0; q < 2; q++) { for (let i = 0; i < n; i++) { const j = (i + 1) % n; v[j] = Math.min(v[j], Math.sqrt(v[i] ** 2 + 2 * (13 - 0.10 * v[i]) * ds)); } for (let i = n - 1; i >= 0; i--) { const j = (i + 1) % n; v[i] = Math.min(v[i], Math.sqrt(v[j] ** 2 + 2 * 34 * ds)); } }
-    for (let i = 0; i < n; i++) { let m = 0; for (let k = -8; k <= 8; k++) m += v[(i + k + n) % n]; carro[i * 7 + 6] = m / 17; }
-  }
+  const carro = f(man.carro), n = carro.length / 7;
   const naLinha = (s: number): Ponto => {
     const u = ((((s % man.volta) + man.volta) % man.volta) / man.ds) % n, i = Math.floor(u), a = u - i, k1 = (i + 1) % n;
     const v = (k: number) => carro[i * 7 + k] * (1 - a) + carro[k1 * 7 + k] * a;

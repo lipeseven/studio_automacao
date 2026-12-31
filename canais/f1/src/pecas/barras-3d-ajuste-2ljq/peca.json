@@ -1,0 +1,29 @@
+{
+  "id": "barras-3d-ajuste-2ljq",
+  "nome": "Barras com o carro 3D na ponta",
+  "descricao": "Gráfico de quatro barras em que cada carro 3D sai do eixo pela lateral e para no valor dele, puxando a barra. Para comparar pontos ou outra contagem entre equipes.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Colunas com o objeto no topo que mudam de significado",
+  "ajuda": {
+    "modelo1": "Carro na ponta da primeira barra. Escolha na lista de modelos do canal.",
+    "modelo2": "Carro na ponta da segunda barra.",
+    "modelo3": "Carro na ponta da terceira barra. Vazio usa a foto do mesmo número.",
+    "modelo4": "Carro na ponta da quarta barra.",
+    "imagem1": "Só aparece quando o primeiro carro não tem modelo 3D. Use foto de fundo branco.",
+    "imagem2": "Só aparece quando o segundo carro não tem modelo 3D. Use foto de fundo branco.",
+    "imagem3": "Só aparece quando o terceiro carro não tem modelo 3D. Use foto de fundo branco.",
+    "imagem4": "Só aparece quando o quarto carro não tem modelo 3D. Use foto de fundo branco.",
+    "valor1": "Número contado na ponta; o tamanho da barra é proporcional a ele. Só valor com fonte.",
+    "assunto": "Número da barra que fica na cor de destaque; as outras ficam neutras."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-30T05:39:09.432Z"
+  },
+  "usos": []
+}

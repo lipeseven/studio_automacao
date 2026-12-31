@@ -1,5 +1,7 @@
 # Folha de estilos — vertical (versão 3, aprovada pelo Felipe em 2026-11-03; vai sendo refinada vídeo a vídeo)
 
+Estudo das referências, na íntegra. A régua dos vídeos é `../../direcao_de_arte.md`: onde os dois divergem (legenda, som, ritmo), vale ela.
+
 Fonte: 6 reels de "Fórmula a fondo", lidos com as ferramentas gratuitas do Hypit. Detalhe por reel e horários em `analise_reels.md`.
 Vistos em amostras a cada 1,5 s e, nos trechos de transição, a cada 0,25 a 0,4 s. Nenhum trecho foi lido quadro a quadro.
 

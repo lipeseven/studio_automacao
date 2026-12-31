@@ -5,9 +5,10 @@ import { definirTempo } from "../../../../comum/codigo3d/efeitos3d";
 import { carregar, type Dados } from "./dados";
 import { PALETA, Revelador, duasSombras } from "./luz";
 import { CX, U, montarSuzuka, type Vivos } from "./mundo_suzuka";
-import { SEMENTE, carroAnos60, carroAnos80, equipe, heroi, novo, type Ficha } from "./carros";
+import { SEMENTE, carroAnos60, carroAnos80, equipe, novo, type Ficha } from "./carros";
 import { carregarBonecosEF1 } from "../../../src/comum/bonecos_ef1";
 import { carregarCarroEF1 } from "../../../src/comum/carro_ef1";
+import { rivalEF1 } from "../../../src/comum/grid_ef1";
 import { Volume } from "./volumes";
 import { montarPrancheta, type Prancheta } from "./prancheta";
 import { montarElenco, type Elenco } from "./elenco";
@@ -16,7 +17,7 @@ export const SOL = new THREE.Vector3(-0.80, 0.50, 0.02).normalize();
 const N_PELOTAO = 0;
 export type Palco = {
   r: THREE.WebGLRenderer; cena: THREE.Scene; cam: THREE.PerspectiveCamera; rev: Revelador; d: Dados; v: Vivos; sol: THREE.DirectionalLight; sol2: THREE.DirectionalLight; hemi: THREE.HemisphereLight; reb: THREE.DirectionalLight;
-  carro: Ficha; azul: Ficha; bonecos: THREE.Group[]; claro: Ficha; velho: Ficha; senna: Ficha; prost: Ficha; pelotao: Ficha[]; todos: Ficha[]; poeira: Volume; spray: Volume; pr: Prancheta; elenco: Elenco;
+  carro: Ficha; rival: Ficha; bonecos: THREE.Group[]; velho: Ficha; senna: Ficha; prost: Ficha; pelotao: Ficha[]; todos: Ficha[]; poeira: Volume; spray: Volume; pr: Prancheta; elenco: Elenco;
   env: [THREE.Texture, THREE.Texture]; projetam: THREE.Object3D[]; sombraFeita: string; e: Estado; mini: THREE.WebGLRenderTarget; sAtual: THREE.Vector3;
 };
 /** O que uma tomada pode mudar no quadro (volta ao padrão antes de cada uma). */
@@ -46,13 +47,13 @@ export async function montar(canvas: HTMLCanvasElement): Promise<Palco> {
   pintarCeu(v, 0);
   cena.environment = claro_;
   cena.add(v.grupo);
-  const carro = novo(cena), azul = heroi(cena, cam, r), claro = heroi(cena, cam, r, true), velho = carroAnos60();
+  const carro = novo(cena), rival = novo(cena, rivalEF1(3, 0, { dia: true }), false), velho = carroAnos60();
   const senna = carroAnos80({ base: "#f3f1ea", faixa: "#f0b323", escura: "#23262e", capacete: "#ffd02a", capFaixa: "#1d3f9e" });
   const prost = carroAnos80({ base: "#b2352c", faixa: "#f1ead9", escura: "#3a1512", capacete: "#f4f4f2", capFaixa: "#2456b8" });
   const tintas: [string, string, string][] = [["#2b5fae", "#f1ead9", "#13294d"], ["#e0b12e", "#26303f", "#5d470e"], ["#2f7a5b", "#f1ead9", "#133528"], ["#30343d", "#d9a93a", "#15171b"], ["#dfe3ea", "#2b5fae", "#39404d"], ["#6d8fb4", "#ffffff", "#2b3c50"], ["#d97a34", "#2a2f3a", "#5a2f10"]];
   const pelotao = Array.from({ length: N_PELOTAO }, (_, i) => { const [b, f, e] = tintas[i % tintas.length]; return carroAnos80({ base: b, faixa: f, escura: e, capacete: ["#ffffff", "#d8432f", "#2f6fc0", "#f0c02c"][i % 4], capFaixa: ["#2f6fc0", "#ffffff", "#ffffff", "#26303f"][i % 4], asa: i % 3 === 1 ? f : b }); });
   for (const f of [velho, senna, prost, ...pelotao]) cena.add(f.g);
-  const todos = [carro, azul, claro, velho, senna, prost, ...pelotao];
+  const todos = [carro, rival, velho, senna, prost, ...pelotao];
   const poeira = new Volume("#d9c39a", "#a88f68"), spray = new Volume("#d5dde4", "#97a4b0"); cena.add(poeira.malha, spray.malha);
   const hemi = new THREE.HemisphereLight("#b7d1fa", "#8fa065", 1.3); cena.add(hemi);
   const sol = new THREE.DirectionalLight("#ffe2b4", 4.1);
@@ -71,7 +72,7 @@ export async function montar(canvas: HTMLCanvasElement): Promise<Palco> {
   const projetam: THREE.Object3D[] = [];
   v.grupo.traverse((o) => { if (o.castShadow) { projetam.push(o); o.castShadow = false; } });
   elenco.fixos.traverse((o) => { if (o.castShadow) { projetam.push(o); o.castShadow = false; } });
-  return { r, cena, cam, rev, d, v, sol, sol2, hemi, reb, carro, azul, bonecos: (["pitlane", "homem", "mulher"] as const).map((n) => equipe(cena, n)), claro, velho, senna, prost, pelotao, todos, poeira, spray, pr, elenco, env: [claro_, cinza], projetam, sombraFeita: "", e: padrao(), mini: new THREE.WebGLRenderTarget(16, 16), sAtual };
+  return { r, cena, cam, rev, d, v, sol, sol2, hemi, reb, carro, rival, bonecos: (["pitlane", "homem", "mulher"] as const).map((n) => equipe(cena, n)), velho, senna, prost, pelotao, todos, poeira, spray, pr, elenco, env: [claro_, cinza], projetam, sombraFeita: "", e: padrao(), mini: new THREE.WebGLRenderTarget(16, 16), sAtual };
 }
 
 const C = (h: string) => new THREE.Color(h);

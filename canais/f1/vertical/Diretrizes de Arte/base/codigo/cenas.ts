@@ -1,194 +1,199 @@
-// As tomadas, na ordem da narração. Cada corte cai numa palavra (ver tempos_voz.json); dentro da tomada, `k` = segundos
-// desde o corte e `t` = segundo do vídeo. A cidade mora em mundo.ts, os lugares fechados em sets.ts, os gráficos soltos em extras.ts.
+// As tomadas do vídeo de Monza: cada uma começa numa palavra da narração (segundos de tempos_voz.json) e só diz onde está cada coisa.
+// Exemplo pronto do vídeo-base: a pista é a estrela (maioria em vista aberta), o nosso carro é o preto e quem bate, em 86,18, é um rival.
 import * as THREE from "three";
-import type { Palco } from "./palco";
-import { U } from "./mundo";
+import { vistaDoAlto } from "../../../src/comum/tracado_ef1";
+import { estercoDaLinha } from "../../../src/comum/telemetria_ef1";
+import { calorDoFreio } from "../../../src/comum/efeitos_ef1/freio";
+import { U } from "./mundo_monza";
 import type { Ficha } from "./carros";
-import { alcancar, correr } from "../../../src/comum/corpo";
-import { neutro } from "../../../../comum/codigo3d/boneco";
-import { rolarRodas } from "../../../../comum/codigo3d/efeitos3d";
-import { FLUXO, TEMPO } from "./colete";
-import { CURVAS, atePorMuro, esconderExtras, extras, muro, naCamera, radiografia } from "./extras";
-import { anda, clamp, corre, filma, kf, mix, polar, s2, sm, veloc } from "./rig";
-import { CLIMAS, type NomeSet } from "./sets";
-export { esconderExtras };
+import { BRITA, ESCAPA, type Palco } from "./palco";
+import { rastro } from "./volumes";
+import { anda, clamp, filma, kf, mix, polar, rumoMacio, s2, type Polar } from "./rig";
 
-/** Como a tomada entra: `iris` e `faixa` abrem uma janela sobre a anterior, `fusao` mistura, `chicote` escorre a câmera, `clarao` pisca. */
-export type Passa = { tipo: "iris" | "faixa" | "fusao" | "chicote" | "clarao"; dur: number; lado?: 1 | -1; alto?: boolean };
-export type Tomada = { t: number; nome: string; faz: (p: Palco, k: number, t: number) => void; amostras?: number; passa?: Passa };
-const V3 = THREE.Vector3;
-type P3 = [number, number, number];
-const chic = (lado: 1 | -1 = 1, alto = false): Passa => ({ tipo: "chicote", dur: 0.24, lado, alto }), iris = (dur = 0.5): Passa => ({ tipo: "iris", dur }), faixa = (lado: 1 | -1 = 1, dur = 0.45): Passa => ({ tipo: "faixa", dur, lado }), fusao = (dur = 0.4): Passa => ({ tipo: "fusao", dur });
-const volta = (x: number) => { const k = clamp(x), c = 1.70158; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const V3 = THREE.Vector3; type P3 = [number, number, number];
+export type Tomada = { t: number; nome: string; /** segundos de fusão com a tomada anterior */ funde?: number; faz: (p: Palco, k: number, t: number, quadro: number) => void };
 
 // ---------------------------------------------------------------- ajudas
-/** Carro (o nosso, ou `f`) andando desde o metro s0; devolve o metro. */
-function carroEm(p: Palco, s0: number, k: number, fator = 1, lado: number | ((k: number) => number) = 0, f: Ficha = p.carro) {
-  const s = corre(p.d, s0, k, fator); anda(p, f, s, veloc(p.d, s0, k, fator), lado, k); if (f === p.carro) { U.sCarro.value = s; p.e.focoCarro = f.g.position.clone(); } return s;
-}
-/** Câmera presa ao carro: pontos no espaço dele (frente = -z, direita = +x). */
-function noCarro(p: Palco, de: P3, para: P3, fov: number, f: Ficha = p.carro) {
-  f.g.updateMatrixWorld(true);
-  filma(p, f.g.localToWorld(new V3(...de)), f.g.localToWorld(new V3(...para)), fov, { perto: 0.05 });
-}
-type Chave = [number, P3, P3, number];
-const K = (k: number, c: Chave[]) => {
-  const o = kf(k, c.map(([t, a, b, f]) => [t, { ax: a[0], ay: a[1], az: a[2], bx: b[0], by: b[1], bz: b[2], f }] as [number, Record<string, number>]));
-  return { de: [o.ax, o.ay, o.az] as P3, para: [o.bx, o.by, o.bz] as P3, fov: o.f };
+/** Carro no metro `s`, na velocidade medida da pole, com o esterço da linha. */
+const conduz = (p: Palco, f: Ficha, s: number, lado: number | ((k: number) => number) = 0, k = 0, giro = 0) => {
+  const e = p.tel.em(s); anda(p, f, s, e.v, lado, k, { giro, esterco: estercoDaLinha((x) => p.d.naLinha(x).curv, s, e.v) });
+  if (f === p.carro) f.ef1!.userData.cockpit!(e, e); return e;
 };
-/** Liga um cenário fechado e filma nele; `foco` = força do desfoque no plano do alvo. */
-function lugar(p: Palco, n: NomeSet, clima: keyof typeof CLIMAS, k: number, c: Chave[], foco = 0) {
-  p.e.dentro = true; p.sala.ligar(n, CLIMAS[clima]); const q = K(k, c), a = new V3(...q.de), b = new V3(...q.para); filma(p, a, b, q.fov, { perto: 0.02 }); p.e.lente = [a.distanceTo(b), foco];
-}
-/** O carro dentro de um cenário, com o nariz para `giro`; `metros` rola as rodas. */
-function carroNaSala(p: Palco, n: NomeSet, giro: number, o: { z?: number; metros?: number; v?: number } = {}) {
-  const f = p.carro, g = f.g; p.sala.sets[n].add(g);
-  g.visible = true; g.position.set(0, 0.012, o.z ?? 0); g.quaternion.setFromAxisAngle(new V3(0, 1, 0), giro);
-  g.traverse((x) => { if (x.name === "borrao") x.visible = false; }); if (o.metros !== undefined) rolarRodas(g, o.metros, o.v ?? 40);
-  g.updateMatrixWorld(true); f.u.inv.value.copy(g.matrixWorld).invert();
-}
-/** O piso irregular: a carroceria trabalha sobre a suspensão. */
-function ondula(f: Ficha, s: number, forca = 1) {
-  f.g.position.y += forca * (0.016 * Math.max(0, Math.sin(s * 1.9)) + 0.009 * Math.sin(s * 4.7));
-  f.g.rotateX(forca * 0.006 * Math.sin(s * 2.6)); f.g.updateMatrixWorld(true); f.u.inv.value.copy(f.g.matrixWorld).invert();
-}
-/** Ponto no alto: metro da pista, metros ao lado e altura acima do piso. */
-const alto = (p: Palco, s: number, lado: number, h: number) => { const q = p.d.naLinha(s); return new V3(q.x - q.tz * lado, q.y + h, q.z + q.tx * lado); };
-/** Câmera livre por chaves no mundo. */
-const livre = (p: Palco, k: number, c: Chave[]) => { const q = K(k, c); filma(p, new V3(...q.de), new V3(...q.para), q.fov, { perto: 0.5 }); };
-const vista = (p: Palco, foco: THREE.Vector3, raio: number, dens = 0.45) => { p.e.foco = foco; p.e.raioSombra = raio; p.e.dens = dens; };
+/** Vários carros na mesma passada: [carro, segundos à frente (+) ou atrás (-), lado]. */
+const tropa = (p: Palco, s0: number, k: number, l: [Ficha, number, number | ((k: number) => number)][]) => { for (const [f, dt, la] of l) conduz(p, f, p.tel.corre(s0, k + dt), la, k); };
+/** De lado o carro é comprido para o quadro em pé: a câmera se afasta sozinha e gira o que faltar para ele não sair cortado. */
+const roda = (p: Palco, s: number, d: number, k: number, c: [number, Polar][], o: Parameters<typeof polar>[4] = {}) => { const z = kf(k, c), dono = [p.carro, p.anos20[0], p.anos50[0]].find((x) => x.g.visible); z.r *= 1 + 0.42 * Math.abs(Math.sin((z.ang * Math.PI) / 180)) ** 1.5; polar(p, s, d, z, { perto: 0.1, dentro: dono ? [dono] : [], margem: 0.9, ...o }); };
+const q = (ang: number, r: number, h: number, olha: number, oh: number, fov: number): Polar => ({ ang, r, h, olha, oh, fov });
+/** Câmera de helicóptero em volta do carro: longe e alta, sem borrão radial, com o eixo da pista bem suavizado. */
+const voo = (p: Palco, s: number, d: number, k: number, c: [number, Polar][]) => { polar(p, s, d, kf(k, c), { macio: 70, perto: 1, inclina: 0 }); p.e.velo = 0.01; p.e.longe = 900; };
+/** Contorno do trecho de que se fala: as duas bordas do asfalto acendem do metro `a` ao `b`. */
+const contorno = (p: Palco, a: number, b: number, k: number, dura = 1.0, esp = 1.5) => p.tracado.contorno(a, b, k, dura, esp);
+/** O traçado inteiro visto do alto, com os trechos em destaque (sem nenhum, tudo amarelo). */
+const tracado = (p: Palco, ate: number, larg: number, trechos: [number, number][] = []) => p.tracado.cheio(ate, larg, trechos);
+/** Câmera livre por chaves: [tempo, posição, alvo, lente], em metros do mundo ou já convertidos por `em`. */
+const livre = (p: Palco, k: number, c: [number, THREE.Vector3 | P3, THREE.Vector3 | P3, number][], o: Parameters<typeof filma>[4] = {}) => {
+  const n = (v: THREE.Vector3 | P3) => (Array.isArray(v) ? v : v.toArray()), z = kf(k, c.map(([t, a, b, f]) => { const A = n(a), B = n(b); return [t, { ax: A[0], ay: A[1], az: A[2], bx: B[0], by: B[1], bz: B[2], f }] as [number, Record<string, number>]; }));
+  filma(p, new V3(z.ax, z.ay, z.az), new V3(z.bx, z.by, z.bz), z.f, o);
+};
+/** Ponto [metro, lado, altura] da pista de hoje e do anel. */
+const naPista = (p: Palco, s: number, l: number, h: number) => { const v = p.elenco.lugar(s, l); v.y += h; return v; };
+const noAnel = (p: Palco, s: number, l: number, h: number) => { const a = p.anel, w = a.meia(s), e = a.em(s, clamp(l, -w, w)); if (Math.abs(l) > w) { const x = new V3(e.dentro.x, 0, e.dentro.z).normalize(); e.p.addScaledVector(x, l - Math.sign(l) * w); e.p.y = a.solo(s, l); } return e.p.add(new V3(0, h, 0)); };
+const poeNoAnel = (p: Palco, f: Ficha, s: number, l: number) => { p.anel.assentar(f.g, s, l); f.g.visible = true; for (const r of f.giram) r.rotation.x = -((s / f.raio) % (Math.PI * 2)); f.u.inv.value.copy(f.g.matrixWorld).invert(); };
+/** Câmera presa ao carro (espaço dele: frente -z, direita +x). */
+const noCarro = (p: Palco, f: Ficha, k: number, c: [number, P3, P3, number][], mexe: P3 = [0, 0, 0]) => {
+  const z = kf(k, c.map(([t, a, b, v]) => [t, { ax: a[0], ay: a[1], az: a[2], bx: b[0], by: b[1], bz: b[2], v }] as [number, Record<string, number>])); f.g.updateMatrixWorld(true);
+  filma(p, f.g.localToWorld(new V3(z.ax + mexe[0], z.ay + mexe[1], z.az + mexe[2])), f.g.localToWorld(new V3(z.bx, z.by, z.bz)), z.v, { perto: 0.03 });
+};
+const foco = (p: Palco, v: THREE.Vector3 | P3, raio: number) => { p.e.foco = Array.isArray(v) ? new V3(...v) : v.clone(); p.e.raioSombra = raio; };
 
-// "freia, muda de direção, acelera": metro por tempo; a freada cai na palavra
-const CURVA: [number, { s: number }][] = [[48.5, { s: 1668 }], [50.6, { s: 1822 }], [52.55, { s: 1957 }], [53.4, { s: 1996 }], [54.5, { s: 2036 }], [55.4, { s: 2083 }], [56.7, { s: 2163 }], [58.5, { s: 2284 }]];
-const sCurva = (t: number) => kf(t, CURVA).s;
-function naCurva(p: Palco, t: number) {
-  const s = sCurva(t), v = (sCurva(t + 0.05) - sCurva(t - 0.05)) / 0.1;
-  anda(p, p.carro, s, v); U.sCarro.value = s; p.e.focoCarro = p.carro.g.position.clone(); ondula(p.carro, s, 0.6); return s;
+const semHoje = { barreiras: false, predios: false, arquibancadas: false, torcida: false, mastros: false, parque: false, casas: false, zebras: false };
+const anos20 = (p: Palco) => { Object.assign(p.e, { epoca: 1, epocaCeu: 1, grao: 1, desbota: 0.5, tom: [1.34, 1.28, 1.16] }); Object.assign(p.e.partes, semHoje); U.obra.value.set(99999, 40, 1, 0); p.anel.aparencia(1); };
+const anos50 = (p: Palco) => { Object.assign(p.e, { epoca: 0.55, epocaCeu: 0.55, grao: 0.8, desbota: 0.45, tom: [1.14, 1.1, 1.03] }); Object.assign(p.e.partes, semHoje, { fardos: true }); };
+const anos80 = (p: Palco) => { Object.assign(p.e, { epoca: 0.38, epocaCeu: 0.38, grao: 0.6, desbota: 0.45, tom: [1.02, 1, 0.96] }); Object.assign(p.e.partes, { torcida: false, parque: false }); };
+const S_TRIB = 330, L_TRIB = -13;
+
+// ---------------------------------------------------------------- a batida, em plano-sequência (86,18 a 103,74)
+const T_ESCAPA = 91.44, T_BATE = 98.52, T_PASSA = 100.18;
+/** Tempo da ação a partir da traseira escapando: normal na aproximação, câmera lenta na escapada e na batida, normal de novo com o nosso carro. */
+let relogio: { de: number; h: number; T: Float64Array } | null = null;
+function acao(p: Palco, t: number) {
+  if (!relogio) {
+    const h = 1 / 240, de = 85.5, n = Math.ceil((106 - de) / h), i0 = Math.round((T_ESCAPA - de) / h), i1 = Math.round((T_BATE - de) / h);
+    const faz = (x: number) => { const T = new Float64Array(n + 1); for (let i = 0; i < n; i++) T[i + 1] = T[i] + h * kf(de + (i + 0.5) * h, [[90.7, { r: 1 }], [92.0, { r: mix(x, 1, 0.25) }], [93.4, { r: x }], [97.6, { r: x }], [T_BATE, { r: 0.3 }], [98.75, { r: 0.2 }], [99.25, { r: 0.26 }], [99.95, { r: 1 }]]).r; return T; };
+    let a = 0.05, b = 1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2, T = faz(m); if (T[i1] - T[i0] > p.fuga.bateEm) b = m; else a = m; }
+    const T = faz((a + b) / 2), z = T[i0]; relogio = { de, h, T: T.map((x) => x - z) };
+  }
+  const u = clamp((t - relogio.de) / relogio.h, 0, relogio.T.length - 1.001), i = Math.floor(u); return relogio.T[i] + (relogio.T[i + 1] - relogio.T[i]) * (u - i);
 }
-const M0 = 2230, M1 = 2620; // reta estreita com o muro perto da direita
-/** Anda rente ao muro da direita, a `vao(k)` metros entre a roda e ele. */
-function rente(p: Palco, k: number, s0: number, vao: (k: number) => number, v = 66) {
-  const lado = (u: number) => atePorMuro(p, s0 + v * u, M0, M1) - 1.0 - vao(u), s = s0 + v * k; anda(p, p.carro, s, v, lado, k); U.sCarro.value = s; p.e.focoCarro = p.carro.g.position.clone(); return s;
-}
-/** Corrida no fim de tarde: posição no metro `s`, `d` ao lado, correndo a `v` m/s. */
-const RUA = 4090;
+const voltaA = (a: number, de = -60) => { let x = ((a * 180) / Math.PI - de) % 360; if (x < 0) x += 360; return x + de; };
+const batida: Tomada["faz"] = (p, _k, t) => {
+  const { fuga: f, d } = p, a = acao(p, t), chao = (x: number, z: number) => d.altura(x, z), s = p.tel.corre(ESCAPA, Math.min(a, 0));
+  // o rival: na linha até a traseira sair; depois quem manda é a escapada
+  if (a <= 0) conduz(p, p.batido, s, 0);
+  else { const e = f.em(a), v = e.kmh / 3.6; conduz(p, p.batido, ESCAPA, 0); p.batido.rolar!(0, v > 3 ? 30 : 0, 0); f.assentar(p.batido.g, a, chao); p.batida.por(a); p.barreira.por(a); p.brita.por(a); p.batido.u.inv.value.copy(p.batido.g.matrixWorld).invert(); }
+  // os da frente seguem e saem de quadro
+  if (a < 2.2) tropa(p, ESCAPA, a, [[p.grid[2], 0.36, 1.2], [p.grid[3], 0.72, 0.2]]);
+  // o nosso e mais dois chegam pela pista
+  const sP = 5414, atraso = acao(p, T_PASSA); if (t > 97) { conduz(p, p.carro, p.tel.corre(sP, a - atraso), 1.6); tropa(p, sP, a - atraso, [[p.grid[0], -0.55, 0.4], [p.grid[1], -1.0, 3.4]]); }
+  // câmera A: em volta de quem escapa; o eixo sai da direção da pista e vira o da barreira
+  const m = rumoMacio(d, a <= 0 ? s : ESCAPA), gira = s2(t, 90.9, 93.6), ang0 = Math.atan2(m.tz, m.tx); let ang1 = Math.atan2(f.ao.z, f.ao.x); while (ang1 - ang0 > Math.PI) ang1 -= 2 * Math.PI; while (ang1 - ang0 < -Math.PI) ang1 += 2 * Math.PI;
+  const an = mix(ang0, ang1, gira), fr = new V3(Math.cos(an), 0, Math.sin(an)), di = new V3(-fr.z, 0, fr.x), base = a <= 0 ? p.batido.g.position.clone() : f.em(Math.min(a, f.bateEm)).p; base.y = chao(base.x, base.z);
+  const c = kf(t, [[86.18, { a: -46, n: 4, h: 24, o: 26, y: 0, fov: 54 }], [88.8, { a: -30, n: 5, h: 12, o: 16, y: 0.3, fov: 54 }], [91.3, { a: -19, n: 7, h: 6.2, o: 6, y: 0.5, fov: 55 }], [93.5, { a: -14, n: 11, h: 4.6, o: 2, y: 0.5, fov: 55 }], [95.6, { a: -2, n: 18, h: 4.2, o: 0.6, y: 0.6, fov: 54 }], [97.2, { a: 9, n: 16, h: 3.6, o: 0.4, y: 0.6, fov: 53 }], [T_BATE, { a: 7, n: 14, h: 3.2, o: 1.1, y: 0.7, fov: 55 }], [99.8, { a: 7.6, n: 12, h: 2.8, o: 1.5, y: 0.9, fov: 57 }]]);
+  const pa = base.clone().addScaledVector(fr, c.a).addScaledVector(di, c.n); pa.y = chao(pa.x, pa.z) + c.h; const alvoA = base.clone().addScaledVector(fr, c.o); alvoA.y += c.y;
+  const bum = t > T_BATE ? 0.10 * Math.exp(-(t - T_BATE) * 5) : 0; pa.y += bum * Math.sin(t * 90); pa.addScaledVector(fr, bum * Math.sin(t * 73));
+  if (t < 99.32) { foco(p, base, 420); p.e.longe = 900; filma(p, pa, alvoA, c.fov, { rolar: clamp(m.cv * 5, -0.05, 0.05) * (1 - gira) }); p.e.velo = 0.03 * (1 - gira); }
+  else { // câmera B: larga o batido, sem corte, e encontra o nosso
+    // a câmera o pega chegando, anda com ele de três quartos e fecha de lado, no lado do sol, parada no logo
+    const x = p.carro.g.position, mb = rumoMacio(d, p.tel.corre(sP, a - atraso)), fb = new V3(mb.tx, 0, mb.tz), db = new V3(-mb.tz, 0, mb.tx), kb = s2(t, 99.45, 100.85);
+    const L = kf(t, [[99.5, { a: 17, n: -7.5, h: 1.7, o: 0.8, y: 0.6, f: 52 }], [100.8, { a: 9.2, n: -5.6, h: 1.35, o: 0.6, y: 0.6, f: 50 }], [101.6, { a: 4.6, n: -7.4, h: 1.1, o: 0.2, y: 0.6, f: 48 }], [102.15, { a: -0.1, n: -7.4, h: 0.95, o: -0.1, y: 0.6, f: 45 }], [103.74, { a: -0.1, n: -7.4, h: 0.95, o: -0.1, y: 0.6, f: 45 }]]);
+    const pb = x.clone().addScaledVector(fb, L.a).addScaledVector(db, L.n); pb.y = x.y + L.h;
+    const pos = pa.clone().lerp(pb, kb), alvoB = x.clone().addScaledVector(fb, L.o * kb); alvoB.y += L.y; const th = (v: THREE.Vector3) => { const r = v.clone().sub(pos); return voltaA(Math.atan2(r.dot(f.normal), r.dot(f.ao))); }, w = s2(t, 99.32, 99.92), g = (mix(th(alvoA), th(alvoB), w) * Math.PI) / 180, dist = (v: THREE.Vector3) => Math.hypot(v.x - pos.x, v.z - pos.z), ta = (alvoA.y - pos.y) / dist(alvoA), tb = (alvoB.y - pos.y) / Math.max(1, dist(alvoB));
+    const alvo = pos.clone().addScaledVector(f.ao, Math.cos(g) * 10).addScaledVector(f.normal, Math.sin(g) * 10); alvo.y = pos.y + mix(ta, tb, w) * 10;
+    foco(p, w > 0.5 ? x : base, 420); p.e.longe = 900; filma(p, pos, alvo, mix(c.fov, L.f, w)); p.e.velo = 0.02 * kb * (1 - s2(t, 101, 102)); p.e.reflexo = w > 0.5 ? 1 : 0; 
+  }
+  if (a > 0) { // o rastro da peça comum some na cor da areia: mais quatro, um por roda, altos o bastante para aparecer contra o muro
+    const roda_ = (x: number, z: number, id: number, tam: [number, number], alfa: number) => rastro(a, (q0) => { const e = f.em(q0), pt = e.p.clone().addScaledVector(e.rumo, z).add(new V3(-e.rumo.z * x, 0, e.rumo.x * x)), ch = chao(pt.x, pt.z); pt.y = ch; const v = e.v.length(); return { p: pt, chao: ch, dir: e.v.clone().normalize(), v }; }, { dt: 0.026, vida: 1.1, tam, alfa, sobe: 1.5, abre: 1.6, arrasta: 0.45, de: BRITA, ate: f.bateEm, id });
+    p.poeira.por([...f.poeira(a, chao, BRITA), ...roda_(0.8, -1.9, 1, [0.55, 3.0], 0.62), ...roda_(-0.8, -1.9, 2, [0.55, 3.0], 0.62), ...roda_(0.8, 1.5, 3, [0.35, 1.7], 0.45)], p.cam.position); } // depois da câmera: a ordem das nuvens é a deste quadro
+  if (t > 100) { p.batida.desligar(); p.batido.g.visible = false; } // já atrás da câmera: nada do batido volta ao quadro
+  U.sCarro.value = t < 99.6 ? s : p.tel.corre(sP, a - atraso);
+};
+
+// ---------------------------------------------------------------- a primeira variante (freada, calor e disputa)
+const FREIA = 836;
+let calor: ((t: number) => number) | null = null;
 
 export const TOMADAS: Tomada[] = [
-  // ================================================================ a cidade iluminada
-  { t: 0, nome: "1 abertura aérea", amostras: 10, faz: (p, k) => {
-    const s = carroEm(p, 4655, k, 0.9), e = extras(p), fim = alto(p, s + mix(46, 6.5, s2(k, 2.2, 3.95)), 3.5, 1.25), m = sm(k / 3.75);
-    const pos = new V3(300, 165, 640).lerp(fim, m); pos.y = mix(165, fim.y, sm((k - 0.35) / 3.3)); const alvo = new V3(610, 20, 190).lerp(p.carro.g.position.clone().setY(p.carro.g.position.y + 0.6), sm((k - 0.5) / 2.5));
-    filma(p, pos, alvo, mix(60, 52, m), { perto: 0.3 }); vista(p, p.carro.g.position.clone(), 260, 0.8);
-    naCamera(p, e.t1, 0, 0.56, 0.80, volta((k - 0.05) / 0.5), 0.35 * (1 - sm(k / 1.2)) - 0.05 * k); naCamera(p, e.t2, 0, 0.42, 0.74, volta((k - 2.86) / 0.4), -0.3 * (1 - sm((k - 2.8) / 0.7))); } },
-  { t: 4.08, nome: "2 travelling lateral", passa: chic(1), faz: (p, k) => {
-    const s = carroEm(p, 60, k, 0.75); p.e.molhado = 0.8;
-    polar(p, s, 0, kf(k, [[0, { ang: -70, r: 9.8, h: 0.7, olha: 0.3, oh: 0.95, fov: 63 }], [2.9, { ang: -114, r: 9.2, h: 0.85, olha: 0.2, oh: 0.95, fov: 62 }]]), { dentro: [p.carro], perto: 0.1 }); } },
-  { t: 7.02, nome: "3 aproxima do cockpit", faz: (p, k) => {
-    carroEm(p, 190, k, 0.7); p.e.molhado = 0.6;
-    const c = K(k, [[0, [3.6, 1.3, -5.2], [0, 0.6, -0.6], 48], [2.8, [1.1, 1.22, -1.75], [0, 0.80, -0.14], 40]]); noCarro(p, c.de, c.para, c.fov); } },
-  { t: 9.78, nome: "3b sauna em volta do carro", passa: faixa(1, 0.4), faz: (p, k, t) => {
-    lugar(p, "saunaCarro", "madeira", k, [[0, [-3.7, 1.6, 7.4], [0.25, 0.85, 0.2], 53], [2.3, [-2.7, 2.2, 6.3], [0.3, 0.95, 0.1], 53]]); const m = 26 * k; p.sala.anima.saunaCarro(t, k, -m); carroNaSala(p, "saunaCarro", Math.PI, { metros: m, v: 26 }); p.carro.g.position.y += 0.006 * Math.sin(k * 31); } },
-  { t: 12.06, nome: "4 o sol se põe, o calor fica", passa: iris(0.55), faz: (p, k, t) => {
-    const e = extras(p); U.dia.value = 1 - s2(k, 0.9, 2.4); U.sol.value.set(-0.75, mix(0.125, -0.10, s2(k, 0.1, 1.75)), 0.62).normalize(); U.janelas.value = mix(0.45, 1, s2(k, 0.6, 2.0));
-    livre(p, k, [[0, [735, 34, 350], [360, 44, 640], 56], [2.6, [690, 30, 372], [380, 46, 610], 54], [5.0, [650, 26, 396], [395, 48, 588], 52]]); vista(p, new V3(480, -12, 520), 420, 0.35);
-    e.termo.visible = true; e.termo.position.set(462, -14, 512); e.termo.scale.setScalar(0.92); e.termo.lookAt(p.cam.position.x, -14, p.cam.position.z); e.termo.rotateY(-0.05); const n = volta((t - 14.5) / 0.6), pulsa = 1.6 * Math.sin(k * 4); e.coluna.scale.y = mix(22, 64, n) + pulsa * n;
-    const g = volta((t - 15.06) / 0.5); e.gota.visible = g > 0.01; e.gota.position.set(505, 4 + 2 * Math.sin(k * 2.2), 548); e.gota.scale.set(30, 40, 30).multiplyScalar(Math.max(0.001, g)); } },
-  { t: 16.98, nome: "5 calor preso no cockpit", passa: chic(-1), amostras: 10, faz: (p, k, t) => {
-    const e = extras(p); carroEm(p, 1300, k, 0.62); const f = s2(t, 17.6, 18.5), q = 0.75 + 0.25 * Math.sin(k * 3.2);
-    radiografia(p, p.carro, t, { fant: mix(1, 0.24, f), calor: f * q });
-    const c = K(k, [[0, [-3.6, 1.6, -4.4], [0, 0.6, -0.3], 48], [2.2, [-2.5, 1.35, -2.6], [0, 0.72, -0.25], 46], [5.2, [-1.9, 1.5, -2.9], [0, 0.98, -0.2], 48]]); noCarro(p, c.de, c.para, c.fov);
-    naCamera(p, e.t60, 0, 0.83, 0.46, volta((t - 20.3) / 0.45), 0.28 * (1 - s2(t, 20.3, 21.3)) - 0.10); } },
-  // ================================================================ o equipamento, peça por palavra
-  { t: 22.16, nome: "6a macacão antichamas", passa: faixa(-1), faz: (p, k, t) => {
-    lugar(p, "vestiario", "claro", k, [[0, [0.75, 1.1, 3.7], [0, 1.08, 0], 46], [1.9, [0.35, 1.05, 3.3], [0, 1.12, 0], 44], [3.6, [-0.25, 1.4, 2.1], [0, 1.38, 0], 42]], 14); p.sala.anima.vestir(t, { v: 1.02 * s2(t, 23.15, 24.75), z: s2(t, 24.75, 25.65), olha: 1 }); } },
-  { t: 25.72, nome: "6b luvas", passa: chic(1), faz: (p, k) => { carroEm(p, 60, k, 0.5); if (p.carro.halo) p.carro.halo.visible = false; noCarro(p, [0.36 - 0.12 * k, 1.10, -0.16], [0.0, 0.575, -0.60], 48); p.e.lente = [0.76, 16]; } },
-  { t: 26.42, nome: "6c botas", passa: chic(1), faz: (p, k, t) => { lugar(p, "pedal", "claro", k, [[0, [1.35, 0.75, 0.0], [0, 0.25, 0.50], 40], [0.7, [1.12, 0.62, 0.05], [0, 0.24, 0.52], 40]], 12); p.sala.anima.pedal(t, s2(k, 0.12, 0.42)); } },
-  { t: 27.02, nome: "6d capacete", passa: chic(1), faz: (p, k, t) => { lugar(p, "vestiario", "claro", k, [[0, [0.42, 1.86, 1.55], [0, 1.80, 0], 42], [0.9, [0.16, 1.74, 1.25], [0, 1.68, 0], 40]], 14); p.sala.anima.vestir(t, { v: 1.05, z: 1, c: 0.12 + k / 0.62 }); } },
-  { t: 27.8, nome: "6e no limite", passa: chic(1), faz: (p, k) => {
-    const s = carroEm(p, 2420, k, 0.85); ondula(p.carro, s, 0.5); const c = K(k, [[0, [-0.80, 1.17, -1.55], [0, 0.82, -0.12], 36], [1.0, [-1.2, 1.2, -2.1], [0, 0.78, -0.2], 42], [2.3, [-2.5, 1.25, -5.4], [0, 0.6, -0.6], 50], [3.5, [-2.4, 1.5, -7.0], [0, 0.6, -0.6], 50]]); noCarro(p, c.de, c.para, c.fov); p.e.velo = 0.04; } },
-  // ================================================================ Marina Bay
-  { t: 31.22, nome: "7 curva fechada e sobe", amostras: 10, passa: chic(-1), faz: (p, k) => {
-    const s = carroEm(p, 3495, k, 0.6);
-    polar(p, s, 0, kf(k, [[0, { ang: -9, r: 7.4, h: 1.7, olha: 4, oh: 0.9, fov: 56 }], [1.9, { ang: 2, r: 8.0, h: 1.9, olha: 5, oh: 0.9, fov: 57 }], [3.2, { ang: 10, r: 13, h: 5, olha: 8, oh: 1, fov: 58 }], [5.9, { ang: 20, r: 46, h: 42, olha: 36, oh: 3, fov: 62 }]]), { dentro: k < 3 ? [p.carro] : undefined, livre: k > 2.2, forca: 1 - s2(k, 2.2, 3) }); p.e.raioSombra = 170; } },
-  { t: 37.04, nome: "8a o coração da cidade", passa: fusao(0.35), faz: (p, k) => {
-    carroEm(p, 3700, k, 0.9); livre(p, k, [[0, [900, 330, 610], [150, -60, 40], 56], [2.9, [770, 285, 560], [140, -50, 60], 54]]); vista(p, new V3(300, -12, 120), 700, 0.3); p.v.fita.visible = true; U.fita.value.set(0, p.d.volta * sm(k / 2.2), 4.2, 1.2); } },
-  { t: 39.74, nome: "8b rua entre muros", passa: chic(1, true), faz: (p, k, t) => {
-    const s = carroEm(p, 2245, k, 0.72); muro(p, M0, M1).malha.visible = true; U.muros.value.set(s - 60, s - 10 + 260 * s2(t, 41.0, 42.2), 0.92 * s2(t, 40.95, 41.2), 0);
-    polar(p, s, 0, kf(k, [[0, { ang: 24, r: 8.0, h: 2.6, olha: 8, oh: 0.9, fov: 62 }], [2.7, { ang: -14, r: 8.6, h: 1.25, olha: 7, oh: 0.9, fov: 62 }]]), { dentro: [p.carro] }); } },
-  { t: 42.36, nome: "8c curvas em sequência", passa: chic(-1), faz: (p, k) => { const s = carroEm(p, 2705, k, 1.0); ondula(p.carro, s, 0.4); noCarro(p, [0, 1.50, 1.15], [0, 0.45, -7], 70); p.e.velo = 0.05; } },
-  { t: 43.6, nome: "8d asfalto irregular", passa: chic(1), faz: (p, k) => {
-    const s = 690 + 30 * k; anda(p, p.carro, s, 60, 0.8); ondula(p.carro, s * 1.3, 1.9); U.sCarro.value = s; p.e.focoCarro = p.carro.g.position.clone();
-    p.v.fita.visible = true; U.fita.value.set(s - 40, s + 12, 0.055, 0.035); const c = K(k, [[0, [-3.7, 0.62, -4.5], [-0.35, 0.36, -1.35], 40], [2.3, [-3.0, 0.42, -3.6], [-0.4, 0.36, -1.4], 40]]); noCarro(p, c.de, c.para, c.fov); } },
-  { t: 45.86, nome: "8e dezenove curvas", passa: iris(0.5), amostras: 10, faz: (p, k, t) => {
-    const e = extras(p); livre(p, k, [[0, [1210, 860, 40], [-70, 0, 26], 58], [2.8, [1090, 980, 30], [-50, 0, 26], 57]]); vista(p, new V3(0, -12, 30), 900, 0.12); p.v.fita.visible = true; U.fita.value.set(0, p.d.volta, 7, 2); p.e.molhado = 0;
-    e.pinos.visible = true; e.pinos.children.forEach((g, i) => { const q = volta((t - 46.15 - i * 0.075) / 0.3); g.scale.setScalar(Math.max(0.001, q)); g.visible = q > 0; g.position.y = p.d.naLinha(CURVAS[i]).y + 3 * Math.sin(t * 4 + i); });
-    naCamera(p, e.n19, 0, 0.84, 0.30, volta((t - 47.05) / 0.4), 0.4 * (1 - s2(t, 47, 47.9)) - 0.1); } },
-  { t: 48.6, nome: "8f freia, vira, acelera", passa: chic(1, true), amostras: 10, faz: (p, _k, t) => { // plano-sequência: sobe da nuca, vira para a frente na freada, volta para trás na retomada
-    const s = naCurva(p, t), z = U.zona.value, a = (x: number) => s2(t, x, x + 0.25);
-    z[0].set(1922, 1994, 1, a(52.45) * (1 - s2(t, 55.6, 56.2))); z[1].set(1994, 2050, 2, a(53.35) * (1 - s2(t, 56.4, 57))); z[2].set(2050, 2150, 3, a(54.35) * (1 - s2(t, 57.2, 57.8)));
-    if (t > 55.5) z[0].set(2166, 2200, 1, a(55.7)); if (t > 56.6) { z[1].set(2200, 2250, 2, a(56.7)); z[2].set(2250, 2330, 3, a(57.4)); }
-    p.e.velo = 0.03; polar(p, s, 0, kf(t, [[48.5, { ang: 0, r: 6.6, h: 2.3, olha: 9, oh: 0.6, fov: 64 }], [50.6, { ang: -22, r: 7.2, h: 1.7, olha: 6, oh: 0.8, fov: 62 }], [52.2, { ang: 26, r: 9.5, h: 4.4, olha: 9, oh: 0.3, fov: 60 }], [53.6, { ang: 44, r: 10.5, h: 5.2, olha: 6, oh: 0.3, fov: 58 }], [55.0, { ang: 14, r: 9.5, h: 4.0, olha: 10, oh: 0.4, fov: 60 }], [58.1, { ang: -8, r: 14, h: 7.2, olha: 14, oh: 0.3, fov: 60 }]]), { dentro: [p.carro], macio: 28 }); } },
-  // ================================================================ o corpo
-  { t: 58.06, nome: "9a camadas e suor", passa: iris(0.5), faz: (p, k, t) => {
-    lugar(p, "tecido", "estudio", k, [[0, [3.2, 2.3, 2.9], [0, 0.95, 0], 46], [2.6, [1.5, 1.75, 4.0], [-0.05, 1.12, 0], 46], [4.8, [0.5, 1.15, 3.0], [-0.1, 1.04, 0], 42], [6.9, [-0.7, 1.12, 2.7], [-0.1, 1.05, 0], 40]], 10);
-    p.sala.anima.tecido(t, { abre: 0.08 + 0.92 * s2(t, 58.5, 60.6), sua: s2(t, 60.4, 62.6), m: 0.75 * s2(t, 62.2, 64.6), quente: 0.7 * s2(t, 58.4, 59.2) }); } },
-  { t: 64.66, nome: "9b perde líquido, acumula calor", passa: faixa(1), faz: (p, k, t) => { lugar(p, "corpo", "estudio", k, [[0, [0.4, 1.2, 4.7], [0, 1.08, 0], 40], [3.1, [-0.5, 1.45, 3.9], [0, 1.26, 0], 40]]); p.sala.anima.corpo(t, mix(0.92, 0.42, s2(t, 65.2, 66.6)), s2(t, 66.3, 67.3), 0.35 - 0.22 * k); } },
-  { t: 67.6, nome: "9c precisa continuar", passa: chic(-1), faz: (p, k, t) => {
-    const s = carroEm(p, 2560, k, 0.8); ondula(p.carro, s, 0.6); p.carro.dono!.userData.ajuste.suor.value = 0.8; p.carro.casco!.userData.calor.value = 0.35;
-    const c = K(k, [[0, [1.15, 1.17, -1.80], [0, 0.82, -0.1], 34], [1.4, [0.95, 1.22, -1.65], [0, 0.82, -0.12], 33], [3.0, [-0.62, 1.55, -0.95], [0.0, 0.70, -0.36], 44]]); noCarro(p, c.de, c.para, c.fov); void t; } },
-  { t: 70.48, nome: "9d rente ao muro", passa: chic(1), faz: (p, k, t) => {
-    const e = extras(p), vao = (u: number) => mix(3.0, 0.42, sm(u / 1.9)), s = rente(p, k, 2262, vao); muro(p, M0, M1).malha.visible = true; U.muros.value.set(s - 60, s - 10 + 90 * s2(t, 72.4, 73.2), 0.9 * s2(t, 72.35, 72.6), 0); p.e.velo = 0.03;
-    const g = p.carro.g, c = K(k, [[0, [-3.4, 2.0, 7.2], [0.4, 0.5, -3], 52], [2.1, [0.2, 1.05, 5.8], [1.05, 0.55, -2], 50], [4.4, [0.55, 0.66, 5.1], [1.1, 0.55, -1.5], 48]]); noCarro(p, c.de, c.para, c.fov);
-    const u = s2(t, 71.5, 71.9); if (u > 0) { const x0 = 0.98, x1 = x0 + vao(k); e.cota.visible = true; e.cota.position.copy(g.localToWorld(new V3((x0 + x1) / 2, 0.42, 1.6))); e.cota.quaternion.copy(g.quaternion); e.barra.scale.x = Math.max(0.01, (x1 - x0) * u); e.tr[0].position.x = (-(x1 - x0) / 2) * u; e.tr[1].position.x = ((x1 - x0) / 2) * u; } } },
-  // ================================================================ a preparação
-  { t: 74.82, nome: "10a corrida no calor", passa: iris(0.55), amostras: 10, faz: (p, k) => correrNaRua(p, k) },
-  { t: 81.6, nome: "10b hidratação", passa: chic(1), faz: (p, k, t) => {
-    const e = extras(p), q = e.corredor, o = p.d.em(RUA + 60, 2.5), c = p.d.naLinha(RUA + 60); U.dia.value = 1; U.janelas.value = 0.4; p.e.tom = [1.14, 1.02, 0.84]; neutro(q); q.visible = true; q.position.copy(o); q.rotation.set(0, Math.atan2(c.tx, c.tz), 0); q.userData.ajuste.suor.value = 0.85; const u = s2(k, 0.05, 0.5), j = q.userData.juntas; j.pescoco.rotation.x = 0.30 * u; j.coluna.rotation.x = 0.04 + 0.02 * Math.sin(t * 6); q.updateMatrixWorld(true);
-    const boca = j.pescoco.localToWorld(new V3(0, 0.106, -0.118)), dir = new V3(-0.25, mix(-0.2, 0.62, u), 0.75).normalize().applyQuaternion(q.quaternion), base = boca.clone().addScaledVector(dir, 0.232).add(new V3(0, -0.28 * (1 - u), 0)); e.garrafa.visible = true; e.garrafa.position.copy(base); e.garrafa.quaternion.setFromUnitVectors(new V3(0, 1, 0), dir.clone().negate()); e.agua.scale.y = mix(0.15, 0.07, s2(k, 0.5, 1.5));
-    alcancar(q, "D", base.clone().addScaledVector(dir, -0.10).add(new V3(-0.055, -0.035, 0).applyQuaternion(q.quaternion)), new V3(0.9, -0.6, 0.1));
-    const cam = q.localToWorld(new V3(0.85 - 0.2 * k, 1.66, 1.35 - 0.1 * k)), al = q.localToWorld(new V3(-0.03, 1.68, 0.10)); filma(p, cam, al, 40, { perto: 0.05 }); p.e.focoCarro = o.clone(); p.e.lente = [cam.distanceTo(al), 10]; p.e.molhado = 0.15; p.e.foco = o; } },
-  { t: 83.08, nome: "10c esforço no calor", passa: faixa(-1), faz: (p, k, t) => { lugar(p, "academia", "quente", k, [[0, [-3.1, 1.25, 3.2], [0.15, 0.85, 0.15], 46], [1.6, [-2.1, 0.85, 3.4], [0.2, 0.85, 0.2], 46], [3.2, [-0.6, 1.35, 3.5], [0.25, 1.0, 0.15], 44]], 8); p.sala.anima.bicicleta(k + 1); void t; } },
-  { t: 86.24, nome: "10d sauna", passa: iris(0.5), faz: (p, k) => { lugar(p, "sauna", "madeira", k, [[0, [1.6, 1.8, 3.9], [-0.5, 0.95, -0.9], 50], [2.6, [0.7, 1.5, 2.8], [-0.6, 1.2, -1.0], 48], [4.6, [-0.4, 1.45, 1.9], [-0.45, 1.42, -1.1], 48], [6.1, [-1.2, 1.5, 1.45], [-0.4, 1.50, -1.1], 47]], 6); p.sala.anima.sauna(k); } },
-  { t: 92.28, nome: "10e toalha gelada", passa: faixa(1), faz: (p, k, t) => { lugar(p, "gelo", "frio", k, [[0, [0.95, 1.3, 2.7], [0, 0.95, -0.3], 42], [2.3, [0.35, 1.35, 1.9], [0, 1.08, -0.3], 42]], 8); p.sala.anima.toalha(t, k - 0.9); } },
-  { t: 94.54, nome: "10f banho de gelo", passa: chic(1, true), faz: (p, k, t) => { lugar(p, "gelo", "frio", k, [[0, [1.5, 2.2, 3.0], [0, 0.72, 0], 46], [2.7, [0.5, 1.75, 2.6], [0, 0.85, 0], 44]], 6); p.sala.anima.banho(t, k); } },
-  // ================================================================ 2025
-  { t: 97.14, nome: "11 um passo além", passa: iris(0.5), faz: (p, k, t) => { const e = extras(p); lugar(p, "bancada", "claro", k, [[0, [0.9, 1.9, 4.2], [0.12, 1.40, 0], 42], [1.6, [0.35, 1.7, 3.8], [0.1, 1.42, 0], 42], [3.9, [-0.55, 1.42, 2.1], [-0.33, 1.28, 0], 40]], 8); p.sala.anima.bancada(t, 0); naSala(p, e.n2025(p)); const u = volta((t - 97.82) / 0.45); const o = e.n2025(p); o.visible = u > 0.01; o.position.set(0.1, 2.80 + 0.9 * s2(t, 99.1, 99.9), -1.0); o.rotation.set(0, 0.35 * (1 - s2(t, 97.8, 98.8)), 0); o.scale.setScalar(Math.max(0.001, 0.38 * u)); } },
-  { t: 100.92, nome: "12a comunicado", passa: faixa(-1), faz: (p, k, t) => { lugar(p, "papel", "estudio", k, [[0, [2.4, 2.0, 4.4], [0, 1.45, 0], 38], [2.6, [-0.7, 1.65, 3.9], [0, 1.45, 0], 38], [4.2, [0.1, 1.25, 3.1], [0, 1.17, 0], 38], [6.0, [0.65, 1.15, 2.95], [0, 1.17, 0], 38]]); p.sala.anima.papel(t, s2(t, 104.1, 105.3)); } },
-  { t: 106.8, nome: "12b acima de 31 graus", passa: chic(1), faz: (p, k, t) => { lugar(p, "previsao", "estudio", k, [[0, [1.1, 0.9, 3.6], [-0.1, 0.7, 0], 44], [2.4, [0.6, 1.65, 4.0], [0, 1.15, 0], 44], [4.9, [-0.45, 1.95, 3.9], [0, 1.35, 0], 42]]); p.sala.anima.previsao(t, kf(t, [[106.8, { u: 0.06 }], [108.6, { u: 0.48 }], [109.5, { u: 0.72 }], [111.6, { u: 1 }]]).u, (t - 109.40) / 0.4); } },
-  { t: 111.56, nome: "13 instalam no carro", passa: faixa(1), amostras: 10, faz: (p, k, t) => {
-    lugar(p, "box", "garagem", k, [[0, [1.9, 2.4, 6.1], [0, 1.0, 0], 52], [2.6, [0.9, 2.4, 5.2], [-0.1, 0.9, 0], 48], [4.9, [0.5, 2.35, 4.2], [0, 0.78, 0], 45]]); carroNaSala(p, "box", Math.PI); p.sala.anima.box(t, clamp((k - 0.9) / 1.9)); const f = s2(k, 0.5, 1.3); p.carro.u.fantasma.value = f > 0 ? mix(0.95, 0.30, f) : 0; p.carro.u.corFantasma.value.set("#8fb8ff"); } },
-  { t: 116.44, nome: "14a colete, bomba, reservatório", passa: iris(0.5), faz: (p, k, t) => {
-    lugar(p, "bancada", "claro", k, [[0, [-0.95, 1.55, 2.0], [-0.34, 1.30, 0], 40], [2.2, [-0.45, 1.35, 1.35], [-0.34, 1.24, 0], 40], [3.9, [0.25, 1.35, 1.75], [0.15, 1.05, 0.05], 42], [5.8, [0.75, 1.42, 1.85], [0.38, 1.05, 0.05], 42]], 10); p.sala.anima.bancada(t, s2(t, 120.4, 121.4), s2(t, 118.7, 120.3)); } },
-  { t: 122.16, nome: "14b tubos junto ao corpo", passa: chic(-1), faz: (p, k, t) => {
-    if (t < 123.14) { lugar(p, "bancada", "claro", k, [[0, [-0.75, 1.30, 0.62], [-0.40, 1.20, 0.08], 36], [1, [-0.35, 1.24, 0.55], [-0.36, 1.18, 0.08], 36]], 16); p.sala.anima.bancada(t, 1); }
-    else { const u = t - 123.14; lugar(p, "tecido", "estudio", u, [[0, [1.5, 1.5, 3.3], [0, 0.78, 0], 40], [1.2, [1.1, 1.25, 2.9], [0, 0.72, 0], 40]], 8); FLUXO.value = 1; p.sala.anima.tecido(t, { abre: 0, tubos: 0.5 + 0.5 * s2(u, -0.1, 0.45), quente: 0.9 }); } } },
-  { t: 124.32, nome: "14c o cockpit continua quente", passa: iris(0.45), amostras: 10, faz: (p, k, t) => { carroEm(p, 1300, k, 0.6); radiografia(p, p.carro, t, { fant: 0.24, calor: 0.85 + 0.15 * Math.sin(k * 3.2) }); const c = K(k, [[0, [3.4, 1.9, -3.6], [0, 0.6, -0.3], 48], [2.4, [2.3, 1.7, -2.6], [0, 0.66, -0.3], 46]]); noCarro(p, c.de, c.para, c.fov); } },
-  { t: 126.7, nome: "14d o colete no piloto", passa: faixa(1), faz: (p, k, t) => { lugar(p, "vestiario", "claro", k, [[0, [0.9, 1.4, 2.6], [0, 1.40, 0], 46], [1.4, [0.2, 1.32, 2.0], [0, 1.46, 0], 48], [2.8, [-0.35, 1.3, 2.6], [0, 1.40, 0], 45]], 12); p.sala.anima.vestir(t, { v: 1.02 * s2(t, 128.1, 129.3), z: 0, col: clamp((t - 126.75) / 0.55), olha: 0.6 }); } },
-  { t: 129.4, nome: "14e dentro do carro", passa: fusao(0.35), amostras: 10, faz: (p, k, t) => { carroEm(p, 1300, k + 5, 0.6); TEMPO.value = t; FLUXO.value = 1; radiografia(p, p.carro, t, { fant: 0.24, calor: 0.7, frio: s2(k, 0.1, 0.7), colete: true }); const c = K(k, [[0, [2.0, 1.6, -2.4], [0, 0.66, -0.3], 44], [1.9, [1.25, 1.5, -2.2], [0, 0.66, -0.3], 42]]); noCarro(p, c.de, c.para, c.fov); } },
-  { t: 131.22, nome: "15a um desafio diferente", passa: chic(1), amostras: 10, faz: (p, k) => { const s = carroEm(p, 3935, k, 0.8); polar(p, s, 0, kf(k, [[0, { ang: -152, r: 8.2, h: 1.3, olha: 0, oh: 1.0, fov: 56 }], [3.2, { ang: -118, r: 7.9, h: 2.0, olha: 0, oh: 1.8, fov: 60 }]]), { dentro: [p.carro] }); } },
-  { t: 134.32, nome: "15b da asa ao cockpit", passa: faixa(-1), faz: (p, k, t) => { // plano-sequência: a tecnologia (asa, lateral) e, no fim, quem está dentro
-    lugar(p, "box", "garagem", k, [[0, [1.6, 0.75, 5.2], [-0.1, 0.45, 2.4], 46], [2.2, [3.1, 1.0, 3.7], [0, 0.6, 1.0], 48], [4.0, [2.6, 1.6, 2.5], [0, 0.75, 0.3], 46], [7.4, [0.62, 1.40, 1.72], [0, 0.88, 0.08], 38]], 5); carroNaSala(p, "box", Math.PI); p.sala.anima.box(t, -1, true); p.carro.casco!.userData.corre.value = 0.2 * t; p.carro.casco!.rotation.y = 0.32 * s2(t, 139.0, 140.2); } },
-  // ================================================================ duas horas sem perder a precisão
-  { t: 141.62, nome: "16a Marina Bay", passa: chic(-1), amostras: 10, faz: (p, k) => { const s = carroEm(p, 3130, k, 0.72); polar(p, s, 0, kf(k, [[0, { ang: 4, r: 30, h: 17, olha: 18, oh: 1, fov: 58 }], [2.8, { ang: 18, r: 10.5, h: 3.2, olha: 5, oh: 0.9, fov: 58 }]]), { livre: true, dentro: k > 1 ? [p.carro] : undefined }); } },
-  { t: 144.4, nome: "16b muros", passa: chic(1), faz: (p, k) => { const s = rente(p, k, 2420, () => 0.5); muro(p, M0, M1).malha.visible = true; U.muros.value.set(s - 30, s + 110, 0.9, 0); p.e.velo = 0.04; const c = K(k, [[0, [-1.0, 1.2, 6.2], [1.0, 0.6, -3], 56], [0.9, [-0.5, 1.0, 5.6], [1.0, 0.6, -3], 56]]); noCarro(p, c.de, c.para, c.fov); } },
-  { t: 145.22, nome: "16c curvas", passa: chic(-1), faz: (p, k) => { const s = carroEm(p, 2768, k, 1.0); ondula(p.carro, s, 0.5); noCarro(p, [0, 1.42, 0.9], [0, 0.5, -6], 72); p.e.velo = 0.05; } },
-  { t: 145.94, nome: "16d adversários", passa: chic(1), faz: (p, k) => {
-    const s = carroEm(p, 210, k, 0.8, 1.7); carroEm(p, 206.5, k, 0.84, -1.7, p.claro); p.e.focoCarro = alto(p, s - 2, 0, 0); p.e.raioCarro = 11; polar(p, s - 1.5, 0, kf(k, [[0, { ang: 168, r: 10.5, h: 1.5, olha: 0, oh: 0.6, fov: 50 }], [1.1, { ang: 158, r: 9.6, h: 1.1, olha: 0, oh: 0.6, fov: 50 }]]), { dentro: [p.carro, p.claro] }); } },
-  { t: 146.88, nome: "16e quase duas horas", passa: chic(-1), faz: (p, k, t) => {
-    const s = carroEm(p, 3330, k, 0.8); ondula(p.carro, s, 0.7); p.carro.dono!.userData.ajuste.suor.value = 0.9; p.carro.casco!.userData.calor.value = 0.5 * s2(t, 149.3, 149.9); const c = K(k, [[0, [-1.25, 1.14, -2.0], [0, 0.80, -0.12], 38], [2.0, [-0.95, 1.18, -1.65], [0, 0.82, -0.1], 33], [3.8, [0.95, 1.62, -1.0], [0, 0.72, -0.40], 44]]); noCarro(p, c.de, c.para, c.fov); } },
-  { t: 150.56, nome: "16f precisão", passa: chic(1), faz: (p, k, t) => { const s = carroEm(p, 700, k, 0.72); p.v.fita.visible = true; U.fita.value.set(s + 1.2, s + 1.2 + 95 * s2(t, 150.6, 151.8), 0.09, 0.05); polar(p, s, 0, kf(k, [[0, { ang: -20, r: 8.5, h: 3.4, olha: 9, oh: 0.3, fov: 60 }], [1.8, { ang: 12, r: 8.0, h: 2.4, olha: 9, oh: 0.4, fov: 60 }]]), { dentro: [p.carro] }); } },
-  // ================================================================ a última volta: ao lado do carro, até o piloto, e sobe sobre Marina Bay
-  { t: 152.34, nome: "17 última volta", passa: fusao(0.4), amostras: 10, faz: (p, k) => {
-    const s = carroEm(p, 4842, k, 0.52); p.e.molhado = 0.8; const g = p.carro.g; g.updateMatrixWorld(true);
-    const c = K(k, [[0, [-9.2, 1.0, -1.2], [0, 1.05, 0.2], 64], [2.3, [-7.2, 1.2, -4.0], [0, 0.95, -0.1], 58], [4.8, [-1.35, 1.2, -1.75], [0, 0.80, -0.1], 42], [5.7, [-1.45, 1.3, -2.0], [0, 0.80, -0.1], 42], [7.3, [-3.2, 5.0, -13], [0, 1.6, 1], 50], [9.0, [-4.2, 10.5, -23], [0, 3.6, 9], 54]]), a = g.localToWorld(new V3(...c.de)), b = g.localToWorld(new V3(...c.para));
-    filma(p, a, b, c.fov, { perto: 0.2 }); vista(p, g.position.clone(), mix(140, 300, s2(k, 5.5, 8)), 0.8); U.festa.value = 1; p.v.fita.visible = k > 5.4; U.fita.value.set(s - 420 * s2(k, 5.5, 8.2), s - 3.2, 0.5, 0.06); } },
+  // ------------------------------------------------ abertura
+  { t: 0, nome: "01 o contorno de Monza", faz: (p, k) => { tracado(p, s2(k, 0.05, 2.9), 13); p.e.dens = 0.16; foco(p, [230, 40, 0], 1500);
+    livre(p, k, [[0, [60, 1560, 2050], [150, 40, -40], 56], [3.66, [-40, 1290, 1880], [130, 40, -20], 54]]); } },
+  { t: 3.66, nome: "02 a pista corta o parque", faz: (p, k) => { const s0 = 2290; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[0], 0.5, 1.5], [p.grid[2], -0.55, 2.5]]); const x = p.carro.g.position; U.sCarro.value = p.tel.corre(s0, k);
+    livre(p, k, [[0, [x.x - 105, x.y + 92, x.z + 62], [x.x + 25, x.y, x.z - 32], 50], [1.7, [x.x - 74, x.y + 66, x.z + 52], [x.x + 18, x.y, x.z - 24], 50]]); p.e.dens = 0.7; p.e.longe = 900; } },
+  { t: 5.30, nome: "03 pé embaixo na reta", faz: (p, k) => { const s0 = 150; tropa(p, s0, k, [[p.carro, 0, 0.4], [p.grid[1], 0.3, 4.6], [p.grid[3], -0.3, 5.2], [p.grid[5], 0.7, 1.4]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 2, k, [[0, q(8, 54, 24, 60, 0, 50)], [2.9, q(-4, 40, 16, 70, 0, 50)]]); } },
+  { t: 8.10, nome: "04 a reta de trás", faz: (p, k) => { const s0 = 4330; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[2], -0.4, 3.6], [p.grid[4], 0.5, 3.4]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 0, k, [[0, q(-52, 66, 36, 14, 0, 50)], [2.4, q(-24, 58, 28, 30, 0, 50)]]); } },
+  { t: 10.48, nome: "05 essa é Monza", faz: (p, k) => { const s0 = 5275, s = p.tel.corre(s0, k); tropa(p, s0, k, [[p.carro, 0, 0.6], [p.grid[1], 0.62, 3.2], [p.grid[4], 1.1, 1.4], [p.grid[0], -0.5, 2.4]]); U.sCarro.value = s;
+    p.v.letras.position.set(-346, 57, 800); p.v.letras.rotation.y = 0.05; p.e.letras = true; p.e.longe = 900;
+    livre(p, k, [[0, [-330, 74, 1150], [-392, 40, 800], 58], [1.9, [-352, 62, 1010], [-388, 40, 720], 56], [3.6, naPista(p, 5440, -3, 17), naPista(p, 5640, 1, 1), 54]]); p.e.foco = naPista(p, 5560, 0, 0); } },
+  { t: 14.00, nome: "07 a reta termina na freada", faz: (p, k) => { const t0 = 1.64, s0 = p.tel.corre(FREIA, -t0); tropa(p, s0, k, [[p.carro, 0, 0.2], [p.grid[1], 0.4, 3.4], [p.grid[4], -0.45, 3.2]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 1, k, [[0, q(4, 52, 27, 80, 0, 52)], [2.7, q(26, 34, 16, 34, 0, 52)]]); } },
+  { t: 16.68, nome: "08 lado a lado, sem vencedor", faz: (p, k) => { const s0 = 700; tropa(p, s0, k, [[p.carro, 0, 0.4], [p.grid[0], 0.012, 3.4], [p.grid[2], -0.36, 1.2], [p.grid[5], -0.62, 3.8]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 1.8, k, [[0, q(186, 36, 13, 0, 0, 48)], [3.5, q(214, 25, 11, 0, 0, 48)]]); } },
+  // ------------------------------------------------ 1922
+  { t: 20.18, nome: "10 a volta no tempo", faz: (p, k) => { const s0 = 60; conduz(p, p.carro, p.tel.corre(s0, k), 0.4); const w = k - 1.0; U.sCarro.value = p.tel.corre(s0, k);
+    livre(p, k, [[0, naPista(p, 40, 9, 9), naPista(p, 330, 1, 2), 58], [2.8, naPista(p, 86, 7, 17), naPista(p, 420, 1, 0), 58]]); foco(p, naPista(p, 300, 0, 0), 420);
+    if (w > 0) { const o = naPista(p, 60, 0, 0), R = 12 + 560 * Math.pow(w / 1.7, 1.7); U.onda.value.set(o.x, o.z, R, 1); const g = s2(w, 0.35, 1.5); p.e.epocaCeu = g; p.e.grao = g; p.e.desbota = 0.5 * g; p.e.tom = [mix(1, 1.34, g), mix(1, 1.28, g), mix(1, 1.16, g)]; if (R > 420) Object.assign(p.e.partes, { torcida: false }); } } },
+  { t: 22.92, nome: "11 cento e dez dias", faz: (p, k, t) => { anos20(p); const pr = s2(k, -0.6, 2.35); p.elenco.porTribuna(S_TRIB, L_TRIB, pr, false); p.elenco.obra(S_TRIB, L_TRIB, k, t); U.obra.value.set(mix(S_TRIB - 26, S_TRIB + 70, clamp(k / 2.2)), 40, 1, 0);
+    livre(p, k, [[0, naPista(p, S_TRIB - 17, -4.4, 1.5), naPista(p, S_TRIB + 1, -12, 2.4), 58], [2.2, naPista(p, S_TRIB - 14, -3.0, 2.2), naPista(p, S_TRIB + 1, -12.4, 2.8), 58]]); foco(p, naPista(p, S_TRIB, L_TRIB, 0), 160); p.e.nuvens = true; } },
+  { t: 25.06, nome: "12 o autódromo pronto", faz: (p, k) => { anos20(p); p.elenco.porTribuna(S_TRIB, L_TRIB, 1, true); const s0 = S_TRIB - 40, v = 30; p.anos20.forEach((f, i) => anda(p, f, s0 + v * k - [0, 7.5, 16][i], v, [0.6, 3.4, 1.6][i])); const s = s0 + v * k; U.sCarro.value = s; roda(p, s, 1.4, k, [[0, q(154, 20, 4.5, 0, 1.6, 52)], [3.2, q(124, 17, 6, 0, 1.4, 52)]]); p.e.raioSombra = 220; } },
+  { t: 28.26, nome: "13 o circuito entre as árvores", faz: (p, k) => { anos20(p); p.elenco.porTribuna(S_TRIB, L_TRIB, 1, true); const s0 = S_TRIB + 10, v = 30; p.anos20.forEach((f, i) => anda(p, f, s0 + v * k - [0, 9, 20][i], v, [0.6, 3.0, 1.6][i])); const s = s0 + v * k; U.sCarro.value = s;
+    livre(p, k, [[0, naPista(p, s0 - 22, 7, 7), naPista(p, s0 + 60, 0, 1), 56], [2.5, naPista(p, s0 - 18, 16, 58), naPista(p, s0 + 230, 10, 0), 54]]); foco(p, naPista(p, s0 + 60, 0, 0), 420); } },
+  { t: 30.94, nome: "14 a ambição", faz: (p, k) => { anos20(p); const s0 = 1330, v = 34; p.anos20.forEach((f, i) => anda(p, f, s0 + v * k - [0, 8, 17][i], v, [-0.6, -3.4, -1.6][i])); const s = s0 + v * k; voo(p, s, -0.6, k, [[0, q(26, 26, 10, 10, 0.4, 54)], [2.6, q(14, 32, 14, 14, 0, 54)]]); } },
+  { t: 32.94, funde: 0.45, nome: "15 de volta a hoje", faz: (p, k) => { const s0 = 1398; tropa(p, s0, k, [[p.carro, 0, -0.6], [p.grid[1], 0.4, -2.4]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; const g = 1 - s2(k, 0.1, 0.9); Object.assign(p.e, { grao: g * 0.8, desbota: 0.4 * g, epocaCeu: 0.7 * g }); voo(p, s, -0.6, k, [[0, q(14, 32, 14, 14, 0, 54)], [1.1, q(18, 36, 17, 18, 0, 54)]]); } },
+  // ------------------------------------------------ 1950 a hoje
+  { t: 33.98, nome: "16 1950", faz: (p, k) => { anos50(p); p.elenco.porTribuna(S_TRIB, L_TRIB, 1, true); const s0 = S_TRIB - 92, v = 36; p.anos50.forEach((f, i) => anda(p, f, s0 + v * k - [0, 5.5, 12, 18.5, 26][i], v, [1.0, 4.4, 2.0, 5.2, 1.4][i])); const s = s0 + v * k; U.sCarro.value = s; roda(p, s - 4, 2.6, k, [[0, q(168, 27, 6, 0, 1.4, 50)], [3.6, q(140, 19, 4.6, 0, 1.2, 52)]]); p.e.raioSombra = 220; } },
+  { t: 37.60, nome: "17 a temporada inaugural", faz: (p, k) => { anos50(p); const s0 = 1260, v = 40; p.anos50.forEach((f, i) => anda(p, f, s0 + v * k - [0, 6, 13, 20, 28][i], v, [-0.4, -3.4, -1.0, -4.0, -1.8][i])); const s = s0 + v * k; voo(p, s - 8, -1.6, k, [[0, q(-8, 50, 27, 22, 0, 52)], [2.4, q(-20, 42, 20, 18, 0, 52)]]); } },
+  { t: 39.96, nome: "18 casa do GP da Itália", faz: (p, k) => { const s0 = 90, v = 62, l: [Ficha, number, number][] = [[p.anos50[0], 0, 1.2], [p.anos60[0], 9, 4.4], [p.anos80[0], 18, 1.4], [p.anos80[1], 27, 4.8], [p.carro, 36, 1.4]]; for (const [f, ds, la] of l) anda(p, f, s0 + ds + v * k, v, la); const alvo = kf(k, [[0, { x: 1 }], [3.7, { x: 36 }]]).x, s = s0 + v * k + alvo; U.sCarro.value = s; roda(p, s, 2.8, k, [[0, q(148, 17, 4.2, 0, 1.2, 54)], [2.0, q(138, 16, 4.6, 0, 1.0, 54)], [3.9, q(150, 15, 4, 0, 1.0, 54)]], { dentro: [] }); } },
+  { t: 43.92, nome: "19 a exceção", faz: (p, k, t) => { anos80(p); p.elenco.porFechada(); p.elenco.guardas(t); const s = p.elenco.S80; livre(p, k, [[0, naPista(p, s - 15, 1.4, 1.15), naPista(p, s + 6, 2.4, 1.2), 52], [2.9, naPista(p, s - 12, 1.8, 1.5), naPista(p, s + 8, 2.4, 1.2), 52]]); foco(p, naPista(p, s, 0, 0), 420); } },
+  { t: 46.80, nome: "20 sem corrida em casa", faz: (p, k, t) => { anos80(p); p.elenco.porFechada(); p.elenco.guardas(t); const s = p.elenco.S80; livre(p, k, [[0, naPista(p, s + 12, 9, 3.2), naPista(p, s - 40, 0, 1.5), 58], [1.95, naPista(p, s + 16, 13, 12), naPista(p, s - 60, -2, 1), 58]]); foco(p, naPista(p, s, 0, 0), 420); } },
+  // ------------------------------------------------ o traçado
+  { t: 48.68, nome: "21 cinco mil setecentos e noventa e três metros", faz: (p, k) => { tracado(p, s2(k, 0.35, 3.5), 17); p.e.nuvens = false; p.e.dens = mix(0.12, 0.02, s2(k, 0, 1.4)); foco(p, [230, 40, 0], 1500);
+    const a = vistaDoAlto(p.d, 50); livre(p, k, [[0, [120, 1900, 1500], [205, 40, 20], 54], [1.9, a.pos, a.alvo, 50], [4.9, a.pos.clone().setY(a.pos.y * 0.98), a.alvo, 50]]); p.marcos.por((i) => (k - 3.5 - i * 0.085) / 0.3, 40); } },
+  { t: 53.56, nome: "22 não se deixe enganar", faz: (p, k) => { tracado(p, 1, mix(17, 11, s2(k, 0, 2))); p.e.nuvens = false; p.e.dens = 0.05; foco(p, [230, 40, 0], 1500); // a mesma vista, sem corte: os marcos somem e a câmera desce para a reta principal
+    const a = vistaDoAlto(p.d, 50); livre(p, k, [[0, a.pos.clone().setY(a.pos.y * 0.98), a.alvo, 50], [2.3, [-250, 1050, 1250], [-250, 40, 120], 52]]); p.marcos.por(() => 1 - k / 0.35, 40); } },
+  { t: 55.78, nome: "23 longas acelerações", faz: (p, k) => { const s0 = 130; tropa(p, s0, k, [[p.carro, 0, 0.4], [p.grid[1], 0.5, 4], [p.grid[4], 1.0, 1.4]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; contorno(p, 0, 830, k, 1.6); voo(p, s, 3, k, [[0, q(6, 92, 52, 90, 0, 52)], [2.6, q(-3, 74, 38, 100, 0, 52)]]); } },
+  { t: 58.24, nome: "24 a curva grande", faz: (p, k) => { const s0 = 1330; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[3], 0.45, -2.4], [p.grid[5], -0.5, -2.2]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; contorno(p, 1130, 1760, k, 1.2, 4); livre(p, k, [[0, [-262, 300, -380], [-196, 45, -770], 54], [1.9, [-240, 285, -430], [-170, 45, -800], 54]]); foco(p, [-180, 45, -840], 600); p.e.longe = 900; } },
+  { t: 60.14, nome: "25 a chicane obriga a frear", faz: (p, k) => { const s0 = p.tel.corre(2068, -0.75); tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[0], 0.6, 0], [p.grid[2], -0.7, 0]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; contorno(p, 1980, 2240, k, 1.0); livre(p, k, [[0, naPista(p, 1975, 26, 58), naPista(p, 2110, 0, 0), 50], [2.8, naPista(p, 2000, 24, 44), naPista(p, 2128, 0, 0), 50]]); foco(p, naPista(p, 2110, 0, 0), 420); p.e.longe = 900; } },
+  // ------------------------------------------------ a primeira variante
+  { t: 62.88, nome: "26 a primeira variante", faz: (p, k) => { const s0 = FREIA - 20; tropa(p, s0, k, [[p.carro, 0, 0.3], [p.grid[1], 0.4, 3], [p.grid[4], -0.45, 3.2]]); U.sCarro.value = 900; p.e.longe = 900; contorno(p, 780, 1040, k, 0.8); livre(p, k, [[0, naPista(p, 1030, 22, 74), naPista(p, 880, 3, 0), 48], [1.4, naPista(p, 1020, 20, 60), naPista(p, 890, 3, 0), 48]]); foco(p, naPista(p, 900, 0, 0), 420); } },
+  { t: 64.18, nome: "27 fim da reta principal", faz: (p, k) => { const s0 = p.tel.corre(FREIA, -3.2); tropa(p, s0, k, [[p.carro, 0, 0.3], [p.grid[1], 0.5, 3.2], [p.grid[4], -0.55, 3.4]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 1.5, k, [[0, q(2, 74, 36, 80, 0, 52)], [2.0, q(10, 27, 7.5, 30, 0.5, 54)], [3.2, q(16, 27, 9, 26, 0.4, 54)]]); faisca(p, s0, k, 66.2 - 64.18, 0.3); } },
+  { t: 67.32, nome: "28 a chicane inteira", faz: (p, k) => { const s0 = p.tel.corre(FREIA, -0.05); tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[1], 0.62, 0.2], [p.grid[4], -0.66, 0.2], [p.grid[2], -1.25, 0], [p.grid[5], -1.9, 0.2]]); U.sCarro.value = p.tel.corre(s0, k); p.e.longe = 900; livre(p, k, [[0, naPista(p, 1040, 24, 44), naPista(p, 880, 2, 0), 42], [2.6, naPista(p, 1046, 22, 38), naPista(p, 915, 2, 0), 44], [4.4, naPista(p, 1056, 20, 32), naPista(p, 950, 2, 0), 50]]); foco(p, naPista(p, 900, 0, 0), 420); } },
+  { t: 71.72, nome: "30 quem freia por último", faz: (p, k) => { const s0 = 620; tropa(p, s0, k, [[p.carro, 0, 0.4], [p.grid[0], -0.018, 3.5], [p.grid[3], 0.5, 1.8], [p.grid[5], -0.5, 1.8]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 1.9, k, [[0, q(5, 40, 19, 40, 0, 50)], [2.8, q(14, 32, 13, 24, 0, 50)]]); } },
+  // ------------------------------------------------ a volta, até a Parabolica
+  { t: 74.44, nome: "31 a pista mergulha no parque", faz: (p, k) => { const s0 = 1240; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[1], 0.5, -2.2]]); const s = p.tel.corre(s0, k); conduz(p, p.grid[4], p.tel.corre(s0, k - 0.85), -1.6); p.e.foco = p.carro.g.position.clone(); U.sCarro.value = s; voo(p, s, 0, k, [[0, q(186, 30, 9, 0, 1.5, 44)], [2.6, q(172, 34, 12, 0, 1.5, 44)]]); p.e.dens = 1.8; } },
+  { t: 77.02, nome: "32 entre árvores", faz: (p, k) => { const s0 = 1640; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[3], 0.6, -2]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 0, k, [[0, q(8, 100, 72, 40, 0, 52)], [1.5, q(2, 88, 60, 50, 0, 52)]]); } },
+  { t: 78.50, nome: "33 as curvas de Lesmo", faz: (p, k) => { const s0 = 2418; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[0], -0.6, 1]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; contorno(p, 2430, 2960, k, 0.9, 4.2); livre(p, k, [[0, [742, 335, -590], [782, 45, -940], 52], [1.5, [752, 320, -615], [786, 45, -950], 52]]); foco(p, [800, 45, -960], 600); p.e.longe = 900; } },
+  { t: 79.96, nome: "34 a Variante Ascari", faz: (p, k) => { const s0 = p.tel.corre(3862, -0.35); tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[2], 0.7, 0.4], [p.grid[4], -0.7, 0.4]]); U.sCarro.value = p.tel.corre(s0, k); contorno(p, 3780, 4190, k, 1.1); livre(p, k, [[0, naPista(p, 4170, 18, 84), naPista(p, 3985, 0, 0), 52], [2.3, naPista(p, 4160, 18, 66), naPista(p, 4000, 0, 0), 52]]); foco(p, naPista(p, 3990, 0, 0), 420); p.e.longe = 900; } },
+  { t: 82.22, nome: "35 a Curva Alboreto", faz: (p, k) => { const s0 = 4930; tropa(p, s0, k, [[p.batido, 0, 0], [p.grid[2], 0.36, 1.2], [p.grid[3], 0.72, 0.2], [p.carro, -0.7, 0.8]]); U.sCarro.value = p.tel.corre(s0, k); contorno(p, 4900, 5560, k, 2.2, 3.8); livre(p, k, [[0, [-262, 300, 660], [-268, 37, 985], 60], [3.96, [-280, 225, 715], [-276, 37, 990], 60]]); foco(p, [-270, 37, 950], 600); p.e.longe = 900; } },
+  { t: 86.18, nome: "36 a batida", faz: batida },
+  // ------------------------------------------------ o anel
+  { t: 103.74, nome: "38 as estruturas do antigo anel", faz: (p, k) => { livre(p, k, [[0, noAnel(p, 716, -14, 1.8), noAnel(p, 738, -6, 2.6), 70], [2.8, noAnel(p, 728, -12.5, 2.6), noAnel(p, 750, -5.5, 2.8), 70]]); foco(p, noAnel(p, 735, 0, 0), 160); } },
+  { t: 106.48, nome: "39 correndo a parede", faz: (p, k) => { const s = 470 + 52 * k; livre(p, 0, [[0, noAnel(p, s, 3.2, 1.5), noAnel(p, s + 26, -1.2, 1.6), 74]]); foco(p, noAnel(p, s, 0, 0), 160); p.e.velo = 0.03; } },
+  { t: 108.06, nome: "40 a inclinação", faz: (p, k) => { livre(p, k, [[0, noAnel(p, 628, 17, 2.0), noAnel(p, 652, -3, 1.4), 60], [2.1, noAnel(p, 640, 15, 2.6), noAnel(p, 668, -4, 1.2), 60]]); foco(p, noAnel(p, 655, 0, 0), 160); } },
+  { t: 110.10, nome: "41 a curva de concreto do alto", faz: (p, k) => { livre(p, k, [[0, noAnel(p, 2700, 6, 74), noAnel(p, 2850, 0, 0), 54], [2.3, noAnel(p, 2735, 5, 60), noAnel(p, 2885, 0, 0), 54]]); foco(p, noAnel(p, 2905, 0, 0), 420); } },
+  { t: 112.42, nome: "42 quando se corria ali", faz: (p, k) => { p.anel.aparencia(1); Object.assign(p.e, { epoca: 0.5, epocaCeu: 0.5, grao: 0.7, desbota: 0.4, tom: [1.1, 1.06, 1.0] }); Object.assign(p.e.partes, { parque: false, torcida: false }); const s0 = 430, v = 52, s = s0 + v * k; poeNoAnel(p, p.anos60[0], s, -1.6); poeNoAnel(p, p.anos50[0], s - 7, 0.6); poeNoAnel(p, p.anos50[3], s - 15, -2.2);
+    const x = p.anos60[0].g.position; livre(p, k, [[0, noAnel(p, s + 30, 6, 5), noAnel(p, s + 1, -1, 1), 52], [1.75, noAnel(p, s + 27, 5.5, 7), noAnel(p, s, -1, 1), 52]]); foco(p, x, 160); p.e.velo = 0.03; } },
+  { t: 114.04, nome: "43 dez quilômetros", faz: (p, k) => { p.anel.fita(0, s2(k, 0.1, 3.7) * (p.anel.comprimento + 1), 17, { porCima: true }); p.e.nuvens = false; p.e.dens = mix(0.25, 0.02, s2(k, 0, 1.2)); foco(p, [230, 40, 0], 1500); livre(p, k, [[0, [-500, 1500, 1900], [190, 40, 60], 54], [1.6, [205, 3880, -290], [214, 40, -340], 50], [4.7, [215, 3800, -300], [214, 40, -340], 50]]); } },
+  { t: 118.70, nome: "44 fora de uso", faz: (p, k) => { livre(p, k, [[0, noAnel(p, 860, 2, 44), noAnel(p, 740, 0, 0), 54], [1.9, noAnel(p, 842, 2, 34), noAnel(p, 725, 0, 0), 54]]); foco(p, noAnel(p, 740, 0, 0), 420); } },
+  { t: 120.52, nome: "45 subindo o concreto até o céu", faz: (p, k) => { livre(p, k, [[0, noAnel(p, 742, 4.6, 0.9), noAnel(p, 752, -2, 1.0), 66], [1.5, noAnel(p, 746, 1.0, 1.3), noAnel(p, 757, -6, 2.6), 66], [2.6, noAnel(p, 748, -2.0, 1.7), noAnel(p, 758, -9, 14), 66]]); foco(p, noAnel(p, 752, 0, 0), 160); } },
+  { t: 122.50, funde: 0.4, nome: "46 debaixo da ponte do anel", faz: (p, k) => { const s0 = p.tel.corre(3552, -1.75); tropa(p, s0, k, [[p.carro, 0, -0.4], [p.grid[2], 0.6, 0.6]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, -0.4, k, [[0, q(2, 30, 8, 30, 1.5, 54)], [1.5, q(0, 24, 2.6, 30, 1.6, 56)], [2.2, q(0, 22, 1.4, 30, 1.6, 56)], [2.8, q(0, 22, 1.5, 30, 1.6, 56)]]); } },
+  { t: 125.24, nome: "47 a busca pela velocidade", faz: (p, k) => { const s0 = 4400; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[0], -0.4, 3.4], [p.grid[3], -0.8, 1]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 0, k, [[0, q(-28, 74, 40, 20, 0, 50)], [3.5, q(-10, 56, 26, 40, 0, 50)]]); } },
+  // ------------------------------------------------ a engenharia, sem aula
+  { t: 128.78, nome: "48 correr rápido", faz: (p, k) => { const s0 = 340; tropa(p, s0, k, [[p.carro, 0, 0.4], [p.grid[1], 0.35, 3.6], [p.grid[4], -0.4, 4.2]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; p.e.reflexo = 1; voo(p, s, 1.4, k, [[0, q(172, 27, 6.5, 0, 1, 50)], [3.3, q(196, 21, 5, 0, 1, 50)]]); } },
+  { t: 132.08, nome: "49 poucas curvas, retas longas", faz: (p, k) => { const g = s2(k, 0, 0.75); tracado(p, 1, 13, ([[5480, 5760], [0, 830], [2990, 3790], [4200, 5020]] as [number, number][]).map(([a, b]) => [a, mix(a + 1, b, g)])); p.e.dens = 0.12; foco(p, [230, 40, 0], 1500); livre(p, k, [[0, [240, 1660, 1990], [150, 40, -50], 56], [2.3, [200, 1580, 1930], [145, 40, -40], 56]]); } },
+  { t: 134.34, nome: "50 volante: as marchas subindo", faz: (p, k, t, qd) => { const s0 = 1030, s = p.tel.corre(s0, k), e = conduz(p, p.carro, s, 0); p.carro.ef1!.userData.cockpit!(e, p.tel.em(p.tel.corre(s0, qd - 134.34))); p.carro.capacete!.visible = false; U.sCarro.value = s; tropa(p, s0, k, [[p.grid[1], 0.55, 0.4]]); const a = 0.0012; noCarro(p, p.carro, k, [[0, [0, 0.83, -0.35], [0, 0.690, -0.80], 80], [2.3, [0, 0.84, -0.39], [0, 0.668, -0.80], 71]], [a * Math.sin(t * 71), a * Math.sin(t * 93 + 1), 0]); } },
+  { t: 136.64, nome: "50b cortando o ar", faz: (p, k) => { const s0 = 3000; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[4], 0.42, 3.2]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; p.e.reflexo = 1; voo(p, s, 0, k, [[0, q(192, 34, 12, 0, 0.5, 50)], [2.6, q(168, 24, 8, 0, 0.5, 50)]]); } },
+  { t: 139.20, nome: "51 estabilidade", faz: (p, k) => { const s0 = p.tel.corre(3868, -0.3); tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[0], 0.6, 0.2], [p.grid[4], -0.65, 0.2]]); const x = p.carro.g.position; U.sCarro.value = p.tel.corre(s0, k); livre(p, k, [[0, naPista(p, 3985, 34, 26), [x.x, x.y, x.z], 48], [1.9, naPista(p, 4005, 30, 18), [x.x, x.y, x.z], 46]]); foco(p, naPista(p, 3960, 0, 0), 420); p.e.longe = 900; } },
+  { t: 141.02, nome: "52 freio em brasa", faz: (p, k) => { const s0 = p.tel.corre(FREIA, 0.45), s = p.tel.corre(s0, k); conduz(p, p.carro, s, 0); U.sCarro.value = s; brilha(p, s0, k); p.e.reflexo = 1; noCarro(p, p.carro, k, [[0, [1.95, 0.62, -2.75], [0.62, 0.36, -1.72], 46], [0.75, [1.75, 0.55, -2.5], [0.66, 0.35, -1.72], 42]]); } },
+  { t: 141.72, nome: "53 contornar as chicanes", faz: (p, k) => { const s0 = 880; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[1], -0.7, 0.2], [p.grid[3], 0.7, 0.2]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 0, k, [[0, q(164, 34, 16, 0, 0, 50)], [1.4, q(150, 30, 13, 0, 0, 50)]]); } },
+  // ------------------------------------------------ os tifosi
+  { t: 143.04, nome: "54 algo que transforma Monza", faz: (p, k) => { U.festa.value = 0.6; const s0 = 60; tropa(p, s0, k, [[p.carro, 0, 0.4], [p.grid[0], -0.4, 3.6], [p.grid[1], 0.45, 2.8], [p.grid[2], -0.8, 1.6]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; livre(p, k, [[0, naPista(p, 120, 8, 4), naPista(p, 200, -22, 7), 58], [3.5, naPista(p, 190, 8, 9), naPista(p, 290, -26, 8), 58]]); foco(p, naPista(p, 60, 0, 0), 420); } },
+  { t: 146.46, nome: "55 os tifosi", faz: (p, k, t) => { U.festa.value = 1; const st = p.elenco.setor(300, 6, -1); p.elenco.festa(st, t); perto(p, st, k, [[0, 8.0, 2.0, 1.9, 42], [1.1, 7.0, 1.2, 1.9, 42]]); } },
+  { t: 147.52, nome: "56 arquibancadas de vermelho", faz: (p, k) => { U.festa.value = 1; U.sCarro.value = 420; livre(p, k, [[0, naPista(p, 250, 8, 13), naPista(p, 380, -30, 7), 54], [2.1, naPista(p, 300, 7, 10), naPista(p, 430, -30, 8), 52]]); foco(p, naPista(p, 350, 0, 0), 420); } },
+  { t: 149.58, nome: "57 bandeiras e paixão", faz: (p, k, t) => { U.festa.value = 1; const st = p.elenco.setor(420, 8, -1); p.elenco.festa(st, t); perto(p, st, k, [[0, 12.5, -3.2, 3.2, 46], [2.7, 9.6, 1.0, 2.6, 44]]); } },
+  { t: 152.20, nome: "58 o circuito inteiro pulsa", faz: (p, k) => { U.festa.value = 1; const s0 = 40; tropa(p, s0, k, [[p.carro, 0, 0.4], [p.grid[0], -0.4, 3.6], [p.grid[1], 0.45, 2.8], [p.grid[2], -0.8, 1.4], [p.grid[3], 0.85, 3.8], [p.grid[4], -1.2, 3.2], [p.grid[5], -1.6, 1]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 1.2, k, [[0, q(166, 46, 12, 0, 3, 54)], [3.0, q(188, 40, 18, 0, 2, 56)]]); } },
+  // ------------------------------------------------ fecho
+  { t: 155.22, nome: "59 velocidade", faz: (p, k) => { const s0 = 4560; tropa(p, s0, k, [[p.carro, 0, 0], [p.grid[3], -0.4, 3.4]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, 0, k, [[0, q(64, 58, 26, 10, 0, 50)], [1.5, q(48, 50, 21, 16, 0, 50)]]); } },
+  { t: 156.72, nome: "60 história", faz: (p, k) => { livre(p, k, [[0, noAnel(p, 1130, 4.4, 1.0), noAnel(p, 1142, -3, 1.6), 70], [0.6, noAnel(p, 1133, 3.8, 1.1), noAnel(p, 1145, -3.4, 1.8), 70]]); foco(p, noAnel(p, 1140, 0, 0), 160); } },
+  { t: 157.22, nome: "61 emoção", faz: (p, k, t) => { U.festa.value = 1; const st = p.elenco.setor(560, 7, -1); p.elenco.festa(st, t); perto(p, st, k, [[0, 7.6, 1.8, 1.9, 40], [1, 6.8, 1.0, 1.9, 40]]); } },
+  { t: 158.16, nome: "62 o passado ao lado do presente", faz: (p, k) => { const s0 = p.tel.corre(3520, -1.2); tropa(p, s0, k, [[p.carro, 0, -0.4], [p.grid[1], 0.6, 0.8], [p.grid[2], -0.6, 0.4], [p.grid[4], -1.15, -1]]); U.sCarro.value = 3520; livre(p, k, [[0, [196, 54, -356], [268, 44, -394], 62], [1.4, [186, 60, -352], [266, 44, -394], 60], [2.96, [160, 86, -338], [262, 43, -396], 58]]); foco(p, [266, 44, -394], 300); } },
+  { t: 161.12, nome: "63 cada vez mais rápido", faz: (p, k) => { const s0 = 3150; tropa(p, s0, k, [[p.carro, 0, -0.2], [p.grid[0], 0.5, 1.6], [p.grid[5], -0.5, 1.8]]); const s = p.tel.corre(s0, k); U.sCarro.value = s; voo(p, s, -0.2, k, [[0, q(6, 60, 30, 50, 0, 50)], [2.7, q(-8, 42, 17, 60, 0, 50)]]); } },
+  { t: 163.84, nome: "64 você encararia?", faz: (p, k) => { const s0 = 5600, s = p.tel.corre(s0, k); conduz(p, p.carro, s, 0.6); if (k < 7) { tropa(p, s0, k, [[p.grid[0], -0.5, 3.4], [p.grid[1], 0.6, 3]]); } U.sCarro.value = s; U.festa.value = 0.7; const x = p.carro.g.position, sobe = s2(k, 1.9, 4.6), c = p.d.em(s - 24, 2.4), z = kf(k, [[1.9, { x: -384, y: 70, z: 600, ax: -368, ay: 40, az: 250, f: 58 }], [4.2, { x: -372, y: 150, z: 640, ax: -330, ay: 40, az: 120, f: 56 }], [8.4, { x: 20, y: 1420, z: 1930, ax: 135, ay: 40, az: -70, f: 56 }]]);
+    const pos = new V3(c.x, c.y + 8.5, c.z).lerp(new V3(z.x, z.y, z.z), sobe), alvo = new V3(x.x, x.y + 0.9, x.z - 6).lerp(new V3(z.ax, z.ay, z.az), sobe); p.e.velo = 0.03 * (1 - sobe); p.e.reflexo = k < 2 ? 1 : 0; p.e.dens = mix(1, 0.22, s2(k, 3, 7)); const longe = k > 4.4; if (k > 4.6) tracado(p, s2(k, 4.6, 7.4), 11); foco(p, longe ? [230, 40, 0] : x, longe ? 1500 : 420); p.e.focoCarro = x.clone(); p.e.longe = 900; filma(p, pos, alvo, mix(60, z.f, sobe)); } },
 ];
 
-function naSala(p: Palco, o: THREE.Object3D) { if (o.parent !== p.sala.cena) p.sala.cena.add(o); }
-/** Fim de tarde, asfalto quente: o piloto e um parceiro correm no próprio circuito; a câmera sai do tênis e termina de frente. */
-function correrNaRua(p: Palco, k: number) {
-  const e = extras(p), v = 3.9, s = RUA + v * k, c = p.d.naLinha(s), giro = Math.atan2(c.tx, c.tz); U.dia.value = 1; U.janelas.value = 0.4; p.e.tom = [1.14, 1.02, 0.84]; p.e.molhado = 0.12;
-  [[e.corredor, 1.6, 0, 1.36], [e.parceiro, 3.0, 1.5, 1.42]].forEach((x, i) => { const [q, d, atras, cad] = x as [typeof e.corredor, number, number, number]; const o = p.d.em(s - atras, d); correr(q, k * cad + i * 0.23, 0.9); q.visible = true; q.position.copy(o); q.rotation.set(0, giro, 0); q.userData.ajuste.suor.value = clamp(0.35 + k * 0.07); });
-  const o = p.d.em(s, 2.0), la = new V3(-c.tz, 0, c.tx), fr = new V3(c.tx, 0, c.tz), q = kf(k, [[0, { f: 3.4, l: -0.9, h: 0.38, y: 0.75, v: 46 }], [2.2, { f: 4.2, l: -1.9, h: 0.8, y: 1.05, v: 46 }], [4.4, { f: 4.4, l: -1.0, h: 1.25, y: 1.05, v: 46 }], [6.9, { f: 4.0, l: 0.9, h: 1.6, y: 1.12, v: 46 }]]);
-  const pos = o.clone().addScaledVector(fr, q.f).addScaledVector(la, q.l), al = o.clone(); pos.y += q.h; al.y += q.y; filma(p, pos, al, q.v, { perto: 0.05 }); p.e.foco = o.clone(); p.e.focoCarro = o.clone(); p.e.raioCarro = 5;
-}
+/** Rajada rara do assoalho no fim da reta (uma no vídeo). */
+function faisca(p: Palco, s0: number, k: number, em: number, lado: number) { p.faiscas.por(k, (x) => { const s = p.tel.corre(s0, x); return { s, d: lado, v: p.tel.em(s).v }; }, { chao: p.d, rajadas: [{ t: em, dura: 0.5 }], vCam: new V3().copy(p.d.em(p.tel.corre(s0, k + 0.01), 0)).sub(p.d.em(p.tel.corre(s0, k - 0.01), 0)).divideScalar(0.02) }); }
+/** Disco em brasa na freada da primeira variante: a temperatura vem da velocidade medida desde antes da freada. */
+function brilha(p: Palco, s0: number, k: number) { calor ??= calorDoFreio((x) => p.tel.em(p.tel.corre(FREIA, x)).v, -2, 6); const t = tempoDesde(p, s0) + k; p.brasa.por(calor(t), p.tel.em(p.tel.corre(FREIA, t)).v); }
+const tempoDesde = (p: Palco, s: number) => { let a = -3, b = 6; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (p.tel.corre(FREIA, m) < s) a = m; else b = m; } return (a + b) / 2; };
+/** Câmera de frente para um setor da arquibancada: [tempo, distância, lado, altura, lente]. */
+function perto(p: Palco, st: ReturnType<Palco["elenco"]["setor"]>, k: number, c: [number, number, number, number, number][]) { const z = kf(k, c.map(([t, r, l, h, f]) => [t, { r, l, h, f }] as [number, Record<string, number>])); const o = st.c.clone(), pos = o.clone().addScaledVector(st.fora, z.r).addScaledVector(st.ao, z.l); pos.y += z.h; o.y += 1.25; filma(p, pos, o, z.f); foco(p, st.c, 160); }
+
+export const qual = (t: number) => { let i = 0; while (i < TOMADAS.length - 1 && t >= TOMADAS[i + 1].t - 1e-6) i++; return i; };

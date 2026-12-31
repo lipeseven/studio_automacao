@@ -1,7 +1,7 @@
-// Carro NOVO do canal (preto perolado e vermelho) no traço do Vertical, com o piloto novo sentado e o capacete EF1.
-// É um modelo à parte: o carro azul (heroi em carros.ts) continua como está. A forma e as medidas vêm do carro aprovado
+// O carro do canal (preto perolado e vermelho) no traço do Vertical, com o piloto novo sentado e o capacete EF1.
+// A forma e as medidas vêm do carro aprovado
 // (dados/modelos3d/carro/carro_preto.blend, pelo desenho/fazer.ps1); as cores, o perolado e o borrão das rodas são feitos aqui.
-// Arquivos na pasta `public` do vídeo: carro_ef1/ (a pasta desenho/saida) e capacete_ef1.glb. Mesmo espaço do carro azul:
+// Arquivos na pasta `public` do vídeo: carro_ef1/ (a pasta desenho/saida) e capacete_ef1.glb. Espaço do carro:
 // metros, frente -z, chão y = 0. Pneu de outro composto: carroEF1({ composto: "macio" }). Carros rivais (mesma forma, outras cores): grid_ef1.ts. Cena de sol: carroEF1({ dia: true }) (preto mais neutro e brilho do sol mais estreito). Uso: await carregarCarroEF1(); const c = carroEF1(); c.userData.rolar(metros, v, esterco).
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";

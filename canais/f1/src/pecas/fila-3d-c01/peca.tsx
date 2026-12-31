@@ -2,6 +2,10 @@ import React from 'react'
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion'
 import type { MetaDaPeca, PropsDaPeca } from '../../../../../motores/remotion/base/tipos'
 import { Cena3D } from '../../../../../motores/remotion/base/Cena3D'
+import { embaralhado } from '../../../../../motores/remotion/base/efeitos'
+
+// O número sobe com letras erradas e se decifra atrás do carro.
+const erradas = (t: string) => Array.from(t, (x, i) => (/[\s,.]/.test(x) ? x : 'KMRNHS'[i % 6])).join('')
 
 export const meta: MetaDaPeca = {
   nome: 'Câmera que corre de um carro ao outro',
@@ -49,7 +53,7 @@ export function Peca({ campos: c, quadros, fps, identidade }: PropsDaPeca<any>) 
   const bloco = (palavra: string, nome: string, em: number, x: number) => {
     const k = p(em, 0.5)
     const corpo = Math.min(560, 1500 / (0.54 * Math.max(3, String(palavra ?? '').length)))
-    return { atras: <div style={{ position: 'absolute', left: x, top: 60, width: 1920, textAlign: 'center', fontSize: corpo, lineHeight: 1.16, color: letra, whiteSpace: 'nowrap', opacity: k, transform: `translateY(${(1 - k) * 110}px)` }}>{palavra}</div>,
+    return { atras: <div style={{ position: 'absolute', left: x, top: 60, width: 1920, textAlign: 'center', fontSize: corpo, lineHeight: 1.16, color: letra, whiteSpace: 'nowrap', opacity: k, transform: `translateY(${(1 - k) * 110}px)` }}><span style={{ position: 'relative', display: 'inline-block' }}><span style={{ visibility: 'hidden' }}>{palavra}</span><span style={{ position: 'absolute', left: 0, top: 0 }}>{embaralhado(erradas(String(palavra ?? '')), String(palavra ?? ''), interpolate(f, [em * fps, (em + 0.6) * fps], [0, 1], K), f)}</span></span></div>,
       frente: nome ? <div style={{ position: 'absolute', left: x + 90, bottom: 80, fontFamily: identidade.fontes?.dado?.familia ?? 'Bahnschrift, Arial, sans-serif', fontWeight: 700, fontStretch: '75%', fontSize: 66, lineHeight: 1.2, padding: '8px 28px', background: destaque, color: '#fff', whiteSpace: 'nowrap', clipPath: `inset(0 ${(1 - k) * 100}% 0 0)` }}>{nome}</div> : null }
   }
   const a = bloco(c.palavra1, c.nome1, c.tempoPalavra1 ?? 1, -corre * 2050)

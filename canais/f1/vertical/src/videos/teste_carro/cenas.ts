@@ -42,8 +42,8 @@ const VOLTA: Tomada[] = [
     const c: [number, { s: number }][] = [[0, { s: 1905 }], [0.9, { s: 1966 }], [1.8, { s: 2005 }], [2.9, { s: 2046 }], [3.9, { s: 2094 }], [5, { s: 2163 }]], m = (u: number) => kf(u, c).s, s = m(k), v = (m(k + 0.05) - m(k - 0.05)) / 0.1;
     anda(p, p.carro, s, v); U.sCarro.value = s; p.e.focoCarro = p.carro.g.position.clone();
     polar(p, s, 0, orbita(k, [[0, { ang: 142, r: 8, h: 2.8, olha: 0, oh: 0.5, fov: 56 }], [2.2, { ang: 98, r: 6.6, h: 4.8, olha: 0, oh: 0.3, fov: 70 }], [4.6, { ang: 38, r: 8.4, h: 2.4, olha: 0.4, oh: 0.6, fov: 52 }]]), { dentro: [p.carro], perto: 0.1 }); } },
-  { t: 17.8, nome: "5 passa o carro azul", passa: chic(-1), amostras: 9, faz: (p, k) => {
-    const sa = -75 + 58 * k, sn = sa - 6 + mix(0, 12.5, s2(k, 0, 5.4)), v = 62; anda(p, p.azul, sa, 58, -1.5); anda(p, p.carro, sn, v, 1.35); U.sCarro.value = sn;
+  { t: 17.8, nome: "5 passa o rival", passa: chic(-1), amostras: 9, faz: (p, k) => {
+    const sa = -75 + 58 * k, sn = sa - 6 + mix(0, 12.5, s2(k, 0, 5.4)), v = 62; anda(p, p.rival, sa, 58, -1.5); anda(p, p.carro, sn, v, 1.35); U.sCarro.value = sn;
     const meio = mix(sa, sn, 0.55); p.e.focoCarro = p.d.em(meio, 0); p.e.raioCarro = 11; p.e.foco = p.d.em(meio, 0);
     polar(p, meio, mix(0, 1.1, s2(k, 3, 5)), orbita(k, [[0, { ang: -6, r: 13.5, h: 2.6, olha: 0.5, oh: 0.5, fov: 52 }], [1.4, { ang: -36, r: 11.5, h: 4.2, olha: 0.3, oh: 0.3, fov: 60 }], [2.7, { ang: -90, r: 8.2, h: 5.2, olha: 0, oh: 0.1, fov: 74 }], [4.0, { ang: -146, r: 11.5, h: 3.6, olha: 0, oh: 0.3, fov: 60 }], [5.4, { ang: -172, r: 15, h: 1.8, olha: 0, oh: 0.6, fov: 50 }]]), { perto: 0.1 }); } },
   { t: 23.2, nome: "6 roda e lateral de perto", passa: chic(1), faz: (p, k) => {
@@ -64,17 +64,16 @@ const REFLEXO: Tomada[] = [
 export const TOMADAS = VIDEO.reflexo ? REFLEXO : VOLTA;
 
 // ---------------------------------------------------------------- fotos
-type Foto = { de: P3; para: P3; fov: number; f?: "carro" | "azul"; s?: number; est?: number; dupla?: boolean };
+type Foto = { de: P3; para: P3; fov: number; s?: number; est?: number; dupla?: boolean };
 const foto = (nome: string, o: Foto): Tomada => ({ t: 0, nome, faz: (p) => {
-  const s = o.s ?? 130, f = p[o.f ?? "carro"]; U.sCarro.value = s;
-  if (o.dupla) { anda(p, p.carro, s, 0, -1.25, 0, { esterco: 0 }); anda(p, p.azul, s, 0, 1.25, 0, { esterco: 0 }); p.e.raioCarro = 8; p.e.focoCarro = p.d.em(s, 0); } else { anda(p, f, s, 0, 0, 0, { esterco: o.est ?? 0 }); p.e.focoCarro = f.g.position.clone(); }
+  const s = o.s ?? 130, f = p.carro; U.sCarro.value = s;
+  if (o.dupla) { anda(p, p.carro, s, 0, -1.25, 0, { esterco: 0 }); anda(p, p.rival, s, 0, 1.25, 0, { esterco: 0 }); p.e.raioCarro = 8; p.e.focoCarro = p.d.em(s, 0); } else { anda(p, f, s, 0, 0, 0, { esterco: o.est ?? 0 }); p.e.focoCarro = f.g.position.clone(); }
   p.e.molhado = 0.6; f.g.updateMatrixWorld(true); filma(p, f.g.localToWorld(new V3(...o.de)), f.g.localToWorld(new V3(...o.para)), o.fov, { perto: 0.05 });
 } });
 const ANG: [string, P3, P3, number][] = [["frente 3/4", [3.7, 1.8, -7.0], [0.05, 0.45, -0.55], 48], ["lado", [-7.4, 1.0, -0.25], [0, 0.75, -0.25], 74], ["traseira 3/4", [-3.7, 1.9, 6.8], [0, 0.5, 0.1], 48], ["cima", [0.6, 10.4, -1.2], [0, 0, -0.25], 46], ["frente baixa", [0, 0.55, -6.6], [0, 0.6, 0], 34]];
 export const PROVAS: Tomada[] = [
   ...ANG.map(([n, a, b, f]) => foto(n, { de: a, para: b, fov: f, est: n === "frente 3/4" ? -0.25 : 0 })),
   foto("halo", { de: [0.35, 2.05, 0.85], para: [0, 0.75, -0.75], fov: 46 }), foto("capacete", { de: [1.15, 1.35, -2.0], para: [0, 0.82, -0.35], fov: 38 }), foto("roda", { de: [2.4, 0.65, -2.6], para: [0.8, 0.36, -1.69], fov: 36 }),
-  ...ANG.map(([n, a, b, f]) => foto(n + " azul", { de: a, para: b, fov: f, f: "azul", est: n === "frente 3/4" ? -0.25 : 0 })),
   ...([["equipe e carro", [0.35, 1.7, -8.8], [-0.1, 0.9, -1.4], 58], ["equipe de perto", [0.5, 1.5, -7.9], [0, 0.98, -3.6], 50]] as [string, P3, P3, number][]).map(([n, a, b, f], perto): Tomada => ({ t: 0, nome: n, faz: (p) => {
     const c = p.carro; anda(p, c, 130, 0, 0, 0, { esterco: 0 }); U.sCarro.value = 130; p.e.focoCarro = c.g.position.clone(); p.e.molhado = 0.6; c.g.updateMatrixWorld(true);
     ((perto ? [[0, -3.95, 0], [0.72, -3.7, -0.2], [-0.74, -3.7, 0.2]] : [[1.5, -2.5, -0.15], [-1.3, -3.2, 0.15], [-1.6, -0.9, 0.1]]) as P3[]).forEach(([x, z, giro], i) => { const g = p.bonecos[i]; g.visible = true; g.position.copy(c.g.localToWorld(new V3(x, -0.012, z))); g.quaternion.copy(c.g.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), giro)); });

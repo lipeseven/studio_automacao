@@ -1,20 +1,21 @@
-// O palco: monta a cidade, os dois carros, a sala (cenários fechados), as luzes e o estado de cada quadro. As tomadas
+// O palco: monta a cidade, o nosso carro e um rival, a sala (cenários fechados), as luzes e o estado de cada quadro. As tomadas
 // (cenas.ts) só dizem onde está cada coisa no instante t; nada depende do quadro anterior.
 import * as THREE from "three";
 import { definirTempo } from "../../../../comum/codigo3d/efeitos3d";
 import { carregar, type Dados } from "./dados";
 import { Revelador, duasSombras } from "./luz";
 import { U, animarMundo, ceuNoite, montarMundo, type Vivos } from "./mundo";
-import { equipe, heroi, novo, type Ficha } from "./carros";
+import { equipe, novo, type Ficha } from "./carros";
 import { carregarBonecosEF1 } from "../../../src/comum/bonecos_ef1";
 import { carregarCarroEF1 } from "../../../src/comum/carro_ef1";
+import { rivalEF1 } from "../../../src/comum/grid_ef1";
 
 import VIDEO from "./video.json";
 
 export const SOL = new THREE.Vector3(0.34, 0.86, 0.36).normalize();
 export type Palco = { hemi: THREE.HemisphereLight;
   r: THREE.WebGLRenderer; cena: THREE.Scene; cam: THREE.PerspectiveCamera; rev: Revelador; d: Dados; v: Vivos; sol: THREE.DirectionalLight; sol2: THREE.DirectionalLight;
-  carro: Ficha; azul: Ficha; todos: Ficha[]; bonecos: THREE.Group[]; sombraFeita: string; e: Estado; mini: THREE.WebGLRenderTarget;
+  carro: Ficha; rival: Ficha; todos: Ficha[]; bonecos: THREE.Group[]; sombraFeita: string; e: Estado; mini: THREE.WebGLRenderTarget;
 };
 /** O que uma tomada pode mudar no quadro (volta ao padrão antes de cada uma). */
 export type Estado = { dentro: boolean; molhado: number; velo: number; foco: THREE.Vector3 | null; focoCarro: THREE.Vector3 | null; raioSombra: number; raioCarro: number; escuro: number; tom: [number, number, number]; sat: number; dens: number; /** distância do foco (m) e força do desfoque */ lente: [number, number]; /** brilho do piso dos cenários */ piso: number; /** 0 = ambiente fixo; 1 = o carro novo e a viseira refletem a pista */ reflexo: number };
@@ -46,7 +47,7 @@ export async function montar(canvas: HTMLCanvasElement): Promise<Palco> {
   const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1080 / 1920, 0.3, 14000);
   const v = montarMundo(d), env = ambiente(r);
   cena.environment = env; cena.add(v.grupo);
-  const azul = heroi(cena, cam, r), carro = novo(cena); // o novo é o principal; o azul entra na comparação e na ultrapassagem
+  const rival = novo(cena, rivalEF1(3, 0), false), carro = novo(cena); // o nosso é o principal; o rival entra na comparação e na ultrapassagem
   const hemi = new THREE.HemisphereLight("#d2daff", "#8b8ba8", 1.3); cena.add(hemi);
   const sol = new THREE.DirectionalLight("#fff4e2", 3.3);
   sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096); sol.shadow.radius = 1.8; sol.shadow.autoUpdate = false;
@@ -56,7 +57,7 @@ export async function montar(canvas: HTMLCanvasElement): Promise<Palco> {
   const quente = new THREE.DirectionalLight("#ff9dbb", 0.6); quente.position.set(-0.8, 0.15, -0.3); cena.add(quente);
   const frio = new THREE.DirectionalLight("#6f8dff", 0.8); frio.position.set(0.3, 0.2, 0.9); cena.add(frio);
   const rev = new Revelador(r, 1080, 1920, SOL.clone());
-  return { hemi, r, cena, cam, rev, d, v, sol, sol2, carro, azul, todos: [carro, azul], bonecos: (["pitlane", "homem", "mulher"] as const).map((n) => equipe(cena, n)), sombraFeita: "", e: padrao(), mini: new THREE.WebGLRenderTarget(16, 16) };
+  return { hemi, r, cena, cam, rev, d, v, sol, sol2, carro, rival, todos: [carro, rival], bonecos: (["pitlane", "homem", "mulher"] as const).map((n) => equipe(cena, n)), sombraFeita: "", e: padrao(), mini: new THREE.WebGLRenderTarget(16, 16) };
 }
 
 /** Zera o que a tomada anterior possa ter deixado e marca o instante. */
@@ -64,7 +65,7 @@ export function limpar(p: Palco, t: number) {
   definirTempo(t);
   U.t.value = t; U.sCarro.value = -9999; U.dia.value = 0; U.sol.value.set(-0.75, 0.10, 0.62).normalize(); U.festa.value = 0; U.janelas.value = 1; U.muros.value.set(0, 0, 0, 0); U.fita.value.set(0, 0, 0, 0); U.zona.value.forEach((z) => z.set(0, 0, 0, 0)); p.v.fita.visible = false; p.v.feixes.visible = true; for (const q of Object.values(p.v.partes)) q.visible = true; animarMundo(p.v, t);
   p.e = padrao(); for (const b of p.bonecos) b.visible = false;
-  for (const f of p.todos) { f.g.visible = false; if (f.halo) f.halo.visible = true; f.u.fantasma.value = 0; f.u.preenche.value = f.rolar ? 0.22 : 0.10; if (f.dono) { f.dono.visible = true; f.dono.userData.ajuste.suor.value = 0; f.dono.userData.ajuste.corpoCalor.value = 0; f.dono.userData.ajuste.vidro.value = 0; f.casco!.userData.calor.value = 0; f.casco!.userData.corre.value = t; f.casco!.rotation.set(0, 0, 0); } if (f.g.parent !== p.cena) p.cena.add(f.g); }
+  for (const f of p.todos) { f.g.visible = false; f.u.fantasma.value = 0; f.u.preenche.value = f === p.carro ? 0.22 : 0.12; if (f.g.parent !== p.cena) p.cena.add(f.g); }
 }
 
 const QUENTE = new THREE.Color("#ffe6cc"), TERRA = new THREE.Color("#c08a6a"), OURO = new THREE.Color("#ffd9a0");

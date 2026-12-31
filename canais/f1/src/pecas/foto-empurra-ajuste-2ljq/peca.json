@@ -1,0 +1,24 @@
+{
+  "id": "foto-empurra-ajuste-2ljq",
+  "nome": "Foto que empurra a anterior",
+  "descricao": "Página contínua: a câmera corre da foto da cena anterior para a nova, com borrão no movimento, e segue andando dentro dela.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Página contínua com empurrão de câmera",
+  "ajuda": {
+    "anterior": "A mesma foto que fecha a cena anterior: é ela que sai de quadro. Vazio tira o empurrão.",
+    "direcao": "Lado de onde a foto nova chega; a anterior sai pelo lado oposto.",
+    "anteriorZoom": "Copie o zoom final da cena anterior, para a foto não saltar no corte.",
+    "anteriorX": "Copie o foco horizontal final da cena anterior.",
+    "anteriorY": "Copie o foco vertical final da cena anterior."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-30T05:39:09.440Z"
+  },
+  "usos": []
+}

@@ -1,23 +1,18 @@
-// Os carros do filme: o nosso (atual) com luz própria de contorno, o carro de testes dos anos 60 e o F1 genérico do fim dos anos 80.
+// Os carros do filme: o nosso (preto, src/comum/carro_ef1.ts) e os rivais com luz própria de contorno, o carro de testes dos anos 60 e o F1 genérico do fim dos anos 80.
 // Todos no mesmo espaço (frente -z, chão y = 0) e com o mesmo "traje" de shader: contorno de luz na própria pintura, corte
 // (um carro vira outro ao longo do comprimento) e fantasma (trama que some na média dos subquadros).
 import * as THREE from "three";
-import { carro, casco } from "../../../../comum/codigo3d/Carro3D";
-import { estercar, rolarRodas, rodasRapidas } from "../../../../comum/codigo3d/efeitos3d";
-import { poePilotoNoCarro } from "../../../../comum/codigo3d/freio_cena";
-import type { Mundo } from "../../../../comum/codigo3d/mundo";
+import { casco } from "../../../../comum/codigo3d/Carro3D";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Dados } from "./dados";
 import { bonecoEF1, type NomeBoneco } from "../../../src/comum/bonecos_ef1";
 import { MEDIDAS, carroEF1, type CarroEF1 } from "../../../src/comum/carro_ef1";
-import type { Capacete } from "../../../src/comum/capacete";
-import type { Pessoa } from "../../../src/comum/corpo";
 import type { CapaceteEF1 } from "../../../src/comum/capacete_ef1";
 import { espelhar } from "./reflexo";
 
 export const SEMENTE = { value: 0 }; // subquadro / total: espalha a trama do fantasma
 export type Traje = { inv: { value: THREE.Matrix4 }; corte: { value: THREE.Vector2 }; fantasma: { value: number }; luz: { value: number }; /** quão fino é o contorno de luz */ fio: { value: number }; preenche: { value: number }; corLuz: { value: THREE.Color }; corFantasma: { value: THREE.Color } };
-export type Ficha = { g: THREE.Group; u: Traje; frente: number; tras: number; bitola: number; raio: number; moderno: boolean; giram: THREE.Object3D[]; dianteiras: THREE.Object3D[]; uP?: Traje; volante?: THREE.Object3D; comp: [number, number]; larg: number; alto: number; piloto?: THREE.Object3D; dono?: Pessoa; casco?: Capacete; halo?: THREE.Object3D; capacete?: CapaceteEF1; rolar?: (metros: number, v: number, esterco: number) => void; ef1?: CarroEF1 };
+export type Ficha = { g: THREE.Group; u: Traje; frente: number; tras: number; bitola: number; raio: number; giram: THREE.Object3D[]; dianteiras: THREE.Object3D[]; uP?: Traje; comp: [number, number]; larg: number; alto: number; piloto?: THREE.Object3D; capacete?: CapaceteEF1; rolar?: (metros: number, v: number, esterco: number) => void; ef1?: CarroEF1 };
 
 const novoTraje = (luz: number, preenche: number): Traje => ({ inv: { value: new THREE.Matrix4() }, corte: { value: new THREE.Vector2(0, 0) }, fantasma: { value: 0 }, luz: { value: luz }, fio: { value: 3.4 }, preenche: { value: preenche }, corLuz: { value: new THREE.Color("#fff3dc") }, corFantasma: { value: new THREE.Color("#ffe2a8") } });
 
@@ -54,44 +49,10 @@ function vestir(car: THREE.Object3D, u: Traje, fora: Set<THREE.Object3D> = new S
   car.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !fora.has(m)) m.material = Array.isArray(m.material) ? m.material.map(veste) : veste(m.material); });
 }
 
-/** Carro atual genérico (o nosso modelo). Pintura do canal: azul, branco e amarelo; `dupla` = o segundo carro, claro. */
-export function heroi(cena: THREE.Scene, cam: THREE.PerspectiveCamera, r: THREE.WebGLRenderer, dupla = false): Ficha {
-  const car = carro(dupla ? { base: "#eef0f4", clara: "#ffffff", escura: "#1b2a55", faixa: "#17307c", acento: "#ffc814" } : { base: "#1f4cc4", clara: "#4a86f8", escura: "#10256c", faixa: "#ffffff", acento: "#ffc814" });
-  const antes = new Set(cena.children);
-  cena.add(car);
-  poePilotoNoCarro({ cena, cam, r } as unknown as Mundo, car, 0, { chave: dupla ? "piloto:2" : "piloto:1", cores: { macacao: "#1d3f9e", capacete: dupla ? "#ffffff" : "#ffc814", detalhe: "#ffffff", faixa: dupla ? "#ffc814" : "#ffffff" } });
-  for (const o of [...cena.children]) if (o !== car && !antes.has(o)) car.attach(o);
-  rodasRapidas(car, 40); // cria os discos borrados já aqui (o traje cobre tudo)
-  car.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (!m.isMesh) return;
-    m.castShadow = m.receiveShadow = true;
-    m.frustumCulled = false;
-    for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x instanceof THREE.MeshStandardMaterial) { x.envMapIntensity = x.roughness < 0.45 ? 1.15 : 0.35; x.roughness = x.roughness >= 0.45 ? 1 : Math.min(x.roughness, 0.22); }
-  });
-  // pintura: flechas na lateral e na tampa, ponta do bico (no shader: borda nítida, sem serrilhado)
-  const pintar = (peca: string, corpo: string) => car.traverse((g) => g.userData.peca === peca && g.traverse((o) => {
-    const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
-    if (!m?.vertexColors) return;
-    m.onBeforeCompile = (x) => {
-      x.vertexShader = "varying vec3 vL;\n" + x.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvL = position;");
-      x.fragmentShader = "varying vec3 vL;\n" + x.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>\n{ vec3 branco = ${dupla ? "vec3(0.012, 0.035, 0.22)" : "vec3(0.95)"}, amarelo = vec3(1.0, 0.57, 0.005); ${corpo} }`);
-    };
-    m.customProgramCacheKey = () => "pintura_" + peca + dupla;
-  }));
-  const flecha = "float u = vL.z - 0.22 + (vL.y - 0.4) * 1.3; if (vL.y > 0.24 && u > 0.0 && u < 0.64) diffuseColor.rgb = u < 0.2 ? branco : amarelo;";
-  for (const l of ["sidepod_esquerda", "sidepod_direita"]) pintar(l, flecha);
-  pintar("tampa_do_motor", "if (vL.y > 0.24 && vL.z > 0.95 + (0.75 - vL.y) * 0.9) diffuseColor.rgb = amarelo; else if (vL.y > 0.24 && vL.z > 0.78 + (0.75 - vL.y) * 0.9) diffuseColor.rgb = branco;");
-  pintar("monocoque", "if (vL.z < -2.22) diffuseColor.rgb = amarelo; else if (vL.z < -2.02) diffuseColor.rgb = branco;");
-  const u = novoTraje(0.62, 0.12);
-  vestir(car, u);
-  return { g: car, u, frente: 1.55, tras: 1.85, bitola: 0.8, raio: 0.36, moderno: true, giram: [], dianteiras: [], comp: [-2.78, 2.75], larg: 0.95, alto: 1.05 };
-}
-
 /** Boneco novo da equipe, com o mesmo contorno de luz dos carros. */
 export function equipe(cena: THREE.Scene, nome: NomeBoneco) { const g = bonecoEF1(nome), u = novoTraje(0.3, 0.2); u.corLuz.value.set("#c3ccff"); const fora = new Set<THREE.Object3D>(); (g.userData.capacete as THREE.Object3D | undefined)?.traverse((o) => { fora.add(o); }); vestir(g, u, fora); g.visible = false; cena.add(g); return g; }
 
-/** Carro novo do canal (preto perolado e vermelho) com o piloto novo: mesmo traje do azul, na tinta de dia e com o contorno mais neutro (na noite ele é forte e frio). */
+/** Carro novo do canal (preto perolado e vermelho) com o piloto novo: mesmo traje dos outros carros, na tinta de dia e com o contorno mais neutro (na noite ele é forte e frio). */
 export function novo(cena: THREE.Scene): Ficha {
   const car = carroEF1({ dia: true, cockpit: true }), u = novoTraje(0.75, 0.2), uP = novoTraje(0.3, 0.2), dele = new Set<THREE.Object3D>(); cena.add(car);
   u.fio.value = 8; u.corLuz.value.set("#e4e8fa"); uP.corLuz.value.set("#e4e8fa"); uP.inv = u.inv;
@@ -99,7 +60,7 @@ export function novo(cena: THREE.Scene): Ficha {
   vestir(car.userData.piloto, uP, capacete); vestir(car, u, dele);
   // reflexo da pista (só age com p.e.reflexo > 0): de dia, com metade da força da noite, senão o céu deixa o preto cinza
   espelhar(car, (m, o) => (o.name === "ef1_viseira" ? 9 : o.name === "ef1_transparente" ? 2 : capacete.has(o) ? (m.roughness < 0.3 ? 5 : 0) : m.roughness < 0.35 ? 5.5 : 0));
-  return { g: car, u, uP, ...MEDIDAS, moderno: false, giram: [], dianteiras: [], capacete: car.userData.capacete, rolar: car.userData.rolar, ef1: car };
+  return { g: car, u, uP, ...MEDIDAS, giram: [], dianteiras: [], capacete: car.userData.capacete, rolar: car.userData.rolar, ef1: car };
 }
 
 // ---------------------------------------------------------------- peças simples com cor por vértice (juntadas: cada carro de época = casca + escuro + 4 rodas)
@@ -139,7 +100,7 @@ const capaceteG = (y: number, z: number, cor: string, faixa: string, viseira = "
   const g = new THREE.SphereGeometry(0.135, 28, 20); g.scale(1, 1.06, 1.14);
   return pronta(g.toNonIndexed(), (x, h, w) => (h > -0.005 && h < 0.062 && w < -0.015 ? viseira : Math.abs(h - 0.088) < 0.018 || Math.abs(h + 0.055) < 0.014 ? faixa : cor)).translate(0, y, z);
 };
-function montar(brilho: THREE.BufferGeometry[], fosco: THREE.BufferGeometry[], rodas: [THREE.BufferGeometry, number, number, number][], f: Omit<Ficha, "g" | "u" | "giram" | "dianteiras" | "moderno">, luz: number, dono: THREE.BufferGeometry[] = []): Ficha {
+function montar(brilho: THREE.BufferGeometry[], fosco: THREE.BufferGeometry[], rodas: [THREE.BufferGeometry, number, number, number][], f: Omit<Ficha, "g" | "u" | "giram" | "dianteiras">, luz: number, dono: THREE.BufferGeometry[] = []): Ficha {
   const g = new THREE.Group(), giram: THREE.Object3D[] = [], dianteiras: THREE.Object3D[] = [];
   const mB = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.26, metalness: 0.05, envMapIntensity: 0.95, side: THREE.DoubleSide }), mF = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, envMapIntensity: 0.3, side: THREE.DoubleSide });
   g.add(new THREE.Mesh(mergeGeometries(brilho)!, mB), new THREE.Mesh(mergeGeometries(fosco)!, mF));
@@ -148,7 +109,7 @@ function montar(brilho: THREE.BufferGeometry[], fosco: THREE.BufferGeometry[], r
   g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
   const u = novoTraje(luz, 0.09);
   vestir(g, u);
-  return { g, u, giram, dianteiras, moderno: false, piloto, ...f };
+  return { g, u, giram, dianteiras, piloto, ...f };
 }
 
 export type Tinta = { base: string; faixa: string; escura: string; capacete: string; capFaixa: string; asa?: string };
@@ -208,11 +169,7 @@ export function assentar(dd: Dados, f: Ficha, o: Pose) {
     let cv = 0; for (let i = -4; i <= 4; i++) cv += dd.naLinha(s + i * 2).curv / 9;
     f.rolar(m, v, o.esterco ?? -Math.sign(cv) * 0.3 * (1 - Math.exp(-Math.abs(cv) * 3.4 / 0.09)));
   }
-  else if (f.moderno) {
-    f.g.traverse((x) => { if (x.name === "borrao") x.visible = false; });
-    estercar(f.g, est);
-    rolarRodas(f.g, m, v);
-  } else {
+  else {
     for (const r of f.giram) r.rotation.x = -((m / f.raio) % (Math.PI * 2));
     for (const r of f.dianteiras) r.rotation.y = est;
   }

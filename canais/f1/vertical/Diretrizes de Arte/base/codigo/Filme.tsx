@@ -1,57 +1,67 @@
-// O vídeo: escolhe a tomada pelo tempo, soma os subquadros, faz a passagem entre tomadas e põe a legenda por cima (números e títulos são objetos 3D da cena).
+// O vídeo: escolhe a tomada pelo tempo, soma os subquadros e põe por cima só o texto (legenda no padrão do vertical, título e os números falados).
 import { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, Freeze, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
-import { Legenda, type Palavra } from "../../../src/comum/kit";
-import { TOMADAS, esconderExtras, type Tomada } from "./cenas";
-import { SEMENTE } from "./carros";
-import { PROVAS } from "./provas";
-import { aplicar, limpar, montar, semSombra, tapado, type Palco } from "./palco";
-import { clamp, naTela } from "./rig";
+import { FONTE, Legenda, entra, type Palavra } from "../../../src/comum/kit";
+import { TOMADAS, qual } from "./cenas";
+import { fotografar } from "./reflexo";
+import { aplicar, limpar, medir, montar, semSombra, type Palco } from "./palco";
+import { naTela } from "./rig";
 import PALAVRAS from "./tempos_voz.json";
 import VIDEO from "./video.json";
 
 export const DURACAO = VIDEO.duracao;
-export const Filme: React.FC<{ amostras: number; auditar?: boolean; medir?: boolean; provas?: boolean; lista?: number[] }> = ({ amostras, auditar, provas, lista: folha }) => {
+type Texto = { de: number; ate: number; y: number; x?: number; linhas: { t: string; tam: number; cor?: string; em?: number }[] };
+const AMARELO = "#ffd02a";
+const TEXTOS: Texto[] = [
+  { de: 1.0, ate: 3.6, y: 300, linhas: [{ t: "O TEMPLO", tam: 104, em: 1.06 }, { t: "DA VELOCIDADE", tam: 104, cor: AMARELO, em: 1.45 }] },
+  { de: 21.3, ate: 22.92, y: 535, linhas: [{ t: "1922", tam: 170, cor: AMARELO }] },
+  { de: 36.2, ate: 37.6, y: 535, linhas: [{ t: "1950", tam: 170, cor: AMARELO }] },
+  { de: 45.62, ate: 46.8, y: 535, linhas: [{ t: "1980", tam: 170, cor: AMARELO }] },
+  { de: 50.24, ate: 52.1, y: 1120, x: 610, linhas: [{ t: "5,793 km", tam: 104, cor: AMARELO }] },
+  { de: 52.5, ate: 53.5, y: 1120, x: 610, linhas: [{ t: "11 curvas", tam: 104 }] },
+];
+const sombraT = "0 4px 0 rgba(13,31,92,.55), 0 6px 26px rgba(13,31,92,.6)";
+
+export const Filme: React.FC<{ amostras: number; auditar?: boolean; lista?: number[] }> = ({ amostras, auditar, lista: folha }) => {
   const ref = useRef<HTMLCanvasElement>(null), palco = useRef<Palco | null>(null);
   const [pronto, setPronto] = useState(false);
   const q = useCurrentFrame(), { fps } = useVideoConfig(), t = folha ? (folha[q] ?? 0) : q / fps;
-  const [alca] = useState(() => delayRender("Singapura", { timeoutInMilliseconds: 280000 }));
+  const [alca] = useState(() => delayRender("Monza", { timeoutInMilliseconds: 280000 }));
   useLayoutEffect(() => {
     if (!palco.current) {
       if (!pronto) void montar(ref.current!).then((p) => { palco.current = p; setPronto(true); }, (e) => { console.error("ERRO_MONTAR " + (e as Error).stack); });
       return;
     }
-    const p = palco.current, qual = (x: number) => { if (provas) return PROVAS[Math.floor(x)] ?? PROVAS[0]; let i = 0; while (i < TOMADAS.length - 1 && x >= TOMADAS[i + 1].t - 1e-6) i++; return TOMADAS[i]; };
-    const tom = qual(t), N = Math.max(1, Math.round((amostras * (tom.amostras ?? 8)) / 8));
+    const p = palco.current, n = qual(t), T = TOMADAS[n], N = Math.max(1, amostras);
     try {
-      if (auditar && q === 0) { // percorre o filme inteiro sem desenhar e lista carro no quadro sem sombra (só as tomadas na cidade)
-        const l: string[] = []; for (let i = 0; i < DURACAO * fps; i += 2) { const x = i / fps, T = qual(x); esconderExtras(); limpar(p, x); T.faz(p, x - T.t, x); if (p.e.dentro) continue; const r = semSombra(p, naTela); if (r.length) l.push(`${T.nome}|${x.toFixed(2)}|${r.join(" ")}`); }
-        const por = new Map<string, string[]>(); for (const x of l) { const [n, a, r] = x.split("|"); (por.get(n) ?? por.set(n, []).get(n)!).push(a + " " + r); }
-        for (const T of TOMADAS) { const fim = TOMADAS[TOMADAS.indexOf(T) + 1]?.t ?? DURACAO, v: string[] = []; for (let x = T.t + 0.05; x < fim; x += 0.3) { esconderExtras(); limpar(p, x); T.faz(p, x - T.t, x); if (p.e.dentro) break; const h = tapado(p); if (h) v.push(`${x.toFixed(1)}(${h.toFixed(1)})`); } if (v.length) console.error(`TAPADO ${T.nome}: ${v.join(" ")}`); }
-        console.error(`AUDITORIA ${por.size} tomadas`); por.forEach((v, n) => console.error(`SEM_SOMBRA ${n} n=${v.length} DE ${v[0]} ATE ${v[v.length - 1]}`));
+      if (auditar && q === 0) { // o filme inteiro sem desenhar: carro no quadro fora do mapa da sombra fina
+        const por = new Map<string, string[]>(), med = new Map<string, { t: number; n: number; soma: number; carros: number; copa: string[] }>(); let vistos = 0;
+        for (let i = 0; i < DURACAO * fps; i += 6) { const x = i / fps, X = TOMADAS[qual(x)]; limpar(p, x); X.faz(p, x - X.t, x, x); aplicar(p, x, 0, 1); const r = semSombra(p, naTela), md = medir(p, naTela), z = med.get(X.nome) ?? { t: X.t, n: 0, soma: 0, carros: 0, copa: [] }; med.set(X.nome, z); z.n++; if (md.campo) { z.soma += md.campo; z.carros++; } if (md.copa) z.copa.push(x.toFixed(1)); vistos += r.vistos; if (r.ruins.length) (por.get(X.nome) ?? por.set(X.nome, []).get(X.nome)!).push(`${x.toFixed(2)} ${r.ruins.join(" ")}`); }
+        console.error("MEDIDA " + [...med].map(([nome, z]) => [nome, z.t.toFixed(2), (z.n / 10).toFixed(1), z.carros ? (z.soma / z.carros).toFixed(0) : "-", z.copa.length ? "COPA " + z.copa.join(" ") : ""].join("|")).join("#"));
+        console.error(`AUDITORIA ${por.size} tomadas com carro sem sombra (${vistos} carros vistos)`); por.forEach((v, nome) => console.error(`SEM_SOMBRA ${nome} n=${v.length} DE ${v[0].slice(0, 110)} ATE ${v[v.length - 1].slice(0, 110)}`));
       }
-      // `passa` da tomada diz como ela entra: máscara (iris, faixa) ou fusão usam as duas tomadas; chicote e clarão são do acabamento
-      const i0 = provas ? 0 : TOMADAS.indexOf(tom), ant = i0 > 0 ? TOMADAS[i0 - 1] : null, pa = provas ? undefined : tom.passa, k0 = t - tom.t, u = pa ? k0 / pa.dur : 9, dupla = !!(pa && ant && u < 1 && (pa.tipo === "iris" || pa.tipo === "faixa" || pa.tipo === "fusao"));
-      const desenha = (T: Tomada, i: number, n: number) => () => {
-        const ts = Math.max(T === tom ? tom.t : 0, t - ((i / n) * 0.5) / fps); esconderExtras(); limpar(p, ts); T.faz(p, ts - T.t, ts); aplicar(p, ts); SEMENTE.value = i / n;
-        return { cena: p.e.dentro ? p.sala.cena : p.cena, cam: p.cam }; // o borrão nunca atravessa o corte
-      };
-      const av = clamp(u) * clamp(u) * (3 - 2 * clamp(u)), lista: Parameters<typeof p.rev.quadro>[0] = [];
-      if (!dupla) for (let i = 0; i < N; i++) lista.push({ peso: 1 / N, desenha: desenha(tom, i, N) });
-      else { const n = Math.max(2, Math.round(N * 0.7)), tp = pa!.tipo === "iris" ? 1 : 2; for (const [T, z] of [[ant!, 0], [tom, 1]] as const) for (let i = 0; i < n; i++) lista.push(pa!.tipo === "fusao" ? { peso: (z ? av : 1 - av) / n, desenha: desenha(T, i, n) } : { peso: 1 / n, mascara: [tp, av, z, pa!.lado ?? 1], desenha: desenha(T, i, n) }); }
-      // chicote: o quadro escorre de lado (ou para cima) um pouco antes e logo depois do corte
-      const prox = provas ? undefined : TOMADAS[i0 + 1]; let ch: [number, number] = [0, 0], cl = 0;
-      const forca = (q: Tomada | undefined, x: number) => { if (q?.passa?.tipo === "chicote") { const f = x < 0 ? Math.max(0, 1 + x / 0.13) ** 2 : Math.max(0, 1 - x / 0.24) ** 2, l = q.passa.lado ?? 1; ch = q.passa.alto ? [0, 0.62 * f * l] : [0.85 * f * l, 0]; } if (q?.passa?.tipo === "clarao" && x >= 0) cl = 0.9 * Math.max(0, 1 - x / 0.28) ** 2; };
-      forca(tom, k0); if (prox && prox.t - t < 0.13) forca(prox, t - prox.t);
-      p.rev.final.uniforms.chicote.value.set(...ch); p.rev.final.uniforms.clarao.value = cl; p.rev.quadro(lista, () => p.e.velo);
-    } catch (e) { console.error("ERRO_CENA " + tom.nome + " " + (e as Error).stack); }
+      // os subquadros (um pouco antes do instante) ficam na mesma tomada; na fusão, a anterior segue por baixo
+      const uma = (X: typeof T, i: number, m: number, peso: number) => ({ peso, desenha: () => {
+        const ts = t - ((i / m) * 0.5) / fps; limpar(p, ts); X.faz(p, ts - X.t, ts, t); velo = Math.max(velo, p.e.velo * peso * m); aplicar(p, ts, i, m); fotografar(p, i, m); return { cena: p.cena, cam: p.cam };
+      } });
+      limpar(p, t); T.faz(p, t - T.t, t, t); let velo = p.e.velo; const lista: ReturnType<typeof uma>[] = [];
+      if (T.funde && t < T.t + T.funde) { const k = (t - T.t) / T.funde, a = k * k * (3 - 2 * k), m = Math.max(2, Math.ceil(N / 2)); for (let i = 0; i < m; i++) lista.push(uma(TOMADAS[n - 1], i, m, (1 - a) / m)); for (let i = 0; i < m; i++) lista.push(uma(T, i, m, a / m)); }
+      else for (let i = 0; i < N; i++) lista.push(uma(T, i, N, 1 / N));
+      p.rev.quadro(lista, velo);
+    } catch (e) { console.error("ERRO_CENA " + T.nome + " " + (e as Error).stack); }
     p.r.getContext().finish();
     continueRender(alca);
   });
+  const legenda = t >= 3.62 && t < 171.6;
   return (
-    <AbsoluteFill style={{ background: "#060a1c" }}>
+    <AbsoluteFill style={{ background: "#8fc4ee" }}>
       <canvas ref={ref} width={1080} height={1920} style={{ position: "absolute", width: 1080, height: 1920 }} />
-      {t >= 4.05 && !provas && <Freeze frame={Math.round(t * fps)}><Legenda palavras={PALAVRAS as Palavra[]} estilo={{ fundo: "#0a1030", opacidade: 0.62, branca: true }} /></Freeze>}
+      {TEXTOS.filter((x) => t >= x.de && t < x.ate).map((x) => (
+        <div key={x.de} style={{ position: "absolute", top: x.y, left: x.x ?? 0, right: 0, textAlign: "center", fontFamily: FONTE, fontWeight: 900, lineHeight: 1.12, letterSpacing: 1, color: "#fff", opacity: 1 - entra(t, x.ate - 0.25, 0.25), textShadow: sombraT }}>
+          {x.linhas.map((l) => <div key={l.t} style={{ fontSize: l.tam, opacity: t >= (l.em ?? x.de) ? entra(t, l.em ?? x.de, 0.2) : 0, color: l.cor ?? "#fff" }}>{l.t}</div>)}
+        </div>
+      ))}
+      {legenda && <Freeze frame={Math.round(t * fps)}><Legenda palavras={PALAVRAS as Palavra[]} estilo={{ fundo: "#0e1530", opacidade: 0.6, branca: true }} /></Freeze>}
     </AbsoluteFill>
   );
 };

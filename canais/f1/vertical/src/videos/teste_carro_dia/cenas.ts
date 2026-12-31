@@ -11,7 +11,7 @@ type P3 = [number, number, number];
 const V3 = THREE.Vector3;
 
 /** Carro no metro `s` a `v` m/s; a câmera fica presa a ele (frente = -z, direita = +x). */
-type Preso = { s: number; v?: number; est?: number; refl?: number; de: P3; para: P3; fov: number; quem?: "carro" | "azul" };
+type Preso = { s: number; v?: number; est?: number; refl?: number; de: P3; para: P3; fov: number; quem?: "carro" | "rival" };
 const preso = (nome: string, o: Preso): Foto => ({ nome, faz: (p, k) => {
   const f: Ficha = p[o.quem ?? "carro"], v = o.v ?? 0, s = o.s + v * k; anda(p, f, s, v, 0, k, { esterco: o.est ?? (v ? undefined : 0) }); U.sCarro.value = s; p.e.focoCarro = f.g.position.clone(); p.e.reflexo = o.refl ?? 0;
   f.g.updateMatrixWorld(true); filma(p, f.g.localToWorld(new V3(...o.de)), f.g.localToWorld(new V3(...o.para)), o.fov, { perto: 0.05 }); } });
@@ -24,9 +24,9 @@ const comEquipe = (nome: string, s: number, onde: P3[], de: P3, para: P3, fov: n
   const c = p.carro; anda(p, c, s, 0, 0, 0, { esterco: 0 }); U.sCarro.value = s; p.e.focoCarro = c.g.position.clone(); p.e.reflexo = refl; c.g.updateMatrixWorld(true);
   onde.forEach(([x, z, giro], i) => { const g = p.bonecos[i]; g.visible = true; g.position.copy(c.g.localToWorld(new V3(x, -0.012, z))); g.quaternion.copy(c.g.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), giro)); });
   filma(p, c.g.localToWorld(new V3(...de)), c.g.localToWorld(new V3(...para)), fov, { perto: 0.05 }); } });
-/** O azul e o novo lado a lado, parados, como vão conviver em Monza. */
+/** O nosso e um rival lado a lado, parados. */
 const juntos = (nome: string, s: number, de: P3, para: P3, fov: number): Foto => ({ nome, faz: (p) => {
-  anda(p, p.carro, s, 0, -1.4, 0, { esterco: 0 }); anda(p, p.azul, s, 0, 1.4, 0, { esterco: 0 }); U.sCarro.value = s; p.e.focoCarro = p.d.em(s, 0); p.e.raioCarro = 8; const g = p.carro.g;
+  anda(p, p.carro, s, 0, -1.4, 0, { esterco: 0 }); anda(p, p.rival, s, 0, 1.4, 0, { esterco: 0 }); U.sCarro.value = s; p.e.focoCarro = p.d.em(s, 0); p.e.raioCarro = 8; const g = p.carro.g;
   filma(p, g.localToWorld(new V3(...de)), g.localToWorld(new V3(...para)), fov, { perto: 0.05 }); } });
 
 const PERTO: [string, Omit<Preso, "refl">][] = [
@@ -46,6 +46,6 @@ export const FOTOS: Foto[] = [
   volta("aberta alta", 1215, 64, { ang: 160, r: 34, h: 15, olha: 0, oh: 1, fov: 52 }),
   comEquipe("equipe e carro", 40, [[1.5, -2.5, -0.15], [-1.3, -3.2, 0.15], [-1.6, -0.9, 0.1]], [0.35, 1.7, -8.8], [-0.1, 0.9, -1.4], 58),
   comEquipe("equipe de perto", 40, [[0, -3.95, 0], [0.72, -3.7, -0.2], [-0.74, -3.7, 0.2]], [0.5, 1.5, -7.9], [0, 0.98, -3.6], 50),
-  juntos("azul e novo", 1568, [2.9, 2.5, -9.4], [1.45, 0.4, -0.4], 52),
+  juntos("nosso e rival", 1568, [2.9, 2.5, -9.4], [1.45, 0.4, -0.4], 52),
   ...PERTO.flatMap(([n, o]) => [0, 1].map((r) => preso(`${n} ${r ? "com" : "sem"} reflexo`, { ...o, refl: r }))),
 ];

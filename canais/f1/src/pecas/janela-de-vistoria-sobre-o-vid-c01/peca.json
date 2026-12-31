@@ -1,0 +1,44 @@
+{
+  "id": "janela-de-vistoria-sobre-o-vid-c01",
+  "nome": "Janela de vistoria sobre o vídeo",
+  "descricao": "Um dado parece explicar o vídeo; a imagem escurece e uma janela nítida percorre o quadro como lupa de vistoria até parar no ponto suspeito, enquanto o dado se apaga.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "formato": "horizontal",
+  "tecnica": "original",
+  "exclusiva": true,
+  "ajuda": {
+    "video": "Aparece em tela cheia e, ao mesmo tempo, em cor e nítido dentro da janela.",
+    "videoInicio": "Pula os primeiros segundos do clipe. Some a duração da cena vezes a velocidade: o total precisa caber no clipe.",
+    "velocidade": "1 é a velocidade normal; 0,9 deixa o clipe um pouco mais lento e faz ele durar mais.",
+    "rotulo": "Linha pequena que diz de que é o número. Vazio deixa só o número.",
+    "dado": "Número grande que parece ser a resposta; fica parado, sem contagem.",
+    "tempoTarja": "Instante em que a tarja clara começa a se abrir da esquerda para a direita.",
+    "tempoJanela": "Prenda à palavra que levanta a suspeita: a cor some, a imagem escurece e a janela se abre.",
+    "tempoPercurso": "Quando a janela sai da primeira parada e começa a procurar.",
+    "tempoPara": "Quando a janela chega à parada final e a borda muda de cor. Quanto mais perto do começo do percurso, mais rápido ela anda.",
+    "tempoApaga": "Prenda à palavra que descarta o número: a tarja some e só a janela continua acesa.",
+    "brilho": "De 0 a 1: 0,45 deixa a imagem em volta com 45% da luz; 1 não escurece.",
+    "ampliacao": "1 mostra a imagem no tamanho real; 1,15 aumenta 15%, como uma lupa.",
+    "janelaLargura": "Em pixels, num quadro de 1920 de largura.",
+    "janelaAltura": "Em pixels, num quadro de 1080 de altura.",
+    "janelaX1": "Centro da janela quando ela se abre: 0 é a esquerda do quadro, 1 é a direita.",
+    "janelaY1": "Centro da janela quando ela se abre: 0 é o alto do quadro, 1 é a base.",
+    "janelaX2": "Ponto que a janela examina no meio do caminho: 0 é a esquerda, 1 é a direita.",
+    "janelaY2": "Ponto que a janela examina no meio do caminho: 0 é o alto, 1 é a base.",
+    "janelaX3": "Onde a janela termina, sobre a pista à frente: 0 é a esquerda, 1 é a direita.",
+    "janelaY3": "Onde a janela termina: 0 é o alto, 1 é a base. Ela para sozinha na margem do quadro.",
+    "corTarja": "Fundo cheio atrás do rótulo e do número.",
+    "corTexto": "Vale para o rótulo e o número; precisa contrastar com a tarja.",
+    "corJanela": "Contorno da janela enquanto ela percorre a imagem.",
+    "corAchado": "Contorno que a janela assume ao parar, como sinal de que há algo ali."
+  },
+  "estado": "candidata",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-30T16:17:15.189Z"
+  },
+  "usos": []
+}

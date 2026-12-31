@@ -1,276 +1,295 @@
-========================================================================
-EXPLICANDO F1 — BRIEFING DE PRODUÇÃO
-========================================================================
-TEMA: Singapura — O desafio de correr no calor extremo
-DURAÇÃO-ALVO: 120–140 segundos | Reels vertical 9:16 | Animação 3D
-ESTILO: Cinematográfico e imersivo, construído como uma escalada de desgaste: a cidade iluminada → o cockpit abafado → a exigência contínua de Marina Bay → a preparação dos pilotos → a resposta da FIA com o sistema de resfriamento. A pista e o ambiente conduzem a narrativa; o equipamento aparece como consequência do problema, não como assunto isolado.
+EXPLICANDO F1
+ITÁLIA — MONZA: O TEMPLO DA VELOCIDADE
 
-========================================================================
+DURAÇÃO-ALVO: 2min10s a 2min30s
+FORMATO: Vertical 9:16
+ESTILO: Animação 3D cinematográfica. Monza e seu parque são protagonistas. Carro genérico de F1, sem logos ou patrocinadores. Paleta azul-marinho, branco e amarelo; vermelho apenas para alertas pontuais. Preservar a escala e a geografia real do circuito.
+
+============================================================
 1. ROTEIRO (TEXTO FALADO)
-========================================================================
+============================================================
 
-Singapura: o desafio de correr no calor extremo.
+Monza: o Templo da Velocidade.
 
-Em Singapura, a corrida acontece à noite. Mas, para os pilotos, a sensação pode ser a de estar competindo dentro de uma sauna.
+No meio de um parque, cercada por árvores, existe uma pista onde os carros passam mais tempo acelerando do que em quase qualquer outro lugar da Fórmula 1.
 
-Mesmo depois que o sol desaparece, o calor e a umidade continuam altos. E, dentro do cockpit, a temperatura pode chegar perto dos 60 graus.
+Essa é Monza. Um circuito construído para a velocidade, onde retas enormes terminam em freadas violentas e cada oportunidade de ultrapassagem pode mudar a corrida.
 
-Agora imagine enfrentar isso usando macacão antichamas, luvas, botas e capacete, enquanto pilota no limite por quase duas horas.
+A história começou em 1922. Construído em apenas 110 dias, o Autódromo de Monza foi um dos primeiros circuitos permanentes do mundo. E, desde o início, já nasceu com uma ambição: levar os carros cada vez mais rápido.
 
-É essa combinação que faz de Marina Bay um dos desafios físicos mais exigentes da Fórmula 1.
+A Fórmula 1 correu ali pela primeira vez em 1950, na temporada inaugural do campeonato mundial. Desde então, Monza se tornou a casa tradicional do Grande Prêmio da Itália, com apenas uma exceção: em 1980, a corrida foi disputada em Imola.
 
-O circuito passa pelo coração de Singapura. É uma pista de rua, cercada por muros, com curvas em sequência e um asfalto bastante irregular. O traçado atual tem 19 curvas. Não existe uma longa sequência de retas para aliviar o esforço: o piloto freia, muda de direção, acelera e repete tudo isso volta após volta.
+O traçado atual tem 5,793 quilômetros e 11 curvas. Mas não se deixe enganar pelo número de curvas. Monza é feita de longas acelerações, poucas curvas de alta velocidade e chicanes que obrigam os pilotos a frear muito forte.
 
-E o calor não é apenas desconforto. Com tanta roupa de proteção, o suor tem mais dificuldade para evaporar. O corpo perde líquido, acumula calor e precisa continuar trabalhando com precisão. Em Marina Bay, até uma pequena queda de concentração pode custar caro.
+Na primeira variante, no fim da reta principal, os carros chegam em altíssima velocidade e precisam reduzir drasticamente para passar por uma sequência apertada de curvas. É um dos pontos mais importantes para as ultrapassagens.
 
-Por isso, a preparação começa antes mesmo da chegada ao circuito. Os pilotos trabalham a aclimatação ao calor, reforçam a hidratação e fazem treinos específicos para suportar o esforço. Algumas equipes também recorrem a saunas e ambientes aquecidos para simular parte dessas condições. Depois das sessões, toalhas geladas e banhos de gelo ajudam na recuperação.
+Depois, a pista mergulha pelo parque, entre árvores e áreas verdes. Vêm as curvas de Lesmo, a sequência da Variante Ascari e, por fim, a longa Curva Alboreto, ainda conhecida por muitos como Parabolica.
 
-Mas, em 2025, a Fórmula 1 deu um passo além.
+E é na saída da Parabolica que a velocidade cobra precisão. Um carro pode chegar ao limite, perder a traseira e escapar da pista em uma fração de segundo. Em Monza, até uma curva que parece abrir para a reta pode terminar em um impacto violento.
 
-Pela primeira vez, a FIA declarou oficialmente risco por calor para o Grande Prêmio de Singapura. A previsão indicava um índice de calor acima de 31 graus durante a corrida. Com isso, o uso do sistema de resfriamento do piloto passou a ser obrigatório.
+Mas Monza guarda uma parte da história que parece pertencer a outro circuito.
 
-O sistema funciona com um colete especial, ligado a uma estrutura que faz circular fluido refrigerado por pequenos tubos próximos ao corpo. A ideia não é climatizar o cockpit, mas oferecer resfriamento adicional ao piloto enquanto ele está dentro do carro.
+Ao lado da pista atual estão as estruturas do antigo anel de alta velocidade: duas curvas inclinadas de concreto, construídas para permitir velocidades extremas. Esse traçado oval chegou a ser combinado com a pista convencional, formando um percurso de aproximadamente dez quilômetros.
 
-E isso mostra como Singapura é uma corrida diferente. A tecnologia não está ali apenas para buscar mais velocidade. Ela também precisa ajudar a proteger quem está no cockpit.
+Hoje, o anel está fora de uso, mas suas estruturas continuam de pé. E, quando você olha para aquelas curvas inclinadas, entende até onde Monza já levou a busca pela velocidade.
 
-Porque, em Marina Bay, os pilotos não enfrentam apenas os muros, as curvas e os adversários. Eles precisam atravessar quase duas horas de calor e umidade, sem perder a precisão.
+Só que correr rápido não é simplesmente acelerar o tempo todo. Com poucas curvas e retas tão longas, os carros precisam de uma configuração específica: pouca resistência ao ar para ganhar velocidade, mas estabilidade suficiente para frear e contornar as chicanes.
 
-A corrida termina sob as luzes da cidade. Mas o verdadeiro desafio acontece dentro do carro, volta após volta.
+E existe algo que transforma Monza em uma experiência única: os Tifosi. As arquibancadas tomadas de vermelho, as bandeiras e a paixão dos torcedores fazem o circuito inteiro parecer pulsar junto com a corrida.
 
-========================================================================
+Monza é velocidade, história e emoção. Um lugar onde o passado ainda está visível ao lado da pista, enquanto os carros continuam tentando ir mais rápido.
+
+E você: encararia uma volta no Templo da Velocidade, sabendo que, em Monza, cada reta termina em uma freada no limite?
+
+============================================================
 2. O QUE FOI FEITO COM O BRIEFING INICIAL
-========================================================================
+============================================================
 
 APROVEITADO
-- O tema central foi mantido: o desgaste físico provocado pelo calor e pela umidade no GP de Singapura.
-- O contraste entre corrida noturna e cockpit extremamente quente abre o vídeo.
-- Marina Bay aparece como parte do desafio, não apenas como pano de fundo.
-- A preparação dos pilotos e a introdução do sistema de resfriamento em 2025 entram como progressão narrativa.
+- A identidade de Monza como “Templo da Velocidade”.
+- O contraste entre longas retas e freadas fortes nas chicanes.
+- O parque e as árvores como parte da identidade visual do circuito.
+- O antigo anel oval inclinado como elemento histórico e visual marcante.
+- A presença dos Tifosi como parte essencial da atmosfera do Grande Prêmio da Itália.
 
 ADAPTADO
-- O roteiro foi organizado como uma escalada: primeiro o contraste da noite com o calor; depois as condições dentro do carro; em seguida o traçado e o esforço contínuo; por fim a preparação e a resposta regulamentar da FIA.
-- A explicação do sistema de resfriamento foi simplificada para uma visualização 3D do colete e da circulação do fluido. A animação não deve sugerir que o cockpit inteiro é refrigerado.
-- Os dados de temperatura são apresentados como referências aproximadas, pois variam conforme as condições e a sessão.
+- A narrativa acompanha o espectador por uma volta, conectando reta principal, primeira variante, setor do parque, Lesmo, Ascari e Parabolica.
+- A história do circuito entra como explicação de sua identidade, sem se transformar em cronologia extensa.
+- O antigo anel de alta velocidade aparece como uma revelação histórica no meio do percurso.
+- A explicação sobre o acerto dos carros é breve e conectada ao contraste entre velocidade em reta e controle nas chicanes.
+- O encerramento inclui uma pergunta direta para incentivar comentários.
 
 DESCARTADO
-- Foram retiradas afirmações genéricas sobre perda fixa de peso ou volume de líquido por piloto. Os valores variam entre pessoas, sessões e condições.
-- Não será usada a comparação com o GP do Catar de 2023 nem serão atribuídos a Singapura episódios de mal-estar ocorridos em outra prova.
-- Não será feita uma lista longa de sintomas médicos. O foco é a experiência de pilotar e as medidas adotadas pela categoria.
+- Uma lista de recordes e velocidades sem função narrativa.
+- Excesso de explicações técnicas sobre asas, arrasto ou telemetria.
+- Tratar Monza como se fosse apenas uma sequência de retas: as chicanes e curvas são fundamentais para a disputa.
+- Usar imagens de acidentes como recurso principal para criar tensão, fora da sequência de transição definida para a Parabolica.
+- Fazer parecer que a encenação do carro azul é uma reconstituição literal de um acidente real de Charles Leclerc.
+- Mostrar o novo modelo do canal antes do impacto ou mudar o desenho dele entre planos.
 
-========================================================================
+============================================================
 3. PONTOS DO ROTEIRO QUE FICARAM PARA O FELIPE DECIDIR
-========================================================================
+============================================================
 
-- Na parte do treino em calor, decidir entre mostrar uma sequência genérica de preparação física ou usar imagens de pilotos/equipes em atividades reais de aclimatação.
-- Na apresentação do sistema de resfriamento, decidir se a animação mostrará apenas o colete e as tubulações ou também a bomba e o reservatório térmico. Não representar o equipamento como ar-condicionado.
-- Para a cena final, escolher entre mostrar um piloto genérico saindo do cockpit após a bandeirada ou encerrar com o carro completando a última volta sob as luzes de Marina Bay.
+- Confirmar se o antigo anel oval será mostrado com reconstrução 3D histórica ou com imagens reais de arquivo.
+- Definir se a passagem pelos Tifosi será feita com imagens de arquivo licenciadas ou com reconstrução de arquibancadas e bandeiras sem marcas.
+- Avaliar se a primeira variante terá uma breve simulação de disputa lado a lado, sem sugerir um resultado específico.
+- Confirmar a transição visual entre a pista atual e o antigo traçado combinado de aproximadamente dez quilômetros.
 
-========================================================================
+============================================================
 4. FATOS DO VÍDEO (PARA A CONFERÊNCIA)
-========================================================================
+============================================================
 
-GP DE SINGAPURA / MARINA BAY — DADOS RELEVANTES
-- O GP de Singapura estreou no calendário da Fórmula 1 em 2008 e foi a primeira corrida noturna da história do campeonato.
-- O circuito de Marina Bay é um circuito de rua.
-- O traçado utilizado desde 2023 tem 19 curvas. A configuração anterior tinha 23 curvas.
-- O circuito é conhecido pela superfície irregular, pela sequência de curvas e pela proximidade dos muros.
-- A corrida costuma se aproximar do limite regulamentar de duas horas.
-- A temperatura dentro do cockpit pode chegar à faixa de 50–60 °C ou ultrapassá-la, dependendo das condições e da referência utilizada.
-- A umidade pode atingir níveis próximos de 90%. Esses valores não são constantes em todas as sessões.
+DADOS DO TRAÇADO ATUAL
+- Extensão: 5,793 km.
+- Número de curvas: 11.
+- A corrida tem 53 voltas, totalizando 306,720 km.
+- A reta principal tem aproximadamente 1,19 km; a pista também possui outros trechos longos de aceleração.
+- Na classificação de 2025, a velocidade média da pole foi de aproximadamente 264 km/h, ilustrando a natureza rápida do circuito.
+- Fontes: Formula1.com — Italy / Autodromo Nazionale Monza; Circuit Guide Monza (3 September 2026).
+  https://www.formula1.com/en/information/italy-autodromo-nazionale-monza.FiJN1jnQlRLeHqOxIt13m
+  https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-autodromo-nazionale-monza.51PKqBRlxNs0fzLWQzsnd0
 
-PREPARAÇÃO DOS PILOTOS
-- Equipes e preparadores descrevem treinos de aclimatação ao calor, sessões em ambientes aquecidos, hidratação planejada e estratégias de recuperação.
-- Saunas, toalhas geladas e banhos de gelo são métodos citados por equipes e pela cobertura oficial da F1. Não afirmar que todos os pilotos usam todos esses métodos.
+HISTÓRIA
+- A construção do Autodromo Nazionale Monza começou em 1922 e foi concluída em apenas 110 dias.
+- O circuito foi inaugurado em 3 de setembro de 1922.
+- Monza foi incluída no primeiro campeonato mundial de Fórmula 1, em 1950.
+- O Grande Prêmio da Itália foi disputado em Imola em 1980, enquanto Monza passava por reformas.
+- Fontes: Autodromo Nazionale Monza — History; Honda Global — Autodromo Nazionale Monza.
+  https://www.monzanet.it/en/history/
+  https://global.honda/en/F1/circuit/autodromo-nazionale-monza/
 
-CONTEXTO REGULAMENTAR — 2025
-- Em 2 de outubro de 2025, a direção de prova da FIA declarou Heat Hazard para o GP de Singapura.
-- O documento oficial registra que a previsão do serviço meteorológico indicava índice de calor superior a 31,0 °C em algum momento da corrida.
-- Foi a primeira vez que a declaração de risco por calor foi aplicada em um fim de semana de Grande Prêmio de Fórmula 1.
-- A declaração aciona a exigência de instalação do sistema de resfriamento do piloto, conforme o regulamento técnico.
-- O sistema é definido pela FIA como um sistema cuja finalidade exclusiva é fornecer resfriamento adicional ao piloto.
-- A solução descrita pela F1 inclui uma peça de roupa/colete com tubos, uma bomba, tubulações e um reservatório térmico para circulação de fluido refrigerado.
+ANTIGO ANEL DE ALTA VELOCIDADE
+- O projeto original de 1922 combinava um circuito de estrada com um anel de alta velocidade.
+- Em 1955, foi construído um novo anel de alta velocidade com duas curvas inclinadas de concreto.
+- A configuração combinada de pista de estrada e anel oval formava um circuito de aproximadamente dez quilômetros.
+- O anel foi retirado do uso competitivo após preocupações de segurança e mudanças posteriores no traçado; suas estruturas históricas permanecem no parque.
+- Fontes: Autodromo Nazionale Monza — History; Honda Global; FIA Italian Grand Prix 2025 Media Kit.
+  https://www.monzanet.it/en/history/
+  https://global.honda/en/F1/circuit/autodromo-nazionale-monza/
+  https://www.fia.com/sites/default/files/media_kit_-_italian_grand_prix_2025.pdf
 
-CUIDADO DE LINGUAGEM
-- Não dizer que a corrida noturna foi criada para eliminar o calor. A prova noturna não elimina as condições tropicais.
-- Não apresentar 60 °C e 90% como valores fixos e simultâneos em todas as sessões.
-- Não dizer que o sistema refrigera o cockpit ou substitui o sistema de ventilação do carro. Ele fornece resfriamento adicional ao piloto.
-- Não afirmar que o uso do colete garante que o piloto não sentirá calor ou não sofrerá desidratação.
-- Não confundir o Heat Hazard de Singapura em 2025 com os episódios de exaustão no GP do Catar de 2023.
+CARACTERÍSTICAS E NOMES
+- A primeira variante, no fim da reta principal, é um ponto importante de frenagem e ultrapassagem.
+- Lesmo 1 e Lesmo 2 são curvas à direita no setor arborizado.
+- A Variante Ascari homenageia Alberto Ascari, bicampeão mundial que morreu em um acidente em Monza em 1955.
+- A Curva Alboreto é ainda frequentemente chamada de Parabolica.
+- Fontes: Formula1.com — How every corner at Monza got its name; Autodromo Nazionale Monza — Circuit layout.
+  https://www.formula1.com/en/latest/article/explained-how-every-corner-at-monza-got-its-name.53lIthEwI2Ko9BC8YRnuZK
+  https://www.monzanet.it/en/circuit/
 
-========================================================================
+TIFOSI
+- Os torcedores italianos, conhecidos como Tifosi, são parte marcante da atmosfera do Grande Prêmio em Monza.
+- A associação com a Ferrari e a cor vermelha é especialmente forte, mas a torcida e o ambiente do circuito não se limitam a uma única equipe.
+- Fonte: Honda Global — Autodromo Nazionale Monza.
+  https://global.honda/en/F1/circuit/autodromo-nazionale-monza/
+
+CUIDADOS DE LINGUAGEM
+- O traçado atual tem 5,793 km e 11 curvas; não confundir com os percursos históricos combinados.
+- O anel oval inclinado não faz parte da pista atual de Fórmula 1.
+- Não afirmar que Monza é sempre o circuito mais rápido em qualquer critério; a velocidade depende do carro, regulamento, condições e configuração.
+- A Parabolica também é conhecida oficialmente como Curva Alboreto.
+- A exceção de 1980 refere-se ao Grande Prêmio da Itália realizado em Imola, não à ausência da corrida na Itália.
+
+============================================================
 5. EVITAR
-========================================================================
+============================================================
 
-- Não começar com mapa ou tela de texto parada.
-- Não repetir imagens de carro passando sem função narrativa.
-- Não mostrar uma peça girando em fundo vazio por vários segundos.
-- Não usar gráfico técnico ilegível ou cheio de números.
-- Não incluir logos de equipes, patrocinadores ou canal.
-- Sem sons de motor; trilha baixa, whooshes, impactos leves e alertas podem ser usados.
-- Texto na tela só com palavra/número narrado, salvo placa autêntica de circuito.
-- Não inventar falha, corte, explosão ou drama que não aconteceu.
-- Não prometer espetáculo, ultrapassagens ou resultado que a fonte não afirma.
-- Não representar fogo, fumaça ou o asfalto derretendo para simbolizar o calor.
-- Não mostrar o piloto desmaiando, perdendo o controle ou sofrendo um mal-estar fictício.
-- Não representar o colete como um ar-condicionado convencional ou como uma peça que resfria todo o cockpit.
-- Não usar imagens de Catar 2023 como se fossem de Singapura.
-- Não apresentar o calor como o único desafio do circuito: os muros, as curvas e a superfície irregular também compõem a exigência.
+- Transformar o episódio em uma aula técnica sobre aerodinâmica.
+- Mostrar os carros acelerando sem parar: as freadas e chicanes são parte central da experiência de Monza.
+- Tratar o anel inclinado como se ainda fosse utilizado na corrida atual.
+- Exagerar a inclinação do antigo oval ou reconstruí-lo com geometria fantasiosa.
+- Usar apenas imagens da Ferrari: Monza é o circuito e o Grande Prêmio da Itália, não um vídeo sobre uma equipe.
+- Mostrar Tifosi com bandeiras, escudos ou marcas inventadas.
+- Inserir textos, recordes ou estatísticas que não estejam na narração.
+- Usar logos, patrocinadores ou pinturas identificáveis nos carros genéricos.
 
-========================================================================
+============================================================
 6. FONTES
-========================================================================
+============================================================
 
-FONTES OFICIAIS / EXPLICATIVAS
+1. Formula1.com — Italy: Autodromo Nazionale Monza
+https://www.formula1.com/en/information/italy-autodromo-nazionale-monza.FiJN1jnQlRLeHqOxIt13m
 
-- Formula1.com — preparação dos pilotos, calor no cockpit, umidade, duração da corrida e sistema de resfriamento:
-https://www.formula1.com/en/latest/article/surviving-and-thriving-in-singapore-how-drivers-prepare-for-the-toughest.5WK0nvwo8wQWmpT4LZgFJB
+2. Formula1.com — Circuit Guide: Everything you need to know about the Autodromo Nazionale Monza (3 September 2026)
+https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-autodromo-nazionale-monza.51PKqBRlxNs0fzLWQzsnd0
 
-- FIA — documento oficial que declarou Heat Hazard para o GP de Singapura de 2025; registra previsão de índice de calor superior a 31,0 °C:
-https://www.fia.com/system/files/decision-document/2025_singapore_grand_prix_-_heat_hazard_declaration_.pdf
+3. Autodromo Nazionale Monza — History
+https://www.monzanet.it/en/history/
 
-- FIA — transcrição da coletiva do GP de Singapura de 2025; George Russell comenta a obrigatoriedade do colete de resfriamento e as condições de calor e umidade:
-https://www.fia.com/news/f1-2025-singapore-grand-prix-thursday-press-conference-transcript
+4. Autodromo Nazionale Monza — Circuit layout
+https://www.monzanet.it/en/circuit/
 
-- FIA — Regulamento Técnico de Fórmula 1 de 2025, artigo 14.6, Driver Cooling System:
-https://api.fia.com/system/files/documents/fia_2025_formula_1_technical_regulations_-_issue_02_-_2025-02-26.pdf
+5. Formula1.com — Explained: How every corner at Monza got its name
+https://www.formula1.com/en/latest/article/explained-how-every-corner-at-monza-got-its-name.53lIthEwI2Ko9BC8YRnuZK
 
-- Formula1.com — cinco razões pelas quais Singapura é um desafio físico; referência histórica para temperatura, umidade e corrida noturna:
-https://www.formula1.com/en/latest/article/five-reasons-singapore-is-the-toughest-challenge-of-the-year-for.2kRtbP04cQpTih2ckmHxWL
+6. Honda Global — Autodromo Nazionale Monza
+https://global.honda/en/F1/circuit/autodromo-nazionale-monza/
 
-- Alpine F1 Team — explicação da equipe sobre calor, umidade, roupa de proteção, cockpit e preparação física:
-https://www.alpinef1.com/news/staying-cool-in-the-heat-of-the-night
+7. FIA — Italian Grand Prix 2025 Media Kit
+https://www.fia.com/sites/default/files/media_kit_-_italian_grand_prix_2025.pdf
 
-- Haas F1 Team — preparação para Singapura, temperatura no cockpit, duração e exigência física:
-https://www.haasf1team.com/news/insight-how-does-hulk-beat-heat-singapore
+8. Formula1.com — Leclerc’s Parabolica crash at the 2020 Italian Grand Prix (reference only; not a 2025 incident)
+https://www.formula1.com/en/latest/article/watch-italian-gp-red-flagged-as-leclerc-walks-away-from-huge-crash.6GqXitdCU6zq35K6x7vzyf
 
-========================================================================
+9. FIA — Anatomy of an Accident: Charles Leclerc at Monza 2020
+https://www.fia.com/sites/default/files/auto32_spreads_dec2020.pdf#page=14
+
+============================================================
 7. DESTAQUES POR TRECHO (O QUE O DIRETOR FAZ DE FATO)
-========================================================================
+============================================================
 
-“Singapura: o desafio de correr no calor extremo.”
-- Abrir com um plano aéreo noturno de Singapura, revelando a região de Marina Bay iluminada. A câmera avança em direção ao circuito e desce até a altura da pista, sem começar com mapa ou tela parada.
-- Um carro atravessa o quadro em movimento; o título entra sobre a própria cena, em tamanho discreto e sem cobrir o carro.
+“Monza: o Templo da Velocidade.”
+Abrir com um plano aéreo cinematográfico do Parque de Monza. A câmera atravessa as copas das árvores e revela a pista, com um carro genérico surgindo em alta velocidade. O título aparece integrado ao cenário, sem cobrir o carro ou o traçado.
 
-“Em Singapura, a corrida acontece à noite. Mas, para os pilotos, a sensação pode ser a de estar competindo dentro de uma sauna.”
-- Manter o carro em movimento e fazer um travelling lateral junto a ele, com as luzes da cidade refletidas no asfalto.
-- A câmera se aproxima do cockpit; a iluminação externa permanece noturna, enquanto a transição sugere que o calor continua mesmo depois do pôr do sol.
+“No meio de um parque, cercada por árvores, existe uma pista onde os carros passam mais tempo acelerando do que em quase qualquer outro lugar da Fórmula 1.”
+Mostrar a pista cortando o parque. A câmera acompanha o carro por uma reta longa, com as árvores passando rapidamente ao fundo. Alternar entre plano aéreo e câmera baixa próxima ao asfalto para transmitir velocidade e a sensação de espaço aberto.
 
-“Mesmo depois que o sol desaparece, o calor e a umidade continuam altos. E, dentro do cockpit, a temperatura pode chegar perto dos 60 graus.”
-- Começar com plano aberto da cidade e descer em direção à pista, mostrando a proximidade dos prédios e o ambiente urbano.
-- Fazer a transição para dentro do cockpit: enquadramento apertado no capacete, halo e volante, com reflexos das luzes no visor.
-- O dado “60 °C” aparece integrado à lateral do cockpit por um instante, como referência explicativa, sem parecer leitura de sensor em tempo real.
+“Essa é Monza. Um circuito construído para a velocidade, onde retas enormes terminam em freadas violentas e cada oportunidade de ultrapassagem pode mudar a corrida.”
+Acompanhar o carro pela reta e aproximar a câmera da primeira variante. Mostrar a aproximação em alta velocidade e a freada forte, com o carro reduzindo e mudando rapidamente de direção. Se houver dois carros, mostrar a disputa lado a lado sem definir vencedor.
 
-“Agora imagine enfrentar isso usando macacão antichamas, luvas, botas e capacete, enquanto pilota no limite por quase duas horas.”
-- Montagem de detalhes em sequência, cada plano ligado a uma peça: tecido do macacão sendo fechado, luva envolvendo o volante, bota apoiada no pedal e capacete baixando sobre a cabeça.
-- A montagem termina com o piloto já no carro. A câmera acompanha a mão no volante e o movimento do carro saindo do box.
-- Não mostrar relógio ou cronômetro com contagem inventada.
+“A história começou em 1922. Construído em apenas 110 dias, o Autódromo de Monza foi um dos primeiros circuitos permanentes do mundo. E, desde o início, já nasceu com uma ambição: levar os carros cada vez mais rápido.”
+Fazer transição para uma reconstrução histórica em tons de arquivo: trabalhadores, estruturas sendo erguidas e carros antigos no circuito inaugural. Mostrar o circuito surgindo entre as árvores e retornar gradualmente à versão atual. Inserir “1922” apenas durante a fala do ano.
 
-“É essa combinação que faz de Marina Bay um dos desafios físicos mais exigentes da Fórmula 1.”
-- Plano de tracking acompanha o carro em uma curva lenta e fechada, mantendo os muros muito próximos no enquadramento.
-- A câmera sobe gradualmente para revelar a sequência de curvas e a cidade ao redor, conectando o esforço do piloto ao desenho do circuito.
-- A frase deve funcionar como síntese visual: carro, pista e ambiente no mesmo movimento.
+“A Fórmula 1 correu ali pela primeira vez em 1950, na temporada inaugural do campeonato mundial. Desde então, Monza se tornou a casa tradicional do Grande Prêmio da Itália, com apenas uma exceção: em 1980, a corrida foi disputada em Imola.”
+Usar imagens de arquivo licenciadas de carros de F1 de diferentes épocas passando pela reta principal. Na menção a 1980, mostrar uma transição breve para uma imagem ou mapa simples de Imola apenas se houver material autorizado; caso contrário, usar uma placa de data sobre imagens históricas de Monza sem sugerir que a corrida aconteceu ali.
 
-“O circuito passa pelo coração de Singapura. É uma pista de rua, cercada por muros, com curvas em sequência e um asfalto bastante irregular. O traçado atual tem 19 curvas. Não existe uma longa sequência de retas para aliviar o esforço: o piloto freia, muda de direção, acelera e repete tudo isso volta após volta.”
-- Usar uma tomada aérea em movimento que percorra o traçado urbano real de Marina Bay, depois descer para uma câmera onboard.
-- Mostrar uma sequência contínua de curvas, com o carro freando, apontando o nariz para o ápice e acelerando na saída. A câmera não deve repetir o mesmo plano de passagem.
-- Quando a locução disser “19 curvas”, a câmera acompanha a linha do circuito e destaca o número “19” sobre a própria pista, sem criar um mapa flutuante desconectado.
-- Na menção ao asfalto irregular, usar close baixo da suspensão trabalhando sobre ondulações reais do piso. Não inventar buracos ou danos.
+“O traçado atual tem 5,793 quilômetros e 11 curvas. Mas não se deixe enganar pelo número de curvas. Monza é feita de longas acelerações, poucas curvas de alta velocidade e chicanes que obrigam os pilotos a frear muito forte.”
+Mostrar o circuito atual em uma tomada aérea que acompanha a linha da pista. A câmera destaca as retas longas e aproxima-se das chicanes. Os números “5,793 km” e “11 curvas” aparecem discretamente apenas quando narrados.
 
-“E o calor não é apenas desconforto. Com tanta roupa de proteção, o suor tem mais dificuldade para evaporar. O corpo perde líquido, acumula calor e precisa continuar trabalhando com precisão. Em Marina Bay, até uma pequena queda de concentração pode custar caro.”
-- Começar com close no tecido e nas camadas do equipamento de proteção; a câmera percorre o ombro e o pescoço do piloto, sem mostrar suor exagerado ou efeitos artificiais.
-- Cortar para o visor do capacete: reflexos das luzes da pista atravessam o visor enquanto o piloto mantém os olhos fixos na saída da curva.
-- No trecho “pode custar caro”, mostrar o carro passando muito próximo de uma barreira. Não simular erro, colisão ou perda de controle.
+“Na primeira variante, no fim da reta principal, os carros chegam em altíssima velocidade e precisam reduzir drasticamente para passar por uma sequência apertada de curvas. É um dos pontos mais importantes para as ultrapassagens.”
+A câmera acompanha o carro pela reta principal em velocidade crescente. No ponto de frenagem, cortar para uma câmera frontal lateral que mostra a redução e a sequência de mudanças de direção. Mostrar os carros passando próximos, mas sem contato.
 
-“Por isso, a preparação começa antes mesmo da chegada ao circuito. Os pilotos trabalham a aclimatação ao calor, reforçam a hidratação e fazem treinos específicos para suportar o esforço. Algumas equipes também recorrem a saunas e ambientes aquecidos para simular parte dessas condições. Depois das sessões, toalhas geladas e banhos de gelo ajudam na recuperação.”
-- Construir uma montagem de preparação com ritmo crescente: atleta correndo em ambiente quente, treino em bicicleta ou ergômetro, garrafa de hidratação e preparação física acompanhada por treinador.
-- Na fala sobre sauna e ambiente aquecido, mostrar um ambiente de treino fechado e quente, sem marcas de equipe e sem sugerir que todos os pilotos seguem exatamente a mesma rotina.
-- Na recuperação, cortar para uma toalha gelada sendo colocada sobre os ombros e, em seguida, um banho de gelo. A sequência deve ser breve e documental, não publicitária.
+“Depois, a pista mergulha pelo parque, entre árvores e áreas verdes. Vêm as curvas de Lesmo, a sequência da Variante Ascari e, por fim, a longa Curva Alboreto, ainda conhecida por muitos como Parabolica.”
+Criar uma sequência fluida de percurso: câmera atrás do carro azul atual do canal entrando no setor arborizado, plano lateral em Lesmo, tomada mais aberta da Variante Ascari e plano longo acompanhando a Curva Alboreto/Parabolica. O carro azul deve aparecer sempre por perto: em primeiro plano, à frente ou acompanhando a câmera, como um personagem recorrente que conduz o espectador pela pista. Não deixá-lo desaparecer em planos genéricos ou ser substituído antes da sequência de acidente. A pista deve permanecer reconhecível e conectada geograficamente.
 
-“Mas, em 2025, a Fórmula 1 deu um passo além.”
-- Interromper a montagem de preparação com um corte visual limpo para o equipamento de resfriamento sobre uma bancada.
-- Fazer um movimento de câmera lento, aproximando-se do colete e dos tubos. Deixar uma pequena pausa antes da informação seguinte.
+“E é na saída da Parabolica que a velocidade cobra precisão. Um carro pode chegar ao limite, perder a traseira e escapar da pista em uma fração de segundo. Em Monza, até uma curva que parece abrir para a reta pode terminar em um impacto violento.”
+A sequência deve funcionar como o ponto de virada visual e como a transição oficial entre o carro antigo e o novo modelo do canal. Acompanhar o carro azul atual em um plano próximo, de preferência em travelling lateral/baixo, enquanto ele entra na Parabolica. A câmera permanece com ele durante a curva; mostrar uma perda repentina de aderência na traseira, o carro escapando para a área externa e atingindo a barreira de pneus. O impacto deve ser forte e cinematográfico, com danos visíveis e legíveis: roda/suspensão se desprendendo, asa dianteira se soltando, peças da carroceria se espalhando de forma controlada, poeira e brita subindo e a barreira de pneus deformando com o impacto. Não criar explosão de fogo nem ferimentos ou pessoas atingidas.
+Manter a ação em um plano sequência, sem corte para tela preta: no instante em que o carro azul fica imobilizado junto à barreira, a câmera continua seu movimento e faz uma transição fluida para o carro que vem logo atrás. Esse segundo carro é o NOVO MODELO OFICIAL DO CANAL e deve corresponder fielmente à referência visual enviada pelo canal. Ele passa pelo local do acidente, ocupa o centro do enquadramento e segue pela pista; a câmera passa a acompanhá-lo, deixando o carro azul danificado para trás. A troca precisa ser inequívoca: o carro azul antigo encerra sua participação no impacto e o novo modelo assume o protagonismo no mesmo movimento de câmera. Não mostrar o novo modelo antes desse momento.
+A direção deve preservar a continuidade espacial, a velocidade e a direção do movimento. Planejar a posição do carro que vem atrás para que ele apareça naturalmente no mesmo plano sequência, sem teletransporte, salto de posição ou mudança impossível de eixo. Se o plano sequência integral não for tecnicamente viável, esconder a emenda em uma passagem de poeira/brita ou no momento em que a barreira ocupa o quadro, mantendo a impressão de uma única tomada.
 
-“Pela primeira vez, a FIA declarou oficialmente risco por calor para o Grande Prêmio de Singapura. A previsão indicava um índice de calor acima de 31 graus durante a corrida. Com isso, o uso do sistema de resfriamento do piloto passou a ser obrigatório.”
-- Mostrar um documento inspirado visualmente no comunicado oficial da FIA, com o cabeçalho “2025 SINGAPORE GRAND PRIX” e a expressão “HEAT HAZARD”. Não reproduzir uma página ilegível nem inventar carimbo.
-- Quando a fala mencionar “31 graus”, destacar “31 °C” junto ao trecho do documento, como índice de calor previsto — não como temperatura do cockpit.
-- Transição do documento para os mecânicos preparando o carro e instalando o equipamento. A obrigatoriedade deve ser associada à declaração oficial, não apresentada como escolha voluntária de cada piloto.
+“Mas Monza guarda uma parte da história que parece pertencer a outro circuito.”
+Reduzir a música e interromper a sequência de velocidade. A câmera sai do asfalto atual e revela, entre as árvores, as estruturas inclinadas de concreto do antigo anel. Fazer a revelação lentamente, como uma descoberta.
 
-“O sistema funciona com um colete especial, ligado a uma estrutura que faz circular fluido refrigerado por pequenos tubos próximos ao corpo. A ideia não é climatizar o cockpit, mas oferecer resfriamento adicional ao piloto enquanto ele está dentro do carro.”
-- Mostrar o colete em close, com a câmera percorrendo os tubos costurados junto ao tecido.
-- Fazer uma visualização técnica 3D simples: o fluido percorre os tubos próximos ao tronco; revelar rapidamente a conexão com a bomba e o reservatório térmico.
-- A câmera retorna ao piloto vestindo o colete sob o macacão e entrando no cockpit. Não criar vento saindo do capacete nem uma cabine inteira azulada por ar-condicionado.
+“Ao lado da pista atual estão as estruturas do antigo anel de alta velocidade: duas curvas inclinadas de concreto, construídas para permitir velocidades extremas. Esse traçado oval chegou a ser combinado com a pista convencional, formando um percurso de aproximadamente dez quilômetros.”
+Mostrar uma reconstrução 3D do antigo anel com as duas curvas inclinadas. A câmera percorre a parede de concreto e revela a inclinação em um plano lateral amplo. Em seguida, sobrepor visualmente o traçado combinado antigo à pista convencional apenas por alguns segundos, sem excesso de linhas ou HUD.
 
-“E isso mostra como Singapura é uma corrida diferente. A tecnologia não está ali apenas para buscar mais velocidade. Ela também precisa ajudar a proteger quem está no cockpit.”
-- Mostrar o carro pronto no box, com mecânicos finalizando os preparativos; em paralelo, mostrar o piloto sendo equipado.
-- A câmera aproxima o cockpit e enquadra o piloto no centro da composição. A tecnologia aparece como parte da proteção humana, sem transformar a cena em publicidade de equipamento.
+“Hoje, o anel está fora de uso, mas suas estruturas continuam de pé. E, quando você olha para aquelas curvas inclinadas, entende até onde Monza já levou a busca pela velocidade.”
+Mostrar imagens atuais das estruturas preservadas, com árvores ao redor. A câmera sobe lentamente pela inclinação de concreto e termina olhando para o céu, antes de retornar ao carro acelerando na pista moderna.
 
-“Porque, em Marina Bay, os pilotos não enfrentam apenas os muros, as curvas e os adversários. Eles precisam atravessar quase duas horas de calor e umidade, sem perder a precisão.”
-- Montagem curta e progressiva: carro contornando um muro, sequência de curvas em onboard, mão corrigindo o volante e plano externo do carro cruzando a pista iluminada.
-- A cada elemento citado, a câmera muda de escala ou ângulo; não usar quatro imagens genéricas de carro passando.
-- O movimento deve transmitir continuidade e esforço acumulado, não perigo inventado.
+“Só que correr rápido não é simplesmente acelerar o tempo todo. Com poucas curvas e retas tão longas, os carros precisam de uma configuração específica: pouca resistência ao ar para ganhar velocidade, mas estabilidade suficiente para frear e contornar as chicanes.”
+Mostrar o carro em alta velocidade na reta, com enquadramento baixo e movimento contínuo. Cortar para uma câmera próxima às rodas e freios durante a aproximação de uma chicane. Não usar gráficos de aerodinâmica: a diferença deve ser transmitida pela postura do carro, velocidade e frenagem.
 
-“A corrida termina sob as luzes da cidade. Mas o verdadeiro desafio acontece dentro do carro, volta após volta.”
-- Acompanhar o carro em plano lateral ao completar a volta, com a cidade iluminada preenchendo o fundo.
-- A câmera sobe lentamente, deixando o carro atravessar o quadro e revelando Marina Bay à noite.
-- Encerrar sem logotipo, sem tela final e sem texto adicional que não tenha sido narrado.
+“E existe algo que transforma Monza em uma experiência única: os Tifosi. As arquibancadas tomadas de vermelho, as bandeiras e a paixão dos torcedores fazem o circuito inteiro parecer pulsar junto com a corrida.”
+Mostrar arquibancadas cheias, bandeiras vermelhas e torcedores vibrando. Priorizar planos amplos e detalhes de mãos, bandeiras e rostos sem identificar pessoas específicas. Não limitar a torcida a uma única equipe nem inventar símbolos.
 
-========================================================================
+“Monza é velocidade, história e emoção. Um lugar onde o passado ainda está visível ao lado da pista, enquanto os carros continuam tentando ir mais rápido.”
+Intercalar em ritmo crescente: carro moderno passando pela reta, estrutura do antigo oval, árvores do parque e arquibancadas. Terminar com um plano aéreo amplo que una o circuito e o parque.
+
+“E você: encararia uma volta no Templo da Velocidade, sabendo que, em Monza, cada reta termina em uma freada no limite?”
+A câmera acompanha o carro se afastando pela reta principal e sobe para revelar o circuito entre as árvores. Deixar a imagem respirar durante a pergunta. Encerrar com o circuito visível, sem logo final e sem texto adicional que não esteja na fala.
+
+============================================================
 8. CLÍMAX E PAUSAS (PARA A VOZ)
-========================================================================
+============================================================
 
-- “Mas, para os pilotos, a sensação pode ser a de estar competindo dentro de uma sauna.” — dar ênfase em “sauna”; pausa curta depois da frase para fixar o contraste.
-- “...a temperatura pode chegar perto dos 60 graus.” — desacelerar antes do número; falar com clareza, sem tom alarmista.
-- “É essa combinação que faz de Marina Bay...” — retomar ritmo, como conclusão da primeira parte.
-- “E o calor não é apenas desconforto.” — pequena pausa antes da mudança de assunto; a partir daqui, a locução fica um pouco mais séria.
-- “Mas, em 2025, a Fórmula 1 deu um passo além.” — pausa mais marcada; esta é a virada do vídeo.
-- “Pela primeira vez, a FIA declarou oficialmente risco por calor...” — locução firme e informativa; dar ênfase em “pela primeira vez” e “obrigatório”.
-- “A ideia não é climatizar o cockpit...” — desacelerar nessa ressalva para evitar que o público entenda errado a função do sistema.
-- “A tecnologia não está ali apenas para buscar mais velocidade. Ela também precisa ajudar a proteger quem está no cockpit.” — separar as duas frases com uma pausa breve.
-- No encerramento, reduzir gradualmente o ritmo em “sob as luzes da cidade” e deixar a última frase terminar junto ao plano aéreo.
+- “Monza: o Templo da Velocidade.” — pausa curta após o título.
+- “...retas enormes terminam em freadas violentas...” — dar ênfase em “freadas violentas”.
+- “A história começou em 1922.” — pausa breve depois do ano; entrar na reconstrução histórica.
+- “E é na saída da Parabolica que a velocidade cobra precisão.” — reduzir ligeiramente o ritmo antes da sequência de acidente; a imagem deve assumir a tensão.
+- “...pode terminar em um impacto violento.” — concluir a frase junto ao impacto e deixar a transição para o novo carro acontecer sem interromper o plano sequência.
+- “Mas Monza guarda uma parte da história que parece pertencer a outro circuito.” — reduzir o ritmo e preparar a revelação do antigo oval.
+- “...duas curvas inclinadas de concreto...” — deixar a imagem aparecer antes de continuar.
+- “Hoje, o anel está fora de uso...” — tom de descoberta, sem dramatização excessiva.
+- “E existe algo que transforma Monza em uma experiência única: os Tifosi.” — crescer a energia e abrir o ambiente sonoro.
+- “Monza é velocidade, história e emoção.” — frase de síntese, com pausas curtas entre as três palavras.
+- Pergunta final — tom direto e convidativo, com espaço para o público pensar e comentar.
 
-========================================================================
+============================================================
 9. ESTILO DESTE VÍDEO
-========================================================================
+============================================================
 
-- Abordagem visual: imersão noturna que começa na cidade, mergulha no cockpit e revela progressivamente o desgaste físico e a solução técnica. Não será um slideshow de curiosidades.
-- Abrir com movimento e detalhe sensorial: carro em movimento, reflexos das luzes no asfalto e aproximação do cockpit.
-- A câmera conduz o espectador do ambiente externo para o interior do carro; depois sai novamente para mostrar o traçado e retorna ao piloto quando o assunto passa a ser esforço físico e resfriamento.
-- Priorizar imagens reais de referência e geometria correta do circuito de Marina Bay, incluindo a configuração atual de 19 curvas.
-- Variar planos: aéreo urbano, onboard, tracking lateral, macro de equipamento, plano de pit lane e animação técnica do colete.
-- Nenhuma composição parada por mais de 3–4 segundos sem movimento ou transformação.
-- Gráficos integrados à cena, um elemento por vez. Sem cartões, painéis empilhados ou telas de PowerPoint.
-- Paleta: azul-marinho, branco e amarelo. Laranja só para calor/alerta, com sutileza. Vermelho só para alerta/bandeira vermelha.
-- Texto na tela só quando narrado: “60 °C”, “19”, “2025”, “HEAT HAZARD” e “31 °C”.
-- Música crescente e discreta; whoosh, pop e impacto suave nas transições. Sem som de motor.
-- Carro genérico de Fórmula 1, sem logos de equipes, patrocinadores ou canal.
-- O calor deve ser sugerido por luz, umidade e sensação de abafamento. Não usar fogo, fumaça, asfalto derretendo ou distorção exagerada.
-- O colete deve ser representado como equipamento de resfriamento adicional do piloto, não como ar-condicionado do cockpit.
+- Monza e o Parque de Monza são protagonistas. O circuito deve parecer integrado à paisagem, não uma pista isolada.
+- A narrativa segue uma volta e depois revela o antigo anel oval como uma camada histórica inesperada.
+- O ritmo alterna aceleração e frenagem: trechos rápidos, cortes precisos e pausas para a história.
+- Animação 3D cinematográfica, com escala realista e geografia coerente.
+- Variar planos aéreos, câmeras baixas, tomadas laterais e perspectiva de cockpit.
+- O carro azul atual do canal deve permanecer próximo da câmera nos takes de pista até o acidente na Parabolica; manter desenho, proporções e pintura consistentes entre planos.
+- A sequência da Parabolica é uma encenação visual fictícia para marcar a troca de identidade do canal; não apresentar como registro de um acidente real específico.
+- Após o impacto, o novo modelo oficial do canal assume a cena no mesmo plano sequência. Usar a referência visual fornecida pelo canal sem redesenhar o carro.
+- Os danos do acidente devem ser expressivos, mas fisicamente coerentes: suspensão/roda, asa dianteira, peças da carroceria, poeira/brita e barreira de pneus deformada. Sem explosão de fogo, feridos ou pessoas em risco.
+- Música de velocidade e tensão em volume baixo desde o início; efeitos sutis de passagem, vento e frenagem. O motor não deve dominar a narração.
+- Na parte dos Tifosi, a trilha pode ganhar energia e incorporar som ambiente de torcida, mantendo a voz clara.
+- Textos na tela apenas quando forem falados: “1922”, “1950”, “1980”, “5,793 km” e “11 curvas”.
+- Não usar telas paradas, cartões explicativos ou excesso de HUD.
+- A pergunta final deve permanecer na versão publicada para incentivar comentários.
 
-========================================================================
+============================================================
 10. O QUE ESTE VÍDEO ENSINOU (APLICAR NOS PRÓXIMOS BRIEFINGS)
-========================================================================
+============================================================
 
 A preencher após a produção.
 
-========================================================================
+============================================================
 11. MODELOS A CRIAR (BIBLIOTECA F1/VIDEO/SRC/MODELOS)
-========================================================================
+============================================================
 
 MODELOS PRINCIPAIS
-- MODELO_CIRCUITO_NOTURNO_URBANO — plano aéreo da cidade que desce até o circuito iluminado; preservar escala e geometria reais, sem mapa genérico.
-- MODELO_ONBOARD_MUROS_PROXIMOS — câmera baixa em movimento contínuo, com muros próximos e curvas encadeadas; sem simular colisão.
-- MODELO_COCKPIT_CALOR_HUMIDADE — aproximação progressiva do cockpit, reflexos no visor e sensação de abafamento; sem fogo ou fumaça.
-- MODELO_COLETE_RESFRIAMENTO_PILOTO — macro do colete e dos tubos, visualização simples do fluido e retorno ao piloto equipado; não representar climatização do cockpit.
+- Reta de alta velocidade: câmera baixa acompanhando o carro, com aproximação progressiva da zona de frenagem.
+- Chicane em alta velocidade: transição da reta para a freada e sequência de mudanças de direção.
+- Revelação histórica no cenário atual: câmera abandona o traçado moderno e descobre estruturas antigas preservadas no local.
 
 MODELOS COMPLEMENTARES
-- MODELO_ACLIMATACAO_CALOR — montagem documental de treino em ambiente quente, hidratação e preparação física; sem marcas ou rotinas atribuídas a todos.
-- MODELO_RECUPERACAO_POS_SESSAO — toalha gelada e banho de gelo em planos curtos; sem dramatizar sintomas.
-- MODELO_DOCUMENTO_FIA_HEAT_HAZARD — comunicado oficial integrado à cena, com destaque pontual para o status e o índice de calor.
+- Circuito integrado ao parque: tomada aérea que combina asfalto, árvores e instalações.
+- Reconstrução de pista histórica: transição entre imagens de arquivo e animação 3D.
+- Torcida como personagem: planos de arquibancada, bandeiras e reação coletiva sem marcas inventadas.
 
 FALLBACKS
-- Se não houver imagem adequada do sistema real de resfriamento, usar visualização técnica neutra do colete e dos tubos, sem inventar componentes visíveis.
-- Se não houver imagem do treino de um piloto específico, usar atleta genérico em preparação física, sem uniforme de equipe.
-- Se não houver tomada aérea fiel do traçado atual, usar tracking lateral e onboard de trechos reconhecíveis, sem desenhar um circuito incorreto.
-- Nunca inventar uma falha, corte ou explosão para dramatizar.
+- Se não houver imagens históricas licenciadas, usar reconstruções 3D genéricas sem reproduzir pinturas ou marcas.
+- Se a reconstrução do antigo oval não ficar fiel, usar planos reais das estruturas preservadas e evitar animações de carros nelas.
+- Se não houver imagens licenciadas dos Tifosi, usar reconstrução de arquibancada com torcedores genéricos e bandeiras sem escudos.
+- Se a volta contínua ficar cansativa, dividir em blocos mantendo a continuidade geográfica do circuito.
 
-========================================================================
+============================================================
+FIM DO BRIEFING
+============================================================

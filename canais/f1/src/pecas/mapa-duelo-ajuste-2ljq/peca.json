@@ -1,0 +1,30 @@
+{
+  "id": "mapa-duelo-ajuste-2ljq",
+  "nome": "Mapa do duelo",
+  "descricao": "Só no horizontal. Dois pilotos no traçado real da pista: cada trecho na cor de quem passou mais rápido, ou os três setores acesos um a um com a diferença. Precisa de um arquivo de dados já buscado, com dois pilotos (campo \"dados\").",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Traçado da pista como base das anotações",
+  "ajuda": {
+    "dados": "Arquivo com a telemetria real das duas voltas, guardado no vídeo. Sem ele a cena não é renderizada.",
+    "modo": "\"duelo\" pinta cada trecho com a cor de quem estava mais rápido; \"setores\" acende um setor por vez, com a diferença de tempo.",
+    "tema": "Página clara ou escura. O escuro serve para separar esta cena de outra de telemetria.",
+    "rotacao": "Gira o desenho da pista, em graus, para caber melhor na tela.",
+    "nota": "Tarja curta embaixo. Vazio não mostra nada.",
+    "tempoVolta": "Palavra em que os carros saem da linha (modo duelo).",
+    "tempoFimDaVolta": "Palavra em que a volta se completa (modo duelo). A volta real é acelerada para caber.",
+    "tempoSetor1": "Palavra em que o primeiro setor acende (modo setores).",
+    "tempoSetor2": "Palavra em que o segundo setor acende (modo setores).",
+    "tempoSetor3": "Palavra em que o terceiro setor acende (modo setores).",
+    "imagem": "Foto real atrás do traçado, encoberta e desfocada."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-30T05:39:09.443Z"
+  },
+  "usos": []
+}

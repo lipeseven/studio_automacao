@@ -3,7 +3,7 @@
 // card: codigo/ (o vídeo) e montagem/ (voz, malhas, sons, blocos e final), e some junto com ele.
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { copyFile, cp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -11,18 +11,17 @@ import { fileURLToPath } from 'node:url'
 const V = dirname(fileURLToPath(import.meta.url))
 const RAIZ = join(V, '../../..')
 const PYTHON = join(RAIZ, '.venv/Scripts/python.exe')
-const BASE = 'singapura' // o código de partida: aceita a folha de quadros (`lista`) e a auditoria
 const BLOCO = 5
 const AMOSTRA = 0.5 // um quadro a cada meio segundo diz o que mudou
 
 const codigoDe = (dir) => join(dir, 'codigo')
 const dadosDe = (dir) => join(dir, 'montagem')
-const BASE_DADOS = join(V, 'Diretrizes de Arte/base') // malhas e sons
-const BASE_CODIGO = join(BASE_DADOS, 'codigo')
+const BASE_CODIGO = join(V, 'Diretrizes de Arte/base/codigo') // o último vídeo iterado: aceita a folha de quadros (`lista`) e a auditoria
 // Modelos novos do canal (carro, piloto, bonecos e capacete), que todo card recebe na pasta pública.
 export const MODELOS = [[join(V, 'dados/modelos3d/carro/desenho/saida'), 'carro_ef1'], [join(V, 'dados/modelos3d/bonecos/desenho/saida'), 'bonecos_ef1'], [join(V, '../acervo/modelos3d/capacetes/capacete_ef1.glb'), 'capacete_ef1.glb'], ...['volante.glb', 'volante.png'].map((n) => [join(V, 'dados/modelos3d/volante/saida', n), `carro_ef1/${n}`])]
-// Pista já preparada: o card do assunto dela recebe o cenário (por cima do vídeo-base) e as malhas.
-const PISTAS = [{ nome: 'Monza', re: /monza/i, codigo: join(V, 'src/videos/teste_grid'), malhas: join(V, 'dados/modelos3d/pistas/monza') }]
+// Pista já preparada: o card do assunto dela recebe as malhas da pasta (circuito.bin/json e o que mais houver) e, se houver, o
+// contorno.json do asfalto. A primeira é a do vídeo-base: sem pista do assunto, o card recebe as dela só para o código abrir.
+const PISTAS = [{ nome: 'Monza', re: /monza/i, malhas: join(V, 'dados/modelos3d/pistas/monza') }]
 export const pistaDe = (titulo, narracao, briefing = '') => PISTAS.find((p) => p.re.test(titulo) || (`${narracao}\n${briefing}`.match(new RegExp(p.re, 'gi')) || []).length >= 2)
 
 const barras = (c) => c.replace(/\\/g, '/')
@@ -63,22 +62,37 @@ function rodar(comando, args, linha = () => {}, ambiente = {}) {
   })
 }
 
-// Cópia do código de partida e do que ele precisa na pasta pública: o vídeo-base e, se houver, a pista do assunto.
-export async function copiarBase(codigo, dados, pista) {
+// Cópia do código do vídeo-base e das malhas da pista. As malhas da base moram em dados/modelos3d/pistas, sem cópia na pasta dela.
+export async function copiarBase(codigo, dados, pista = PISTAS[0]) {
   const publico = join(dados, 'public')
-  const fora = ['narracao.txt', 'tempos_voz.json', 'briefing.md', 'PLANO.md']
+  const fora = ['narracao.txt', 'tempos_voz.json', 'briefing.md']
   await cp(BASE_CODIGO, codigo, { recursive: true, filter: (de) => !fora.includes(basename(de)) })
   await acertarImportes(BASE_CODIGO, codigo)
-  // Malhas da pista e sons de apoio do vídeo-base: servem de ponto de partida.
-  await cp(join(BASE_DADOS, 'public'), publico, { recursive: true, filter: (de) => basename(de) !== 'voz.wav' })
-  await cp(join(BASE_DADOS, 'audio'), join(dados, 'audio'), { recursive: true, filter: (de) => basename(de) !== 'mix.wav' })
-  if (!pista) return
-  const parada = `${codigo}-pista`
-  await cp(pista.codigo, parada, { recursive: true, filter: (de) => basename(de) !== 'video.json' })
-  await acertarImportes(pista.codigo, parada, codigo)
-  await cp(parada, codigo, { recursive: true })
-  await rm(parada, { recursive: true, force: true })
-  for (const nome of ['circuito.bin', 'circuito.json']) await copyFile(join(pista.malhas, nome), join(publico, nome))
+  await mkdir(publico, { recursive: true })
+  for (const e of await readdir(pista.malhas, { withFileTypes: true })) {
+    if (e.isFile() && /\.(bin|json)$/.test(e.name)) await copyFile(join(pista.malhas, e.name), join(e.name === 'contorno.json' ? codigo : publico, e.name))
+  }
+}
+
+// Documento de direção de arte: a Oficina propõe o texto novo na publicação e o Felipe aprova.
+export const DIRECAO = 'direcao_de_arte.md'
+
+// Publicação: o código do card vira o vídeo-base, antes de a pasta dele ser apagada. Pode repetir: a base só é trocada depois
+// da cópia pronta, e a troca interrompida no meio é desfeita na vez seguinte. `base` só muda nos testes.
+export async function aoPublicar({ dir, passo, base = BASE_CODIGO }) {
+  const codigo = codigoDe(dir)
+  const novo = `${base}.novo`
+  const antigo = `${base}.antigo`
+  if (!existsSync(base) && existsSync(antigo)) await rename(antigo, base)
+  for (const nome of ['Filme.tsx', 'index.ts']) if (!existsSync(join(codigo, nome))) throw new Error(`O card não tem ${nome} em codigo/: o vídeo-base ficou como estava.`)
+  await passo('Guardando o código do vídeo como vídeo-base')
+  await rm(novo, { recursive: true, force: true })
+  await rm(antigo, { recursive: true, force: true })
+  await cp(codigo, novo, { recursive: true, filter: (de) => basename(de) !== '__pycache__' })
+  await acertarImportes(codigo, novo, base)
+  if (existsSync(base)) await rename(base, antigo)
+  await rename(novo, base)
+  await rm(antigo, { recursive: true, force: true })
 }
 
 export async function preparar({ video, dir, titulo, paragrafos, audios, briefing, passo }) {
@@ -111,22 +125,27 @@ export async function preparar({ video, dir, titulo, paragrafos, audios, briefin
 }
 
 export async function contexto() {
-  const partes = [['Regras do canal', '../CLAUDE.md'], ['Regras do formato', 'CLAUDE.md'], ['Regras aprendidas', 'regras.md'], ['Folha de estilo', 'Diretrizes de Arte/docs/folha_de_estilos.md'], ['Como as cenas são escritas', 'Diretrizes de Arte/docs/api_cenas.md'], ['Catálogo do vertical', 'Diretrizes de Arte/docs/catalogo_vertical.md']]
+  const partes = [['Regras do canal', '../CLAUDE.md'], ['Regras do formato', 'CLAUDE.md'], ['Direção de arte (a régua: vence a folha de estilo e o vídeo-base)', 'direcao_de_arte.md'], ['Regras aprendidas (vencem todas as outras)', 'regras.md'], ['Folha de estilo (referências de origem)', 'Diretrizes de Arte/docs/folha_de_estilos.md'], ['Como as cenas são escritas', 'Diretrizes de Arte/docs/api_cenas.md'], ['Catálogo do vertical', 'Diretrizes de Arte/docs/catalogo_vertical.md']]
   return (await Promise.all(partes.map(async ([nome, arq]) => [nome, (await texto(join(V, arq))).trim()]))).filter(([, t]) => t).map(([nome, t]) => `# ${nome}\n\n${t}`).join('\n\n')
 }
 
-const MONZA = '- A pista é Monza 2026, de dia, já pronta: as malhas na pasta pública são as dela e o cenário é o de mundo_monza.ts, palco.ts, luz.ts, dados.ts, rig.ts, carros.ts, reflexo.ts e volumes.ts (cenas.ts traz câmeras por curva). Parta deles e não volte ao cenário noturno de Singapura: cenas.ts, sets.ts, extras.ts e Filme.tsx que sobraram do vídeo-base só servem de onde tirar legenda, transições e efeitos. O palco já monta o grid de rivais (grid_ef1.ts); para o carro azul, use heroi(...) como em canais/f1/vertical/src/videos/teste_carro_dia/palco.ts. Metros da volta: chicane 900–1000, Curva Grande 1250–1750, Roggia 2100–2200, Lesmo 1 2500, Lesmo 2 2880, ponte da oval 3560, Ascari 3850–4150, Parabólica 5050–5450. O mod só tem parte da oval antiga (arco norte, ponte e um pedaço ao sul). A velocidade do carro em circuito.bin é a da pole real de 2026 (OpenF1: volta em 81,8 s, de 74 a 341 km/h): use-a para mover o carro e para o km/h na tela; a marcha a cada 5 m está em circuito.json ("marchas"). Para mover o carro e animar volante, marchas, luzes de giro, pedais e pés pela telemetria use canais/f1/vertical/src/comum/telemetria_ef1.ts e cockpit_ef1.ts (carroEF1({ cockpit: true })); leia o começo de cada um. Exemplo, com tomada de volante e de pedais com o bico aberto: canais/f1/vertical/src/videos/teste_cockpit/. Efeitos de chuva e de disputa (spray, asfalto molhado, gotas na lente, faíscas, freio em brasa, placar de posição e km/h): leia canais/f1/vertical/src/comum/efeitos_ef1/index.ts (uso e quando usar); exemplo em canais/f1/vertical/src/videos/teste_efeitos/. Todos nascem desligados. Faísca é momento raro e precioso: rajada de meio segundo, uma ou duas no vídeo, só em fim de reta ou compressão. Gotas na lente só na câmera de perseguição, na chuva.'
+const MONZA = '- A pista é Monza 2026, de dia, já pronta: malhas na pasta pública, cenário em mundo_monza.ts, palco.ts, luz.ts, dados.ts, rig.ts e volumes.ts. Metros da volta: chicane 900–1000, Curva Grande 1250–1750, Roggia 2100–2200, Lesmo 1 2500, Lesmo 2 2880, ponte da oval 3560, Ascari 3850–4150, Parabólica 5050–5450. A velocidade do carro em circuito.bin é a da pole real de 2026 (OpenF1: volta em 81,8 s, de 74 a 341 km/h): use-a para mover o carro e para o km/h na tela; a marcha a cada 5 m está em circuito.json ("marchas"). O anel antigo está em anel_monza.ts (leia o começo).'
+const SEM_CENARIO = '- A pista é Monza, com as malhas prontas na pasta pública (circuito.bin e circuito.json), mas o vídeo-base é de outro assunto: escreva o cenário dela.'
+const OUTRA_PISTA = '- Não há malha preparada da pista do assunto, e a do vídeo-base é de outro vídeo. Não a mostre como se fosse a do assunto: nem o traçado, nem o contorno, nem o letreiro. Resolva com traçado desenhado, cenários e objetos feitos em código. Aproveite do vídeo-base o que não depende da pista: luz, câmera, carros, bonecos, legenda, transições e efeitos.'
 
 export function instrucoes({ video, dir, motivo, ajustes = [], erro = '', folhas = [] }) {
   const pasta = barras(relative(RAIZ, codigoDe(dir)))
-  const sons = barras(relative(RAIZ, join(dadosDe(dir), 'audio')))
   const comum = 'canais/f1/vertical/src/comum'
   const importar = barras(relative(codigoDe(dir), join(V, 'src/comum')))
+  const le = (nome) => { try { return readFileSync(join(codigoDe(dir), nome), 'utf8') } catch { return '' } }
+  let titulo = ''
+  try { titulo = JSON.parse(le('video.json')).titulo || '' } catch {}
+  const pista = pistaDe(titulo, le('narracao.txt'), le('briefing.md'))
   const tarefa = {
-    primeira: `Escreva o vídeo novo. A pasta já tem uma cópia do código do vídeo de ${BASE}: troque tudo que é do assunto dele (tomadas, cenários, textos, carros, provas, trilha e efeitos do som.py) pelo assunto de agora. Nada do vídeo-base pode sobrar na tela nem no som. O vídeo de suzuka (canais/f1/vertical/Diretrizes de Arte/suzuka/codigo/ e canais/f1/vertical/Diretrizes de Arte/suzuka/docs/) é a régua de qualidade: no mínimo naquele nível.`,
+    primeira: 'Escreva o vídeo novo. A pasta já tem uma cópia do código do vídeo-base, o último vídeo iterado com o Felipe: troque tudo que é do assunto dele (tomadas, cenários, textos, carros, trilha e efeitos do som.py) pelo assunto de agora. Nenhuma tomada, texto ou som dele pode sobrar por engano. A régua de qualidade é a Direção de arte (canais/f1/vertical/direcao_de_arte.md): siga a seção "O que o Diretor faz", passo a passo.',
     voz: 'A voz ou o texto mudaram. Acerte as tomadas, os cortes (sempre na palavra) e os sons aos tempos novos de tempos_voz.json, mudando o mínimo no resto.',
     ajuste: `Faça o que o Felipe pediu, e só isso:\n${ajustes.map((a) => `- ${a}`).join('\n')}`,
-    revisao: `O vídeo já passa na conferência. Abra as folhas de quadros (um quadro a cada 2 s, o segundo está escrito em cada um) e corrija o que está errado ou fraco ao olho: sobreposição, texto cortado, carro sem sombra, pessoa de pescoço comprido, tela vazia, cena repetida, coisa que não mostra o que a fala diz.\n${folhas.map((f) => `- ${f}`).join('\n')}`,
+    revisao: `O vídeo já passa na conferência. Abra as folhas de quadros (um quadro a cada 2 s, o segundo está escrito em cada um) e corrija o que está errado ou fraco ao olho: sobreposição, texto cortado, carro sem sombra, pessoa de pescoço comprido, tela vazia, cena repetida, coisa que não mostra o que a fala diz, e cada item de "Conferir nos quadros" da Direção de arte.\n${folhas.map((f) => `- ${f}`).join('\n')}`,
   }[motivo]
   return `Você é o Diretor do vertical do F1 (1080×1920, 60 fps). O vídeo é animação 3D em código, na pasta ${pasta}/. Só ali você escreve; o resto do projeto é para ler. Não leia nem use nada do formato horizontal.
 
@@ -138,10 +157,13 @@ Como o vídeo é montado aqui (você não roda comandos: a Oficina confere, rend
 - ${pasta}/video.json já tem a duração e o título: não mude.
 - Os caminhos relativos dos imports e a linha do som.py que lê OFICINA_DADOS e OFICINA_VERTICAL ficam como estão.
 - Filme.tsx continua aceitando as props \`lista\` e \`auditar\`, e registrando erros como ERRO_CENA e ERRO_MONTAR.
-- som.py só roda no modo "mixar <video mudo> <saida>". Nenhum áudio é gerado: use o banco em canais/f1/vertical/sfx/banco, a música canais/f1/vertical/dados/comum/musica_do_canal.wav e os arquivos que já estão em ${sons}/. Sem som de motor de carro.
-- Carro do canal: o novo (preto perolado e vermelho, com o piloto EF1) está em ${comum}/carro_ef1.ts, e os bonecos novos em ${comum}/bonecos_ef1.ts; leia o começo de cada um. Os arquivos deles já estão na pasta pública. Exemplo de uso: canais/f1/vertical/src/videos/teste_carro/ (carros.ts e palco.ts; reflexo.ts é o reflexo da pista, ligado nas tomadas próximas e desligado nas abertas, no carro e na viseira). Importe de ${importar}/. O carro aparece como foi modelado. De dia: carroEF1({ dia: true }) e siga canais/f1/vertical/src/videos/teste_carro_dia/ (função novo em carros.ts; reflexo.ts de dia, com cerca de metade da força da noite); tomada com zebra perto pede mais subquadros. No vídeo de Monza o carro azul do vídeo-base ainda convive com o novo: o roteiro diz quando cada um aparece.
+- som.py só roda no modo "mixar <video mudo> <saida>". Nenhum áudio é gerado: use só o banco em canais/f1/vertical/sfx/banco e a música canais/f1/vertical/dados/comum/musica_do_canal.wav. Sem som de motor de carro e sem pássaros.
+- Carro do canal: o novo (preto perolado e vermelho, com o piloto EF1) está em ${comum}/carro_ef1.ts, e os bonecos novos em ${comum}/bonecos_ef1.ts; leia o começo de cada um. Os arquivos deles já estão na pasta pública. Exemplo de uso: canais/f1/vertical/src/videos/teste_carro/ (carros.ts e palco.ts; reflexo.ts é o reflexo da pista, ligado nas tomadas próximas e desligado nas abertas, no carro e na viseira). Importe de ${importar}/. O carro aparece como foi modelado. De dia: carroEF1({ dia: true }) e siga canais/f1/vertical/src/videos/teste_carro_dia/ (função novo em carros.ts; reflexo.ts de dia, com cerca de metade da força da noite); tomada com zebra perto pede mais subquadros. Para mover o carro e animar volante, marchas, luzes de giro, pedais e pés pela telemetria: ${comum}/telemetria_ef1.ts e cockpit_ef1.ts (carroEF1({ cockpit: true })); exemplo com tomada de volante e de pedais: canais/f1/vertical/src/videos/teste_cockpit/.
+- Traçado desenhado (contorno do trecho aceso, volta inteira do alto, marcos das curvas): ${comum}/tracado_ef1.ts (leia o começo).
+- Efeitos de chuva e de disputa (spray, asfalto molhado, gotas na lente, faíscas, freio em brasa, placar de posição e km/h): ${comum}/efeitos_ef1/index.ts (uso e quando usar); exemplo: canais/f1/vertical/src/videos/teste_efeitos/. Todos nascem desligados.
+- Batida (escapada, peças que se soltam, cacos, barreira de pneus, brita e poeira), só se o roteiro pedir: ${comum}/batida.ts (leia o começo); uso montado em palco.ts e na tomada "36 a batida" de cenas.ts do vídeo-base.
 - Rivais e compostos de pneu: ${comum}/grid_ef1.ts (leia o começo). Nosso carro é sempre o do canal; rivais com pintura por dupla e pneus variados (com chuva, os de chuva); largada, ultrapassagens e disputas levam mais carros. Exemplo: canais/f1/vertical/src/videos/teste_grid/ (carros.ts, função novo, e palco.ts; chamar nivelDoCarro a cada subquadro).
-${existsSync(join(codigoDe(dir), 'mundo_monza.ts')) ? MONZA : '- A pasta pública do vídeo tem as malhas da pista do vídeo-base. Se o assunto é outra pista e não há a malha dela, não mostre a errada como se fosse: resolva com traçado desenhado, cenários e objetos feitos em código.'}
+${!pista ? OUTRA_PISTA : le('mundo_monza.ts') ? MONZA : SEM_CENARIO}
 ${erro ? `\nA conferência achou problemas na última versão. Corrija todos:\n${erro}\n` : ''}
 No fim, responda em duas frases o que fez.`
 }

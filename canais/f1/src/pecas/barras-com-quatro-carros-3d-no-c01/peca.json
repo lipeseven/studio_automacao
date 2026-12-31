@@ -1,0 +1,48 @@
+{
+  "id": "barras-com-quatro-carros-3d-no-c01",
+  "nome": "Barras com quatro carros 3D no mesmo padrão",
+  "descricao": "Gráfico de até quatro barras em que cada carro 3D sai do eixo, de lado, e para no valor dele, puxando a barra. Todos no mesmo ângulo, luz e tamanho na tela. Para comparar pontos, vitórias ou outra contagem entre equipes.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Colunas com o objeto no topo que mudam de significado",
+  "ajuda": {
+    "titulo": "Frase curta no alto, à frente do gráfico. Fica parada enquanto o conjunto avança.",
+    "tamanhoTitulo": "Altura da letra em pixels. Acima de 110 ela chega perto da primeira barra; diminua se a frase for longa.",
+    "nome1": "Escrito à esquerda da barra de cima. Vazio tira a barra inteira do gráfico.",
+    "nome2": "Escrito à esquerda da segunda barra. Vazio tira a barra inteira do gráfico.",
+    "nome3": "Escrito à esquerda da terceira barra. Vazio tira a barra inteira do gráfico.",
+    "nome4": "Escrito à esquerda da barra de baixo. Vazio tira a barra inteira do gráfico.",
+    "valor1": "Número contado na ponta; o comprimento da barra é proporcional ao maior dos quatro. Só valor com fonte.",
+    "valor2": "Número contado na ponta da segunda barra, na mesma escala das outras.",
+    "valor3": "Número contado na ponta da terceira barra, na mesma escala das outras.",
+    "valor4": "Número contado na ponta da barra de baixo, na mesma escala das outras.",
+    "modelo1": "Carro que puxa a barra de cima. Escolha na lista de modelos 3D do canal.",
+    "modelo2": "Carro que puxa a segunda barra. Escolha na lista de modelos 3D do canal.",
+    "modelo3": "Carro que puxa a terceira barra. Escolha na lista de modelos 3D do canal.",
+    "modelo4": "Carro que puxa a barra de baixo. Escolha na lista de modelos 3D do canal.",
+    "virar1": "Ligue se o carro de cima andar de ré: a frente tem de apontar para a direita.",
+    "virar2": "Ligue se o segundo carro andar de ré: a frente tem de apontar para a direita.",
+    "virar3": "Ligue se o terceiro carro andar de ré: a frente tem de apontar para a direita.",
+    "virar4": "Ligue se o carro de baixo andar de ré: a frente tem de apontar para a direita.",
+    "tamanho1": "100 deixa o carro com o mesmo comprimento dos outros na tela. Baixe 2 a 5 pontos se ele parecer maior por ser mais largo.",
+    "tamanho2": "100 deixa o carro com o mesmo comprimento dos outros na tela. Baixe 2 a 5 pontos se ele parecer maior por ser mais largo.",
+    "tamanho3": "100 deixa o carro com o mesmo comprimento dos outros na tela. Baixe 2 a 5 pontos se ele parecer maior por ser mais largo.",
+    "tamanho4": "100 deixa o carro com o mesmo comprimento dos outros na tela. Baixe 2 a 5 pontos se ele parecer maior por ser mais largo.",
+    "assunto": "Número da barra que fica na cor de destaque; as outras ficam neutras. 0 deixa todas neutras.",
+    "duracaoCorrida": "Segundos que cada carro leva do eixo até o valor dele. Menor é mais rápido.",
+    "avanco": "Quanto o gráfico se aproxima até o fim da cena. 1 deixa parado; 1,03 é um avanço leve. Acima de 1,05 a base sai da margem.",
+    "corFundo": "Pinta a página atrás do gráfico. Vazio usa a cor de fundo do vídeo.",
+    "corTexto": "Pinta o título, os nomes, os números e o eixo. Vazio usa a cor de texto do vídeo.",
+    "corDestaque": "Pinta a barra, o nome e o número em destaque. Vazio usa a cor de destaque do vídeo.",
+    "corBarras": "Pinta as barras que não estão em destaque, em tom suave. Vazio usa a cor de apoio do vídeo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-31T01:10:57.111Z"
+  },
+  "usos": []
+}

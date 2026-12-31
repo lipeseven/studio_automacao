@@ -1,0 +1,47 @@
+{
+  "id": "degraus-gigantes-na-cor-da-equ-c01",
+  "nome": "Degraus gigantes na cor da equipe",
+  "descricao": "Página clara com até três posições gigantes em escada, atrás de um modelo 3D. A câmera sobe um degrau por palavra e a página inteira se tinge, por igual, com a cor da equipe. O degrau ainda não conquistado fica só em contorno.",
+  "motor": "remotion",
+  "formatos": [
+    "horizontal"
+  ],
+  "tecnica": "Página contínua com empurrão de câmera, com palavra gigante atrás do objeto e contorno tracejado para o que falta",
+  "ajuda": {
+    "modelo": "Carro ou peça que fica na frente dos números, na parte de baixo da tela. Vazio deixa só os números.",
+    "numero1": "O que aparece no degrau mais baixo, onde a cena começa. Use textos curtos, como 4º ou P4.",
+    "numero2": "O que aparece no degrau do meio. Vazio tira esse degrau da escada.",
+    "numero3": "O que aparece no degrau mais alto, onde a câmera para. Vazio tira esse degrau da escada.",
+    "estilo1": "Sólido é posição já alcançada; contorno é posição que ainda falta.",
+    "estilo2": "Sólido é posição já alcançada; contorno é posição que ainda falta.",
+    "estilo3": "Sólido é posição já alcançada; contorno é posição que ainda falta.",
+    "tempo1": "Palavra em que o primeiro número sobe atrás do modelo.",
+    "tempo2": "Palavra em que a câmera sai do primeiro número e sobe para o segundo.",
+    "tempo3": "Palavra em que a câmera sobe para o último número; o contorno se desenha logo em seguida.",
+    "subida": "Segundos que a câmera leva de um degrau ao outro. Menor é mais seco; maior é mais suave.",
+    "antecipa": "Quanto cada movimento começa antes da palavra, para o número já estar chegando quando ela é dita.",
+    "fundoDe": "Cor da tela inteira antes da tinta; um branco quase puro dá mais contraste com o fim.",
+    "fundoAte": "Cor a que a tela inteira chega. Use a cor da equipe bem diluída em branco, para o número continuar legível.",
+    "tempoTinta": "Instante em que a tela sai da cor inicial.",
+    "tempoTintaFim": "Instante em que a tela chega à cor final e para de mudar.",
+    "corNumero": "Pinta os números das posições já alcançadas.",
+    "corContorno": "Pinta o tracejado do número que falta e dá o tom do interior dele.",
+    "preenchimento": "De 0 a 1: 0 deixa o interior igual à página, 0.2 dá um tom suave, 1 usa a cor cheia do contorno.",
+    "corFio": "Pinta a linha fina que desenha a escada sob os números.",
+    "corpo": "Tamanho da letra em pixels, de 600 a 700 no uso normal. Texto comprido encolhe sozinho para caber.",
+    "baseNumero": "Distância do topo da tela até o pé do número, em pixels. Aumente para o modelo cobrir mais o número.",
+    "azimuteDe": "Graus: -90 vê o modelo de lado, com a frente para a direita; 0 vê de frente.",
+    "azimuteAte": "Ângulo a que o modelo chega girando junto com as subidas da câmera.",
+    "elevacao": "Graus acima do chão: 0 é rente ao chão; valores altos mostram o modelo de cima.",
+    "aproximacao": "Tamanho do modelo na tela: perto de 1 mostra o carro inteiro. Maior cobre mais o número.",
+    "modeloBaixo": "Empurra o modelo para baixo, em fração da tela: 0 é o centro, 0.29 deixa no pé do quadro.",
+    "virar": "Ligue se o modelo aparecer andando para o lado contrário ao da escada."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "a-ferrari-pode-vencer-o-campeonato-de-f1-2a7fdba0",
+    "em": "2026-12-30T20:43:02.185Z"
+  },
+  "usos": []
+}

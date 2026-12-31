@@ -1,0 +1,19 @@
+{
+  "id": "tocas-desenho-c05",
+  "nome": "Tocas que formam um desenho",
+  "descricao": "Arte em tela cheia que vai sendo furada por tocas, aqui e ali, sem ordem aparente; depois uma linha à mão liga uma à outra e mostra a roda que elas formam, com um lugar faltando. Para padrões que só aparecem de longe. Emenda com a peça Portal que vira túnel.",
+  "motor": "remotion",
+  "tecnica": "Página ferida (identidade)",
+  "ajuda": {
+    "tempoTocas": "Os buracos se abrem um a um, fora de ordem; termine o movimento da câmera antes disso.",
+    "tempoLiga": "A arte escurece um pouco e a linha branca liga as tocas.",
+    "tempoFecha": "Instante em que o desenho está todo riscado, menos o lugar que falta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.517Z"
+  },
+  "usos": []
+}

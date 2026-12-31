@@ -1,0 +1,22 @@
+{
+  "id": "cardapio-cai-c03",
+  "nome": "Cardápio que cai no meme",
+  "descricao": "Um meme solto na página sobe e desce no ritmo de um exercício; na virada da piada, um cardápio despenca ao lado, empurra o meme e se preenche com o mesmo prato em todas as linhas. Para piadas de quem come o que não devia.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com meme solto na página",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura do arquivo do meme (16:9 = 1.778), para ele não ser cortado.",
+    "tempoTreino": "O meme começa a subir e descer.",
+    "tempoCai": "O cardápio despenca do alto e empurra o meme para a esquerda.",
+    "linhas": "Até três partes do cardápio, separadas por |.",
+    "prato": "A palavra que se repete em todas as linhas.",
+    "tempoPrato": "O prato entra na primeira linha; as outras vêm a cada 0,24 s."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.384Z"
+  },
+  "usos": []
+}

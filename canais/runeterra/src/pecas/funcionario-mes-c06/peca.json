@@ -1,0 +1,20 @@
+{
+  "id": "funcionario-mes-c06",
+  "nome": "Funcionário do mês emburrado",
+  "descricao": "Página branca: o quadro do personagem pendurado na parede ganha plaquinha e estrela de funcionário do mês, com qualidades marcadas ao lado; quando chega o cartaz da novidade, o quadro diz não e vira de costas. Para quem é leal e detesta mudança.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "itens": "Até três qualidades curtas, separadas por |, cada uma com um visto à mão.",
+    "tempoNega": "Quando o quadro balança de um lado para o outro, dizendo não.",
+    "tempoCartaz": "Quando o cartaz com a coroa entra pela direita e cobre a lista.",
+    "tempoVira": "Quando o quadro gira e mostra as costas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.559Z"
+  },
+  "usos": []
+}

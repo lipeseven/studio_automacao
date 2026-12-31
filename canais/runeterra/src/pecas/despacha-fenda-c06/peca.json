@@ -1,0 +1,19 @@
+{
+  "id": "despacha-fenda-c06",
+  "nome": "Despacho pela fenda",
+  "descricao": "Arte em tela cheia onde uma fenda se rasga; pastas voam em arco e são sugadas por ela uma a uma, e a fenda se fecha como quem engole. Para informação ou coisas enviadas a outro mundo. Emenda com a peça O texto muda de lado.",
+  "motor": "remotion",
+  "tecnica": "Página ferida, sobre a arte",
+  "ajuda": {
+    "fendaX": "Centro da fenda na tela, da esquerda (0) para a direita (1).",
+    "temposItens": "Quando cada pasta entra voando, em segundos, separados por espaço.",
+    "tempoEngole": "Quando a fenda se fecha de uma vez."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.543Z"
+  },
+  "usos": []
+}

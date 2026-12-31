@@ -1,0 +1,22 @@
+{
+  "id": "segue-multidao-c01",
+  "nome": "Segue a multidão",
+  "descricao": "Arte em tela cheia: uma figura ganha nome e seta à mão; a câmera se abre, uma trilha tracejada parte dela e entra na multidão, e um balão de pensamento mostra o barco que ela espera encontrar. Para quem segue os outros com a ideia errada do destino.",
+  "motor": "remotion",
+  "tecnica": "Rótulos e setas sobre o quadro",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura da arte; faz o nome e a trilha caírem no ponto certo.",
+    "pontoX": "Onde está a cabeça da figura na arte: 0 é a borda esquerda, 1 a direita.",
+    "pontoY": "Onde está a cabeça da figura na arte: 0 é o topo, 1 a base.",
+    "trilha": "Caminho das pegadas em frações da arte, por exemplo 0.2,0.8; 0.5,0.7; 0.6,0.6.",
+    "tempoTrilha": "As pegadas começam a aparecer e levam 2,4 s para chegar ao fim.",
+    "tempoPensa": "O balão de pensamento com o barco sai da cabeça da figura."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.426Z"
+  },
+  "usos": []
+}

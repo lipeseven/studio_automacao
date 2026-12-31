@@ -1,0 +1,19 @@
+{
+  "id": "trocadilho-letra-c06",
+  "nome": "Trocadilho que cai do alto",
+  "descricao": "Página branca: a câmera fecha na arte e uma palavra surge ao lado; na piada, a palavra gêmea despenca em cima dela, a empurra para baixo, e uma cabeça de alho cai sobre o quadro e se desfaz em dentes. Para o trocadilho da skin Alho e Olho.",
+  "motor": "remotion",
+  "tecnica": "Trocadilho visual da palavra",
+  "exclusiva": true,
+  "ajuda": {
+    "tempoGemea": "Quando a palavra gêmea despenca, empurra a primeira e o alho cai sobre o quadro.",
+    "tempoPula": "Quando a primeira palavra dá um pulo e os dentes de alho se espalham."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.633Z"
+  },
+  "usos": []
+}

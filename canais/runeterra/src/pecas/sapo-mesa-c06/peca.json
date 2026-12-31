@@ -1,0 +1,19 @@
+{
+  "id": "sapo-mesa-c06",
+  "nome": "Cobaia na mesa",
+  "descricao": "Página branca: um vídeo limpo é empurrado para cima pela foto da cobaia, que é presa por alfinetes nos cantos e ganha linha de corte; embaixo, o nome dela vira uma igualdade com quem está assistindo. Para revelar que a vítima da comparação é o espectador.",
+  "motor": "remotion",
+  "tecnica": "Empurrão vertical e soma de figuras com sinal",
+  "ajuda": {
+    "tempoTroca": "Quando a foto sobe e empurra o vídeo para fora pelo alto.",
+    "tempoAlfinetes": "Quando os quatro alfinetes prendem a foto e a linha de corte aparece.",
+    "igual": "O fim da igualdade, com o sinal (ex.: = você)."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.621Z"
+  },
+  "usos": []
+}

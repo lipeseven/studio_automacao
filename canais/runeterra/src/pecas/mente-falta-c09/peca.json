@@ -1,0 +1,21 @@
+{
+  "id": "mente-falta-c09",
+  "nome": "Mente que se solta aos pedaços",
+  "descricao": "Arte em tela cheia: o coração bate uma, duas vezes e a cena pulsa; depois lascas da cabeça do personagem se soltam, flutuam para longe e deixam buracos onde olhos se abrem. Para quem está vivo, mas já não está inteiro.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "proporcaoArte": "Largura dividida pela altura do arquivo, para achar a cabeça na tela.",
+    "alvoX": "Onde está a cabeça na arte inteira: 0 é a esquerda, 1 a direita.",
+    "alvoY": "Onde está a cabeça na arte inteira: 0 é o topo, 1 a base.",
+    "tempoVivo": "A tela pulsa como dois batimentos.",
+    "tempoSolta": "Quatro lascas se soltam em sequência a partir daqui."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.608Z"
+  },
+  "usos": []
+}

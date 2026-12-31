@@ -1,0 +1,20 @@
+{
+  "id": "numero-sobe-c04",
+  "nome": "Número que sobe e ergue",
+  "descricao": "Página branca: duas palavras entram ao lado do quadro; depois um contador nasce embaixo dele, cresce enquanto conta e ergue o quadro até o alto, soltando \"+1\" para os lados. Para o prazer de acumular pontos.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "tempoPula": "Quando o quadro dá um pulo de comemoração.",
+    "duracaoNumero": "Segundos que o contador leva para crescer e erguer o quadro.",
+    "valorFinal": "Último número do contador. É ilustrativo: use dois dígitos para caber.",
+    "final": "Palavra que fecha a cena, com estrelas em volta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.105Z"
+  },
+  "usos": []
+}

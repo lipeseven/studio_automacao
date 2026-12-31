@@ -1,0 +1,37 @@
+{
+  "id": "atrai-feras-c07",
+  "nome": "Atrai as feras",
+  "descricao": "Página branca com deserto: uma caravana segue ao fundo; barbatanas surgem na areia e vão até ela, um homem pula e acena, e elas dão meia-volta e correm atrás dele para o outro lado. Para quem serve de isca para salvar os outros.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoAcena": "O homem para de andar, pula e acena.",
+    "tempoFeras": "As barbatanas chegam pela direita, por baixo da areia.",
+    "tempoFoge": "Ele corre para a esquerda e leva as feras; a caravana segue em paz."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 700,
+      "altura": 470,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.517Z"
+  },
+  "usos": []
+}

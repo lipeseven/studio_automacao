@@ -1,0 +1,23 @@
+{
+  "id": "ciclo-nao-quebra-c01",
+  "nome": "Ciclo que não quebra",
+  "descricao": "O quadro do personagem arria de cansaço; ao lado, três palavras se ligam por setas à mão e fecham um ciclo. Uma quarta palavra bate no meio para rompê-lo, racha e cai, e o ciclo continua. Para problemas que se repetem sem solução.",
+  "motor": "remotion",
+  "tecnica": "Texto que se acumula e vira equação ou ciclo",
+  "ajuda": {
+    "tempoCansa": "O quadro pende e cede um pouco, como quem cansou; -1 deixa reto.",
+    "tempo2": "A palavra entra junto com a seta que vem da palavra do alto.",
+    "tempoCiclo": "A seta de baixo é desenhada, da direita para a esquerda.",
+    "tempo3": "A palavra entra e, logo depois, a seta que volta ao alto fecha o ciclo.",
+    "tentativa": "Palavra que sobe por baixo e bate no centro do ciclo.",
+    "tempoRacha": "A palavra do centro se parte em duas e cai; o ciclo segue pulsando.",
+    "tamanho": "Tamanho das três palavras; a do centro é 30% maior."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.360Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,56 @@
+{
+  "id": "dois-restam-c09",
+  "nome": "Só restam dois",
+  "descricao": "Página branca: uma fila de gente é engolida por buracos até sobrarem dois, que viram retratos redondos no escuro; o primeiro se revela inteiro, o segundo racha e fica como interrogação até a resposta virá-lo. Para sobreviventes e identidades reveladas em dois tempos.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "tempoSomem": "Sete pessoas da fila caem em buracos, uma a cada 0,2 s.",
+    "tempoViram": "Os dois que sobraram andam para os lados e viram retratos escuros com interrogação.",
+    "tempoInteira": "Um círculo à mão fecha em volta do primeiro retrato.",
+    "tempoRacha": "O segundo retrato racha e solta lascas.",
+    "pergunta": "Texto no balão do primeiro. Até 7 letras.",
+    "tempoNome2": "O segundo retrato vira e mostra quem é; as rachaduras continuam."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeiro",
+      "largura": 520,
+      "altura": 520,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segundo",
+      "largura": 520,
+      "altura": 520,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.582Z"
+  },
+  "usos": []
+}

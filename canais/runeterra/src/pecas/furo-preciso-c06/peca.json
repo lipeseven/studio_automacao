@@ -1,0 +1,20 @@
+{
+  "id": "furo-preciso-c06",
+  "nome": "Furo preciso nos rostos",
+  "descricao": "Página branca: cinco rostos calmos sobem em fila e nem piscam quando uma mão acena diante deles; depois o olho esquerdo de cada um vira um furo redondo na página, por onde a arte do culpado espia, e uma linha de medida passa por todos. Para uma perda igual em todas as vítimas.",
+  "motor": "remotion",
+  "tecnica": "Página ferida e troca de estado no mesmo quadro",
+  "ajuda": {
+    "imagem": "Arte que aparece dentro dos furos. Enquadre bem de perto, no olho do personagem.",
+    "tempoMao": "Quando a mão passa acenando diante dos rostos, sem resposta.",
+    "tempoFuro": "Quando os olhos esquerdos viram furos, um rosto depois do outro.",
+    "tempoLinha": "Quando a linha tracejada atravessa todos os furos na mesma altura."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.561Z"
+  },
+  "usos": []
+}

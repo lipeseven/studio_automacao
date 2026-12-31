@@ -1,0 +1,25 @@
+{
+  "id": "folha-narrador-c03",
+  "nome": "Folha tomada pelo narrador",
+  "descricao": "A folha de um conto se escreve no meio da página; quem narra salta de fora, empurra a folha e assina embaixo; no fim ela vira e, no verso, está o olho dele: a história vista por quem conta. Para revelar que o narrador é parte interessada.",
+  "motor": "remotion",
+  "tecnica": "Página da fonte quando a obra é citada",
+  "ajuda": {
+    "imagem": "Recorte sem fundo (PNG) de quem conta a história; ele salta da esquerda.",
+    "imagemSai": "Figura que terminou a cena anterior no centro da página; aqui ela sai pela esquerda. Vazio = nada.",
+    "nomeSai": "Nome que acompanhava essa figura; sai junto. Vazio = nada.",
+    "texto": "Título do conto, até 10 letras.",
+    "tempoTexto": "O título bate na folha e as linhas começam a se escrever.",
+    "tempoNarra": "O narrador salta e empurra a folha para a direita.",
+    "tempoNome": "O nome dele aparece como assinatura.",
+    "tempoVira": "A folha gira e mostra o olho no verso.",
+    "corOlho": "Cor da íris no verso da folha."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.407Z"
+  },
+  "usos": []
+}

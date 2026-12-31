@@ -1,0 +1,40 @@
+{
+  "id": "chama-familia-c07",
+  "nome": "Chama a família",
+  "descricao": "Página branca: risquinhos de contagem mostram um hábito que se repete; o balão de fala do personagem os empurra para fora e, dentro dele, a esposa e a filha aparecem quando são chamadas, com o lugar do nome em branco. Para quem lembra por quem luta.",
+  "motor": "remotion",
+  "tecnica": "Empurrar e sobrepor",
+  "ajuda": {
+    "tempoRiscos": "Os riscos de contagem começam a ser feitos, um a um, até o balão abrir.",
+    "tempoBalao": "O balão abre e joga os riscos para fora da tela.",
+    "tempoEsposa": "A esposa aparece dentro do balão.",
+    "tempoFilha": "A filha aparece dentro do balão.",
+    "tempoNome": "O espaço do nome aparece vazio embaixo de cada uma.",
+    "tempoLembra": "O coração surge entre as duas e se liga ao personagem."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 700,
+      "altura": 720,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.423Z"
+  },
+  "usos": []
+}

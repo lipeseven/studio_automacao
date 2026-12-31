@@ -1,0 +1,19 @@
+{
+  "id": "olho-engole-palavra-c06",
+  "nome": "Olhos que engolem palavras",
+  "descricao": "Arte escurecida em tela cheia com três olhos fechados: cada olho se abre na sua palavra e suga a palavra anterior para dentro da pupila; a última fica e cresce. Para três verbos em sequência em que um alimenta o outro.",
+  "motor": "remotion",
+  "tecnica": "Texto que se acumula e vira ciclo",
+  "ajuda": {
+    "tempoOlhos": "Quando a arte escurece e os três olhos fechados aparecem.",
+    "palavras": "Três palavras curtas separadas por |. Cada uma fica vermelha enquanto é dita.",
+    "temposPalavras": "Instante de cada palavra, em segundos, separados por espaço."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.586Z"
+  },
+  "usos": []
+}

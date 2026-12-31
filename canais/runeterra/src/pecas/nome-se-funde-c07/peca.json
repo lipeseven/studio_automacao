@@ -1,0 +1,21 @@
+{
+  "id": "nome-se-funde-c07",
+  "nome": "Palavras que viram nome",
+  "descricao": "Página branca: palavras tortas pairam sobre um homem de bolsos vazios; elas se espremem numa bola, caem nele e a arte do personagem se abre em tela cheia com o nome pronto. Para a origem de um apelido.",
+  "motor": "remotion",
+  "tecnica": "Texto que se acumula e vira equação",
+  "ajuda": {
+    "palavras": "As mesmas palavras da peça Pergunta embolada, separadas por |: a cena continua de onde aquela parou.",
+    "tempoPosses": "O homem vira os bolsos do avesso e uma mariposa sai voando.",
+    "tempoVira": "As palavras se juntam e despencam em cima dele.",
+    "nome": "Nome final, escrito grande sobre a arte. Até 11 letras.",
+    "tempoNome": "A arte se abre em círculo e o nome bate na tela."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.584Z"
+  },
+  "usos": []
+}

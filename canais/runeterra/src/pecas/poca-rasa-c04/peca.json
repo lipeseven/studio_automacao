@@ -1,0 +1,20 @@
+{
+  "id": "poca-rasa-c04",
+  "nome": "Mergulho na poça rasa",
+  "descricao": "Página branca: o quadro balança numa corda enquanto o que existe sobre ele entra ao lado (o primeiro item leva um X); a corda solta, ele mergulha para o fundo e bate numa poça rasa, com a profundidade medida. Para histórias sem profundidade.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "item1": "O que falta: entra e leva um X vermelho. Até uns 15 caracteres.",
+    "tempoMergulha": "Quando a corda sobe para tomar impulso.",
+    "tempoBate": "Quando o quadro bate no fundo da poça e espirra água.",
+    "medida": "Palavra curta que dá a profundidade, ao lado da poça."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.122Z"
+  },
+  "usos": []
+}

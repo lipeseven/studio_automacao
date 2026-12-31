@@ -1,0 +1,26 @@
+{
+  "id": "buraco-na-pagina-c01",
+  "nome": "Buraco na página",
+  "descricao": "A página branca racha em silêncio e se abre num buraco com a arte lá no fundo; fiéis encapuzados se juntam na beira, jogam gado, jogam gente e por fim se jogam, todos sugados para o centro. Para abismos e sacrifícios.",
+  "motor": "remotion",
+  "tecnica": "Página ferida",
+  "exclusiva": true,
+  "ajuda": {
+    "focoX": "Ponto da arte que fica no centro do buraco: 0 é a borda esquerda, 1 a direita.",
+    "focoY": "Ponto da arte que fica no centro do buraco: 0 é o topo, 1 a base.",
+    "tempoRacha": "Rachaduras finas crescem do centro até a hora de abrir.",
+    "tempoAbre": "A página cede de uma vez e mostra a arte lá dentro.",
+    "tempoFundo": "A arte recua, dando a sensação de que não há fundo.",
+    "tempoFieis": "Seis fiéis encapuzados entram pelos lados e param na beira.",
+    "tempoGado": "Dois bois são jogados, um de cada lado.",
+    "tempoGente": "Três pessoas são jogadas em seguida.",
+    "tempoSeJogam": "Os próprios fiéis pulam, um atrás do outro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.355Z"
+  },
+  "usos": []
+}

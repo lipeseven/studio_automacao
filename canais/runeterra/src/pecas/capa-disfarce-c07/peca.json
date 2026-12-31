@@ -1,0 +1,39 @@
+{
+  "id": "capa-disfarce-c07",
+  "nome": "Disfarce e portão",
+  "descricao": "Página branca: um manto com capuz cai em cima do quadro do personagem e só o rosto fica de fora; ele ganha um cajado, sai andando e entra por um portão em ruínas, onde olhos se abrem no escuro. Para infiltrações.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "corManto": "Cor do pano que cobre o quadro.",
+    "tempoManto": "O manto despenca em cima do quadro. Enquadre o rosto no terço de cima da arte: é o que aparece pelo capuz.",
+    "tempoCajado": "O cajado cai ao lado do quadro.",
+    "tempoEntra": "O quadro anda aos pulinhos até o portão e some lá dentro.",
+    "lugar": "Nome escrito acima do portão, até 10 letras."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 470,
+      "altura": 600,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.526Z"
+  },
+  "usos": []
+}

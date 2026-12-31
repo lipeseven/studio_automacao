@@ -34,11 +34,15 @@ export async function extrairAudio(origem, destino) {
   throw new Error('O áudio desse arquivo está mudo. Confira no OBS se o microfone estava ligado e na faixa certa.')
 }
 
-// Complemento: entra no fim da gravação que já existe, numa gravação só. Um segundo de silêncio separa os dois.
-export async function emendarNoFim(primeiro, segundo, destino) {
-  await rodar('ffmpeg', ['-v', 'error', '-y', '-i', primeiro, '-i', segundo, '-filter_complex', '[0:a]aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo,apad=pad_dur=1[a];[1:a]aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo[b];[a][b]concat=n=2:v=0:a=1[f]', '-map', '[f]', '-c:a', 'flac', '-sample_fmt', 's32', destino])
+// Junta gravações numa só, na ordem, com um segundo de silêncio entre elas. Os arquivos de origem não mudam.
+export async function emendar(arquivos, destino) {
+  const filtro = arquivos.map((_, i) => `[${i}:a]asetpts=N/SR/TB,aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo${i < arquivos.length - 1 ? ',apad=pad_dur=1' : ''}[a${i}]`).join(';')
+  await rodar('ffmpeg', ['-v', 'error', '-y', ...arquivos.flatMap((a) => ['-i', a]), '-filter_complex', `${filtro};${arquivos.map((_, i) => `[a${i}]`).join('')}concat=n=${arquivos.length}:v=0:a=1[f]`, '-map', '[f]', '-c:a', 'flac', '-sample_fmt', 's32', destino])
   return duracaoDoArquivo(destino)
 }
+
+// Complemento: entra no fim da gravação que já existe, numa gravação só.
+export const emendarNoFim = (primeiro, segundo, destino) => emendar([primeiro, segundo], destino)
 
 // Volume a cada 10 ms, de 0 (silêncio) a 90 (máximo), e o limiar acima do qual há voz.
 export async function medirNivel(arquivo) {

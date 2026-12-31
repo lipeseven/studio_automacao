@@ -1,0 +1,21 @@
+{
+  "id": "olho-escolhe-c04",
+  "nome": "Olho que escolhe",
+  "descricao": "Arte em tela cheia: tudo escurece em volta do olho do personagem, que brilha; depois ele marca, um a um, os alvos espalhados pela cena, com círculos à mão numerados. Para inteligência fria e predadores que planejam.",
+  "motor": "remotion",
+  "tecnica": "Contagem sobre a imagem, com aproximação no olhar",
+  "ajuda": {
+    "olhoX": "Lugar do olho na arte: da esquerda (0) para a direita (1).",
+    "olhoY": "Lugar do olho na arte: do alto (0) para baixo (1).",
+    "proporcaoArte": "Largura dividida pela altura do arquivo: mantém as marcas grudadas na arte.",
+    "alvos": "Pontos da arte que o olho marca, em pares x,y separados por ponto e vírgula.",
+    "temposAlvos": "Um instante por alvo, separados por espaço."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.111Z"
+  },
+  "usos": []
+}

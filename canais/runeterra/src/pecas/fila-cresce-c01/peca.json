@@ -1,0 +1,20 @@
+{
+  "id": "fila-cresce-c01",
+  "nome": "Acertos que viram fila",
+  "descricao": "Sob uma faixa de arte, o vidente ganha um visto à mão a cada acerto; depois ricos de turbante entram pela direita, derrubam os vistos e formam uma fila que sai da tela. Para fama que cresce depressa.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "exclusiva": true,
+  "ajuda": {
+    "temposAcertos": "Cada número é o instante de um visto; até seis cabem na fileira.",
+    "tempoFila": "O primeiro rico entra e os vistos começam a cair.",
+    "intervaloFila": "Menor deixa a fila se formar mais depressa."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.380Z"
+  },
+  "usos": []
+}

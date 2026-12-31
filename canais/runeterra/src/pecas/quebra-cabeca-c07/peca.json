@@ -1,0 +1,20 @@
+{
+  "id": "quebra-cabeca-c07",
+  "nome": "Quebra-cabeça que se fecha",
+  "descricao": "Tela cheia: a arte flutua em peças de quebra-cabeça espalhadas no escuro; na palavra elas correm para o lugar e a última se encaixa com um estalo. Para quem junta pistas e entende a história.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "nome": "Nome do lugar ou do assunto, embaixo. Até 14 letras.",
+    "tempoJunta": "As peças correm para o lugar.",
+    "tempoEncaixa": "A peça do meio encaixa por último e a imagem fica inteira.",
+    "corFundo": "Cor que aparece entre as peças soltas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.610Z"
+  },
+  "usos": []
+}

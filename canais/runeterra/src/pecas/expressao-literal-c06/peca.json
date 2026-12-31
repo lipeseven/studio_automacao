@@ -1,0 +1,20 @@
+{
+  "id": "expressao-literal-c06",
+  "nome": "Expressão ao pé da letra",
+  "descricao": "Página branca: o quadro do personagem encolhe, vira um círculo e se encaixa como a última letra de uma palavra gigante; depois sai rolando, empurra as outras letras para fora e dias passam voando no céu. Para expressões que são literais e para quem existe há muito tempo.",
+  "motor": "remotion",
+  "tecnica": "original (painel viajante que vira letra)",
+  "ajuda": {
+    "letras": "As três letras antes do círculo. O círculo da arte faz o papel da última letra O (ex.: OLH + círculo = OLHO).",
+    "tempoEncaixa": "Instante em que o quadro, já redondo, bate no lugar da última letra e faz as outras pularem.",
+    "tempoRola": "Quando o círculo sai rolando para a esquerda e empurra as letras para fora da página.",
+    "tempoDias": "Quando sóis e luas começam a cruzar o céu e os riscos de contagem aparecem no chão."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.552Z"
+  },
+  "usos": []
+}

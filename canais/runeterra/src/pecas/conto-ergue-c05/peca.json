@@ -1,0 +1,42 @@
+{
+  "id": "conto-ergue-c05",
+  "nome": "Conto que ergue o quadro",
+  "descricao": "Página branca: um quadro tracejado vazio murcha e é empurrado para fora pelo quadro do personagem; um livro sobe por baixo e ergue o quadro, que ganha tamanho; no fim, um balão de fala abre só com reticências. Para quem deve a fama a uma boa história.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio e empurrão entre elementos",
+  "ajuda": {
+    "vazio": "Nome de quem ficou sem história, escrito dentro do quadro tracejado (até 12 letras).",
+    "legendaVazio": "Frase curta que aparece embaixo quando o quadro vazio murcha.",
+    "tempoMurcha": "O quadro vazio entorta e a legenda dele aparece.",
+    "tempoEmpurra": "O quadro do personagem toma impulso e joga o vazio para fora da tela.",
+    "livro1": "Texto da página esquerda do livro, até 8 letras.",
+    "livro2": "Texto da página direita do livro, até 8 letras.",
+    "tempoLivro": "O livro sobe e levanta o quadro.",
+    "tempoBalao": "O balão abre e só mostra reticências."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 740,
+      "altura": 500,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.060Z"
+  },
+  "usos": []
+}

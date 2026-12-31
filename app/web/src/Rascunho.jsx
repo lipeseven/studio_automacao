@@ -130,6 +130,8 @@ export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pe
   // Edição manual (janela à parte): o enquadramento da arte e os recursos manuais que vierem. Só há enquadramento quando a peça lê zoom/foco e tem uma imagem.
   const [manual, setManual] = useState(false)
   const [vendo, setVendo] = useState(false)
+  const [camera, setCamera] = useState(null) // ajuste de câmera 3D ainda não salvo (null = como está gravado)
+  const cameraMudou = camera !== null && ['giro', 'altura', 'zoom', 'x', 'y'].some((k) => (camera[k] ?? (k === 'zoom' ? 1 : 0)) !== (cena.camera3d?.[k] ?? (k === 'zoom' ? 1 : 0)))
   const arte = Object.values(cena.props).map((x) => typeof x === 'string' && MIDIA.exec(x)).find((m) => m && m[1] === 'img')
   const temEnquadre = !!arte && ('zoomDe' in cena.props || 'focoX' in cena.props)
   // Peça com várias artes: uma entrada por imagem presente, com a moldura e os nomes de campo dela.
@@ -146,7 +148,7 @@ export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pe
   }).filter(Boolean)
   const nomesDeArte = artes.flatMap((a) => Object.values(a.nomes))
   const aspectoDaMoldura = typeof cena.props.largura === 'number' && typeof cena.props.altura === 'number' && cena.props.largura > 2 && cena.props.altura > 2 ? cena.props.largura / cena.props.altura : undefined
-  const mudou = Object.keys(rascunho).length > 0 || Number(inicio) !== cena.inicio || Number(fim) !== cena.fim
+  const mudou = cameraMudou || Object.keys(rascunho).length > 0 || Number(inicio) !== cena.inicio || Number(fim) !== cena.fim
   const aoSalvar = () => {
     const props = {}
     const midia = {}
@@ -163,7 +165,7 @@ export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pe
       } catch { setErroJson(`O campo "${k}" não é um JSON válido.`); return }
     }
     setErroJson('')
-    salvar({ props, midia, ...(Object.keys(novosModelos).length && { modelos: novosModelos }), inicio: Number(inicio), fim: Number(fim) }, () => setRascunho({}))
+    salvar({ props, midia, ...(Object.keys(novosModelos).length && { modelos: novosModelos }), ...(cameraMudou && { camera3d: camera }), inicio: Number(inicio), fim: Number(fim) }, () => { setRascunho({}); setCamera(null) })
   }
   // A cena como ficaria se salvasse agora: os campos digitados por cima dos gravados (mídia e modelo trocados só depois de salvar).
   const cenaDaPrevia = () => {
@@ -173,14 +175,14 @@ export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pe
       if ((v && typeof v === 'object') || camposDeModelo.includes(k)) continue
       try { props[k] = typeof orig === 'number' ? Number(v) : typeof orig === 'object' && orig !== null ? (Array.isArray(orig) && orig.every((x) => typeof x === 'string') ? String(v).split('\n').filter((l) => l.trim()) : JSON.parse(v)) : v } catch { /* JSON pela metade: fica o gravado */ }
     }
-    return { ...cena, props, inicio: Number(inicio), fim: Number(fim) }
+    return { ...cena, props, ...(camera && { camera3d: camera }), inicio: Number(inicio), fim: Number(fim) }
   }
   return (
     <div className="rs-ed">
       {previa && (
         <>
           <button type="button" className="rs-ed-manual pv-abrir" aria-expanded={vendo} onClick={() => setVendo(!vendo)}>{vendo ? 'Fechar a prévia' : 'Ver prévia ao vivo'}</button>
-          {vendo && <PreviaDaCena canal={canal} {...previa} cena={cenaDaPrevia()} rotulos={rotulos} aoMudar={(p) => setRascunho((r) => ({ ...r, ...Object.fromEntries(Object.entries(p).map(([k, v]) => [k, String(v)])) }))} />}
+          {vendo && <PreviaDaCena canal={canal} {...previa} cena={cenaDaPrevia()} rotulos={rotulos} aoMoverCamera={setCamera} salvar={mudou && !ocupado ? aoSalvar : null} aoMudar={(p) => setRascunho((r) => ({ ...r, ...Object.fromEntries(Object.entries(p).map(([k, v]) => [k, String(v)])) }))} />}
         </>
       )}
       <div className="rs-ed-tempos">
@@ -236,7 +238,7 @@ export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pe
       {erroJson && <p className="ruim">{erroJson}</p>}
       <div className="rs-ed-acoes">
         <button className="principal" disabled={!mudou || ocupado} onClick={aoSalvar}>Salvar cena</button>
-        {mudou && <button disabled={ocupado} onClick={() => { setRascunho({}); setInicio(cena.inicio); setFim(cena.fim); setErroJson('') }}>Desfazer</button>}
+        {mudou && <button disabled={ocupado} onClick={() => { setRascunho({}); setCamera(null); setInicio(cena.inicio); setFim(cena.fim); setErroJson('') }}>Desfazer</button>}
       </div>
     </div>
   )

@@ -1,0 +1,43 @@
+{
+  "id": "relato-balao-c07",
+  "nome": "Relato dentro do balão",
+  "descricao": "Página branca: um viajante chega de longe até o quadro de sobreviventes, que treme; um oásis brota em volta e, no balão de fala deles, a aldeia inteira é engolida por um buraco. Para testemunhas que contam um desastre.",
+  "motor": "remotion",
+  "tecnica": "Página ferida dentro de um balão",
+  "ajuda": {
+    "origem": "Lugar escrito na placa de onde o viajante vem, até 9 letras.",
+    "tempoOrigem": "A placa finca no chão, à direita.",
+    "tempoEncontra": "O viajante termina a caminhada até o quadro.",
+    "tempoTreme": "O quadro começa a tremer de medo.",
+    "lugar": "Nome escrito sobre a água.",
+    "tempoLugar": "A água e as palmeiras brotam em volta do quadro.",
+    "tempoBalao": "O balão de fala abre com a aldeia dentro.",
+    "tempoEngole": "O buraco se abre e puxa as casas; a rachadura vem meio segundo antes.",
+    "tempoTudo": "O buraco cresce até tomar o balão inteiro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 740,
+      "altura": 480,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.614Z"
+  },
+  "usos": []
+}

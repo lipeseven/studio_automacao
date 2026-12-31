@@ -1,0 +1,21 @@
+{
+  "id": "ocupa-rota-c04",
+  "nome": "Ocupa metade da rota",
+  "descricao": "Página branca com uma estrada: o quadro anda por ela, ganha barra de vida e tamanho a cada palavra, pula de alegria e, no fim, cresce até tomar metade do caminho, espremendo quem vinha andando do outro lado. Para personagens que crescem durante a partida.",
+  "motor": "remotion",
+  "tecnica": "Medida contra algo conhecido e empurrão",
+  "ajuda": {
+    "tempoCome": "Primeiro degrau de crescimento.",
+    "tempoVida": "Quando a barra de vida aumenta e enche.",
+    "tempoAlegria": "Quando o quadro começa a pular. Ele para pouco antes de tomar a estrada.",
+    "tempoOcupa": "Quando o quadro cresce até a metade da tela e empurra os soldados.",
+    "medida": "Texto da medida, no pé da página, à direita da seta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.109Z"
+  },
+  "usos": []
+}

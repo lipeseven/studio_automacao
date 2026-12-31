@@ -1,0 +1,58 @@
+{
+  "id": "pedras-covil-c05",
+  "nome": "Abrigo que era o covil",
+  "descricao": "Continua a peça Isca no anzol: a isca é puxada para a toca; a página anda para o lado e meninos correm até pedras pretas ao longe; anoitece, olhos acendem nas pedras e elas se abrem na arte, que toma a tela. Para refúgios que se revelam armadilha.",
+  "motor": "remotion",
+  "tecnica": "Página contínua com pan lateral e Pan que revela a ameaça",
+  "ajuda": {
+    "legenda": "A mesma palavra da cena da isca, para as duas cenas se emendarem.",
+    "duracaoAntes": "Duração da cena da isca, em segundos: mantém o balanço do quadro sem salto na emenda.",
+    "tempoMorre": "O quadro da isca é puxado para dentro da toca.",
+    "tempoCorre": "A página anda para o lado e os meninos começam a correr.",
+    "tempoLonge": "Eles chegam perto das pedras e param.",
+    "tempoNoite": "O branco vira noite, com estrelas.",
+    "tempoOlhos": "Olhos se abrem nas pedras e os meninos recuam.",
+    "tempoCovil": "As pedras tombam para os lados e a arte toma a tela."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem estava no covil",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Isca",
+      "largura": 700,
+      "altura": 470,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.493Z"
+  },
+  "usos": []
+}

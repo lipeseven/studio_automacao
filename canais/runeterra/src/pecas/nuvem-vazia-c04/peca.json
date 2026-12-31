@@ -1,0 +1,19 @@
+{
+  "id": "nuvem-vazia-c04",
+  "nome": "Nuvem de pensamento vazia",
+  "descricao": "Página branca: da esfera do capítulo sai uma nuvem de pensamento com uma interrogação; ela despenca, a nuvem fica vazia e um meme solto procura a resposta embaixo. Para perguntas que ninguém respondeu.",
+  "motor": "remotion",
+  "tecnica": "Pergunta curta com resposta imediata e beat de reação",
+  "ajuda": {
+    "meme": "GIF ou imagem recortada, sem moldura. Fica no pé da página, à esquerda.",
+    "proporcaoMeme": "Largura dividida pela altura do arquivo, para o meme não deformar.",
+    "tempoCai": "Quando a interrogação despenca e a nuvem fica vazia."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.107Z"
+  },
+  "usos": []
+}

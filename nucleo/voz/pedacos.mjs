@@ -53,13 +53,25 @@ export function bordaInicial(nivel, limiar, i, antes = 0) {
   return Math.max(0, t)
 }
 
+// O Whisper às vezes dá a palavra por terminada antes da hora ("1986" acabando em "oitenta e"). Voz que recomeça até PONTE depois é a mesma
+// palavra: o silêncio curto de uma consoante, não o fim da fala. Só o vertical pede isto (`inteiras`); o corte do horizontal não muda.
+const PONTE = 0.12
+const falaDeNovo = (nivel, limiar, t, teto) => {
+  for (let k = casa(nivel, t); k <= casa(nivel, Math.min(t + PONTE, teto)); k++) if (nivel[k] >= limiar && nivel[k + 1] >= limiar && nivel[k + 2] >= limiar) return k * PASSO
+  return null
+}
+
 // Fim do corte para uma fala que termina em `f`. `depois` é o começo da palavra seguinte. `folga` maior no fim de frase, para o texto respirar.
-export function bordaFinal(nivel, limiar, f, depois, duracao, folga = MARGEM_DEPOIS) {
+export function bordaFinal(nivel, limiar, f, depois, duracao, folga = MARGEM_DEPOIS, inteiras = false) {
   const fim = Math.max(Math.min(depois, duracao), f)
   if (!nivel?.length) return Math.min(duracao, fim, f + folga)
   const teto = Math.min(duracao, fim, f + 0.6)
   let t = f
-  while (t < teto && nivel[casa(nivel, t)] >= limiar) t += PASSO
+  for (let segue = t; segue !== null;) {
+    t = segue
+    while (t < teto && nivel[casa(nivel, t)] >= limiar) t += PASSO
+    segue = inteiras && t < teto ? falaDeNovo(nivel, limiar, t, teto) : null
+  }
   if (nivel[casa(nivel, t)] >= limiar && depois < duracao) return Math.min(duracao, maisQuieto(nivel, f - 0.04, fim + 0.04))
   const alvo = Math.min(t + folga, fim, duracao)
   while (t < alvo && nivel[casa(nivel, t + PASSO)] < limiar) t += PASSO
@@ -69,7 +81,8 @@ export function bordaFinal(nivel, limiar, f, depois, duracao, folga = MARGEM_DEP
 // O Whisper costuma dar à palavra a pausa que vem antes dela: o começo anda até onde a voz começa de fato.
 const PAUSA_ENGOLIDA = 0.25
 const SOBRA_ANTES = 0.2 // o fim da palavra anterior ainda pode soar no começo do tempo desta
-export function noComecoDaFala(ouvidas, nivel, limiar) {
+// `inteiras` (vertical): som que nasce do silêncio no começo do tempo dela é a própria palavra, dita antes da pausa ("O... traçado"), e fica.
+export function noComecoDaFala(ouvidas, nivel, limiar, inteiras = false) {
   if (!nivel?.length) return ouvidas
   // três medidas seguidas acima do limiar: um estalo sozinho não é começo de fala
   const voz = (k) => nivel[k] >= limiar && nivel[k + 1] >= limiar && nivel[k + 2] >= limiar
@@ -80,6 +93,11 @@ export function noComecoDaFala(ouvidas, nivel, limiar) {
     while (k < fim && k - inicio <= SOBRA_ANTES / PASSO && nivel[k] >= limiar) k++
     if (nivel[k] >= limiar) return w
     const calou = k
+    if (inteiras && calou > inicio) {
+      let nasceu = inicio
+      while (nasceu > 0 && inicio - nasceu <= 10 && nivel[nasceu - 1] >= limiar) nasceu--
+      if (calou - nasceu >= 10 && nivel.slice(Math.max(0, nasceu - 10), nasceu).every((v) => v < limiar)) return w
+    }
     while (k < fim && !voz(k)) k++
     const comeco = k * PASSO - MARGEM_ANTES
     const engolida = k < fim && (k - calou) * PASSO > PAUSA_ENGOLIDA
@@ -151,13 +169,13 @@ const COMECO_QUE_BASTA = 0.25
 const ficou = (pedacos, w) => contem(pedacos, meio(w)) || pedacos.some((p) => (p.de <= w.f - FIM_QUE_BASTA && p.ate >= w.f - 0.01) || (p.de <= w.i + 0.01 && p.ate >= w.i + COMECO_QUE_BASTA))
 
 // Intervalo da gravação que corresponde a algumas palavras ouvidas (posições em `ouvidas`), com as bordas no silêncio.
-export function faixaDasPalavras({ ouvidas, nivel, limiar, duracao }, indices) {
+export function faixaDasPalavras({ ouvidas, nivel, limiar, duracao, inteiras }, indices) {
   const ordem = ouvidas.map((w, k) => ({ ...w, k })).sort((a, b) => a.i - b.i)
   const pos = indices.map((k) => ordem.findIndex((w) => w.k === k)).filter((x) => x >= 0)
   if (!pos.length) return null
   const [a, b] = [Math.min(...pos), Math.max(...pos)]
   const de = bordaInicial(nivel, limiar, ordem[a].i, ordem[a - 1]?.f ?? 0)
-  const ate = bordaFinal(nivel, limiar, ordem[b].f, ordem[b + 1]?.i ?? duracao, duracao)
+  const ate = bordaFinal(nivel, limiar, ordem[b].f, ordem[b + 1]?.i ?? duracao, duracao, undefined, inteiras)
   return { de: ms(de), ate: ms(Math.max(ate, de + MENOR)) }
 }
 
@@ -174,6 +192,8 @@ export function situacao({ frases, ouvidas }, pedacos) {
     const faltam = palavras.map((p, w) => (cobertas[w] ? null : { p, w })).filter(Boolean)
     const repetidas = cobertas.filter((n) => n > 1).length
     const tomada = [...usadas].sort((a, b) => cobre(b, dentro) - cobre(a, dentro) || cobre(b, dentro) / b.palavras.flat().length - cobre(a, dentro) / a.palavras.flat().length)[0] ?? null
+    // Título que não foi falado (`dispensada`) não é falta.
+    if (f.dispensada && faltam.length * 2 > palavras.length) return { n: f.n, texto: f.texto, faltam: [], tomada: tomada?.id ?? null, repetida: false, estado: 'ok' }
     return {
       n: f.n, texto: f.texto, faltam: faltam.map((x) => x.p), tomada: tomada?.id ?? null, repetida: repetidas >= Math.max(2, palavras.length / 2),
       estado: faltam.length * 2 > palavras.length ? 'falta' : faltam.length ? 'incompleta' : 'ok',

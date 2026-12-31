@@ -1,0 +1,21 @@
+{
+  "id": "historia-para-c02",
+  "nome": "História que para no meio",
+  "descricao": "Página branca: um livro se escreve e a tinta para no meio da linha; a folha vira e o resto está vazio, com uma mariposa saindo, enquanto um meme solto procura o que falta. Para histórias curtas demais ou contos que não existem.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com meme, ao lado de metáfora desenhada",
+  "ajuda": {
+    "tempoEscreve": "Quando as linhas começam a se escrever no livro.",
+    "tempoPara": "Quando a escrita para, no meio de uma linha, com um borrão.",
+    "tempoVira": "Quando a folha vira e mostra as páginas vazias.",
+    "legenda": "Frase curta embaixo do livro.",
+    "larguraMeme": "Largura do meme na tela, em pixels."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.697Z"
+  },
+  "usos": []
+}

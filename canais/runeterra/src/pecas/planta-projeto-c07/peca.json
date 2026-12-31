@@ -1,0 +1,41 @@
+{
+  "id": "planta-projeto-c07",
+  "nome": "Planta de projeto",
+  "descricao": "Página branca: o quadro rachado do personagem gira e o verso é a planta azul de um projeto; depois quatro recursos chegam pela direita e, a cada um que entra na planta, um pedaço dela vira arte de verdade, menos o lado que ainda falta. Para quem se reconstrói e junta recursos.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "abreBoca": "Liga quando a cena anterior terminou com as mandíbulas fechadas (peça Vídeo engolido no fim).",
+    "tempoRacha": "O quadro racha, entorta e perde a cor.",
+    "tempoVira": "O quadro gira e mostra a planta azul no verso.",
+    "palavra": "Nome do projeto, embaixo do quadro. Até 12 letras.",
+    "tempoAbre": "A planta desliza para a esquerda e abre espaço para os recursos.",
+    "itens": "Até quatro nomes separados por ponto e vírgula. Os desenhos são, nesta ordem: livro, caixote, frasco com engrenagem e flor.",
+    "temposItens": "Um instante por recurso; cada um pinta um quarto da planta quando entra."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1040,
+      "altura": 585,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.600Z"
+  },
+  "usos": []
+}

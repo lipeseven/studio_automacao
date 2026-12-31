@@ -1,0 +1,38 @@
+{
+  "id": "isca-anzol-c05",
+  "nome": "Isca no anzol",
+  "descricao": "Página branca: um sino de alarme dispara, o anzol sobe vazio e volta com o quadro da isca pendurado bem em cima de uma toca, onde olhos se abrem. Para quem é usado como isca.",
+  "motor": "remotion",
+  "tecnica": "Trocadilho visual da palavra",
+  "ajuda": {
+    "tempoAlarme": "O sino começa a balançar e soltar ondas.",
+    "tempoIsca": "O quadro desce pendurado no anzol (o anzol vazio sobe meio segundo antes).",
+    "legenda": "Palavra grande embaixo do sino, até 8 letras.",
+    "tempoLegenda": "A palavra bate na página e os olhos se abrem na toca."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Isca",
+      "largura": 700,
+      "altura": 470,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.088Z"
+  },
+  "usos": []
+}

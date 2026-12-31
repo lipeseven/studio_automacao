@@ -1,0 +1,42 @@
+{
+  "id": "bau-tesouro-c07",
+  "nome": "O maior tesouro",
+  "descricao": "Página branca: o quadro do personagem ganha um cargo novo por vez embaixo; ao lado, um explorador segue a trilha até um X, um baú salta da areia, se abre em luz e de dentro sai a pessoa amada. Para quem achou no amor o que procurava no mapa.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "cargos": "Palavras que se substituem embaixo do quadro, separadas por |. Até 11 letras cada.",
+    "temposCargos": "Um instante por cargo; o quadro dá um pulinho a cada troca.",
+    "lugar": "Nome escrito sobre a placa, até 8 letras.",
+    "tempoLugar": "A placa do lugar finca na areia; o X aparece um pouco antes.",
+    "tempoAcha": "O baú salta da areia no lugar do X.",
+    "tempoAbre": "A tampa abre e a luz sai.",
+    "tempoAmor": "A pessoa se ergue de dentro do baú.",
+    "tempoCasa": "O coração aparece e o explorador comemora."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 500,
+      "altura": 560,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.521Z"
+  },
+  "usos": []
+}

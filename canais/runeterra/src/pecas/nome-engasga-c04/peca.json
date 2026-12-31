@@ -1,0 +1,19 @@
+{
+  "id": "nome-engasga-c04",
+  "nome": "Nome que engasga",
+  "descricao": "A arte em tela cheia encolhe para um quadro na página branca; três pessoas chegam embaixo, começam a dizer um nome, riscam a fala e tapam a boca. Para nomes proibidos e assuntos que ninguém quer tocar.",
+  "motor": "remotion",
+  "tecnica": "Diálogo resumido em texto de tela, com painel viajante",
+  "ajuda": {
+    "fala": "O pedaço do nome que as três pessoas chegam a dizer. Curto, para caber no balão.",
+    "tempoRisca": "Quando as falas são riscadas e as mãos vão à boca.",
+    "tempoCala": "Quando os balões murcham e some a fala."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.103Z"
+  },
+  "usos": []
+}

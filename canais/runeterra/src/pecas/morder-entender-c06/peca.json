@@ -1,0 +1,21 @@
+{
+  "id": "morder-entender-c06",
+  "nome": "Morder ou entender",
+  "descricao": "Página branca: um vídeo limpo com uma palavra que é comida a mordidas; o quadro do personagem cai por cima, outra palavra toma o lugar e um tentáculo começa a marcar uma pessoa como peça de estudo, que pede a primeira opção. Para opor o bruto ao que estuda a vítima.",
+  "motor": "remotion",
+  "tecnica": "Par de imagens opostas e sobreposição literal do verbo",
+  "ajuda": {
+    "tempoVideo": "Quando o vídeo começa a rodar dentro do quadro. Serve para o clipe curto não acabar antes da troca.",
+    "tempoMorde": "Quando as mordidas começam a comer a palavra 1.",
+    "tempoTroca": "Quando o quadro do personagem cai do alto e cobre o vídeo.",
+    "tempoMarcas": "Quando o tentáculo sai do quadro e as linhas de corte e a régua aparecem na pessoa.",
+    "fala": "Balão curto que a pessoa solta no fim, de uma linha só."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.580Z"
+  },
+  "usos": []
+}

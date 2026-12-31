@@ -1,0 +1,19 @@
+{
+  "id": "aldeia-sumiu-c07",
+  "nome": "Aldeia que sumiu",
+  "descricao": "Arte de paisagem vazia em tela cheia: o contorno tracejado das casas que existiam ali aparece por um instante, se desfaz em areia e só sobra entulho. Para lugares que foram apagados.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoLembra": "O contorno tracejado das casas aparece sobre a paisagem.",
+    "tempoDesfaz": "As casas escorrem e viram areia.",
+    "tempoEntulho": "Pedaços de parede caem no chão."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.510Z"
+  },
+  "usos": []
+}

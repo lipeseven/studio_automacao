@@ -1,0 +1,21 @@
+{
+  "id": "cercado-solta-c08",
+  "nome": "Cercado que arrebenta",
+  "descricao": "Foto ou arte em tela cheia: uma cerca de madeira sobe na frente do bando, cada animal leva uma marca de tinta e uma placa cai; na fuga, as tábuas voam, as marcas somem e a poeira cobre o chão. Para soltar quem estava preso.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "proporcaoArte": "Largura dividida pela altura do arquivo da arte: mantém as marcas grudadas nos animais.",
+    "pontosMarca": "Onde cai cada marca de tinta, em frações da arte: X,Y;X,Y (0 é esquerda/topo, 1 é direita/base).",
+    "placa": "Palavra da placa de madeira que cai na frente da cerca.",
+    "tempoSolta": "Quando as tábuas voam, as marcas somem e a poeira sobe.",
+    "grito": "O som que aparece três vezes na fuga (vazio = nenhum)."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.242Z"
+  },
+  "usos": []
+}

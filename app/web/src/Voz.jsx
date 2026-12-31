@@ -77,11 +77,11 @@ export function Voz({ canal, formato, video, voz, recarregar, mudou }) {
             <div className="vz-cap-topo">
               <b>{c.titulo}</b>
               <small>{c.palavras} palavras</small>
-              <span className="vz-estado">{{ pronto: `✓ ${tempo(c.duracao)}`, gerando: 'gerando…', erro: 'falhou', pendente: 'na espera' }[c.estado]}</span>
-              <button disabled={ocupado || voz.gerando || !!voz.aviso} onClick={() => gerar({ refazer: c.n }, `Refazendo o capítulo "${c.titulo}"`)}>Refazer</button>
+              <span className="vz-estado">{c.refazendo ? 'gerando…' : { pronto: `✓ ${tempo(c.duracao)}`, gerando: 'gerando…', erro: 'falhou', pendente: 'na espera' }[c.estado]}</span>
+              <button disabled={ocupado || c.refazendo || !!voz.aviso} onClick={() => gerar({ refazer: c.n }, `Refazendo o capítulo "${c.titulo}"`)}>Refazer</button>
             </div>
             {c.estado === 'pronto' && <audio controls preload="none" src={urlDoAudio(canal, formato, video, c.n, c.versao)} />}
-            {c.estado === 'erro' && <p className="ruim">{c.erro}</p>}
+            {c.erro && <p className="ruim">{c.erro}</p>}
           </li>
         ))}
       </ul>

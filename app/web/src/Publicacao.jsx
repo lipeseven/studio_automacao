@@ -54,7 +54,7 @@ export function Publicacao({ canal, formato, video, titulo, pub, recarregar, mud
       {confirmando && !rodando && (
         <div className="pb-confirma" role="alertdialog" aria-label="Confirmar publicação">
           <p>
-            No fim, a pasta inteira de <b>{titulo}</b> é apagada, inclusive o vídeo renderizado e os áudios, e <b>não dá para desfazer</b>. Ficam a capa, o resumo em texto, as regras propostas e as peças novas. Se algum passo falhar, nada é apagado.
+            No fim, a pasta inteira de <b>{titulo}</b> é apagada, inclusive o vídeo renderizado e os áudios, e <b>não dá para desfazer</b>. Ficam {formato !== 'vertical' && 'a capa, '}o resumo em texto, as regras propostas e as peças novas. Se algum passo falhar, nada é apagado.
           </p>
           <button className="perigo" disabled={ocupado} onClick={publicar}>{ocupado ? 'Começando…' : 'Já foi ao ar: concluir e apagar a pasta'}</button>
           <button disabled={ocupado} onClick={() => setConfirmando(false)}>Cancelar</button>
@@ -90,7 +90,7 @@ export function Publicado({ canal, formato, titulo, pub, voltar }) {
     <section className="roteiro cartao-roteiro vz-painel pb-fim" role="status">
       <h2>✓ {titulo} publicado</h2>
       <p>{pub.regras ? `${pub.regras} ${pub.regras === 1 ? 'regra nova espera' : 'regras novas esperam'} você em "Regras aprendidas".` : 'Nenhuma regra nova desta vez.'} {pub.pecas ? `${pub.pecas} ${pub.pecas === 1 ? 'peça entrou' : 'peças entraram'} na biblioteca.` : 'Nenhuma peça nova entrou na biblioteca.'}</p>
-      <p>O resumo e a capa ficaram guardados e a pasta do vídeo foi apagada.</p>
+      <p>{formato === 'vertical' ? 'O resumo ficou guardado' : 'O resumo e a capa ficaram guardados'} e a pasta do vídeo foi apagada.</p>
       {pub.link && <p><a href={pub.link} target="_blank" rel="noreferrer">Abrir o vídeo no ar</a></p>}
       <CreditosDosSons texto={pub.creditos} />
       <DocumentoDeArte canal={canal} formato={formato} />

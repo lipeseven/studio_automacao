@@ -17,7 +17,7 @@ import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
 import { orientacaoDoBriefing, secoesDoRoteiro } from '@studio/roteiro'
-import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
+import { limparRodando, marcarRodando, registrarAtividade, temCapa, verVideo } from '@studio/videos'
 import { vozesDoVideo } from '@studio/voz'
 import { transcrever } from '../voz/whisper.mjs'
 import { alinhar, frases } from './alinhar.mjs'
@@ -51,8 +51,8 @@ async function gravarEstado(dir, mudanca) {
 async function capitulosDoVideo(id, formato, video, pasta) {
   const texto = await readFile(join(dirVideo(id, video, pasta), 'roteiro', 'roteiro.md'), 'utf8').catch(() => '')
   const vozes = await vozesDoVideo(id, video, pasta)
-  // Só a capa em grade tem câmera que cobre o nome do capítulo; com thumb, o trecho do nome ganha imagem como os outros.
-  const comCamera = tipoDaCapa(await ler(id, pasta), formato, texto) === 'grade'
+  // Só a capa em grade tem câmera que cobre o nome do capítulo; com thumb ou sem capa (vertical), o trecho do nome ganha imagem como os outros.
+  const comCamera = temCapa(formato) && tipoDaCapa(await ler(id, pasta), formato, texto) === 'grade'
   return secoesDoRoteiro(texto).map((s, n) => ({ n, titulo: s.titulo ?? 'Roteiro', nTitulo: s.titulo && comCamera ? s.titulo.split(/\s+/).filter(Boolean).length : 0, palavras: (s.titulo ? [`${s.titulo}.`, ...s.paragrafos] : s.paragrafos).join(' ').split(/\s+/).filter(Boolean), vozHash: vozes.get(n)?.hash ?? null, audio: vozes.get(n)?.arquivo ?? null })).filter((c) => c.palavras.length)
 }
 

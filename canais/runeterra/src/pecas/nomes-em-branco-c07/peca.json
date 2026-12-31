@@ -1,0 +1,36 @@
+{
+  "id": "nomes-em-branco-c07",
+  "nome": "Nomes em branco",
+  "descricao": "Página branca: uma lista em que todo rosto tem nome embaixo, ao lado de dois círculos cujo nome ficou em branco; um lápis vem escrever, hesita, quebra a ponta e cai. Para nomes que a história nunca diz.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio que não se preenche",
+  "ajuda": {
+    "tempoLapis": "O lápis encosta no primeiro espaço vazio e treme sem escrever.",
+    "tempoQuebra": "A ponta do lápis quebra e ele cai da página."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Lista com nomes",
+      "largura": 980,
+      "altura": 547,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.475Z"
+  },
+  "usos": []
+}

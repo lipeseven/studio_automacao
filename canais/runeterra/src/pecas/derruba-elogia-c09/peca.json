@@ -1,0 +1,71 @@
+{
+  "id": "derruba-elogia-c09",
+  "nome": "Derruba e elogia",
+  "descricao": "Página branca: um retrato redondo atropela o quadro do rival, que tomba no chão; a cada qualidade reconhecida ele tenta se levantar, e na comparação fica de pé ao lado de quem se parece com ele. Para vitórias que terminam em respeito.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoBate": "O retrato redondo acerta o quadro, que cai para a direita.",
+    "palavra1": "Entra no alto à direita; o quadro se ergue um pouco. Até 9 letras.",
+    "palavra2": "Entra logo abaixo; o quadro se ergue mais. Até 9 letras.",
+    "comparacao": "Frase curta embaixo; o quadro fica de pé.",
+    "tempoParecido": "O terceiro retrato salta ao lado do quadro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem cai",
+      "largura": 420,
+      "altura": 540,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem derruba",
+      "largura": 380,
+      "altura": 380,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Com quem se parece",
+      "largura": 390,
+      "altura": 390,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.576Z"
+  },
+  "usos": []
+}

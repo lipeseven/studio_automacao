@@ -12,7 +12,7 @@ import { criarTranca, gravarJson, lerJson } from '@studio/base'
 import { pedirAoClaude } from '@studio/claude'
 import { comTarefa } from '@studio/fila'
 import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoVideo, pastasDeVideos } from '@studio/canais'
-import { avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo, oQueFalta } from '@studio/videos'
+import { avaliarAvisos, avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, temCapa, verVideo, oQueFalta } from '@studio/videos'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const LIMITE = 150_000
@@ -143,6 +143,7 @@ async function guardarEConferir(id, formato, video, texto, origem, pasta, { apos
   if (eraAprovado) await desfazerAprovacao(id, formato, video, pasta)
   const quem = origem === 'modelado' ? 'escrito pelo Sonnet a partir do vídeo-modelo' : origem === 'gerado' ? 'gerado pelo Sonnet' : origem === 'alterado pelo Claude' ? origem : origem === 'editado' ? 'editado' : origem.startsWith('restaurada') ? origem : 'recebido'
   await registrarAtividade(id, formato, video, `Roteiro ${quem} (${palavras(texto)} palavras); conferindo o que é novo ou mudou`, 'info', pasta)
+  await avaliarAvisos(id, formato, video, pasta) // o que o canal não tem para este vídeo aparece já, sem esperar a conferência
   conferirEmSegundoPlano(id, formato, video, pasta)
 }
 
@@ -505,10 +506,10 @@ export async function definirCapa(id, formato, video, situacao, pasta = PASTA_CA
   if (situacao === 'aprovada') await seguirSeProntos(id, formato, video, pasta)
 }
 
-// O passo só termina, e o card só segue para a Montagem, com o roteiro E a capa aprovados.
+// O passo só termina, e o card só segue para a Montagem, com o roteiro E a capa aprovados. No vertical não há capa: quem segura é o áudio (nucleo/voz).
 async function seguirSeProntos(id, formato, video, pasta) {
   const estado = await lerJson(join(dirDe(id, video, pasta), 'estado.json'), {})
-  if (estado.etapa === 'aprovado' && estado.capa === 'aprovada') await avancarVideo(id, formato, video, 'roteiro', pasta)
+  if (estado.etapa === 'aprovado' && (!temCapa(formato) || estado.capa === 'aprovada')) await avancarVideo(id, formato, video, 'roteiro', pasta)
 }
 
 // Acha o trecho no texto mesmo que o modelo tenha trocado aspas curvas, espaços ou quebras de linha.
@@ -719,7 +720,7 @@ oQueFalta('roteiro', async (dirDoVideo, { formato }) => {
   if (e.etapa === 'conferido') return diz('aguardando aprovação', 'Aprove o roteiro', 'a conferência terminou')
   if (e.etapa === 'erro') return e.erroEm === 'gerar' ? diz('a geração falhou', 'A geração do roteiro falhou', 'abra o vídeo para ver o motivo') : diz('a conferência falhou', 'A conferência dos fatos falhou', 'abra o vídeo para ver o motivo')
   if (e.etapa !== 'aprovado') return null
-  if (e.capa !== 'aprovada') return diz('aguardando a capa', 'Aprove a capa', 'o roteiro já está aprovado')
+  if (temCapa(formato) && e.capa !== 'aprovada') return diz('aguardando a capa', 'Aprove a capa', 'o roteiro já está aprovado')
   // No vertical o card fica no Roteiro até o áudio chegar.
   return formato === 'vertical' ? diz('aguardando o áudio', 'Envie o áudio', 'o áudio pronto é a voz do vídeo') : null
 })

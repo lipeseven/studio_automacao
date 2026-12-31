@@ -1,0 +1,56 @@
+{
+  "id": "eco-abre-rasgo-c02",
+  "nome": "Eco que abre um rasgo",
+  "descricao": "Página branca: ondas de voz saem do quadro e se espalham pelo papel; no puxão, a página se rasga do outro lado e, lá dentro, outra arte acende. Para um chamado que alcança alguém em outro lugar.",
+  "motor": "remotion",
+  "tecnica": "Página ferida: o papel é o mundo e a ameaça aparece como abertura nele",
+  "ajuda": {
+    "vozX": "De onde a voz sai dentro do quadro, da esquerda (0) para a direita (1).",
+    "vozY": "De onde a voz sai dentro do quadro, do alto (0) para baixo (1).",
+    "tempoEco": "Quando as ondas de voz começam a se espalhar.",
+    "tempoRasgo": "Quando o papel se rasga do outro lado.",
+    "tempoAcende": "Quando a arte de dentro do rasgo sai do escuro e a abertura alarga um pouco.",
+    "rasgoX": "Centro do rasgo na tela, em pixels. A arte de dentro ocupa a tela inteira: o rasgo mostra o pedaço que está atrás dele."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quadro de quem chama",
+      "largura": 960,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte dentro do rasgo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.372Z"
+  },
+  "usos": []
+}

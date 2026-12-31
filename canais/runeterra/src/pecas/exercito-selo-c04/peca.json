@@ -1,0 +1,23 @@
+{
+  "id": "exercito-selo-c04",
+  "nome": "Exército de olhos e selo",
+  "descricao": "Arte de um portal em tela cheia: olhos se acendem na névoa em ondas, são sugados de volta para a abertura, um selo de runas se fecha sobre ela e depois se desfaz em pó. Para hordas expulsas e magias perdidas.",
+  "motor": "remotion",
+  "tecnica": "Pan que revela a ameaça, com sucção para dentro da abertura",
+  "ajuda": {
+    "portalX": "Centro da abertura na arte: da esquerda (0) para a direita (1). É para lá que os olhos voltam.",
+    "portalY": "Centro da abertura na arte: do alto (0) para baixo (1).",
+    "proporcaoArte": "Largura dividida pela altura do arquivo: mantém olhos e selo grudados na arte.",
+    "tempoOlhos": "Quando os primeiros olhos saem da abertura.",
+    "tempoOlhos2": "Quando sai a segunda onda, bem maior.",
+    "tempoExpulsa": "Quando todos são puxados de volta.",
+    "tempoDesfaz": "Quando o selo vira pó."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.078Z"
+  },
+  "usos": []
+}

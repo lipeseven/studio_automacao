@@ -23,10 +23,10 @@ import { cameraDaCapa, esferaDoCapitulo, nomeDoCapitulo } from '@studio/capa'
 import { ErroDeCanal, estiloDoVideo, ler, listar, PASTA_CANAIS, pastaDoEstilo, pastaDoVideo, pastasDeVideos } from '@studio/canais'
 import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, comTarefa, enfileirar } from '@studio/fila'
-import { antesDeSair, aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo, voltarAoPasso } from '@studio/videos'
+import { antesDeSair, aoEntrarNoPasso, avaliarAvisos, avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo, voltarAoPasso } from '@studio/videos'
 import { aplicarVozNaDirecao, garantirDirecao, limparDaInternet, procurarVideoParaCena, restaurarTrecho, verDirecao } from '@studio/direcao'
 import { opcoesDaDirecao } from '@studio/direcao/opcoes'
-import { juntar, pendente } from './cartoes.mjs'
+import { juntar, numerarCenas, pendente } from './cartoes.mjs'
 import { anotarEncerramento, faltaEncerramento, prepararEncerramento } from './encerramento.mjs'
 import { esperarMemoria } from '@studio/maquina'
 import { ancorar, reancorar } from './ancoras.mjs'
@@ -88,6 +88,7 @@ export async function contextoDaEdicao(canal, formato, pasta = PASTA_CANAIS) {
 }
 
 async function gravarEstado(dir, mudanca) {
+  await mkdir(dir, { recursive: true }) // a montagem própria avisa o começo antes de a pasta edicao/ existir
   const atual = await lerJson(join(dir, 'estado.json'), {})
   await gravarJson(join(dir, 'estado.json'), { ...atual, ...mudanca, atualizado: new Date().toISOString() })
 }
@@ -853,7 +854,8 @@ export async function materialDaPrevia(id, formato, video, n, cenaId, pasta = PA
   if (!cena || !identidade) throw new ErroDeCanal('Essa cena não existe mais. Recarregue a tela.')
   if (arquivoDoClipe(join(dirPecas(id, pasta), cena.peca))) throw new ErroDeCanal('Cena feita em HyperFrames ou canvas ainda não tem prévia ao vivo.')
   const arquivo = arqDaPeca(id, pasta, cena.peca)
-  return { canal: join(pasta, id), publico: join(dir, 'public'), identidade, fps: 60, titulo: linha.titulo ?? '', duracao: linha.duracao, pecas: existsSync(arquivo) ? { [cena.peca]: arquivo } : {} }
+  const tem3D = existsSync(arquivo) ? [...(await codigoQueDesenha(arquivo)).keys()].some((a) => a.endsWith('Cena3D.tsx')) : cena.peca === PECA_3D
+  return { tem3D, canal: join(pasta, id), publico: join(dir, 'public'), identidade, fps: 60, titulo: linha.titulo ?? '', duracao: linha.duracao, pecas: existsSync(arquivo) ? { [cena.peca]: arquivo } : {} }
 }
 
 export async function verRascunho(id, formato, video, pasta = PASTA_CANAIS) {
@@ -866,12 +868,15 @@ export async function verRascunho(id, formato, video, pasta = PASTA_CANAIS) {
   const travados = await capitulosTravados(id, video, pasta).catch(() => new Set())
   const corrigindo = await capitulosEmCorrecao(id, video, pasta).catch(() => new Set())
   const capa = await lerJson(join(dirVideo(id, video, pasta), 'capa', 'capa.json'), { itens: [] })
+  const prontos = await lerJson(join(dir, 'prontos.json'), {})
   const capitulos = []
   for (const e of (await readdir(dir, { withFileTypes: true }).catch(() => [])).filter((x) => x.isDirectory() && x.name.startsWith('cap-')).sort((a, b) => a.name.localeCompare(b.name))) {
     const linha = await lerJson(join(dir, e.name, 'linha.json'), null)
     const n = Number(e.name.slice(4)) - 1
     const al = await lerJson(arqAlinhamento(id, video, pasta, n), null)
     if (linha) capitulos.push({ n, travado: travados.has(n), corrigindo: corrigindo.has(n), som: await lerSom(dir, n), palavras: (al?.palavras ?? []).map((w) => ({ p: w.p, i: w.i, f: w.f })), titulo: linha.titulo, duracao: linha.duracao, cenas: linha.cenas, entrada: linha.entrada ?? null, camera: capa.itens.some((i) => i.item && semAcento(i.nome) === semAcento(nomeDoCapitulo(linha.titulo, capa.itens.map((x) => x.nome)))), bloco: !!blocos[n] && existsSync(join(dir, 'blocos', `cap-${nome2(n)}.mp4`)) })
+    const feito = linha && capitulos.at(-1)
+    if (feito) feito.pronto = feito.travado || prontos[n] === assinaturaDoCapitulo(feito)
   }
   const gerando = rodandoAgora.has(`${id}/${video}`)
   const feito = await stat(join(dir, 'rascunho.mp4')).catch(() => null)
@@ -915,6 +920,7 @@ export async function gerarRascunho(id, formato, video, { refazer = null, tudo =
       if (ajuste) throw new ErroDeCanal('O vídeo está sendo montado. Espere terminar para pedir o ajuste.')
       return verRascunho(id, formato, video, pasta)
     }
+    await avaliarAvisos(id, formato, video, pasta)
     rodandoAgora.add(chave)
     try {
       if (ajuste.trim()) await guardarAjuste(id, video, pasta, ajuste)
@@ -954,6 +960,20 @@ export async function exigirImagemSolta(id, video, n, pasta = PASTA_CANAIS) {
 const exigirSolto = async (id, video, n, pasta) => {
   await exigirImagemSolta(id, video, n, pasta)
   if (await emCorrecao(id, video, n, pasta)) throw new ErroDeCanal(SO_IMAGEM)
+}
+
+// "Capítulo pronto" é só um aceno na tela: não trava nada, e cai sozinho quando o capítulo muda.
+const assinaturaDoCapitulo = (c) => sha(JSON.stringify([c.titulo, c.duracao, c.cenas, c.entrada, c.som]))
+
+export async function marcarCapituloPronto(id, formato, video, n, pronto, pasta = PASTA_CANAIS) {
+  const cap = (await verRascunho(id, formato, video, pasta)).capitulos.find((c) => c.n === Number(n))
+  if (!cap) throw new ErroDeCanal('Capítulo não encontrado.')
+  const arquivo = join(dirDe(id, video, pasta), 'prontos.json')
+  const prontos = await lerJson(arquivo, {})
+  if (pronto) prontos[cap.n] = assinaturaDoCapitulo(cap)
+  else delete prontos[cap.n]
+  await gravarJson(arquivo, prontos)
+  return verRascunho(id, formato, video, pasta)
 }
 
 // Vídeo pronto com uma imagem errada: o capítulo abre só para imagem e vídeo, sem mexer na voz. O card sai da Publicação e volta quando o render terminar.
@@ -1603,6 +1623,18 @@ export async function editarCena(id, formato, video, capitulo, cenaId, mudanca, 
     if (Object.keys(todos).length) cena.trechos = todos
     else delete cena.trechos
   }
+  // Câmera 3D ajustada à mão (somada à da peça). Tudo no zero = volta à câmera da peça.
+  if (mudanca.camera3d !== undefined) {
+    const LIMITES = { giro: [-360, 360, 0], altura: [-90, 90, 0], zoom: [0.2, 5, 1], x: [-1, 1, 0], y: [-1, 1, 0] }
+    const ajuste = {}
+    for (const [k, [min, max, neutro]] of Object.entries(LIMITES)) {
+      const v = mudanca.camera3d?.[k] ?? neutro
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < min || v > max) throw new ErroDeCanal(`Ajuste de câmera inválido: "${k}" vai de ${min} a ${max}.`)
+      if (v !== neutro) ajuste[k] = v
+    }
+    if (Object.keys(ajuste).length) cena.camera3d = ajuste
+    else delete cena.camera3d
+  }
   if (mudanca.modelos || modelosDaCena(cenaAntes).length) {
     const modelos = await modelosDoFormato(await ler(id, pasta), formato, pasta)
     const campos = (await camposDeModelo(id, pasta, [{ id: cena.peca }]))[cena.peca] ?? []
@@ -1634,7 +1666,7 @@ export async function editarCena(id, formato, video, capitulo, cenaId, mudanca, 
   await gravarJson(arq, linha)
   await ancorarArquivo(id, video, pasta, capitulo)
   const ja = await marcarEditado(dir, capitulo)
-  const campos = [...Object.keys(mudanca.props ?? {}), ...Object.keys(mudanca.midia ?? {}), ...Object.keys(mudanca.modelos ?? {}), ...(Object.values(mudanca.trechos ?? {}).some((l) => l.length > 1) ? ['corte do vídeo'] : Object.keys(mudanca.inicios ?? {}).length ? ['início do vídeo'] : []), ...(mudanca.inicio !== undefined || mudanca.fim !== undefined ? ['tempos'] : [])]
+  const campos = [...Object.keys(mudanca.props ?? {}), ...Object.keys(mudanca.midia ?? {}), ...Object.keys(mudanca.modelos ?? {}), ...(mudanca.camera3d !== undefined ? ['câmera 3D'] : []), ...(Object.values(mudanca.trechos ?? {}).some((l) => l.length > 1) ? ['corte do vídeo'] : Object.keys(mudanca.inicios ?? {}).length ? ['início do vídeo'] : []), ...(mudanca.inicio !== undefined || mudanca.fim !== undefined ? ['tempos'] : [])]
   await registrarAlteracao(dir, capitulo, `Cena ${mmss(cena.inicio)} (${cena.peca}): ${campos.join(', ') || 'ajuste'}`, { ja, tipo: 'cena', cenaId, antes: cenaAntes, ...(vizinhas.length && { vizinhas }) })
   await registrarAtividade(id, formato, video, `Capítulo ${capitulo + 1}: cena "${cena.peca}" editada à mão${vizinhas.length ? ' (as cenas vizinhas acompanharam o novo tempo)' : ''}`, 'info', pasta)
   return verRascunho(id, formato, video, pasta)
@@ -1952,17 +1984,20 @@ async function regravarPeca(id, pasta, peca, arquivos) {
   for (const [nome, texto] of Object.entries(arquivos)) await writeFile(join(destino, nome), texto)
 }
 
-const promptDaCorrecao = ({ canal, texto, capitulos, minhas, erro, sufixo }) => `Você é o Diretor de edição de um vídeo do canal "${canal.nome}". O Felipe pediu, pelo chat, uma correção que vale para o VÍDEO INTEIRO. O manual e as regras do canal (obrigatórias) estão no seu contexto.
+const promptDaCorrecao = ({ canal, texto, capitulos, numeros, minhas, erro, sufixo }) => `Você é o Diretor de edição de um vídeo do canal "${canal.nome}". O Felipe pediu, pelo chat, uma correção que vale para o VÍDEO INTEIRO. O manual e as regras do canal (obrigatórias) estão no seu contexto.
 
 PEDIDO: ${texto}
 
 Linhas do tempo, uma por capítulo:
 ${capitulos.map((c) => `- ${c.rel} (${c.titulo})`).join('\n')}
 
+Quando o pedido citar uma cena por número ("cena 12", "#12"), é este o número que o Felipe vê no Storyboard (capítulo/id da cena):
+${[...numeros].map(([chave, n]) => `#${n}=${Number(chave.slice(0, chave.indexOf('-'))) + 1}/${chave.slice(chave.indexOf('-') + 1)}`).join(', ')}
+
 Peças criadas para este vídeo (pode editar o código delas): ${minhas.join(', ') || 'nenhuma'}.
 Qualquer outra peça é da biblioteca, usada em outros vídeos: NÃO a edite. Para mudá-la aqui, copie-a para uma peça nova com o id terminado em ${sufixo} e aponte as cenas deste vídeo para a cópia.
 
-Antes de mudar, ache TODAS as ocorrências (Grep nas linhas do tempo e nas peças usadas). Mude só o que o pedido pede; mantenha as cenas, os ids e os tempos.${erro ? `\n\nATENÇÃO: o que você gravou deu este erro; corrija só ele:\n${erro}` : ''}
+Antes de mudar, ache TODAS as ocorrências (Grep nas linhas do tempo e nas peças usadas). Mude só o que o pedido pede; mantenha as cenas, os ids e os tempos, salvo quando o pedido for justamente juntar, separar ou mudar o tempo de uma cena.${erro ? `\n\nATENÇÃO: o que você gravou deu este erro; corrija só ele:\n${erro}` : ''}
 Ao terminar, responda em até 3 frases o que mudou e em quais capítulos.`
 
 // Muda a montagem de todos os capítulos soltos. Recusa na hora o que não dá; o trabalho segue em `fim`. Se não passar na conferência, tudo volta.
@@ -1999,6 +2034,9 @@ export async function corrigirVideo(id, formato, video, texto, pasta = PASTA_CAN
       const vetadas = new Set(lidas.filter((p) => p.estado === 'reprovada' && !usadas.has(p.id)).map((p) => p.id))
       // Só o que é deste vídeo pode voltar atrás: outra montagem do canal pode estar mexendo nas dela ao mesmo tempo.
       const sufixo = `-ajuste-${Date.now().toString(36).slice(-4)}`
+      // Todos os capítulos entram na conta, inclusive os travados: o número é o do vídeo inteiro.
+      const montados = await Promise.all((direcao.capitulos ?? []).map(async (c) => ({ n: c.n, cenas: (await lerJson(join(dir, `cap-${nome2(c.n)}`, 'linha.json'), { cenas: [] })).cenas })))
+      const numeros = numerarCenas(montados)
       const doVideo = new Set([...usadas, ...minhas])
       const nova = (p) => !pecasAntes.has(p) && p.endsWith(sufixo)
       const conferir = (linha, c, ids) => validarLinha(linha, { capitulo: { duracao: c.duracao }, vetadas, pecasIds: ids, pub, inicios: [] })
@@ -2019,7 +2057,7 @@ export async function corrigirVideo(id, formato, video, texto, pasta = PASTA_CAN
         for (let tentativa = 0; tentativa < 2; tentativa++) {
           await etapa(tentativa ? 'O Diretor está acertando um erro da própria correção' : 'O Diretor está aplicando a correção nos capítulos')
           tarefa.etapa('O Diretor está aplicando a correção')
-          resumo = await perguntar(promptDaCorrecao({ canal, texto, capitulos: capitulos.map((c) => ({ ...c, rel: relativo(c.arq) })), minhas, erro, sufixo }), { tarefa: 'correcao-do-chat', minutos: 30, contexto: contextoDoDiretor, escrever: [relativo(dirPecas(id, pasta)), ...capitulos.map((c) => relativo(dirname(c.arq)))] })
+          resumo = await perguntar(promptDaCorrecao({ canal, texto, capitulos: capitulos.map((c) => ({ ...c, rel: relativo(c.arq) })), numeros, minhas, erro, sufixo }), { tarefa: 'correcao-do-chat', minutos: 30, contexto: contextoDoDiretor, escrever: [relativo(dirPecas(id, pasta)), ...capitulos.map((c) => relativo(dirname(c.arq)))] })
           // Peça da biblioteca não muda por causa de um vídeo.
           for (const [peca, arquivos] of pecasAntes) if (doVideo.has(peca) && !minhas.includes(peca) && !mesmosArquivos(arquivos, (await arquivosDasPecas(id, pasta)).get(peca))) await regravarPeca(id, pasta, peca, arquivos)
           await carimbarNovas(id, formato, video, pasta)

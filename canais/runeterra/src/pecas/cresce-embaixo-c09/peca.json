@@ -1,0 +1,20 @@
+{
+  "id": "cresce-embaixo-c09",
+  "nome": "Cresce embaixo da terra",
+  "descricao": "Página em corte: a arte fica em cima e o subsolo sobe, com túneis. A cada acontecimento uma rachadura desce da arte e alimenta uma massa escura lá no fundo, que incha, ganha nome e abre os olhos. Para ameaças que crescem escondidas.",
+  "motor": "remotion",
+  "tecnica": "Página ferida: a ameaça vem de baixo",
+  "ajuda": {
+    "tempoSolo": "O chão em corte sobe e a arte encolhe para a faixa de cima.",
+    "temposRacha": "Segundos, separados por espaço. Cada rachadura desce de um ponto diferente e engorda a massa.",
+    "tempoIncha": "A massa cresce de uma vez.",
+    "nome": "Escrito dentro da massa. Até 12 letras."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.571Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "amuleto-pulsa-c07",
+  "nome": "Amuleto e coração",
+  "descricao": "Página branca: um medalhão desce pela corrente com um detalhe da arte dentro e começa a pulsar; um coração aparece do outro lado e bate no mesmo compasso, e a linha da vida corre embaixo. Para objetos que mantêm alguém vivo.",
+  "motor": "remotion",
+  "tecnica": "Detalhe em janela",
+  "ajuda": {
+    "tempoPulsa": "O amuleto começa a bater e a linha da vida começa a correr.",
+    "tempoCoracao": "O coração aparece e bate junto com o amuleto.",
+    "palavra": "Palavra curta escrita dentro do coração, até 5 letras.",
+    "corLuz": "Cor das ondas e do fio que liga o amuleto ao coração."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Detalhe no amuleto",
+      "largura": 410,
+      "altura": 410,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.408Z"
+  },
+  "usos": []
+}

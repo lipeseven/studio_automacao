@@ -1,0 +1,23 @@
+{
+  "id": "come-espeta-c04",
+  "nome": "Come, cresce e espeta",
+  "descricao": "Página branca: o quadro abocanha as coxas assadas que passam e cresce a cada uma, ganha placas de carapaça em volta e, quando uma palavra é riscada, dispara espinhos pela página até prender a próxima refeição. Para predadores que crescem comendo.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro e recorte que cresce em degraus",
+  "ajuda": {
+    "tempoCome1": "Quando a primeira coxa é abocanhada. Ela entra correndo cerca de 1 s antes.",
+    "tempoCome2": "Quando a segunda coxa é abocanhada.",
+    "tempoCarapaca": "Quando as placas começam a brotar em volta do quadro.",
+    "palavra": "Palavra que aparece à direita e é riscada, como o que já não resolve.",
+    "tempoDispara": "Quando os quatro espinhos voam e se prendem na página.",
+    "tempoEspeta": "Quando o último espinho prende a coxa que fugia.",
+    "tempoEspera": "Quando surgem as reticências e a coxa se conforma."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.057Z"
+  },
+  "usos": []
+}

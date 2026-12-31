@@ -69,6 +69,17 @@ export function OndaDaVoz({ cap, pedacos, vista, setVista, marcado, setMarcado, 
       c.roundRect(lado === 'de' ? x : x - 7, meio - 14, 7, 28, 3)
       c.fill()
     }
+    // Vários arquivos na mesma faixa: onde cada um começa, com o nome.
+    if (cap.arquivos?.length > 1) for (const a of cap.arquivos) {
+      const x = px(a.desde)
+      const fim = px(a.desde + a.duracao)
+      if (fim < 0 || x > w) continue
+      c.fillStyle = 'rgb(255 255 255 / 0.35)'
+      c.fillRect(x, 0, 1, ALTURA)
+      c.fillStyle = 'rgb(255 255 255 / 0.6)'
+      c.font = '11px "Segoe UI", sans-serif'
+      c.fillText(a.nome, Math.max(4, x + 4), ALTURA - 5, Math.max(20, Math.min(w, fim) - Math.max(0, x) - 8))
+    }
     // Posição no tempo.
     c.fillStyle = 'rgb(255 255 255 / 0.35)'
     c.font = '10px "Segoe UI", sans-serif'

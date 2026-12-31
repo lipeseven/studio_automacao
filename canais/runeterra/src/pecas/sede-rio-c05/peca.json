@@ -1,0 +1,21 @@
+{
+  "id": "sede-rio-c05",
+  "nome": "Sede até o rio",
+  "descricao": "A página entra deslizando por cima da cena anterior (use na camada 1): sob um sol enorme, alguém caminha cambaleando pela areia, vira o cantil e só cai uma gota; no fim alcança a água, que ganha nome, e se ajoelha. Para travessias no limite das forças.",
+  "motor": "remotion",
+  "tecnica": "Página contínua com pan lateral",
+  "ajuda": {
+    "corRoupa": "Cor da silhueta de quem caminha; use a mesma das outras cenas do personagem.",
+    "tempoTropeca": "O corpo dobra para a frente e quase cai.",
+    "tempoCantil": "O cantil é virado sobre a cabeça e solta uma única gota.",
+    "tempoAgua": "Quem caminha alcança a margem e se ajoelha.",
+    "lugar": "Nome escrito sobre a água, até 10 letras."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.511Z"
+  },
+  "usos": []
+}

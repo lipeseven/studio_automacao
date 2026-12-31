@@ -1,0 +1,20 @@
+{
+  "id": "olho-incomodado-c06",
+  "nome": "Portal que vira olho incomodado",
+  "descricao": "Arte de um portal redondo em tela cheia: a câmera recua, olhos se abrem no escuro em volta, e pálpebras pesadas descem sobre o portal, que vira um olho irritado encarando a palavra que o incomoda, até riscá-la. Para entidades que detestam alguma coisa.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "portalX": "Centro do portal na arte, da esquerda (0) para a direita (1). As pálpebras se fecham em volta dele.",
+    "portalY": "Centro do portal na arte, do alto (0) para baixo (1).",
+    "tempoIncomoda": "Quando as pálpebras descem e o portal fica com cara de irritado.",
+    "alvo": "Palavra curta que aparece embaixo do olho e depois é riscada à mão."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.588Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "aldeia-afunda-c08",
+  "nome": "Aldeia que afunda",
+  "descricao": "Arte de paisagem em tela cheia com uma aldeia pequena no chão: a terra treme, uma luz rasga o céu e cai sobre as casas, o chão se abre e todas afundam de uma vez, até sobrar o buraco com olhos no fundo. Para lugares engolidos.",
+  "motor": "remotion",
+  "tecnica": "Página ferida e troca de estado no mesmo quadro",
+  "ajuda": {
+    "proporcaoArte": "Largura dividida pela altura do arquivo da arte: mantém a aldeia no lugar certo do chão.",
+    "aldeiaX": "Onde a aldeia fica na arte: da esquerda (0) para a direita (1).",
+    "aldeiaY": "Altura do chão da aldeia na arte: do alto (0) para baixo (1).",
+    "rasgoX": "Onde o céu se rasga: da esquerda (0) para a direita (1).",
+    "tempoAbre": "Quando o buraco se abre embaixo das casas, que entortam.",
+    "tempoAfunda": "Quando todas as casas caem no buraco."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.225Z"
+  },
+  "usos": []
+}

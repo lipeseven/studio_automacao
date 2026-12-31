@@ -1,0 +1,19 @@
+{
+  "id": "rouba-sonho-c06",
+  "nome": "Ladrão de sonhos",
+  "descricao": "Página branca: um sábio dorme na areia com o sonho numa nuvem, gente se ajoelha diante do quadro do personagem, e um tentáculo sai da arte, arranca o sonho da nuvem e o leva para dentro do quadro. Para quem rouba ideias, memórias ou conhecimento.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo e recorte que cruza a borda",
+  "ajuda": {
+    "tempoTemem": "Quando as três pessoas caem de joelhos diante do quadro.",
+    "tempoRouba": "Quando a ponta do tentáculo alcança o sonho dentro da nuvem.",
+    "tempoLeva": "Quando o tentáculo recolhe o sonho para o quadro, a nuvem murcha e o sábio acorda."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.619Z"
+  },
+  "usos": []
+}

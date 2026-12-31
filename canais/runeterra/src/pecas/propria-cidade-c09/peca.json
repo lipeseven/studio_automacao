@@ -1,0 +1,21 @@
+{
+  "id": "propria-cidade-c09",
+  "nome": "A criatura é a própria cidade",
+  "descricao": "Arte em tela cheia quase apagada, com uma só luz acesa no olhar; quando a criatura se lembra, a luz cresce, a câmera recua, uma cidade se ergue ao pé dela e as janelas acendem uma a uma com a mesma luz. Para fechos em que alguém é o lugar que perdeu.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcaoArte": "Largura dividida pela altura do arquivo, para a luz cair no lugar certo.",
+    "olhoX": "Onde fica a luz do olhar na arte inteira: 0 é a esquerda, 1 a direita.",
+    "olhoY": "Onde fica a luz do olhar na arte inteira: 0 é o topo, 1 a base.",
+    "tempoCidade": "Os prédios sobem ao pé da tela.",
+    "tempoJanelas": "As janelas acendem e soltam luzes que sobem até o olhar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.629Z"
+  },
+  "usos": []
+}

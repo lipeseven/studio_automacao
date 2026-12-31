@@ -1,0 +1,21 @@
+{
+  "id": "repete-nome-c04",
+  "nome": "Nome repetido em voz alta",
+  "descricao": "Página branca: um meme solto discursa e o mesmo nome salta da boca dele várias vezes, cada um empurrando os anteriores, até encher a página. Para insistência e falso heroísmo.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com meme, com texto que se acumula",
+  "ajuda": {
+    "bocaX": "De onde o nome sai no meme: da esquerda (0) para a direita (1).",
+    "bocaY": "De onde o nome sai no meme: do alto (0) para baixo (1).",
+    "nome": "Palavra repetida. Até uns nove caracteres cabem bem.",
+    "temposNome": "Um instante por repetição, até seis. A sexta é a maior e pousa em cima do meme.",
+    "proporcaoMeme": "Largura dividida pela altura do arquivo, para o meme não deformar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.135Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "presente-etiqueta-c02",
+  "nome": "Presente com etiqueta de dois lados",
+  "descricao": "Página branca: o quadro vem embrulhado como presente, com um nome gentil na etiqueta; ele treme, o laço arrebenta, uma mancha estoura por trás e a etiqueta vira, mostrando o nome verdadeiro. Para eufemismos e nomes bonitos de coisas feias.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "nomeGentil": "Nome escrito na etiqueta no começo.",
+    "tempoTreme": "Quando o presente começa a tremer.",
+    "nomeReal": "Nome no verso da etiqueta.",
+    "tempoVira": "Quando o laço arrebenta e a etiqueta vira.",
+    "corFita": "Cor da fita e do laço.",
+    "corMancha": "Cor da mancha que estoura atrás do quadro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.719Z"
+  },
+  "usos": []
+}

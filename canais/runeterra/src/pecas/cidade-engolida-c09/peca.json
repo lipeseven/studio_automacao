@@ -1,0 +1,23 @@
+{
+  "id": "cidade-engolida-c09",
+  "nome": "Mar que engole a cidade e dá à luz alguém",
+  "descricao": "Arte em tela cheia: uma fenda se abre no céu, uma cidade com nome se ergue ao pé da tela e um mar de cor viva a engole; do mar sobem três palavras, que afundam de volta, e delas nasce a figura recortada, com o título. Para quem é feito daquilo que devorou.",
+  "motor": "remotion",
+  "tecnica": "Página ferida: slot tomado pela maré",
+  "ajuda": {
+    "figura": "Recorte sem fundo (.png) que emerge do mar no fim.",
+    "proporcaoFigura": "Largura dividida pela altura do arquivo, para a figura não esticar.",
+    "cidade": "Nome sobre os prédios; afunda junto com eles.",
+    "tempoMar": "A maré entra pela direita e cobre a cidade.",
+    "tempoBarco": "O barco tomba, afunda e o nível do mar sobe mais.",
+    "palavras": "Sobem do mar uma a uma e mergulham juntas quando a figura nasce.",
+    "nome": "Título embaixo da figura. Até 12 letras."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.561Z"
+  },
+  "usos": []
+}

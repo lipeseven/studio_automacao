@@ -1,0 +1,20 @@
+{
+  "id": "agua-sobe-c04",
+  "nome": "Água que sobe na cena",
+  "descricao": "Arte em tela cheia: uma palavra é riscada e perdoada, outra entra, a câmera vai ao rosto com um rótulo e, no fim, um lago sobe e deixa o personagem com água pela cintura, com o nome do lugar boiando. Para trocas de cenário bem-humoradas.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "palavra1": "Palavra curta que leva o risco vermelho.",
+    "tempoSaem": "Quando as duas primeiras palavras vão embora, devagar.",
+    "nivel": "Até onde a água sobe: 0.5 é o meio da tela, 1 é o pé.",
+    "lugar": "Nome que boia na água."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.034Z"
+  },
+  "usos": []
+}

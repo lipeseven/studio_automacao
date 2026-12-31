@@ -3,7 +3,9 @@
 import React, { createContext } from 'react'
 
 // Cena com corte no vídeo guarda também cena.trechos: { "vid/<item>.mp4": [{ de, ate }, ...] }, tocados em sequência.
-type Escolhas = { inicios?: Record<string, number>; trechos?: Record<string, { de: number; ate: number }[]> }
+// cena.camera3d: ajuste à mão da câmera das cenas 3D, somado ao movimento da peça (quem aplica é o Cena3D).
+export type AjusteDeCamera = { giro?: number; altura?: number; zoom?: number; x?: number; y?: number }
+type Escolhas = { inicios?: Record<string, number>; trechos?: Record<string, { de: number; ate: number }[]>; camera3d?: AjusteDeCamera }
 export const Inicios = createContext<Escolhas | undefined>(undefined)
 
 export const comInicios = (Peca: React.ComponentType<any>) => (props: { cena: Escolhas }) => (

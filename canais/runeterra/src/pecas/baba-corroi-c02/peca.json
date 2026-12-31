@@ -1,0 +1,20 @@
+{
+  "id": "baba-corroi-c02",
+  "nome": "Conta que corrói a página",
+  "descricao": "Página branca: imagem de um lado e, do outro, uma soma montada na fala; no último termo, as letras escorrem ácido, que pinga e abre um buraco no pé da página. Para piadas em que algo inocente termina corrosivo.",
+  "motor": "remotion",
+  "tecnica": "Texto que se acumula e vira equação, com a página ferida",
+  "ajuda": {
+    "termo1": "Frase curta que abre a cena, no alto.",
+    "termo2": "Primeira parcela da soma.",
+    "termo3": "Segunda parcela da soma: é dela que o ácido escorre.",
+    "tempoCorroi": "Quando o ácido começa a escorrer das letras. O buraco se abre logo depois."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.665Z"
+  },
+  "usos": []
+}

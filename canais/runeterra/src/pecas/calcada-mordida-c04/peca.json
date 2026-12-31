@@ -1,0 +1,20 @@
+{
+  "id": "calcada-mordida-c04",
+  "nome": "Parada na calçada, depois mordida",
+  "descricao": "Tela cheia: uma calçada é riscada à mão embaixo de uma figura sentada, com uma palavra embaixo; depois a câmera abre e a própria tela é comida a dentadas pelos cantos, até sobrar a palavra final. Para chances desperdiçadas e fechos de capítulo com mordida.",
+  "motor": "remotion",
+  "tecnica": "Página ferida em forma de mordida",
+  "ajuda": {
+    "calcadaY": "Altura, na arte, do pé da figura sentada: do alto (0) para baixo (1).",
+    "proporcaoArte": "Largura dividida pela altura do arquivo: mantém a calçada grudada na figura.",
+    "palavra": "Palavra que aparece embaixo da calçada.",
+    "temposMordidas": "Um instante por canto mordido, até quatro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.051Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "brilho-fortalece-c08",
+  "nome": "Brilhos que fortalecem",
+  "descricao": "Arte em tela cheia: um aviso bate na tela e sai; pequenas criaturas de luz acordam e flutuam, depois mergulham uma a uma nas barbatanas que rondam embaixo, e cada barbatana cresce a cada luz que recebe. Para quem alimenta o perigo.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "aviso": "Palavra grande que bate na tela no começo e sai devagar.",
+    "tempoBrilham": "Quando as criaturas de luz começam a aparecer; as barbatanas surgem logo depois.",
+    "tempoFortalece": "Quando as luzes descem para as barbatanas, que crescem a cada uma.",
+    "nome": "Nome de quem ficou mais forte."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.237Z"
+  },
+  "usos": []
+}

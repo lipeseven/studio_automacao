@@ -1,0 +1,50 @@
+{
+  "id": "desce-ate-c08",
+  "nome": "Desce pela corda até alguém",
+  "descricao": "O chão da página branca se abre; o retrato de alguém, pendurado numa corda, desce com a câmera por um poço escuro cheio de olhos até a arte de quem mora no fundo, que toma a tela e o deixa minúsculo. Para anunciar o próximo personagem ou uma descida.",
+  "motor": "remotion",
+  "tecnica": "Página ferida e medida contra algo conhecido",
+  "ajuda": {
+    "tempoAbre": "Quando o pé da página se abre em buraco e os olhos acendem.",
+    "tempoDesce": "Quando a câmera começa a descer pelo poço.",
+    "tempoChega": "Quando a arte do fundo já ocupa a tela inteira.",
+    "nome": "Nome escrito sobre a arte do fundo."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte do fundo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem desce",
+      "largura": 340,
+      "altura": 340,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.254Z"
+  },
+  "usos": []
+}

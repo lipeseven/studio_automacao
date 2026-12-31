@@ -1,0 +1,39 @@
+{
+  "id": "pergunta-embola-c07",
+  "nome": "Pergunta embolada",
+  "descricao": "Página branca: sob uma faixa de arte, dois estrangeiros falam com um morador; a fala sai como um fio, se embola num nó e do nó pulam, tortas, as palavras da pergunta. Para nomes e mal-entendidos que nascem de língua mal falada.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoFala": "O fio da fala começa a sair da boca dos estrangeiros.",
+    "tempoEmbola": "O fio vira um nó no meio da página.",
+    "palavras": "Palavras que saem do nó, separadas por |. Até 4 palavras curtas cabem numa linha.",
+    "temposPalavras": "Um instante por palavra, na mesma ordem.",
+    "tamanho": "Tamanho das letras; diminua se a pergunta for comprida."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1440,
+      "altura": 520,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.597Z"
+  },
+  "usos": []
+}

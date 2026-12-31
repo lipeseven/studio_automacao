@@ -7,6 +7,12 @@ const PECAS_DE_MIDIA = new Set(['imagem', 'video', 'sem-imagem'])
 export const midiasDaCena = (x) => Object.entries(x.props ?? {}).map(([k, v]) => [k, typeof v === 'string' && MIDIA.exec(v)?.[2]]).filter(([, id]) => id)
 
 // `alteracoes` diz o que foi trocado numa fala e ainda não entrou na cena (entra no próximo render).
+// O número da cena que o Felipe vê e cita ("cena 12"): contado no vídeo inteiro, capítulo a capítulo, pela hora em que começa.
+// Juntar ou separar cenas renumera as seguintes. Chave: `${capítulo (de 0)}-${id da cena}`.
+export const numerarCenas = (capitulos) => new Map([...capitulos].sort((a, b) => a.n - b.n)
+  .flatMap((c) => [...c.cenas].sort((a, b) => a.inicio - b.inicio).map((x) => `${c.n}-${x.id}`))
+  .map((chave, i) => [chave, i + 1]))
+
 export function juntar(cenas, takes, comMidia, alteracoes, cap) {
   const lista = [...cenas].sort((a, b) => a.inicio - b.inicio)
   const sobra = (x, t) => Math.min(x.fim, t.fim) - Math.max(x.inicio, t.inicio)

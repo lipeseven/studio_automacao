@@ -1,0 +1,25 @@
+{
+  "id": "feras-hesitam-c07",
+  "nome": "Feras que hesitam",
+  "descricao": "Arte em tela cheia: feras do Vazio avançam pelos dois lados do pé da tela, freiam quando a lâmina da arte acende e recuam encolhidas. Para inimigos que reconhecem uma arma.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcaoArte": "Largura dividida pela altura da imagem; mantém a luz em cima da lâmina.",
+    "tempoAvanca": "As feras entram correndo pelos dois lados.",
+    "tempoFreia": "Elas param de correr e escorregam.",
+    "tempoLamina": "A lâmina da arte acende da ponta ao cabo.",
+    "tempoHesita": "As feras se encolhem e recuam.",
+    "pontaX": "Onde está a ponta da lâmina na imagem: 0 é a esquerda, 1 a direita.",
+    "pontaY": "Onde está a ponta da lâmina na imagem: 0 é o alto, 1 a base.",
+    "caboX": "Onde está o cabo da lâmina na imagem: 0 é a esquerda, 1 a direita.",
+    "caboY": "Onde está o cabo da lâmina na imagem: 0 é o alto, 1 a base."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.449Z"
+  },
+  "usos": []
+}

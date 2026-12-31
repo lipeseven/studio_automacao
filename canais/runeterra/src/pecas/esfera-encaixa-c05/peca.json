@@ -1,0 +1,42 @@
+{
+  "id": "esfera-encaixa-c05",
+  "nome": "Esfera que completa a roda",
+  "descricao": "Arte em tela cheia espiada por uma fresta entre pedras: no ataque, a fresta se encolhe de susto e uma lança sai partida; uma esfera escura é arrancada da boca da criatura, a roda de tocas aparece e a esfera voa até o lugar que faltava. Fecha a história das peças Tocas que formam um desenho e Portal que vira túnel.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra (adaptado para a roda de tocas)",
+  "ajuda": {
+    "proporcaoArte": "Largura dividida pela altura da imagem; mantém a boca no lugar certo quando a câmera anda.",
+    "bocaX": "Ponto da imagem de onde a esfera sai: 0 é a esquerda, 1 é a direita.",
+    "bocaY": "Ponto da imagem de onde a esfera sai: 0 é o topo, 1 é a base.",
+    "tempoDevora": "A tela treme, a fresta se encolhe e a lança voa partida.",
+    "tempoArranca": "A esfera escura sai da boca, presa por fios que se soltam.",
+    "tempoPulsa": "A esfera incha uma vez, para marcar a palavra.",
+    "tempoTocas": "A fresta se abre, a arte escurece e a roda de tocas aparece.",
+    "tempoEncaixa": "A esfera voa até o lugar tracejado; encaixa 0,45 s depois."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.465Z"
+  },
+  "usos": []
+}

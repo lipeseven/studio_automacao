@@ -1,0 +1,23 @@
+{
+  "id": "passos-agem-c03",
+  "nome": "Três passos que agem",
+  "descricao": "Um vídeo limpo roda num quadro e, ao lado, três espaços tracejados se preenchem na palavra. Cada passo sofre o que diz: o primeiro leva garras, o segundo é mordido, o terceiro cria espinhos. Para um método de predador em três etapas.",
+  "motor": "remotion",
+  "tecnica": "Texto que se acumula, com os termos agindo",
+  "ajuda": {
+    "tempoVagas": "Os três espaços tracejados aparecem, um logo depois do outro.",
+    "passo1": "Palavra curta (até 10 letras). A caixa dela leva três cortes de garra.",
+    "passo2": "Palavra curta (até 10 letras). A caixa dela perde um pedaço a mordidas.",
+    "passo3": "Palavra curta (até 10 letras). A caixa dela cria espinhos em volta.",
+    "tempo1": "O primeiro espaço se preenche.",
+    "tempo2": "O segundo espaço se preenche.",
+    "tempo3": "O terceiro espaço se preenche."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.429Z"
+  },
+  "usos": []
+}

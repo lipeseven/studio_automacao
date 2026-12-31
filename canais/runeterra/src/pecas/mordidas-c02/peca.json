@@ -1,0 +1,21 @@
+{
+  "id": "mordidas-c02",
+  "nome": "Página comida a mordidas",
+  "descricao": "A arte ocupa um lado da página e avança a mordidas sobre o branco: cada palavra dita é devorada logo depois, e na última a página inteira é engolida. Para uma escalada de coisas consumidas.",
+  "motor": "remotion",
+  "tecnica": "Página ferida e slot vazio preenchido na palavra, em forma de mordida",
+  "ajuda": {
+    "tempoMorde1": "Quando a primeira palavra é devorada.",
+    "tempoMorde2": "Quando a segunda palavra é devorada.",
+    "tempoMorde3": "Quando a página inteira é engolida e a arte fica em tela cheia.",
+    "palavra3": "Última palavra ou grupo, no canto que sobrou. Use | para quebrar a linha.",
+    "lugar": "Nome do lugar, menor, no pé da página."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.400Z"
+  },
+  "usos": []
+}

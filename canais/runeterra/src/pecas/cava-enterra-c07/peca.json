@@ -1,0 +1,37 @@
+{
+  "id": "cava-enterra-c07",
+  "nome": "Cava e se enterra",
+  "descricao": "Página branca: um homem de joelhos cava com as mãos, e a areia que ele joga vai enterrando o próprio retrato; as mãos ficam vermelhas, os chamados se perdem e, no silêncio, a câmera se afasta e o deixa minúsculo na página. Para luto e busca sem resposta.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoSangra": "As mãos dele ficam vermelhas.",
+    "temposChama": "Um instante por chamado; as ondas da voz saem e somem no vazio.",
+    "tempoSilencio": "Tudo para e a câmera se afasta devagar."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 620,
+      "altura": 600,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.529Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "derrete-distancia-c02",
+  "nome": "Reforços e alvo que derrete de longe",
+  "descricao": "Página branca: três reforços se empilham ao lado do quadro e são absorvidos por ele; o quadro vai para o canto e cospe tiros em arco até a palavra do outro lado, que derrete, com a distância medida embaixo. Para a virada de fraco para temido.",
+  "motor": "remotion",
+  "tecnica": "Medida escrita com seta de cota e equação que se acumula",
+  "ajuda": {
+    "reforco3": "Terceiro reforço. Use | para quebrar a linha.",
+    "tempoVira": "Quando os reforços entram no quadro e ele vai para o canto.",
+    "alvo": "Palavra do outro lado da página, que leva os tiros e derrete.",
+    "tempoAlvo": "Quando a palavra do alvo cai no lugar.",
+    "tempoDerrete": "Quando os tiros começam a acertar e a palavra derrete.",
+    "medida": "Texto embaixo da seta de medida.",
+    "corTiro": "Cor dos tiros e da poça."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.681Z"
+  },
+  "usos": []
+}

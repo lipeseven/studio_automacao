@@ -77,6 +77,7 @@ const mudarVideo = (metodo, canal, formato, video, dados) =>
 export const verVideo = (canal, formato, video) => pedir(umVideo(canal, formato, video))
 export const moverVideo = (canal, formato, video, coluna) => mudarVideo('PATCH', canal, formato, video, { coluna })
 export const travarVideo = (canal, formato, video, travado) => mudarVideo('PATCH', canal, formato, video, { travado })
+export const conferirAvisos = (canal, formato, video) => pedir(`/api/canais/${canal}/videos/${formato}/${video}/avisos`, comJson('POST', {}))
 export const excluirVideo = (canal, formato, video) => mudarVideo('DELETE', canal, formato, video)
 
 export const listarPropostas = (canal, formato) => pedir(`/api/canais/${canal}/propostas/${formato}`)
@@ -133,7 +134,10 @@ export const restaurarVersaoDoRoteiro = (canal, formato, video, n) => pedir(rote
 export const decidirAchado = (canal, formato, video, numero, decisao) => pedir(roteiro(canal, formato, video, `/achados/${numero}`), comJson('POST', { decisao }))
 const voz = (canal, formato, video, resto = '') => `/api/canais/${canal}/voz/${formato}/${video}${resto}`
 export const verVoz = (canal, formato, video) => pedir(voz(canal, formato, video))
-export const enviarAudioDoVideo = (canal, formato, video, arquivo, aoProgredir) => enviarBinario(`${voz(canal, formato, video, '/enviar')}?nome=${encodeURIComponent(arquivo.name)}`, arquivo, aoProgredir)
+// Um arquivo do lote: o corte só começa em cortarAudios, depois do último.
+export const enviarAudioDoVideo = (canal, formato, video, arquivo, aoProgredir, substituir = false) => enviarBinario(`${voz(canal, formato, video, '/enviar')}?aguardar=1${substituir ? '&substituir=1' : ''}&gravado=${arquivo.lastModified || ''}&nome=${encodeURIComponent(arquivo.name)}`, arquivo, aoProgredir)
+export const cortarAudios = (canal, formato, video) => pedir(voz(canal, formato, video, '/arquivos'), comJson('POST', { cortar: true }))
+export const mudarAudios = (canal, formato, video, mudanca) => pedir(voz(canal, formato, video, '/arquivos'), comJson('POST', mudanca))
 const enviarBinario = (url, arquivo, aoProgredir) =>
   new Promise((ok, falhou) => {
     const req = new XMLHttpRequest()
@@ -150,6 +154,11 @@ const enviarBinario = (url, arquivo, aoProgredir) =>
     req.send(arquivo)
   })
 export const gerarVoz = (canal, formato, video, opcoes = {}) => pedir(voz(canal, formato, video, '/gerar'), comJson('POST', opcoes))
+// Ajuste do corte à mão (vertical).
+const ajuste = (canal, formato, video, resto = '') => `/api/canais/${canal}/ajuste-de-audio/${formato}/${video}${resto}`
+export const verAjuste = (canal, formato, video) => pedir(ajuste(canal, formato, video))
+export const agirNoAjuste = (canal, formato, video, acao, dados = {}) => pedir(ajuste(canal, formato, video, `/${acao}`), comJson('POST', dados))
+export const urlDaEscutaDoAjuste = (canal, formato, video, versao) => `${ajuste(canal, formato, video, '/escuta')}?v=${versao}`
 export const urlDoAudio = (canal, formato, video, n, versao) => `${voz(canal, formato, video, `/audio/${n}`)}?v=${versao}`
 // Gravação (horizontal): a voz do Felipe, um arquivo por capítulo.
 const gravacao = (canal, formato, video, resto = '') => `/api/canais/${canal}/gravacao/${formato}/${video}${resto}`
@@ -176,6 +185,7 @@ export const verRascunho = (canal, formato, video) => pedir(rascunho(canal, form
 export const gerarRascunho = (canal, formato, video, opcoes = {}) => pedir(rascunho(canal, formato, video, '/gerar'), comJson('POST', opcoes))
 export const editarCenaDoRascunho = (canal, formato, video, cap, cena, mudanca) => pedir(rascunho(canal, formato, video, `/cena/${cap}/${cena}`), comJson('POST', mudanca))
 export const converterCenaDoRascunho = (canal, formato, video, cap, cena, corpo) => pedir(rascunho(canal, formato, video, `/converter/${cap}/${cena}`), comJson('POST', corpo))
+export const marcarCapituloProntoNoRascunho = (canal, formato, video, cap, pronto) => pedir(rascunho(canal, formato, video, `/pronto/${cap}`), comJson('POST', { pronto }))
 export const destravarCapituloDoRascunho = (canal, formato, video, cap) => pedir(rascunho(canal, formato, video, `/destravar/${cap}`), comJson('POST', {}))
 export const travarCapituloDoRascunho = (canal, formato, video, cap) => pedir(rascunho(canal, formato, video, `/travar/${cap}`), comJson('POST', {}))
 export const editarEntradaDoRascunho = (canal, formato, video, cap, entrada) => pedir(rascunho(canal, formato, video, `/entrada/${cap}`), comJson('POST', { entrada }))

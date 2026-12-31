@@ -1,0 +1,20 @@
+{
+  "id": "silhueta-duvida-c07",
+  "nome": "Silhueta em dúvida",
+  "descricao": "Paisagem em tela cheia: a silhueta de uma criança se desfaz em poeira na palavra e volta a se formar, sem se decidir, enquanto uma interrogação enorme cresce ao lado. Para perguntas sobre quem pode ou não ter sobrevivido.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoDesfaz": "A silhueta vira poeira e quase some.",
+    "tempoVolta": "A poeira se junta de novo, mas não por inteiro.",
+    "tempoPergunta": "A interrogação cresce à direita.",
+    "silhuetaX": "Posição horizontal da silhueta (0 a 1920); deixe a direita livre para a interrogação."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.508Z"
+  },
+  "usos": []
+}

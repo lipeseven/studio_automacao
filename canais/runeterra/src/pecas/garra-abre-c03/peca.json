@@ -1,0 +1,55 @@
+{
+  "id": "garra-abre-c03",
+  "nome": "Garra que abre o segundo quadro",
+  "descricao": "Um quadro largo é empurrado para o lado enquanto três cortes de garra rasgam a página; os cortes se alargam até virar o quadro do segundo personagem. Uma legenda para cada um. Para comparar dois seres parecidos com motivos diferentes.",
+  "motor": "remotion",
+  "tecnica": "Página ferida e slot vazio preenchido na palavra",
+  "ajuda": {
+    "tempoMorde": "O primeiro quadro balança como quem mastiga, por cerca de 1 s.",
+    "tempoCorta": "As garras rasgam a página e empurram o primeiro quadro para a esquerda.",
+    "tempoCresce": "O segundo quadro e a legenda dele crescem um pouco.",
+    "texto1": "Frase curta embaixo do primeiro quadro.",
+    "texto2": "Frase curta embaixo do segundo quadro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Primeiro",
+      "largura": 785,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Segundo",
+      "largura": 785,
+      "altura": 700,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.412Z"
+  },
+  "usos": []
+}

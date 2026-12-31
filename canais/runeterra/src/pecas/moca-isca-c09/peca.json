@@ -1,0 +1,19 @@
+{
+  "id": "moca-isca-c09",
+  "nome": "O rosto era a isca",
+  "descricao": "Página branca: um retrato redondo balança na ponta de uma haste e puxa conversa num balão; na palavra, a página escurece como o fundo do mar, o retrato acende como isca e uma bocarra aparece em volta, esperando. Para quem é simpático demais.",
+  "motor": "remotion",
+  "tecnica": "Pan que revela a ameaça (sem câmera: a página escurece)",
+  "ajuda": {
+    "tempoFala": "Abre o balão com reticências pulando.",
+    "tempoIsca": "A página vira fundo do mar e os dentes surgem em cima e embaixo.",
+    "tempoEspera": "Os dentes chegam um pouco mais perto, sem morder."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.610Z"
+  },
+  "usos": []
+}

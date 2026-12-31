@@ -1,0 +1,19 @@
+{
+  "id": "regua-altura-c08",
+  "nome": "Régua de altura",
+  "descricao": "Página branca: o quadro do personagem encolhe até o tamanho de criança ao lado de uma régua de parede, que marca a idade; na travessura ele pula, esbarra na régua e a parede ganha rabiscos de giz. Para voltar à infância de alguém.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "escalaMenor": "Tamanho do quadro depois de encolher: 1 não muda, 0,5 fica pela metade. A marca da régua acompanha.",
+    "marca": "O que fica escrito na altura marcada (ex.: 10 anos).",
+    "tempoApronta": "Quando o quadro pula, entorta a régua e os rabiscos aparecem na parede."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.302Z"
+  },
+  "usos": []
+}

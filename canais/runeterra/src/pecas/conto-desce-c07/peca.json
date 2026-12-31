@@ -1,0 +1,20 @@
+{
+  "id": "conto-desce-c07",
+  "nome": "Conto que desce ao fundo",
+  "descricao": "A folha de um conto recebe o título palavra a palavra na página branca; depois a câmera despenca pela página, atravessa areia e rocha e para lá embaixo, na arte em tela cheia. Para contos que começam debaixo da terra.",
+  "motor": "remotion",
+  "tecnica": "Documento percorrido pela câmera",
+  "ajuda": {
+    "tituloConto": "Título escrito na folha; use | para quebrar a linha. Até três linhas de 12 letras.",
+    "temposTitulo": "Um instante por palavra do título, na ordem.",
+    "tempoDesce": "A câmera começa a cair pela página.",
+    "tempoChega": "A câmera para na arte, lá embaixo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.429Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,93 @@
+{
+  "id": "troca-de-arte-no-mesmo-quadro-c02",
+  "nome": "Troca de arte no mesmo quadro",
+  "descricao": "Continua a cena anterior sem remontar a página: o quadro já está na tela, o texto ao lado dá lugar a um nome e, na palavra, uma sombra desce por dentro do quadro e revela outra arte. Para ligar quem já está na tela a quem está por trás dele.",
+  "motor": "remotion",
+  "tecnica": "Troca dentro da janela",
+  "ajuda": {
+    "titulo": "Fica parado no topo desde o primeiro quadro; use o mesmo da cena anterior.",
+    "esfera": "Círculo do canto superior esquerdo, já presente no primeiro quadro.",
+    "texto1": "Copie o que a cena anterior deixou escrito à esquerda: ele sai devagar no começo. Vazio = nada a retirar.",
+    "texto2": "Segunda linha do que a cena anterior deixou escrito; sai junto com a primeira.",
+    "tamanhoTexto": "Altura da letra em pixels; precisa ser igual à da cena anterior para não haver salto no corte.",
+    "tempoSaiTexto": "Quando o texto herdado começa a apagar e descer; leva 0,7 s.",
+    "imagem": "A mesma arte que a cena anterior deixou no quadro; é ela que a sombra encobre.",
+    "zoomDe": "Use o zoom final da cena anterior, para a imagem não pular no corte.",
+    "zoomAte": "Até onde a câmera se aproxima da primeira arte; ela chega aí quando a troca termina.",
+    "nome1": "Aparece grande à esquerda, no lugar do texto herdado; diminui sozinho se não couber.",
+    "tamanhoNome1": "Altura máxima da letra do primeiro nome, em pixels.",
+    "tempoNome1": "Prenda à palavra do nome; melhor depois que o texto herdado já apagou (uns 0,55 s).",
+    "tempoSaiNome1": "Quando ele começa a apagar; leva 0,65 s, então deixe uns 0,5 s antes do nome seguinte.",
+    "imagem2": "A arte que surge por trás da sombra e fica até o fim.",
+    "tempoTroca": "Prenda à palavra que apresenta a segunda arte: a sombra entra por cima nesse instante.",
+    "duracaoTroca": "Quanto a sombra leva para atravessar o quadro inteiro; maior = mais pesada e lenta.",
+    "corSombra": "Tinge a mancha que atravessa o quadro; tons escuros escondem melhor a emenda.",
+    "nome2a": "Primeira linha do nome de quem foi revelado; desce junto com a sombra.",
+    "tempoNome2a": "Quando essa linha desce para o lugar; prenda à palavra dela.",
+    "nome2b": "Segunda linha do nome; deixe vazio se o nome couber em uma só.",
+    "tempoNome2b": "Quando a segunda linha desce para o lugar; prenda à palavra dela.",
+    "tamanhoNome2": "Altura máxima da letra das duas linhas; nome comprido diminui sozinho.",
+    "complemento": "Explicação curta que sobe embaixo do nome e quebra em duas linhas se precisar. Vazio = não aparece.",
+    "tempoComplemento": "Quando a explicação sobe; prenda à primeira palavra dela.",
+    "tamanhoComplemento": "Altura da letra da explicação, em pixels.",
+    "quadroX": "Distância do quadro até a borda esquerda da tela; copie da cena anterior.",
+    "quadroY": "Distância do quadro até o topo da tela; os textos ao lado acompanham o meio dele.",
+    "larguraQuadro": "Largura da moldura; copie da cena anterior para a arte não mudar de tamanho.",
+    "alturaQuadro": "Altura da moldura; copie da cena anterior para a arte não mudar de tamanho.",
+    "textoX": "Onde começa a coluna em que os textos ficam centralizados.",
+    "larguraTexto": "Espaço que os textos podem ocupar; mantenha menor que a distância até o quadro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte que já está no quadro",
+      "largura": {
+        "campo": "larguraQuadro",
+        "padrao": 930
+      },
+      "altura": {
+        "campo": "alturaQuadro",
+        "padrao": 800
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte revelada",
+      "largura": {
+        "campo": "larguraQuadro",
+        "padrao": 930
+      },
+      "altura": {
+        "campo": "alturaQuadro",
+        "padrao": 800
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-31T03:41:40.188Z"
+  },
+  "usos": []
+}

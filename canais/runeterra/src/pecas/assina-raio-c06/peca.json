@@ -1,0 +1,19 @@
+{
+  "id": "assina-raio-c06",
+  "nome": "Documento assinado a raio",
+  "descricao": "Página branca: um vídeo limpo roda num quadro grande; na comparação, um documento sobe por cima dele e um raio de luz assina na linha pontilhada. Para poderes usados com frieza de burocrata.",
+  "motor": "remotion",
+  "tecnica": "Painel que cobre a página e sobreposição literal do verbo",
+  "ajuda": {
+    "tempoDocumento": "Quando o documento sobe e cobre o vídeo. Deve vir antes de o vídeo acabar.",
+    "tempoAssina": "Quando o raio começa a escrever a assinatura.",
+    "duracaoAssina": "Quantos segundos o raio leva para assinar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.515Z"
+  },
+  "usos": []
+}

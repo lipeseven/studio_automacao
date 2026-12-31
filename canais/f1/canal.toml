@@ -62,9 +62,10 @@ videos = ["youtube", "commons"]
 musica = true
 efeitos_por_minuto = 13
 
-# Capa (nucleo/capa): o roteiro decide entre grade (catálogo) e thumb (história). Aqui fica só o estilo da thumb do horizontal,
-# tirado das referências (palavra gigante + carro 3D).
+# Capa (nucleo/capa): o horizontal nunca é catálogo, então é sempre thumb (título de capítulo curto enganava a detecção).
+# Estilo tirado das referências (palavra gigante + carro 3D).
 [capa.horizontal]
+tipo = "thumb"
 estilo = "perfil"
 fonte = "C:/Windows/Fonts/ariblk.ttf"
 familia = "Arial Black"

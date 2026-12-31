@@ -1,0 +1,21 @@
+{
+  "id": "rouba-nome-c09",
+  "nome": "Rouba o nome da cidade",
+  "descricao": "Página branca: um tentáculo sai do quadro do personagem, arranca o nome da placa de uma cidade e o traz para baixo do quadro, onde ele muda de grafia; depois um sinal de igual o liga aos moradores. Para quem toma para si o nome ou a identidade de um lugar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "nomeCidade": "Palavra escrita na placa antes do roubo. Até 8 letras.",
+    "nomeNovo": "Como o nome fica quando chega ao personagem.",
+    "tempoPuxa": "O nome se solta da placa e viaja; a placa fica com um vazio tracejado.",
+    "tempoSentido": "O quadro balança, como quem concorda.",
+    "tempoIgual": "Entra o sinal de igual entre o nome e os moradores."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.642Z"
+  },
+  "usos": []
+}

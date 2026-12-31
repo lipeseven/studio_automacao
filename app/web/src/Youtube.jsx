@@ -57,7 +57,7 @@ export function Youtube({ canal, formato, video, versao, creditos }) {
         <h2>Para o YouTube</h2>
         <div className="roteiro-botoes">
           <button type="button" onClick={pasta}>Ir para a pasta do vídeo</button>
-          <button type="button" aria-expanded={capaB} onClick={() => setCapaB(!capaB)}>{capaB ? 'Fechar a capa B' : y.capaB ? 'Ver a capa B' : 'Criar capa B (teste A/B)'}</button>
+          {formato !== 'vertical' && <button type="button" aria-expanded={capaB} onClick={() => setCapaB(!capaB)}>{capaB ? 'Fechar a capa B' : y.capaB ? 'Ver a capa B' : 'Criar capa B (teste A/B)'}</button>}
           <button type="button" disabled={!!y.gerando} onClick={gerar}>Escrever de novo</button>
           <button type="button" className="principal" disabled={!y.descricao} onClick={() => copiar(tudo, 'Descrição completa')}>Copiar descrição completa</button>
         </div>

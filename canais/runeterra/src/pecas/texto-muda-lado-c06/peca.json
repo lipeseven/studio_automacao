@@ -1,0 +1,20 @@
+{
+  "id": "texto-muda-lado-c06",
+  "nome": "O texto muda de lado",
+  "descricao": "Metade página, metade escuro: o narrador escreve no branco até um tentáculo o alcançar; então o escuro avança, as linhas atravessam a divisa e viram a escrita do outro, e o que ele observa é guardado em pastas. Para troca de narrador e de ponto de vista.",
+  "motor": "remotion",
+  "tecnica": "Painel viajante e página escura",
+  "ajuda": {
+    "tempoAlcanca": "Quando a ponta do tentáculo agarra o narrador.",
+    "tempoMuda": "Quando o escuro toma a página, o quadro troca de lado e a escrita muda de cor.",
+    "itens": "O que vai para o arquivo, até três nomes curtos separados por |.",
+    "temposItens": "Instante em que cada pasta é guardada, em segundos, separados por espaço."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.629Z"
+  },
+  "usos": []
+}

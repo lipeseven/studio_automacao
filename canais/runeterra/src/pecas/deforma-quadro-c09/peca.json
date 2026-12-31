@@ -1,0 +1,18 @@
+{
+  "id": "deforma-quadro-c09",
+  "nome": "Quadro que se deforma a cada contato",
+  "descricao": "Página branca: um globo esbarra no quadro várias vezes e, a cada toque, a própria moldura se deforma e cria pontas naquele lado; na última palavra ela se eriça inteira e a câmera mostra a criatura. Para quem virou monstro aos poucos.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "temposContato": "Segundos, separados por espaço. Em cada um o globo bate num lado diferente e a moldura cria pontas ali.",
+    "tempoMonstro": "Todas as pontas crescem de uma vez."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.574Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "pequena-lanterna-c07",
+  "nome": "Pequena exploradora",
+  "descricao": "Página branca: uma menina com lanterna corre até um quadro escuro como boca de caverna e o ilumina; o pai chega atrás e o apelido carinhoso dela se escreve no balão dele, palavra a palavra. Para mostrar alguém só pelo jeito como é chamado.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoMenina": "A menina entra correndo com a lanterna.",
+    "tempoPai": "O pai termina de chegar atrás dela.",
+    "apelido": "Texto do balão, uma palavra ou duas por linha, separadas por |. Até três linhas.",
+    "temposApelido": "Um instante por linha; o balão abre um pouco antes da primeira.",
+    "tempoIlumina": "Ela chega ao quadro e a lanterna o clareia."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte da caverna",
+      "largura": 620,
+      "altura": 790,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.484Z"
+  },
+  "usos": []
+}

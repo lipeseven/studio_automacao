@@ -1,0 +1,19 @@
+{
+  "id": "goela-fecha-c02",
+  "nome": "Goela que engole a página",
+  "descricao": "Página branca: uma palavra e o que ela significa ao lado de um vídeo limpo; no verbo, duas mandíbulas desenhadas se fecham e engolem a página inteira. Para definir um nome e emendar na próxima cena pela boca.",
+  "motor": "remotion",
+  "tecnica": "Termo e imagem lado a lado, com a página ferida do vídeo",
+  "ajuda": {
+    "tempoVideo": "Instante da cena em que o vídeo começa a tocar (útil quando a câmera da capa cobre o começo).",
+    "tempoCresce": "Quando a palavra incha, para reforçar a descrição dela.",
+    "tempoFecha": "Quando as mandíbulas começam a fechar. Depois de fechadas, a tela fica coberta até o fim da cena."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.384Z"
+  },
+  "usos": []
+}

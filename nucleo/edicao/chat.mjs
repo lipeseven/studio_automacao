@@ -9,6 +9,7 @@ import { pedirAoClaude } from '@studio/claude'
 import { acompanhar } from '@studio/fila'
 import { verVideo } from '@studio/videos'
 import { corrigirVideo, desfazerCorrecaoDoChat } from './index.mjs'
+import { numerarCenas } from './cartoes.mjs'
 
 const PASTA_DO_CHAT = join(fileURLToPath(new URL('../../', import.meta.url)), 'dados', 'chat')
 const vivos = new Set() // respostas e correções em andamento neste servidor
@@ -45,12 +46,12 @@ export async function verChat(alvo, { pasta = PASTA_DO_CHAT } = {}) {
 async function cenasDoVideo(canal, video, raiz) {
   const dir = pastaDoVideo(canal, video, raiz)
   const direcao = await lerJson(join(dir, 'direcao', 'direcao.json'), null)
-  const partes = []
-  for (const c of direcao?.capitulos ?? []) {
+  const capitulos = await Promise.all((direcao?.capitulos ?? []).map(async (c) => {
     const linha = await lerJson(join(dir, 'edicao', `cap-${String(c.n + 1).padStart(2, '0')}`, 'linha.json'), null)
-    partes.push(`${c.n + 1}. ${c.titulo}: ${linha ? linha.cenas.map((x) => x.peca).join(', ') : 'ainda não montado'}`)
-  }
-  return partes.join('\n')
+    return { n: c.n, titulo: c.titulo, cenas: linha?.cenas ?? [] }
+  }))
+  const numeros = numerarCenas(capitulos)
+  return capitulos.map((c) => `${c.n + 1}. ${c.titulo}: ${c.cenas.length ? [...c.cenas].sort((a, b) => a.inicio - b.inicio).map((x) => `#${numeros.get(`${c.n}-${x.id}`)} ${x.peca}`).join(', ') : 'ainda não montado'}`).join('\n')
 }
 
 async function contexto({ canal, formato, video }, raiz) {
@@ -63,7 +64,7 @@ const PEDIDO = (ctx, conversa) => `Você é o assistente do chat da Oficina, o e
 
 ${ctx}
 
-Se o Felipe pedir uma correção na montagem do vídeo aberto (algo que se vê nas cenas: texto, posição, cor, efeito, peça), escreva em "correcao" a instrução completa e sem ambiguidade para o Diretor de edição, que vai aplicá-la no vídeo inteiro depois que o Felipe confirmar no botão. Se não der para saber o que ele quer mudar, pergunte e deixe "correcao" vazio. Nunca diga que já mudou alguma coisa.
+Se o Felipe pedir uma correção na montagem do vídeo aberto (algo que se vê nas cenas: texto, posição, cor, efeito, peça), escreva em "correcao" a instrução completa e sem ambiguidade para o Diretor de edição, que vai aplicá-la no vídeo inteiro depois que o Felipe confirmar no botão. Se não der para saber o que ele quer mudar, pergunte e deixe "correcao" vazio. Nunca diga que já mudou alguma coisa. As cenas têm o número (#N) que o Felipe vê no Storyboard: quando ele citar uma, mantenha o número na instrução.
 
 Conversa até aqui:
 ${conversa}

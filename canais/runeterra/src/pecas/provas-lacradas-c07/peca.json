@@ -1,0 +1,45 @@
+{
+  "id": "provas-lacradas-c07",
+  "nome": "Duas provas lacradas",
+  "descricao": "Página branca: um quadro se divide em dois, cada um trancado com cadeado e numerado; o primeiro pula para o próximo capítulo, o segundo cai pesado, racha o chão e é guardado por uma figura recortada que sobe atrás dele. Para promessas que serão cobradas depois.",
+  "motor": "remotion",
+  "tecnica": "Promessa de cobrança adiante",
+  "ajuda": {
+    "guardia": "Recorte sem fundo de quem guarda a segunda prova.",
+    "proporcaoGuardia": "Largura dividida pela altura do recorte, para ele não ficar esticado.",
+    "tempoDivide": "O quadro único vira dois.",
+    "tempoTranca": "As correntes cruzam e os cadeados numerados fecham.",
+    "tempoPrimeira": "A primeira prova dá um pulo para chamar atenção.",
+    "destino": "Texto que diz para onde a primeira vai, até 18 letras por linha.",
+    "tempoDestino": "A primeira salta por cima da outra e sai pela direita.",
+    "tempoSegunda": "A segunda desliza até o centro e cresce.",
+    "tempoPesada": "A segunda despenca, treme a página e racha o chão.",
+    "tempoGuarda": "Quem guarda sobe por trás e fica com a prova.",
+    "nome": "Nome ao lado de quem guarda, até 11 letras."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte das provas",
+      "largura": 470,
+      "altura": 470,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:19:17.494Z"
+  },
+  "usos": []
+}

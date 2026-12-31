@@ -1,0 +1,48 @@
+{
+  "id": "aposta-prova-c08",
+  "nome": "Fichas da aposta",
+  "descricao": "Página branca: dois personagens entram rolando como fichas de aposta, uma de cada lado, e batem no meio com uma interrogação; depois um carimbo grande cai embaixo e faz as duas pularem. Para retomar uma aposta e abrir uma prova.",
+  "motor": "remotion",
+  "tecnica": "Diagrama de relação em círculos",
+  "ajuda": {
+    "tempoBate": "Quando as duas fichas se encontram no meio e a interrogação salta.",
+    "carimbo": "Texto do carimbo (até umas 15 letras cabem na moldura)."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Ficha da esquerda",
+      "largura": 374,
+      "altura": 374,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Ficha da direita",
+      "largura": 374,
+      "altura": 374,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.229Z"
+  },
+  "usos": []
+}

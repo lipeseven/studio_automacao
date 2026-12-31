@@ -1,0 +1,21 @@
+{
+  "id": "verdade-nua-c09",
+  "nome": "Verdade descoberta e vitória quase cheia",
+  "descricao": "Página branca: uma folha com o nome da fonte e a arte; ao lado, alguém puxa o pano que cobria uma palavra e, embaixo, uma barra enche até faltar um fio para o fim. Para segredos revelados sem medo por quem se acha com o jogo ganho.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "fonte": "Título escrito no alto da folha, de onde vem a informação.",
+    "quem": "Palavra embaixo do boneco que puxa o pano. Até 8 letras.",
+    "palavra": "Fica coberta pelo pano até ser revelada. Até 8 letras.",
+    "barra": "Nome em cima da barra que enche.",
+    "tempoQuase": "A barra para tremendo, sem chegar ao fim."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.656Z"
+  },
+  "usos": []
+}

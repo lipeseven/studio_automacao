@@ -1,6 +1,6 @@
 // Vídeo publicado: o que acontece depois que o Felipe aperta o botão, nesta ordem:
 //   1. aprender  o que ele mudou vira regra proposta (Claude); só vale depois que ele aprovar
-//   2. resumo    roteiro, linha do tempo, capa, créditos e origem dos trechos vão para dados/publicados/<video>/
+//   2. resumo    roteiro, linha do tempo, capa (menos no vertical, que não tem), créditos e origem dos trechos vão para dados/publicados/<video>/
 //   3. pecas     as peças novas que foram ao ar entram na biblioteca do canal
 //   4. canal     montagem própria com aoPublicar: o canal guarda o que reaproveita (só quem declara)
 //   5. apagar    só com os anteriores feitos e conferidos no disco a pasta do vídeo é apagada
@@ -18,7 +18,7 @@ import { montagemPropria } from '@studio/edicao/propria'
 import { avancarDocumento, esperarDocumento } from './documento.mjs'
 import { comTarefa } from '@studio/fila'
 import { propor, regrasConhecidas } from '@studio/regras'
-import { excluirVideo, limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
+import { excluirVideo, limparRodando, marcarRodando, registrarAtividade, temCapa, verVideo } from '@studio/videos'
 import { compararLinhas, compararTextos } from './comparar.mjs'
 import { capitulosEmCorrecao } from '@studio/voz'
 export { arquivoFinal, gerarYoutube, verYoutube } from './youtube.mjs'
@@ -32,7 +32,10 @@ export const PASSOS_DA_PUBLICACAO = [
 ]
 const PASSO_DO_CANAL = { id: 'canal', nome: 'Guardar o que o canal reaproveita' }
 // O passo do canal só existe para quem declara aoPublicar; os outros publicam como sempre.
-const passosDaPublicacao = (mod) => (mod?.aoPublicar ? [...PASSOS_DA_PUBLICACAO.slice(0, -1), PASSO_DO_CANAL, PASSOS_DA_PUBLICACAO.at(-1)] : PASSOS_DA_PUBLICACAO)
+function passosDaPublicacao(mod, formato) {
+  const passos = PASSOS_DA_PUBLICACAO.map((p) => (p.id === 'resumo' && !temCapa(formato) ? { ...p, nome: 'Guardar o resumo' } : p))
+  return mod?.aoPublicar ? [...passos.slice(0, -1), PASSO_DO_CANAL, passos.at(-1)] : passos
+}
 const nome2 = (n) => String(n + 1).padStart(2, '0')
 const dirVideo = pastaDoVideo
 const dirPublicado = pastaDoPublicado
@@ -55,7 +58,7 @@ export async function verPublicacao(id, formato, video, pasta = PASTA_CANAIS) {
   await exigirCanal(id, formato, pasta)
   const dir = dirVideo(id, video, pasta)
   // Módulo quebrado não pode esconder a tela: quem para por causa dele é a publicação.
-  const passos = passosDaPublicacao(await montagemPropria(id, formato, pasta).catch(() => null))
+  const passos = passosDaPublicacao(await montagemPropria(id, formato, pasta).catch(() => null), formato)
   if (!existsSync(dir)) {
     const resumo = await lerJson(join(dirPublicado(id, video, pasta), 'resumo.json'), null)
     if (!resumo) throw new ErroDeCanal('Esse vídeo não existe mais.')
@@ -80,7 +83,7 @@ export async function listarPublicados(id, formato, pasta = PASTA_CANAIS) {
     if (existsSync(dirVideo(id, e.name, pasta))) return null // ainda publicando: o card é o do vídeo
     const r = await lerJson(join(e.dir, 'resumo.json'), null)
     if (r?.formato !== formato) return null
-    return { id: r.id, titulo: r.titulo, link: r.link ?? '', publicado: r.publicado, segundos: r.segundos, capitulos: r.capitulos.map((c) => c.titulo), regras: r.regrasPropostas ?? 0, pecas: r.pecas?.length ?? 0 }
+    return { id: r.id, titulo: r.titulo, link: r.link ?? '', publicado: r.publicado, segundos: r.segundos, capitulos: r.capitulos.map((c) => c.titulo), regras: r.regrasPropostas ?? 0, pecas: r.pecas?.length ?? 0, capa: existsSync(join(e.dir, 'capa.png')) }
   }))
   const doc = await lerJson(join(pasta, id, 'dados', 'regras', `${formato}-documento.json`), {})
   return lista.filter(Boolean).map((v) => (doc.estado && doc.video === v.id ? { ...v, documento: doc.estado } : v)).sort((a, b) => b.publicado.localeCompare(a.publicado))
@@ -209,9 +212,11 @@ async function guardarResumo({ id, video, pasta, v, regras, link }) {
   if (!roteiro.trim()) throw new Error('O roteiro do vídeo não foi encontrado.')
   const destino = dirPublicado(id, video, pasta)
   await mkdir(destino, { recursive: true })
-  const capa = await imagemDaCapa(id, video, pasta)
-  if (!existsSync(capa)) throw new Error('A capa do vídeo não foi encontrada.')
-  await copyFile(capa, join(destino, 'capa.png'))
+  if (temCapa(v.formato)) {
+    const capa = await imagemDaCapa(id, video, pasta)
+    if (!existsSync(capa)) throw new Error('A capa do vídeo não foi encontrada.')
+    await copyFile(capa, join(destino, 'capa.png'))
+  } else await rm(join(destino, 'capa.png'), { force: true }) // sobra de uma tentativa antiga
 
   const itens = new Map((await itensDoAcervo(id, [...new Set(capitulos.flatMap((c) => c.takes.map((t) => t.item)).filter(Boolean))], pasta)).map((i) => [i.id, i]))
   const creditos = capitulos.flatMap((c) => c.takes.filter((t) => t.item).map((t) => {
@@ -224,7 +229,7 @@ async function guardarResumo({ id, video, pasta, v, regras, link }) {
     segundos: Math.round(propria?.duracao ?? capitulos.reduce((s, c) => s + (c.linha.duracao ?? 0), 0)),
     capitulos: capitulos.map((c) => ({ titulo: c.titulo, duracao: c.linha.duracao })),
     roteiro, identidade: await lerJson(join(dir, 'edicao', 'identidade.json'), null),
-    linhaDoTempo: capitulos.map((c) => c.linha), capa: await lerJson(join(dir, 'capa', 'capa.json'), null), creditos,
+    linhaDoTempo: capitulos.map((c) => c.linha), capa: temCapa(v.formato) ? await lerJson(join(dir, 'capa', 'capa.json'), null) : null, creditos,
     sons: som.sons, creditosDaDescricao: som.texto,
     alteracoes: await relatorioDasAlteracoes(id, video, pasta), regrasPropostas: regras, pecas: [],
   }
@@ -258,12 +263,15 @@ ${som.texto || 'Nenhum crédito obrigatório.'}
 }
 
 // Antes de apagar, confere no disco: o que ficou precisa bater com o que ainda está na pasta do vídeo.
-async function conferirResumo(id, video, pasta) {
+async function conferirResumo(id, formato, video, pasta) {
   const destino = dirPublicado(id, video, pasta)
   const { dir, capitulos } = await lerMaterial(id, video, pasta)
   const r = JSON.parse(await readFile(join(destino, 'resumo.json'), 'utf8'))
-  const [guardada, original] = await Promise.all([stat(join(destino, 'capa.png')), stat(await imagemDaCapa(id, video, pasta))])
-  if (r.roteiro !== (await texto(join(dir, 'roteiro', 'roteiro.md'))) || JSON.stringify(r.linhaDoTempo) !== JSON.stringify(capitulos.map((c) => c.linha)) || (r.creditosDaDescricao ?? '') !== (await creditosDoVideo(id, video, pasta)).texto || !guardada.size || guardada.size !== original.size) {
+  const capaConfere = async () => {
+    const [guardada, original] = await Promise.all([stat(join(destino, 'capa.png')), stat(await imagemDaCapa(id, video, pasta))])
+    return guardada.size > 0 && guardada.size === original.size
+  }
+  if (r.roteiro !== (await texto(join(dir, 'roteiro', 'roteiro.md'))) || JSON.stringify(r.linhaDoTempo) !== JSON.stringify(capitulos.map((c) => c.linha)) || (r.creditosDaDescricao ?? '') !== (await creditosDoVideo(id, video, pasta)).texto || (temCapa(formato) && !(await capaConfere()))) {
     throw new Error('O resumo guardado não bate com o vídeo. Nada foi apagado.')
   }
 }
@@ -302,7 +310,7 @@ async function produzir({ id, formato, video, pasta, v, pedir, link }) {
     await comTarefa({ nome: `Publicação: ${v.titulo}`, canal: id, tipo: 'publicacao' }, async (tarefa) => {
       const canal = await exigirCanal(id, formato, pasta)
       const mod = await montagemPropria(id, formato, pasta)
-      const passos = passosDaPublicacao(mod)
+      const passos = passosDaPublicacao(mod, formato)
       const digital = await marcaDoVideo(id, video, pasta)
       const antigo = await lerJson(arq, null)
       estado = { feitos: antigo?.marca === digital ? antigo.feitos : {}, marca: digital, link: link || antigo?.link || '' }
@@ -337,7 +345,7 @@ async function produzir({ id, formato, video, pasta, v, pedir, link }) {
       // Link colado numa nova tentativa, com o resumo já guardado.
       const arqFinal = join(dirPublicado(id, video, pasta), 'resumo.json')
       await gravarJson(arqFinal, { ...JSON.parse(await readFile(arqFinal, 'utf8')), link: estado.link })
-      await conferirResumo(id, video, pasta)
+      await conferirResumo(id, formato, video, pasta)
       // A proposta do documento de arte fica marcada antes de apagar e é feita depois, sem segurar a publicação.
       await esperarDocumento(id, formato, { video, titulo: v.titulo }, pasta)
       marcar('')

@@ -11,7 +11,8 @@ export function quando(iso) {
 }
 
 export const feitos = (video) => video.passos.filter((p) => p.estado === 'feito').length
-export const pendencias = (video) => video.passos.filter((p) => p.estado === 'voce').length
+// Passos esperando o Felipe, mais os avisos do canal (o que falta para este vídeo).
+export const pendencias = (video) => video.passos.filter((p) => p.estado === 'voce').length + (video.avisos?.length ?? 0)
 
 // Reticências com Travar e Excluir. Usado no card e na tela do vídeo.
 export function Menu({ video, travar, excluir }) {
@@ -94,6 +95,18 @@ export function Card({ video, abrir, travar, excluir }) {
         <Menu video={video} travar={travar} excluir={excluir} />
       </header>
       <Barras video={video} />
+      {video.avisos?.map((a) => (
+        <p key={a} className="esperando av-canal">
+          <b>Falta no canal</b>
+          {a}
+        </p>
+      ))}
+      {video.preparo?.estado === 'rodando' && (
+        <p className="rodando-agora" role="status">
+          <b>Rodando agora · {video.preparo.nome}</b>
+          {video.preparo.etapa} · {video.preparo.pct}%
+        </p>
+      )}
       {rodando ? (
         <p className="rodando-agora" role="status">
           <b>Rodando agora · {rodando.nome}</b>

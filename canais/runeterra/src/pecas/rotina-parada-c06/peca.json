@@ -1,0 +1,19 @@
+{
+  "id": "rotina-parada-c06",
+  "nome": "Rotina que parou",
+  "descricao": "Arte em tela cheia que ganha sinais de vida comum, um por palavra: panela fumegando, roupa balançando no varal, lamparina acesa. Na última frase tudo congela, a cor vai embora e só a chama continua. Para lugares abandonados de repente.",
+  "motor": "remotion",
+  "tecnica": "Rotina com um detalhe que muda",
+  "ajuda": {
+    "tempoPanela": "Quando a panela sobe com a comida fervendo.",
+    "tempoRoupa": "Quando o varal se estica e as roupas caem nele.",
+    "tempoPara": "Quando o vento e o vapor param e a cena perde a cor."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.617Z"
+  },
+  "usos": []
+}

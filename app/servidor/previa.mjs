@@ -15,7 +15,7 @@ export async function atenderPrevia(req, res, caminho, servirArquivo, pasta) {
   const [, id, formato, video, cap, cena, resto] = caminho.match(ROTA_DA_PREVIA)
   const m = await materialDaPrevia(id, formato, video, Number(cap), cena, pasta)
   const responder = (tipo, corpo) => res.writeHead(200, { 'content-type': tipo, 'cache-control': 'no-store' }).end(corpo)
-  if (resto === 'dados') return responder('application/json', JSON.stringify({ identidade: m.identidade, fps: m.fps, titulo: m.titulo, duracao: m.duracao }))
+  if (resto === 'dados') return responder('application/json', JSON.stringify({ identidade: m.identidade, fps: m.fps, titulo: m.titulo, duracao: m.duracao, tem3D: m.tem3D }))
   if (resto === 'pagina') {
     const { paginaDaPrevia } = await import(pathToFileURL(MOTOR).href)
     const base = `/api/canais/${id}/previa/${formato}/${video}/${cap}/${cena}/publico`

@@ -1,0 +1,25 @@
+{
+  "id": "fome-cresce-c03",
+  "nome": "Quadro que encolhe ou cresce em degraus",
+  "descricao": "O quadro do personagem muda de tamanho um degrau por palavra, ganhando ou perdendo a cor: encolhe, treme e ronca de fome, ou cresce, dispara e toma a tela inteira. Para fraqueza e para força que aumenta; as duas pontas se emendam em cenas diferentes.",
+  "motor": "remotion",
+  "tecnica": "Recorte que cresce em degraus",
+  "ajuda": {
+    "escalaDe": "Tamanho do quadro no começo: 1 é grande, 0.42 é pequeno e fraco.",
+    "temposDegraus": "Um instante por degrau, em segundos, separados por espaço.",
+    "escalasDegraus": "O tamanho em que o quadro fica em cada degrau, na mesma ordem, separados por espaço.",
+    "cinzaDe": "0 mostra a arte com cor; 1 mostra em preto e branco no começo.",
+    "cinzaAte": "Quanto da cor falta depois do último degrau.",
+    "tempoRonco": "O quadro ronca, com ondas dos dois lados. -1 desliga.",
+    "tempoDispara": "O quadro corre para a direita, para a esquerda e volta, deixando rastro. -1 desliga.",
+    "tempoTela": "O quadro cresce até cobrir a tela inteira. -1 desliga.",
+    "palavra3": "Palavra em branco com contorno, usada quando o quadro já tomou a tela."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.408Z"
+  },
+  "usos": []
+}

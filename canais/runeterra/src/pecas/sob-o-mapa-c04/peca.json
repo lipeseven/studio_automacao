@@ -1,0 +1,22 @@
+{
+  "id": "sob-o-mapa-c04",
+  "nome": "Algo sob o mapa",
+  "descricao": "Mapa em tela cheia: sombras rondam por baixo da terra procurando uma saída, se juntam num ponto, o mapa racha ali e, na abertura, olhos espiam para os lados. Para ameaças que tentam entrar por um lugar.",
+  "motor": "remotion",
+  "tecnica": "Mapa com câmera que segue e página ferida",
+  "ajuda": {
+    "pontoX": "Onde o mapa racha: da esquerda (0) para a direita (1).",
+    "pontoY": "Onde o mapa racha: do alto (0) para baixo (1).",
+    "proporcaoArte": "Largura dividida pela altura do arquivo do mapa: mantém tudo grudado no lugar certo.",
+    "tempoRonda": "Quando as sombras começam a rondar.",
+    "tempoForca": "Quando a rachadura leva o segundo empurrão.",
+    "tempoMexe": "Quando a abertura se alarga e o mapa treme."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.140Z"
+  },
+  "usos": []
+}

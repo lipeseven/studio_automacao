@@ -1,0 +1,55 @@
+{
+  "id": "puxado-ate-c02",
+  "nome": "Puxado até alguém",
+  "descricao": "Arte em tela cheia: fios saem de uma figura da arte e puxam, aos trancos, o retrato redondo de outro personagem; ele para antes de chegar e uma interrogação cresce entre os dois. Para encontros que ainda não aconteceram.",
+  "motor": "remotion",
+  "tecnica": "Círculo citado sobre a arte, com sucção que começa lenta",
+  "ajuda": {
+    "alvoX": "Lugar, na arte, de quem puxa: da esquerda (0) para a direita (1).",
+    "alvoY": "Lugar, na arte, de quem puxa: do alto (0) para baixo (1).",
+    "proporcaoArte": "Largura dividida pela altura do arquivo da arte: mantém os fios grudados em quem puxa.",
+    "temposPuxa": "Instantes dos trancos, separados por espaço. Os fios aparecem no primeiro.",
+    "tempoPergunta": "Quando a interrogação aparece entre os dois."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte de quem puxa",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Retrato de quem é puxado",
+      "largura": 330,
+      "altura": 330,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.723Z"
+  },
+  "usos": []
+}

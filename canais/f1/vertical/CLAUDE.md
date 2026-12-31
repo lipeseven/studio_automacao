@@ -37,7 +37,12 @@ O carro usa o volante do RB22 adaptado ao nosso traço (`src/comum/volante_ef1.t
 
 ## Pela Oficina
 O vídeo é feito só pela Oficina (`montagem.mjs`): o código parte do vídeo-base; tudo fica na pasta do card (`dados/videos/<card>/codigo/` e `montagem/`), a voz é o áudio do Felipe e só os blocos de 5 s que mudaram são refeitos. O Diretor não roda comandos e não gera áudio (banco e música do canal).
-Pista preparada tem uma entrada em `PISTAS` e as malhas em `dados/modelos3d/pistas/<pista>/`. Hoje só Monza tem entrada; Suzuka e Singapura têm as malhas guardadas, mas o cenário delas está só nos testes `teste_carro_dia` e `teste_carro`.
+Monza e Hungaroring têm entrada em `PISTAS`, com cenário próprio (o de partida do Hungaroring é `src/videos/teste_hungaroring/`; a velocidade dela é calculada, não medida). As outras se registram sozinhas, pelo `pista.json` da pasta delas.
+
+### Botão "Pista no acervo"
+O Felipe põe o mod em `../acervo/modelos3d/pistas/<pista>/` e aperta o botão do aviso. A Oficina (`pista_no_acervo.mjs`, `preparar_pista.mjs`) confere e prepara: malhas já prontas são só conferidas e registradas; pista com script (`preparar_<pista>.py`) roda ele; mod novo tem o script escrito pelo Opus a partir do mais recente, com a ficha do mod (`ficha_do_mod.py`), até 3 tentativas. Depois vêm `contorno.py` e `conferir_pista.py` (volta fechada, comprimento oficial, malhas, contorno, planta).
+Os originais não mudam: o trabalho é numa cópia do mod em `dados/modelos3d/pistas/.preparo/` (apagada no fim), os scripts rodam presos a ela (`rodar_protegido.py`) e a impressão dos originais (tamanho, data e hash) é conferida no fim; se algo mudou, o preparo falha.
+O preparo entrega a pista e o entorno do mod. O cenário (relevo, mata ou cidade, bandeiras, letreiros), a lista `CURVAS` e os metros das tomadas são do Diretor, no vídeo.
 Os testes em `src/videos/` são exemplos de código. Para renderizar um deles, pôr em `dados/videos/<teste>/public/` as malhas da pista e os modelos listados em `MODELOS` (`montagem.mjs`).
 
 ## Vídeo novo (pelo chat)
@@ -59,5 +64,5 @@ Python é sempre o da raiz (`.venv\Scripts\python.exe`). Render é tarefa pesada
 `python ferramentas/preparar.py ../acervo/modelos3d/pistas/suzuka/cache_kn5 ../acervo/modelos3d/pistas/suzuka/rt_suzuka/rt_suzuka dados/modelos3d/pistas/suzuka`
 
 ## Limites de hoje
-- **Pista nova:** `preparar.py` foi escrito para Suzuka (nomes de malha e cores do mod). Outra pista exige o mod dela em `../acervo/modelos3d/pistas/` e adaptar o script (`preparar_monza.py` é o mais recente), mais o `contorno.py`.
+- **Pista nova:** pelo botão "Pista no acervo". À mão, no chat: nunca passar o caminho do acervo como saída; copiar o mod e rodar `python ferramentas/rodar_protegido.py <pasta de trabalho> ferramentas/preparar_<pista>.py <cópia do mod> <saída>`, depois `contorno.py`.
 - **Música nova:** `gerador.py` usa o Stable Audio Open já baixado na máquina (placa de vídeo).

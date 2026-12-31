@@ -13,11 +13,13 @@ export const PASSOS = [
 // Vertical: o áudio pronto é enviado no passo Roteiro e é a voz final; não há voz guia, gravação nem ressincronização.
 const vertical = (id, mudanca = {}) => ({ ...PASSOS.find((p) => p.id === id), ...mudanca })
 export const PASSOS_VERTICAL = [
-  vertical('roteiro', { voce: { situacao: 'aguardando roteiro e áudio', ajuda: 'texto, capa e áudio pronto', acao: 'Envie o roteiro e o áudio' } }),
+  vertical('roteiro', { voce: { situacao: 'aguardando roteiro e áudio', ajuda: 'texto e áudio pronto', acao: 'Envie o roteiro e o áudio' } }),
   vertical('rascunho'),
   vertical('render', { coluna: 'revisao' }),
   vertical('publicacao'),
 ]
+// A capa do vertical é feita fora da Oficina: nenhum passo a pede, monta ou guarda.
+export const temCapa = (formato) => formato !== 'vertical'
 export const passosDe = (formato) => (formato === 'vertical' ? PASSOS_VERTICAL : PASSOS)
 
 // Vídeo vertical criado com a esteira de 7 passos: cada índice antigo vai para o passo que vale agora. Sem o áudio, quem estava na

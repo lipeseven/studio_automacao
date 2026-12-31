@@ -13,6 +13,15 @@
 //   aoPublicar({ video, dir, passo })  a publicação chama antes de apagar a pasta do card, para o canal guardar o que reaproveita.
 //       Se lançar erro, nada é apagado e "Continuar de onde parou" chama de novo: precisa poder rodar mais de uma vez.
 //       passo(mensagem) conta o andamento (Fila e card).
+//   avisos({ titulo, briefing }) -> string[]  o que o canal não tem para este vídeo (lista vazia = tudo certo). Chamado quando o
+//       roteiro entra, ao abrir o vídeo e antes do Rascunho; sem Claude e sem travar nada. briefing = roteiro/briefing.md ou vazio.
+//   CONFERIR_AVISOS = 'rótulo' e conferirAvisos({ titulo, briefing }) -> { ok, texto }  (os dois juntos) botão no aviso, na tela do
+//       vídeo: confere na hora se o que faltava já chegou e diz o que ainda falta (até 400 caracteres). Rápido e sem Claude.
+//       Quando o que chegou ainda precisa de preparo, devolve também preparar: { chave, nome } e o núcleo começa prepararAviso.
+//   prepararAviso({ chave, passo, pesado, pedir }) -> { texto }  roda em segundo plano, um por chave (nucleo/edicao/preparo.mjs), e lança
+//       erro com o motivo. passo(texto, pct) conta o andamento (tela do vídeo e Fila); pesado(nome, async (passo) => ...) põe trabalho
+//       pesado na fila única; pedir(pedido, opcoes) é o pedirAoClaude com a espera da cota. Precisa poder rodar de novo: a Oficina o
+//       chama outra vez se fechar no meio. Quem lê arquivos do acervo trabalha numa cópia: os originais nunca são alterados.
 //   DIRECAO = 'arquivo.md'  documento de direção de arte, relativo à pasta do módulo. Depois que o Felipe decide as regras do vídeo
 //       publicado, o Opus propõe o texto novo e só o aprovado é gravado (nucleo/publicacao/documento.mjs).
 import { mkdir, readFile, stat } from 'node:fs/promises'
@@ -20,14 +29,15 @@ import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gravarJson, lerJson } from '@studio/base'
-import { ler, pastaDoVideo } from '@studio/canais'
+import { ErroDeCanal, ler, listar, PASTA_CANAIS, pastaDoVideo } from '@studio/canais'
 import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
 import { secoesDoRoteiro } from '@studio/roteiro'
 import { caminhoDoAudio } from '@studio/voz'
+import { comecarPreparo, preparosParados } from './preparo.mjs'
 import { normalizarVideo, textoDoVolume } from './volume.mjs'
-import { avancarVideo, limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
+import { avaliarAvisos, avancarVideo, limparRodando, marcarRodando, quemAvisa, registrarAtividade, verVideo } from '@studio/videos'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const dirVideo = pastaDoVideo
@@ -35,6 +45,48 @@ const dirVideo = pastaDoVideo
 export async function montagemPropria(id, formato, pasta) {
   const modulo = (await ler(id, pasta)).montagem?.[formato]?.modulo
   return modulo ? import(pathToFileURL(join(pasta, id, modulo)).href) : null
+}
+
+quemAvisa(async (id, formato, pasta, dados) => {
+  const mod = await montagemPropria(id, formato, pasta)
+  return mod?.avisos ? await mod.avisos(dados) : null
+})
+
+// Rótulo do botão que confere os avisos; vazio = o canal não tem. Módulo com defeito não derruba a tela do vídeo.
+export async function rotuloDaConferencia(id, formato, pasta = PASTA_CANAIS) {
+  const mod = await montagemPropria(id, formato, pasta).catch(() => null)
+  return typeof mod?.conferirAvisos === 'function' ? String(mod.CONFERIR_AVISOS ?? '') : ''
+}
+
+// O clique no botão: pergunta ao canal, anota na Atividade, começa o preparo que ele pedir e reavalia os avisos (o resolvido some do card).
+export async function conferirAvisosDoCanal(id, formato, video, pasta = PASTA_CANAIS, meios = {}) {
+  const { titulo } = await verVideo(id, formato, video, pasta)
+  const rotulo = await rotuloDaConferencia(id, formato, pasta)
+  if (!rotulo) throw new ErroDeCanal('Este canal não tem o que conferir.')
+  const briefing = await readFile(join(dirVideo(id, video, pasta), 'roteiro/briefing.md'), 'utf8').catch(() => '')
+  const mod = await montagemPropria(id, formato, pasta)
+  const r = await mod.conferirAvisos({ titulo, briefing })
+  const resposta = { ok: r.ok === true, texto: String(r.texto ?? '').trim().slice(0, 400) }
+  if (r.preparar && typeof mod.prepararAviso === 'function') {
+    const { situacao } = await comecarPreparo({ id, formato, videos: [video], pasta, mod, ...r.preparar, meios })
+    resposta.preparando = true
+    if (situacao !== 'comecou') resposta.texto = `${r.preparar.nome}: já está em andamento${situacao === 'andando' ? '. Acompanhe aqui ou na Fila.' : ' em outra janela da Oficina.'}`
+  }
+  await registrarAtividade(id, formato, video, `${rotulo}: ${resposta.texto}`, resposta.ok ? 'ok' : resposta.preparando ? 'info' : 'aviso', pasta)
+  await avaliarAvisos(id, formato, video, pasta)
+  return resposta
+}
+
+// Ao ligar a Oficina: o preparo que estava rodando quando ela fechou continua de onde parou.
+export async function retomarPreparos(pasta = PASTA_CANAIS, meios = {}) {
+  for (const canal of await listar(pasta)) {
+    for (const formato of canal.erro ? [] : canal.formatos) {
+      const parados = await preparosParados(canal.id, formato, pasta)
+      const mod = parados.length ? await montagemPropria(canal.id, formato, pasta) : null
+      if (typeof mod?.prepararAviso !== 'function') continue
+      for (const { chave, nome, videos } of parados) await comecarPreparo({ id: canal.id, formato, videos, pasta, mod, chave, nome, meios })
+    }
+  }
 }
 
 export async function verPropria(id, formato, video, pasta, gerando) {

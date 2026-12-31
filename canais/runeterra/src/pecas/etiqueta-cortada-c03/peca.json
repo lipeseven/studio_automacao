@@ -1,0 +1,25 @@
+{
+  "id": "etiqueta-cortada-c03",
+  "nome": "Etiqueta cortada ao meio",
+  "descricao": "Arte em tela cheia percorrida pela câmera: uma palavra vira outra por uma seta à mão; depois uma etiqueta de coleção, com alfinete, cai para classificar o personagem, e uma garra a corta ao meio. Para dizer que alguém é mais do que o rótulo.",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação",
+  "ajuda": {
+    "palavra1": "Palavra à esquerda, até 9 letras.",
+    "palavra2": "No que a primeira se transforma, à direita, até 14 letras.",
+    "tempo2": "A seta se desenha um pouco antes e a segunda palavra bate neste instante.",
+    "tempoSaem": "As duas palavras somem devagar.",
+    "etiqueta": "O rótulo que tentam colar no personagem, até 15 letras.",
+    "tempoEtiqueta": "A etiqueta despenca do alto, presa por um alfinete.",
+    "tempoCorta": "Três garras cortam a etiqueta e as metades caem.",
+    "etiquetaX": "Centro da etiqueta na tela (0 a 1920). Deixe longe do rosto.",
+    "etiquetaY": "Altura do centro da etiqueta na tela (0 a 1080)."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.401Z"
+  },
+  "usos": []
+}

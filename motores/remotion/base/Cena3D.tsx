@@ -1,7 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { staticFile, useCurrentFrame, useDelayRender, useVideoConfig } from 'remotion'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { Inicios, type AjusteDeCamera } from './inicios'
 
 // Modelos .glb em estúdio, desenhados na placa quadro a quadro, com o fundo vazado: o que a peça puser atrás (cor, palavra gigante, foto)
 // aparece atrás do modelo, e o que puser depois aparece na frente. Sem nada de assunto.
@@ -318,9 +319,16 @@ export type PropsDaCena3D = {
   estilo?: React.CSSProperties
 }
 
+// O que o Felipe mexeu à mão vale por cima do movimento da peça: a câmera continua andando como antes, só que do ponto escolhido.
+const ajustada = (c: Camera3D, a?: AjusteDeCamera): Camera3D => (a ? {
+  ...c, azimute: c.azimute + (a.giro ?? 0), elevacao: c.elevacao + (a.altura ?? 0), aproximacao: (c.aproximacao ?? 1) * (a.zoom ?? 1),
+  desvio: [(c.desvio?.[0] ?? 0) + (a.x ?? 0), (c.desvio?.[1] ?? 0) + (a.y ?? 0)],
+} : c)
+
 export function Cena3D({ modelos, camera, luz = 'claro', sombra = 0.55, exposicao = 1, passadas = 16, semChao = false, mexer, estilo }: PropsDaCena3D) {
   const frame = useCurrentFrame()
   const { width, height } = useVideoConfig()
+  const ajuste = useContext(Inicios)?.camera3d
   const tela = useRef<HTMLCanvasElement>(null)
   const palco = useRef<{ p: Palco; grupos: THREE.Object3D[]; caixa: THREE.Box3 } | null>(null)
   const [pronto, setPronto] = useState(false)
@@ -337,8 +345,8 @@ export function Cena3D({ modelos, camera, luz = 'claro', sombra = 0.55, exposica
     modelos.forEach((m, i) => posicionar(c.grupos[i], m))
     mexer?.(c.grupos, frame)
     c.p.revelar.uniforms.exposicao.value = exposicao
-    desenhar(c.p, camera, c.caixa, Math.max(4, Math.ceil(passadas / 4) * 4), c.grupos, modelos.map((m) => m.fantasma ?? 0), !!mexer)
-  }, [frame, modelos, camera, mexer, exposicao, passadas])
+    desenhar(c.p, ajustada(camera, ajuste), c.caixa, Math.max(4, Math.ceil(passadas / 4) * 4), c.grupos, modelos.map((m) => m.fantasma ?? 0), !!mexer)
+  }, [frame, modelos, camera, ajuste, mexer, exposicao, passadas])
 
   useEffect(() => {
     let vivo = true

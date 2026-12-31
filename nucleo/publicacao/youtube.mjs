@@ -11,7 +11,7 @@ import { ErroDeCanal, ler, PASTA_CANAIS, pastaDoVideo } from '@studio/canais'
 import { nomeDoCapitulo } from '@studio/capa'
 import { pedirAoClaude } from '@studio/claude'
 import { comTarefa } from '@studio/fila'
-import { verVideo } from '@studio/videos'
+import { temCapa, verVideo } from '@studio/videos'
 import { duracaoDaImagem } from '../edicao/volume.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
@@ -88,7 +88,7 @@ export async function verYoutube(id, formato, video, pasta = PASTA_CANAIS) {
   const chave = `${id}/${video}`
   return {
     pronto: existsSync(join(dir, 'edicao', 'rascunho.mp4')),
-    capaB: existsSync(join(dir, 'capa', 'b', 'capa.png')),
+    capaB: temCapa(formato) && existsSync(join(dir, 'capa', 'b', 'capa.png')),
     capitulos: await capitulosDoVideo(join(dir, 'edicao')),
     descricao: textos?.descricao ?? '', hashtags: textos?.hashtags ?? [],
     comentario: textos?.comentario ?? '', tags: textos?.tags ?? [],
@@ -140,7 +140,7 @@ export async function capaParaEnvio(dir, destino, origem = join(dir, 'capa', 'ca
   return destino
 }
 
-// O vídeo final com o nome do card em <card>/final/ (atalho para o mesmo arquivo: não ocupa disco de novo), com a capa ao lado.
+// O vídeo final com o nome do card em <card>/final/ (atalho para o mesmo arquivo: não ocupa disco de novo), com a capa ao lado (no vertical, só o vídeo).
 export async function arquivoFinal(id, formato, video, pasta = PASTA_CANAIS) {
   const v = await verVideo(id, formato, video, pasta)
   const dir = pastaDoVideo(id, video, pasta)
@@ -151,7 +151,9 @@ export async function arquivoFinal(id, formato, video, pasta = PASTA_CANAIS) {
   await rm(join(dir, 'final'), { recursive: true, force: true })
   await mkdir(join(dir, 'final'), { recursive: true })
   await link(origem, destino).catch(() => copyFile(origem, destino))
-  await capaParaEnvio(dir, join(dir, 'final', `${nome} - capa.jpg`))
-  await capaParaEnvio(dir, join(dir, 'final', `${nome} - capa B.jpg`), join(dir, 'capa', 'b', 'capa.png'))
+  if (temCapa(formato)) {
+    await capaParaEnvio(dir, join(dir, 'final', `${nome} - capa.jpg`))
+    await capaParaEnvio(dir, join(dir, 'final', `${nome} - capa B.jpg`), join(dir, 'capa', 'b', 'capa.png'))
+  }
   return destino
 }

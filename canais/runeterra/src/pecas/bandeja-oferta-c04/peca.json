@@ -1,0 +1,19 @@
+{
+  "id": "bandeja-oferta-c04",
+  "nome": "Oferta na bandeja",
+  "descricao": "Página branca: ao lado da arte, uma bandeja coberta desliza, treme de suspense e a tampa voa na palavra, mostrando servida a palavra oferecida. Para ofertas, iscas e revelações curtas.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra, em forma de prato servido",
+  "ajuda": {
+    "oferta": "Palavra servida na bandeja. Até uns 11 caracteres.",
+    "tempoTreme": "Quando a tampa começa a tremer, antes de abrir.",
+    "tempoAbre": "Quando a tampa voa e a palavra aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.042Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ninhada-abriga-c05",
+  "nome": "Mãe que abriga a ninhada",
+  "descricao": "Página branca: filhotes saltam de tocas aos pés do quadro da mãe; uma massa escura com olhos invade pela direita, varre a palavra da página, e o quadro corre para a frente e a segura enquanto os filhotes se escondem atrás. Para quem protege os seus de uma influência.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Palavra grande ao lado do quadro, até 5 letras; a massa escura a varre depois.",
+    "tempoProtege": "O quadro dá um pulo e se firma, em guarda.",
+    "tempoNinhada": "Quatro filhotes saltam das tocas, um atrás do outro.",
+    "tempoInvade": "A massa escura entra pela direita, o quadro corre para segurá-la e os filhotes fogem para trás dele.",
+    "rotulo": "Nome escrito dentro da massa escura, até 10 letras.",
+    "tempoRotulo": "O nome aparece e os olhos se abrem na massa."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 780,
+      "altura": 560,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.487Z"
+  },
+  "usos": []
+}

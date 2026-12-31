@@ -1,0 +1,19 @@
+{
+  "id": "medidores-c06",
+  "nome": "Dois medidores",
+  "descricao": "Página branca: um vídeo limpo de um lado e dois medidores de ponteiro do outro; o primeiro mal sai do zero e volta, o segundo dispara, passa do máximo e estoura, sacudindo a página. Para resumir um ponto fraco e um ponto forte.",
+  "motor": "remotion",
+  "tecnica": "Par de opostos em diagrama",
+  "ajuda": {
+    "tempo1": "Quando o ponteiro fraco tenta subir e volta quase ao zero.",
+    "tempo2": "Quando o ponteiro forte começa a disparar.",
+    "tempoEstoura": "Quando o segundo medidor racha, solta peças e o vídeo sacode."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.575Z"
+  },
+  "usos": []
+}

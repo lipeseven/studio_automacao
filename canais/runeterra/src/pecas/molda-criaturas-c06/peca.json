@@ -1,0 +1,20 @@
+{
+  "id": "molda-criaturas-c06",
+  "nome": "Matéria moldada em criaturas",
+  "descricao": "Página branca: tentáculos arrancam um bolo de matéria do chão, apertam e arremessam pedaços que viram, um a um, as criaturas de uma prancha de desenhos; no fim sobram um olho e um ouvido. Para seres fabricados a partir de outra coisa.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "imagem": "Prancha com 12 figuras em 4 colunas e 3 linhas, sobre fundo branco. Cada pedaço de matéria revela uma delas.",
+    "tempoPega": "Quando os tentáculos agarram a matéria e a arrancam do chão.",
+    "tempoMolda": "Quando os tentáculos apertam e a matéria se deforma.",
+    "tempoCriaturas": "Quando os pedaços começam a voar para a prancha, um depois do outro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.578Z"
+  },
+  "usos": []
+}

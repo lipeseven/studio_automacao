@@ -7,9 +7,9 @@ import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { gravarJson } from '@studio/base'
 import { apelido, ErroDeCanal, exigirCanal, PASTA_CANAIS, pastaDoVideo, pastasDeVideos, raizDoFormato } from '@studio/canais'
-import { converterEsteira, passosDe, PASSOS, PASSOS_VERTICAL } from './passos.mjs'
+import { converterEsteira, passosDe, PASSOS, PASSOS_VERTICAL, temCapa } from './passos.mjs'
 
-export { passosDe, PASSOS, PASSOS_VERTICAL }
+export { passosDe, PASSOS, PASSOS_VERTICAL, temCapa }
 
 
 // Diário do vídeo: uma linha JSON por acontecimento, em atividade.jsonl. Nunca derruba a ação que está sendo registrada.
@@ -72,8 +72,35 @@ function montar(id, { atual = null, alcancado = -1, travado = false, esteira: _,
   return { id, ...dados, atualizado: dados.atualizado ?? dados.criado, atual, alcancado, travado, etapa, passos }
 }
 
+// Avisos do canal sobre o que o vídeo precisa e ele não tem (export opcional avisos() da montagem própria). Quem sabe perguntar ao
+// canal se registra aqui; `null` = o canal não declara. O resultado fica em avisos.json, na pasta do vídeo, e o card o mostra.
+let perguntarAoCanal = async () => null
+export const quemAvisa = (fn) => { perguntarAoCanal = fn }
+const lerAvisos = (dir) => readFile(join(dir, 'avisos.json'), 'utf8').then(JSON.parse).catch(() => [])
+
+let vezDosAvisos = Promise.resolve() // uma avaliação por vez: a mesma novidade não entra duas vezes na Atividade
+export function avaliarAvisos(id, formato, video, pasta = PASTA_CANAIS) {
+  const vez = vezDosAvisos.then(async () => {
+    const dir = pastaDoVideo(id, video, pasta)
+    const roteiro = (nome) => readFile(join(dir, 'roteiro', nome), 'utf8').catch(() => '')
+    if (!(await roteiro('roteiro.md'))) return
+    const { titulo } = JSON.parse(await readFile(join(dir, 'video.json'), 'utf8'))
+    const lista = await perguntarAoCanal(id, formato, pasta, { titulo, briefing: await roteiro('briefing.md') })
+    if (lista === null) return
+    const avisos = lista.map((a) => String(a).replace(/\s+/g, ' ').trim().slice(0, 400)).filter(Boolean)
+    const antes = await lerAvisos(dir)
+    if (JSON.stringify(antes) === JSON.stringify(avisos)) return
+    await gravarJson(join(dir, 'avisos.json'), avisos)
+    for (const a of avisos.filter((a) => !antes.includes(a))) await registrarAtividade(id, formato, video, a, 'aviso', pasta)
+  }).catch((e) => console.error(`avisos ${id}/${video}: ${e.message}`)) // aviso nunca trava o roteiro nem a tela
+  vezDosAvisos = vez
+  return vez
+}
+
 async function lerVideo(raiz, video, canal) {
   const v = montar(video, await lerDados(raiz, video), canal)
+  const avisos = await lerAvisos(join(raiz, video))
+  if (avisos.length) v.avisos = avisos
   const passo = v.passos[v.atual]
   if (passo?.estado === 'voce') Object.assign(passo, await pedidos.get(passo.id)?.(join(raiz, video), v).catch(() => null))
   return v

@@ -1,0 +1,20 @@
+{
+  "id": "regioes-afundam-c05",
+  "nome": "Regiões que afundam",
+  "descricao": "Arte em tela cheia que racha de cima a baixo e perde uma faixa inteira por palavra, engolida para o escuro, onde olhos se abrem; a última faixa fica de pé, torta. Para ruína de reinos e lugares consumidos.",
+  "motor": "remotion",
+  "tecnica": "Página ferida (identidade) e Sobreposição literal do verbo",
+  "ajuda": {
+    "tempoRacha": "As rachaduras descem pela arte e ela começa a tremer.",
+    "temposAfunda": "Um instante por faixa, separados por espaço; cada um derruba uma faixa.",
+    "ordem": "Qual faixa cai em cada instante, contando de 1 (esquerda) a 5 (direita). A que não estiver na lista fica de pé.",
+    "tempoEntorta": "A faixa que sobrou cede e fica inclinada."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.133Z"
+  },
+  "usos": []
+}

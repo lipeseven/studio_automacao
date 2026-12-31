@@ -1,0 +1,21 @@
+{
+  "id": "cresce-degraus-c02",
+  "nome": "Quadro que cresce em degraus",
+  "descricao": "Página branca: o quadro começa pequeno e cresce um degrau a cada palavra, empurrando a legenda, até tomar a tela com uma palavra enorme. Para recompensas, exageros e gosto que só aumenta.",
+  "motor": "remotion",
+  "tecnica": "Recorte que cresce em degraus",
+  "ajuda": {
+    "temposDegrau": "Instantes, separados por espaço, em que o quadro cresce um degrau (até três).",
+    "tempoToma": "Quando o quadro toma a tela inteira.",
+    "palavraFinal": "Palavra enorme que entra com a tela cheia.",
+    "legenda": "Texto embaixo do quadro.",
+    "complemento": "Segunda parte da legenda, que chega maior."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.678Z"
+  },
+  "usos": []
+}

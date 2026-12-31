@@ -1,7 +1,6 @@
-// Corte da gravação do Felipe pelo roteiro (horizontal, um arquivo por capítulo). O roteiro manda: cada frase é procurada na gravação inteira,
+// Corte da gravação do Felipe pelo roteiro (horizontal, um arquivo por capítulo; vertical, por conjunto.mjs). O roteiro manda: cada frase é procurada na gravação inteira,
 // todas as tomadas dela ficam guardadas e vale a última completa. O que não é de nenhuma frase sai ("vou regravar", "1, 2, 3, gravando",
 // "ah caramba, errei"), inclusive no meio de uma frase e quando lembra uma palavra do roteiro. Na dúvida, corta e avisa.
-// (O vertical segue com cortar.mjs, sem mudança.)
 import { distancia, frases as frasesDe, normalizar } from '../direcao/alinhar.mjs'
 import { bordaFinal, bordaInicial, MENOR } from './pedacos.mjs'
 
@@ -155,8 +154,9 @@ function refazerCaminho(n, W, fim, { M, X, deM }, A, B) {
 
 // ---------------------------------------------------------------- o corte
 // roteiro: palavras do capítulo. ouvidas: [{ p, i, f }] da gravação. nivel/limiar: volume a cada 10 ms (ver pedacos.mjs).
+// `inteiras` (vertical): a última palavra da frase vai até onde a voz dela acaba, mesmo que o Whisper a tenha encurtado ou partido em duas.
 // Devolve { frases: [{ n, a, b, texto, tomadas, escolhida }], pedacos }.
-export function cortarPeloRoteiro(roteiro, ouvidas, { nivel = null, limiar = 0, duracao = ouvidas.at(-1)?.f ?? 0 } = {}) {
+export function cortarPeloRoteiro(roteiro, ouvidas, { nivel = null, limiar = 0, duracao = ouvidas.at(-1)?.f ?? 0, inteiras = false } = {}) {
   const ordem = ouvidas.map((w, k) => ({ ...w, k })).sort((a, b) => a.i - b.i || a.f - b.f)
   const B = ordem.map((w) => palavra(w.p))
   const lista = frasesDe(roteiro.map((p) => ({ p, i: 0, f: 0 }))).map((f, n) => ({ n, a: f.a, b: f.b, texto: f.texto, palavras: roteiro.slice(f.a, f.b + 1), tomadas: [] }))
@@ -181,7 +181,7 @@ export function cortarPeloRoteiro(roteiro, ouvidas, { nivel = null, limiar = 0, 
   for (const f of lista) f.tomadas = f.tomadas.filter((t) => !todas.find((x) => x.t === t).fora).sort((a, b) => a.k0 - b.k0)
 
   for (const f of lista) {
-    f.tomadas = f.tomadas.map((t, i) => arrematar(f, t, i, { ordem, dona, nivel, limiar, duracao })).filter((t) => t.cobertura >= 0.5)
+    f.tomadas = f.tomadas.map((t, i) => arrematar(f, t, i, { ordem, dona, nivel, limiar, duracao, inteiras })).filter((t) => t.cobertura >= 0.5)
     f.escolhida = escolher(f)
   }
   return {
@@ -202,7 +202,7 @@ function escolher(f) {
 }
 
 // Resolve o que não casou palavra a palavra e transforma a tomada em pedaços de segundos.
-function arrematar(f, t, i, { ordem, dona, nivel, limiar, duracao }) {
+function arrematar(f, t, i, { ordem, dona, nivel, limiar, duracao, inteiras }) {
   const n = f.palavras.length
   const palavras = t.par.map((k) => (k == null ? [] : [k]))
   const ficam = new Set(t.par.filter((k) => k != null))
@@ -225,6 +225,16 @@ function arrematar(f, t, i, { ordem, dona, nivel, limiar, duracao }) {
     if (antes != null && depois != null) meio(escrito, antes, depois, x - 1, y + 1)
     else ponta(escrito, antes, depois)
     x = y
+  }
+  // "Hungaroring." ouvido "Húngaro Ring": na ponta da frase, a outra metade está encostada do lado de fora.
+  if (inteiras) for (const antes of [true, false]) {
+    const w = antes ? 0 : n - 1
+    const k = t.par[w]
+    if (k == null) continue
+    const soltas = []
+    for (let o = antes ? k - 1 : k + 1; ordem[o] && soltas.length < 3 && !dona.has(o) && !ehBastidor([ordem[o].p]) && (antes ? ordem[o + 1].i - ordem[o].f : ordem[o].i - ordem[o - 1].f) < 0.2; o += antes ? -1 : 1) soltas[antes ? 'unshift' : 'push']({ ...ordem[o], pos: o })
+    const quantas = completam(f.palavras[w], ordem[k].p, soltas, antes)
+    if (quantas) aceitar([w], antes ? [...soltas.slice(-quantas), { pos: k }] : [{ pos: k }, ...soltas.slice(0, quantas)])
   }
   function aceitar(escrito, parte) {
     for (const w of escrito) { palavras[w] = parte.map((o) => o.pos); resolvida[w] = true }
@@ -287,7 +297,7 @@ function arrematar(f, t, i, { ordem, dona, nivel, limiar, duracao }) {
   }
   const segundos = partes.map((p, x) => ({
     de: bordaInicial(nivel, limiar, p.de, ordem[p.kIni - 1]?.f ?? 0),
-    ate: bordaFinal(nivel, limiar, p.ate, ordem[p.kFim + 1]?.i ?? duracao, duracao, x === partes.length - 1 ? 0.35 : undefined),
+    ate: bordaFinal(nivel, limiar, p.ate, ordem[p.kFim + 1]?.i ?? duracao, duracao, x === partes.length - 1 ? 0.35 : undefined, inteiras),
   })).filter((p) => p.ate - p.de >= MENOR)
   const cobertura = resolvida.filter(Boolean).length / n
   return {

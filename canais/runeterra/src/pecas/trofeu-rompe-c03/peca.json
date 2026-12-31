@@ -1,0 +1,44 @@
+{
+  "id": "trofeu-rompe-c03",
+  "nome": "Troféu que se liberta",
+  "descricao": "Dois finais na mesma página: no primeiro, a cabeça do rival cai numa placa de madeira ao lado do vencedor; no segundo, a placa racha, o rival cresce, empurra o outro para fora e completa quatro evoluções marcadas à mão. Para prêmios opostos de uma mesma disputa.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "imagem": "O rival: primeiro aparece no círculo da placa, depois no quadro grande. Enquadre no rosto.",
+    "imagem2": "Quem vence no primeiro final. Figura de corpo inteiro com fundo branco.",
+    "tempoPlaca": "A placa de madeira despenca com a cabeça do rival.",
+    "tempoTrofeu": "A palavra bate na placa.",
+    "tempoRacha": "A placa treme e racha: começa o segundo final.",
+    "tempoRompe": "A placa se parte e o rival cresce, empurrando o outro para fora.",
+    "itens": "Quatro palavras curtas separadas por |. A quarta é a extra.",
+    "tempoItens": "As três primeiras ganham visto, uma a cada 0,16 s.",
+    "tempoExtra": "A quarta vaga, tracejada, se preenche.",
+    "tempoCompleta": "A quarta ganha visto e o conjunto se completa."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Rival no troféu",
+      "largura": 840,
+      "altura": 760,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.453Z"
+  },
+  "usos": []
+}

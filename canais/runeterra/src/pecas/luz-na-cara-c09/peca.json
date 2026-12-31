@@ -1,0 +1,23 @@
+{
+  "id": "luz-na-cara-c09",
+  "nome": "Luz na cara",
+  "descricao": "A página está escura e cheia de bichos dormindo; uma fresta os incomoda, a cordinha da lâmpada é puxada e a página inteira acende na cara de um meme solto, com um despertador tocando ao lado. Para reações de quem é acordado à força.",
+  "motor": "remotion",
+  "tecnica": "Página escura para o nada + beat de reação",
+  "ajuda": {
+    "meme": "Reação que aparece solta na página quando a luz acende, sem moldura.",
+    "proporcaoMeme": "Largura dividida pela altura do arquivo, para o meme não esticar.",
+    "tempoFresta": "Uma fresta de luz surge à direita e os bichos se encolhem.",
+    "tempoReage": "Os olhos se abrem, irritados.",
+    "tempoLuz": "A cordinha é puxada e a página fica branca.",
+    "tempoCara": "O meme cresce e treme.",
+    "hora": "Texto no mostrador do despertador. Até 5 caracteres."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.603Z"
+  },
+  "usos": []
+}

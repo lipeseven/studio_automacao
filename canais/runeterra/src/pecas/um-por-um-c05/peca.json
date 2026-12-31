@@ -1,0 +1,37 @@
+{
+  "id": "um-por-um-c05",
+  "nome": "Um por um, vale adentro",
+  "descricao": "A arte em tela cheia encolhe para uma coluna e abre a página: num vale que se estreita, uma crista corre por baixo da areia, some com um fugitivo por vez e empurra os que sobram cada vez mais para o fundo. Para caçadas e cercos.",
+  "motor": "remotion",
+  "tecnica": "Arte que encolhe para o canto",
+  "ajuda": {
+    "temposPega": "Um instante por vítima, separados por espaço: a crista alcança uma pessoa e ela some na areia (até 4).",
+    "temposEmpurra": "Cada instante empurra o grupo que sobrou mais para o fundo do vale.",
+    "vale": "Nome escrito sobre as pedras do vale, até 8 letras."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 640,
+      "altura": 790,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.522Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "etiqueta-nao-cola-c02",
+  "nome": "Etiqueta que não cola",
+  "descricao": "Página branca: ao lado do quadro do personagem, um papel com o nome da fonte se escreve; uma etiqueta bate no quadro e, no mesmo instante, ele se sacode e ela descola e cai. Para fama que a fonte não confirma.",
+  "motor": "remotion",
+  "tecnica": "Definição pela negação",
+  "ajuda": {
+    "fonte": "Nome da fonte escrito no alto do papel.",
+    "tempoFonte": "Quando o papel entra pela direita e começa a se escrever.",
+    "etiqueta": "Palavra negada, escrita na etiqueta que bate no quadro.",
+    "tempoCola": "Quando a etiqueta bate no quadro.",
+    "tempoSolta": "Quando o quadro se sacode e a etiqueta descola e cai."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.375Z"
+  },
+  "usos": []
+}

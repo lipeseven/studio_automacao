@@ -1,0 +1,27 @@
+{
+  "id": "bote-rasga-c03",
+  "nome": "Bote que rasga a tela",
+  "descricao": "Arte em tela cheia que escurece; olhos acendem no escuro, saltam e três garras rasgam a imagem, que sangra. Depois a arte se parte nas linhas do corte, os pedaços caem e o atacante aparece solto na página, com o nome. Para ataque surpresa com revelação.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem2": "Quem aparece na página depois que a arte cai. Use figura de corpo inteiro com fundo branco: o fundo some no papel.",
+    "textoAntes": "Palavra que terminou a cena anterior; ela sai devagar no começo desta. Vazio = nada.",
+    "alvoX": "Centro dos três cortes, em pixels da tela (0 a 1920). Ponha sobre o corpo de quem é atacado.",
+    "olhosX": "Onde os olhos acendem no escuro, em pixels da tela (0 a 1920).",
+    "olhosY": "Altura dos olhos na tela (0 a 1080).",
+    "tempoEscuro": "As bordas escurecem e só o alvo continua claro.",
+    "tempoOlhos": "Dois olhos de fera acendem no escuro e piscam.",
+    "tempoBote": "Os olhos saltam no alvo e as garras rasgam a tela.",
+    "tempoSangue": "O corte começa a escorrer.",
+    "tempoRasga": "A arte se parte em quatro e os pedaços caem, mostrando a página.",
+    "tempoNome": "O nome bate ao lado de quem atacou."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.378Z"
+  },
+  "usos": []
+}

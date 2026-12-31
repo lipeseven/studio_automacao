@@ -1,0 +1,20 @@
+{
+  "id": "meme-outro-lado-c02",
+  "nome": "Meme do outro lado",
+  "descricao": "Página branca: um meme solto entra deslizando; uma linha torta riscada à mão divide a página e cada lado ganha o seu nome. Para dizer de que lado da história alguém estava.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com meme e tela dividida",
+  "ajuda": {
+    "tempoLinha": "Quando a linha que divide a página é riscada de cima para baixo.",
+    "ladoA": "Nome do lado pequeno, à esquerda da linha.",
+    "ladoB": "Nome do lado do meme, embaixo dele.",
+    "larguraMeme": "Largura do meme na tela, em pixels."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.707Z"
+  },
+  "usos": []
+}

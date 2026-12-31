@@ -1,0 +1,24 @@
+{
+  "id": "mandibulas-c02",
+  "nome": "Mandíbulas que abrem e apontam",
+  "descricao": "Tela cheia: duas mandíbulas se abrem e revelam a arte; um título entra, a câmera recua, tudo escurece menos um ponto, e duas setas à mão dão nome ao ponto e ao resto. Para apresentar alguém que se resume a uma parte só.",
+  "motor": "remotion",
+  "tecnica": "Rótulos e setas sobre o quadro, com a página ferida do vídeo",
+  "ajuda": {
+    "tempoAbre": "Quando as mandíbulas começam a abrir. Antes disso a tela fica coberta por elas.",
+    "proporcaoArte": "Largura dividida pela altura do arquivo da arte: mantém o círculo e as setas grudados no ponto certo.",
+    "tempoEscurece": "Quando o resto da arte escurece e só o ponto continua claro.",
+    "pontoX": "Lugar do ponto na arte, da esquerda (0) para a direita (1).",
+    "pontoY": "Lugar do ponto na arte, do alto (0) para baixo (1).",
+    "raio": "Tamanho do círculo desenhado em volta do ponto.",
+    "restoX": "Para onde a seta do resto aponta na arte, da esquerda (0) para a direita (1).",
+    "restoY": "Para onde a seta do resto aponta na arte, do alto (0) para baixo (1)."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.395Z"
+  },
+  "usos": []
+}

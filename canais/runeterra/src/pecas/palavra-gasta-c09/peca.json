@@ -1,0 +1,20 @@
+{
+  "id": "palavra-gasta-c09",
+  "nome": "Palavra gasta pelo tempo",
+  "descricao": "Paisagem em tela cheia com um nome e o seu significado: dias passam voando no céu, o vento leva o significado letra por letra, como areia, e sobra o nome com uma interrogação. Para sentidos que o povo esqueceu.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "nome": "Palavra grande que continua na tela até o fim. Até 12 letras.",
+    "significado": "Frase embaixo do nome, levada pelo vento da direita para a esquerda. Até 26 letras.",
+    "tempoSeculos": "O sol cruza o céu várias vezes daqui até as letras voarem.",
+    "tempoDuvida": "A interrogação ocupa o lugar do significado."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.619Z"
+  },
+  "usos": []
+}

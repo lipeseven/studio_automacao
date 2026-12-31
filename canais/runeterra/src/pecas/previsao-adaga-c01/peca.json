@@ -1,0 +1,23 @@
+{
+  "id": "previsao-adaga-c01",
+  "nome": "Previsão que se cumpre",
+  "descricao": "Ao lado da arte, a previsão aparece tracejada antes de acontecer: um camelo chega e as alianças se completam sobre ele; um alvo é marcado no chão e a adaga cruza a página e crava bem ali. Para quem acerta o futuro nas coisas pequenas.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "exclusiva": true,
+  "ajuda": {
+    "tempoCamelo": "O camelo entra andando pela direita e leva 1,6 s para chegar.",
+    "tempoPreve": "Duas alianças cinza, só tracejadas, aparecem como previsão.",
+    "tempoAliancas": "As alianças ficam douradas e se cruzam.",
+    "tempoAlvo": "O alvo tracejado com um X é desenhado no chão.",
+    "tempoLanca": "A adaga entra girando pela esquerda, por cima da arte.",
+    "tempoCrava": "A adaga crava no alvo, levanta poeira e assusta o camelo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.414Z"
+  },
+  "usos": []
+}

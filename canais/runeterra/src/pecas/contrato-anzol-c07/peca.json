@@ -1,0 +1,23 @@
+{
+  "id": "contrato-anzol-c07",
+  "nome": "Contrato no anzol",
+  "descricao": "Página branca: um meme solto leva um susto quando desce, pendurada num anzol, a ficha do emprego; o cargo só é carimbado na palavra. Para empregos e papéis absurdos.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com meme",
+  "ajuda": {
+    "meme": "Foto de fundo branco: o fundo some no branco da página.",
+    "alturaMeme": "Altura do meme na tela; ele fica apoiado na borda de baixo.",
+    "memeX": "Posição horizontal do centro do meme (0 a 1920).",
+    "tempoDesce": "O anzol desce trazendo a ficha.",
+    "cabecalho": "O que está escrito no alto da ficha; use | para quebrar a linha.",
+    "cargo": "Palavra carimbada na ficha, até 5 letras.",
+    "tempoCargo": "O cargo bate na ficha e o meme se assusta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.536Z"
+  },
+  "usos": []
+}

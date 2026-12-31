@@ -1,0 +1,23 @@
+{
+  "id": "olhos-riscados-c01",
+  "nome": "Olhos riscados",
+  "descricao": "Arte em tela cheia: a câmera fecha nos olhos do personagem e um rabisco preto à mão os cobre; a cena escurece e aparece o que ele não consegue ver. Para quem é cego para alguma coisa.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura da arte; faz o rabisco cair no ponto certo.",
+    "olhosX": "Onde ficam os olhos na arte: 0 é a borda esquerda, 1 a direita.",
+    "olhosY": "Onde ficam os olhos na arte: 0 é o topo, 1 a base.",
+    "larguraRisco": "Tamanho do rabisco com a arte sem zoom; ele cresce junto com a câmera.",
+    "tempoRisca": "O rabisco começa a cobrir os olhos e a arte escurece.",
+    "texto": "Palavras em branco que dizem o que ele não enxerga.",
+    "textoY": "0 é o alto da tela, 1 a base."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.404Z"
+  },
+  "usos": []
+}

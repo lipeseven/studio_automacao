@@ -1,0 +1,23 @@
+{
+  "id": "sussurro-citacao-c04",
+  "nome": "Sussurro que vira citação",
+  "descricao": "Arte escura em tela cheia: dois olhos acendem no breu, a cena clareia e revela quem fala; a citação sai do rosto palavra a palavra, com as palavras-chave em vermelho. Para provocações e tentações.",
+  "motor": "remotion",
+  "tecnica": "Palavra-chave em vermelho na citação, com revelação no escuro",
+  "ajuda": {
+    "olhosX": "Olhos que acendem primeiro, na arte: da esquerda (0) para a direita (1).",
+    "olhosY": "Olhos que acendem primeiro, na arte: do alto (0) para baixo (1).",
+    "bocaX": "De onde as palavras saem: da esquerda (0) para a direita (1).",
+    "bocaY": "De onde as palavras saem: do alto (0) para baixo (1).",
+    "tempos1": "Um instante por palavra da linha 1, separados por espaço.",
+    "tempos2": "Um instante por palavra da linha 2, separados por espaço.",
+    "destaques": "Palavras que ficam vermelhas, separadas por |."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.145Z"
+  },
+  "usos": []
+}

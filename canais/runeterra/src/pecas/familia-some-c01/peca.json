@@ -1,0 +1,24 @@
+{
+  "id": "familia-some-c01",
+  "nome": "Família que some",
+  "descricao": "Ao lado da arte, um casal idoso é consumido aos poucos e vira poeira; a criança que estava no meio fica sozinha e recebe moedas e pão numa tigela. Para perda da família e infância na rua.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "exclusiva": true,
+  "ajuda": {
+    "legenda": "Nome escrito embaixo da arte; vazio não mostra nada.",
+    "tempoSome": "O casal começa a ser comido de cima para baixo neste instante.",
+    "duracaoSome": "Quanto maior, mais devagar o casal desaparece.",
+    "tempoSozinho": "A criança cresce um pouco e anda para a esquerda, já sem os pais.",
+    "tempoSorte": "Três pedras roxas saltam da mão da criança e a tigela aparece.",
+    "tempoMoedas": "Quatro moedas caem na tigela, uma atrás da outra.",
+    "tempoPao": "O pão cai por cima das moedas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.378Z"
+  },
+  "usos": []
+}

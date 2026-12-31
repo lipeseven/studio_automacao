@@ -1,0 +1,22 @@
+{
+  "id": "carimbo-nao-vem-c09",
+  "nome": "Carimbo que não vem",
+  "descricao": "Página branca: ao lado de um meme solto, um documento espera o carimbo, que desce, hesita e vai embora; então barbantes saem do meme e amarram os nomes do documento do mesmo jeito. Para o que ninguém confirmou, mas as pistas já provam.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "meme": "Reação solta na página, à esquerda, sem moldura.",
+    "proporcaoMeme": "Largura dividida pela altura do arquivo, para o meme não esticar.",
+    "cabecalho": "Título no alto do documento. Até 11 letras.",
+    "tempoDesiste": "O carimbo treme no ar até aqui e depois vai embora sem tocar o papel.",
+    "tempoBarbante": "Os barbantes saem do meme, um atrás do outro.",
+    "tempoAperta": "Os fios esticam e entortam o documento."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.557Z"
+  },
+  "usos": []
+}

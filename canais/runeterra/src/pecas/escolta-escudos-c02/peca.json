@@ -1,0 +1,20 @@
+{
+  "id": "escolta-escudos-c02",
+  "nome": "Escolta de escudos",
+  "descricao": "Página branca: o quadro fica no meio e quatro escudos de óculos escuros e ponto no ouvido chegam de todos os lados e o cercam como seguranças; a frase se completa embaixo e o quadro espia por cima deles. Para proteção exagerada.",
+  "motor": "remotion",
+  "tecnica": "Original: escolta desenhada em volta do quadro",
+  "ajuda": {
+    "frase": "Nome ou ordem escrita no alto, entre o título e o quadro.",
+    "tempoEscolta": "Quando os escudos começam a chegar e a fechar a guarda.",
+    "legenda": "Primeira parte da frase de baixo.",
+    "complemento": "Segunda parte da frase de baixo. Quando ela entra, o quadro espia por cima dos escudos."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.689Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "isca-cardapio-c04",
+  "nome": "Isca e cardápio",
+  "descricao": "Página branca: uma isca pendurada balança e o quadro corre atrás dela feito bobo, até ela ser puxada; depois cai um cardápio e os pratos trocam de lugar na ordem escolhida. Para opor quem é enganado a quem escolhe com calma.",
+  "motor": "remotion",
+  "tecnica": "Par de imagens opostas, com humor do roteiro",
+  "ajuda": {
+    "tempoPuxa": "Quando a isca some para cima e o quadro tropeça.",
+    "tempoCardapio": "Quando o cardápio cai e o quadro se acalma.",
+    "prato1": "Prato que sobe para o primeiro lugar. Até uns 18 caracteres.",
+    "prato2": "Prato que termina em segundo.",
+    "prato3": "Prato que termina em terceiro.",
+    "tempoOrdem": "Quando os pratos trocam de linha."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.090Z"
+  },
+  "usos": []
+}

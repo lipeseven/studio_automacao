@@ -12,17 +12,19 @@ import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
 import { correcoes } from '@studio/correcoes'
 import { ErroDeConta, adicionarConta, ativarConta, definirAutomatica, desistir, entrarNaConta, enviarCodigo, removerConta, verContas } from '@studio/claude'
-import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, destravarCapitulo, exigirImagemSolta, travarDeNovo, aprovarRascunho, aprovarVoz, pedirRessincronizacao, verRessincronizacao, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, destravarCapitulo, marcarCapituloPronto, exigirImagemSolta, travarDeNovo, aprovarRascunho, aprovarVoz, pedirRessincronizacao, verRessincronizacao, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { conferirAvisosDoCanal, retomarPreparos, rotuloDaConferencia } from '@studio/edicao/propria'
+import { comPreparos } from '@studio/edicao/preparo'
 import { aplicarDoChat, desfazerDoChat, falarNoChat, verChat } from '@studio/edicao/chat'
 import { escolherMomento, buscarNaInternet, confirmarTrechos, segurarCor, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
-import { caminhoDaEscuta, caminhoDoAudio, descartarEnvio, desfazerGravacao, editarGravacao, gerarVoz, prepararDeNovo, receberAudio, receberGravacao, retomarGravacoes, retomarVozes, verGravacao, verGravacaoDoCapitulo, verVoz, voltarAoAutomatico } from '@studio/voz'
+import { ajusteAutomatico, aplicarAjuste, caminhoDaEscuta, caminhoDaEscutaDoAjuste, caminhoDoAudio, cortarAudios, descartarEnvio, desfazerAjuste, desfazerGravacao, editarAjuste, editarGravacao, gerarVoz, mudarAudios, prepararDeNovo, receberAudio, receberGravacao, retomarGravacoes, retomarVozes, verAjuste, verGravacao, verGravacaoDoCapitulo, verVoz, voltarAoAutomatico } from '@studio/voz'
 import { aprovarCapa, decidirImagem, pedirCorrecao, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa, verCapaB } from '@studio/capa'
 import { alterarRoteiro, aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
 import { capaDoPublicado, arquivoFinal, gerarYoutube, verYoutube, listarPublicados, publicarVideo, resumoDoPublicado, retomarPublicacoes, verPublicacao, avancarDocumento, decidirDocumento, refazerDocumento, verDocumento } from '@studio/publicacao'
 import { atenderPrevia, ROTA_DA_PREVIA } from './previa.mjs'
-import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo, verVideo } from '@studio/videos'
+import { avaliarAvisos, criarVideo, excluirVideo, listarVideos, moverVideo, temCapa, travarVideo, verVideo } from '@studio/videos'
 
 // Chaves de API ficam no .env da raiz (fora do git).
 try { process.loadEnvFile(new URL('../../.env', import.meta.url)) } catch { /* sem .env, sem chaves */ }
@@ -261,6 +263,7 @@ async function atender(req, res) {
   const capa = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/capa\/([a-z]+)\/([a-z0-9-]+)(?:\/(imagem|imagem-b|b|aprovar|itens|thumb|correcao|confirmar))?(?:\/(\d{1,3}))?$/)
   if (capa) {
     const [, id, formato, video, acao, numero] = capa
+    if (!temCapa(formato)) return json(res, 404, { erro: 'O vídeo vertical não tem capa na Oficina.' })
     if (req.method === 'GET' && !acao) return json(res, 200, await verCapa(id, formato, video))
     if (req.method === 'GET' && acao === 'b') return json(res, 200, await verCapaB(id, formato, video))
     if (req.method === 'GET' && (acao === 'imagem' || acao === 'imagem-b')) {
@@ -279,7 +282,7 @@ async function atender(req, res) {
       if (acao === 'itens') return json(res, 200, await mudarItensDaCapa(id, formato, video, { adicionar: corpo.adicionar, remover: corpo.remover }))
     }
   }
-  const voz = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/voz\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|audio|enviar)(?:\/(\d{1,3}))?)?$/)
+  const voz = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/voz\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|audio|enviar|arquivos)(?:\/(\d{1,3}))?)?$/)
   if (voz) {
     const [, id, formato, video, acao, numero] = voz
     if (req.method === 'GET' && !acao) return json(res, 200, await verVoz(id, formato, video))
@@ -295,11 +298,35 @@ async function atender(req, res) {
         if ((total += parte.length) > 600 * 1024 ** 2) throw new ErroDeCanal('Áudio grande demais (máximo 600 MB).')
         partes.push(parte)
       }
-      return json(res, 200, await receberAudio(id, formato, video, url.searchParams.get('nome'), Buffer.concat(partes)))
+      return json(res, 200, await receberAudio(id, formato, video, url.searchParams.get('nome'), Buffer.concat(partes), undefined, {
+        aguardar: url.searchParams.has('aguardar'), substituir: url.searchParams.has('substituir'), gravado: url.searchParams.get('gravado'),
+      }))
+    }
+    if (req.method === 'POST' && acao === 'arquivos') {
+      const corpo = await corpoJson(req)
+      return json(res, 200, corpo.cortar === true ? await cortarAudios(id, formato, video) : await mudarAudios(id, formato, video, corpo))
     }
     if (req.method === 'POST' && acao === 'gerar') {
       const corpo = await corpoJson(req)
       return json(res, 200, await gerarVoz(id, formato, video, { refazer: Number.isInteger(corpo.refazer) ? corpo.refazer : null, tudo: corpo.tudo === true }))
+    }
+  }
+  // Ajuste do corte à mão (vertical).
+  const ajuste = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/ajuste-de-audio\/([a-z]+)\/([a-z0-9-]+)(?:\/(escuta|editar|desfazer|automatico|aplicar))?$/)
+  if (ajuste) {
+    const [, id, formato, video, acao] = ajuste
+    if (req.method === 'GET' && !acao) return json(res, 200, await verAjuste(id, formato, video))
+    if (req.method === 'GET' && acao === 'escuta') {
+      const arquivo = await caminhoDaEscutaDoAjuste(id, video)
+      if (!arquivo) return json(res, 404, { erro: 'Abra o ajuste do corte de novo.' })
+      return servirComFaixa(req, res, arquivo, 'audio/flac', 'no-cache')
+    }
+    if (req.method === 'POST' && acao) {
+      const corpo = await corpoJson(req, 400_000)
+      if (acao === 'editar') return json(res, 200, await editarAjuste(id, formato, video, corpo))
+      if (acao === 'desfazer') return json(res, 200, await desfazerAjuste(id, formato, video))
+      if (acao === 'automatico') return json(res, 200, await ajusteAutomatico(id, formato, video))
+      if (acao === 'aplicar') return json(res, 200, await aplicarAjuste(id, formato, video, { mesmoFaltando: corpo.mesmoFaltando === true, revisao: Number.isInteger(corpo.revisao) ? corpo.revisao : null }))
     }
   }
   // Gravação (horizontal): a voz do Felipe por capítulo, a revisão dos cortes e a ressincronização.
@@ -374,7 +401,7 @@ async function atender(req, res) {
       if (acao === 'desfazer') return json(res, 200, await desfazerAlteracao(id, formato, video, String(corpo.id ?? ''), { dispensar: corpo.dispensar === true }))
     }
   }
-  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter|pedido|som|destravar|travar)\/(\d{1,3})(?:\/([\w-]+))?$/)
+  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter|pedido|som|destravar|travar|pronto)\/(\d{1,3})(?:\/([\w-]+))?$/)
   if (edicaoManual && req.method === 'POST') {
     const [, id, formato, video, tipo, cap, cena] = edicaoManual
     const corpo = await corpoJson(req, tipo === 'som' ? 200_000 : undefined)
@@ -382,6 +409,7 @@ async function atender(req, res) {
     if (tipo === 'cena' && cena) return json(res, 200, await editarCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'converter' && cena) return json(res, 200, await converterCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'pedido' && cena) return json(res, 200, await pedirParaCena(id, formato, video, Number(cap), cena, corpo))
+    if (tipo === 'pronto') return json(res, 200, await marcarCapituloPronto(id, formato, video, Number(cap), corpo.pronto === true))
     if (tipo === 'destravar') return json(res, 200, await destravarCapitulo(id, formato, video, Number(cap)))
     if (tipo === 'travar') return json(res, 200, await travarDeNovo(id, formato, video, Number(cap)))
     if (tipo === 'entrada') return json(res, 200, await editarEntrada(id, formato, video, Number(cap), corpo.entrada ?? null))
@@ -407,12 +435,22 @@ async function atender(req, res) {
       return json(res, 200, {})
     }
   }
+  // Botão do aviso "Falta no canal". corpoJson exige o cabeçalho de JSON: pedido vindo de outra página é barrado pelo navegador.
+  const doAviso = req.method === 'POST' && caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/videos\/([a-z]+)\/([a-z0-9-]+)\/avisos$/)
+  if (doAviso) {
+    await corpoJson(req)
+    return json(res, 200, await conferirAvisosDoCanal(...doAviso.slice(1)))
+  }
   const videos = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/videos\/([a-z]+)(?:\/([a-z0-9-]+))?$/)
   if (videos) {
     const [, id, formato, video] = videos
-    if (req.method === 'GET' && !video) return json(res, 200, await listarVideos(id, formato))
+    if (req.method === 'GET' && !video) return json(res, 200, await comPreparos(id, formato, await listarVideos(id, formato)))
     if (req.method === 'POST' && !video) return json(res, 201, await criarVideo(id, formato, (await corpoJson(req)).titulo))
-    if (req.method === 'GET' && video) return json(res, 200, await verVideo(id, formato, video))
+    if (req.method === 'GET' && video) {
+      await avaliarAvisos(id, formato, video) // aviso resolvido some ao abrir o vídeo
+      const [v] = await comPreparos(id, formato, [await verVideo(id, formato, video)])
+      return json(res, 200, { ...v, conferirAvisos: await rotuloDaConferencia(id, formato) })
+    }
     if (req.method === 'PATCH' && video) {
       const { coluna, travado } = await corpoJson(req)
       if (typeof travado === 'boolean') return json(res, 200, await travarVideo(id, formato, video, travado))
@@ -580,6 +618,7 @@ servidor.on('listening', () => {
   retomarDirecoes().catch((e) => console.error(e))
   retomarRascunhos().catch((e) => console.error(e))
   retomarPublicacoes().catch((e) => console.error(e))
+  retomarPreparos().catch((e) => console.error(e))
   correcoes.retomar().catch((e) => console.error(e))
   console.log(`Oficina em http://localhost:${porta}`)
   if (REDE) for (const lista of Object.values(networkInterfaces())) for (const a of lista ?? []) if (a.family === 'IPv4' && !a.internal) console.log(`Na rede: http://${a.address}:${porta}`)

@@ -1,0 +1,40 @@
+{
+  "id": "capacete-obra-c05",
+  "nome": "Capacete de obra",
+  "descricao": "Página branca: um capacete despenca e se encaixa no quadro do personagem; o quadro gira na virada, cones pulam para dentro, a palavra antiga é riscada e uma placa de obra bate na página com fita zebrada. Para quem parecia uma coisa e está construindo outra.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoCapacete": "O capacete começa a cair; encaixa no quadro 0,3 s depois.",
+    "tempoVirada": "O quadro balança e dois cones pulam para dentro da página.",
+    "antes": "O que se pensava do personagem, até 14 letras; será riscado.",
+    "tempoRisca": "Um risco à mão corta o que se pensava.",
+    "placa": "Texto da placa em losango: até 2 linhas de 5 letras.",
+    "tempoPlaca": "A placa bate na página e a fita zebrada atravessa a tela."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 800,
+      "altura": 480,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.448Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,56 @@
+{
+  "id": "rasgo-alarga-c02",
+  "nome": "Rasgo que se alarga e toma a tela",
+  "descricao": "Página branca com um rasgo já aberto: algo força a passagem a cada empurrão, a abertura se alarga entre dois nomes e, na saída, a arte de dentro rompe o papel e toma a tela. Para travessias e invasões. Emenda com a peça Eco que abre um rasgo.",
+  "motor": "remotion",
+  "tecnica": "Página ferida: fenda que vira passagem",
+  "ajuda": {
+    "temposEmpurra": "Instantes, separados por espaço, em que algo força o rasgo por dentro. Cada empurrão o deixa um pouco mais largo.",
+    "tempoAlarga": "Quando o rasgo se abre de verdade e vai para o meio da página.",
+    "ladoFora": "Nome escrito no papel, do lado de fora do rasgo.",
+    "ladoDentro": "Nome escrito dentro do rasgo.",
+    "tempoRompe": "Quando a arte de dentro rasga o resto da página e enche a tela.",
+    "imagem2": "Quadro que estava na página e sai pela esquerda no começo. Deixe vazio se não houver."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte dentro do rasgo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quadro que sai",
+      "largura": 960,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.422Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,55 @@
+{
+  "id": "portal-tunel-c05",
+  "nome": "Portal que vira túnel",
+  "descricao": "Continua a peça das tocas ligadas: o miolo da roda se abre em portal, o lugar que falta é marcado, e a câmera mergulha pelo túnel até a arte do outro lado tomar a tela. Para passagens e lugares de origem.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia (adaptada para túnel)",
+  "ajuda": {
+    "tempoAbre": "O miolo da roda vira um buraco com anéis de túnel.",
+    "rotulo": "Palavra ao lado do lugar vazio da roda, até 12 letras.",
+    "tempoFalta": "O lugar vazio é marcado com um tracejado.",
+    "tempoTunel": "A câmera entra na roda e a arte do outro lado começa a crescer.",
+    "tempoChega": "A arte do outro lado já ocupa a tela inteira."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Outro lado",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Fundo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.500Z"
+  },
+  "usos": []
+}

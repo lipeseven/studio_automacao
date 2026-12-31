@@ -1,0 +1,21 @@
+{
+  "id": "quadro-capenga-c02",
+  "nome": "Quadro capenga",
+  "descricao": "Página branca: o quadro pequeno do personagem se arrasta sozinho deixando rastro, racha e tenta um pulo que não sai do chão, cada defeito escrito ao lado na palavra. Para listar fraquezas com humor.",
+  "motor": "remotion",
+  "tecnica": "Original: o próprio quadro sofre o que a frase diz",
+  "ajuda": {
+    "tempo1": "Quando o primeiro defeito aparece escrito. O quadro se arrasta devagar desde o começo.",
+    "tempo2": "Quando o segundo defeito aparece e o quadro racha.",
+    "tempo3": "Quando o terceiro defeito aparece escrito.",
+    "tempoPula": "Quando o quadro se encolhe para pular, mal sai do chão e cai.",
+    "corRastro": "Cor do rastro que ele deixa no chão."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.726Z"
+  },
+  "usos": []
+}

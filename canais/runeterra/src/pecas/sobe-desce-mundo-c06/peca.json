@@ -1,0 +1,20 @@
+{
+  "id": "sobe-desce-mundo-c06",
+  "nome": "Do fundo do mar ao pico",
+  "descricao": "Tela cheia num mundo só, na vertical: na arte do meio, construções sobem da areia e desabam; a câmera mergulha até o fundo do oceano, onde um olho procura com um facho de luz, e depois dispara para cima até os picos. Para quem vasculhou o mundo inteiro.",
+  "motor": "remotion",
+  "tecnica": "Página contínua com pan, na vertical",
+  "ajuda": {
+    "tempoSobem": "Quando as três construções brotam da areia, uma depois da outra.",
+    "tempoCaem": "Quando elas tombam e afundam levantando poeira.",
+    "tempoMar": "Quando a câmera desce da arte até o fundo do oceano.",
+    "tempoPicos": "Quando a câmera sobe do oceano, passa pela arte e chega aos picos."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.625Z"
+  },
+  "usos": []
+}

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  aprovarPedidoDoClaude, decidirVideoDoPedidoDoClaude, descartarPedidoDoClaude, pedirClaudeNaCena, aprovarRascunho, confirmarTrechosDaDirecao, segurarCorDoCartao, destravarCapituloDoRascunho, travarCapituloDoRascunho, converterCenaDoRascunho, desfazerAlteracaoDoRascunho, editarCenaDoRascunho, editarSomDoRascunho, editarEntradaDoRascunho, gerarDirecao, gerarRascunho,
+  aprovarPedidoDoClaude, decidirVideoDoPedidoDoClaude, descartarPedidoDoClaude, pedirClaudeNaCena, aprovarRascunho, confirmarTrechosDaDirecao, segurarCorDoCartao, destravarCapituloDoRascunho, marcarCapituloProntoNoRascunho, travarCapituloDoRascunho, converterCenaDoRascunho, desfazerAlteracaoDoRascunho, editarCenaDoRascunho, editarSomDoRascunho, editarEntradaDoRascunho, gerarDirecao, gerarRascunho,
   miniaturaDoItem, procurarDirecaoDeNovo, trocarImagemDoTrecho, escolherMomentoDoTrecho, descartarImagemDoTrecho, usarLinkNoTrecho, buscarNaInternetParaOTrecho, urlDoRascunho, verDirecao, verRascunho, verVideo,
 } from './api.js'
-import { juntar, midiasDaCena, pendente } from '../../../nucleo/edicao/cartoes.mjs'
+import { juntar, midiasDaCena, numerarCenas, pendente } from '../../../nucleo/edicao/cartoes.mjs'
 import { Escolher } from './Capa.jsx'
 import { EditorDeCena, EditorDeEntrada, MIDIA, seg } from './Rascunho.jsx'
 import { Icone } from './Icone.jsx'
@@ -70,7 +70,7 @@ function PediuVideo({ t, dica, ocupado, procurar }) {
   )
 }
 
-function Linha({ sons, quantosSons, buscaVideo, pedidos, pedirClaude, aprovarPedido, descartarPedido, decidirVideo, soDiretor, rotulos, ajuda, artes, modelos, camposDeModelo, palavras, repetida, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, escolherMomento, confirmar, descartar, links, enviarLink, procurarImagem, salvarCena, converterCena, desde, semConfirmar, previa }) {
+function Linha({ numero, sons, quantosSons, buscaVideo, pedidos, pedirClaude, aprovarPedido, descartarPedido, decidirVideo, soDiretor, rotulos, ajuda, artes, modelos, camposDeModelo, palavras, repetida, nomes, canal, cap, par, ativa, aberta, brilho, abrir, ir, ocupado, trocar, escolherMomento, confirmar, descartar, links, enviarLink, procurarImagem, salvarCena, converterCena, desde, semConfirmar, previa }) {
   const { cena, takes, principal, semMidia, midiaDaCena, propria, faltaVideo, real, situ } = par
   const daInternet = principal?.situacao === 'nao_validado' && !!principal.item && !!principal.fonte
   const podeConfirmar = pendente(par)
@@ -87,6 +87,7 @@ function Linha({ sons, quantosSons, buscaVideo, pedidos, pedirClaude, aprovarPed
         <div className={`sb-mini${vazia ? ' vazia' : ''}`}>{mini ? <img src={mini} alt="" loading="lazy" /> : <span>{vazia ? "—" : nomeDaPeca(nomes, cena.peca)}</span>}</div>
         <div className="sb-info">
           <div className="sb-meta">
+            <b className="sb-num" title="Número da cena no vídeo inteiro: é por ele que se pede um ajuste">#{numero}</b>
             <time>{seg(desde ?? cena.inicio)}–{seg(cena.fim)}</time>
             <em className="rs-peca">{nomeDaPeca(nomes, cena.peca)}</em>
             {direcaoTemImagem ? <em className="sb-selo sb-meio">a direção achou uma imagem; a cena só tem o marcador [sem imagem]</em> : principal && situ !== 'validado' && <em className={`sb-selo ${classe}`}>{rotulo}</em>}
@@ -254,6 +255,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   }
 
   const caps = rasc?.capitulos ?? []
+  const numeros = useMemo(() => numerarCenas(rasc?.capitulos ?? []), [rasc?.capitulos])
   // Onde cada capítulo começa no vídeo inteiro (blocos emendados em sequência).
   const inicios = useMemo(() => {
     let soma = 0
@@ -387,8 +389,19 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
   const salvarSom = (n, chave) => (som, texto) => fazer(texto, () => editarSomDoRascunho(canal, formato, id, n, som), () => setBrilho(chave))
   const desfazer = (a) => fazer(`Desfeito: ${a.texto}`, () => desfazerAlteracaoDoRascunho(canal, formato, id, a.id))
   const descartarTodas = () => fazer('Todas as alterações foram descartadas', () => desfazerAlteracaoDoRascunho(canal, formato, id, 'todas'))
-  const renderizarComClaude = () => fazer('O Diretor vai refazer os capítulos que mudaram de estrutura', () => gerarRascunho(canal, formato, id, {}), () => setBrilho(null))
-  const renderizar = () => fazer('Renderizando só o que mudou, sem o Claude', () => gerarRascunho(canal, formato, id, { semClaude: true }), () => setBrilho(null))
+  const renderizarComClaude = () => { lembrarCenas(); fazer('O Diretor vai refazer os capítulos que mudaram de estrutura', () => gerarRascunho(canal, formato, id, {}), () => setBrilho(null)) }
+  // Cena de uma alteração (edição na cena ou imagem trocada num trecho). Sons e capítulo inteiro não têm uma cena só.
+  const faixaDa = (a) => faixas.find((f) => caps[f.cap].n === a.cap && (a.cenaId ? f.par.cena.id === a.cenaId : f.par.takes.some((t) => a.id === `t:${a.cap}:${t.id}`)))
+  const chaveDa = (f) => `${caps[f.cap].n}-${f.par.cena.id}`
+  const alteradas = [...new Set((rasc?.alteracoes ?? []).map(faixaDa).filter(Boolean).map(chaveDa))].sort((a, b) => numeros.get(a) - numeros.get(b))
+  // As cenas do último render ficam guardadas para ele voltar nelas e conferir.
+  const guardaDoRender = `sb-ultimo-render:${canal}/${formato}/${id}`
+  const ultimoRender = JSON.parse(localStorage.getItem(guardaDoRender) ?? '[]').filter((k) => numeros.has(k))
+  const lembrarCenas = () => alteradas.length && localStorage.setItem(guardaDoRender, JSON.stringify(alteradas))
+  const fichas = (chaves) => chaves.map((k) => (
+    <button key={k} type="button" className="sb-ficha" title="Ir para a cena" onClick={(e) => { e.preventDefault(); const f = faixas.find((x) => chaveDa(x) === k); if (f) saltar(f) }}>#{numeros.get(k)}</button>
+  ))
+  const renderizar = () => { lembrarCenas(); fazer('Renderizando só o que mudou, sem o Claude', () => gerarRascunho(canal, formato, id, { semClaude: true }), () => setBrilho(null)) }
   const refazer = (chave, texto, acao) => {
     if (confirmar !== chave) { setConfirmar(chave); return }
     setConfirmar('')
@@ -456,12 +469,14 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
           </div>
           {rasc.versao > 0 && (
             <div className="sb-tempo" role="group" aria-label="Linha do tempo do vídeo">
+              <div className="sb-trilha">
               {faixas.map((f) => {
                 const s = f.par.situ
                 const ativa = tocando.cap === f.cap && tocando.cena === f.par.cena.id
-                return <button key={`${f.cap}-${f.par.cena.id}`} className={`${s === 'nao_encontrado' ? 'sb-sem' : s === 'nao_validado' ? 'sb-meio' : 'sb-ok'}${ativa ? ' ativa' : ''}`} style={{ flexGrow: f.ate - f.de }} title={`${seg(f.de)} · ${f.par.cena.peca}`} onClick={() => saltar(f)} />
+                return <button key={`${f.cap}-${f.par.cena.id}`} className={`${s === 'nao_encontrado' ? 'sb-sem' : s === 'nao_validado' ? 'sb-meio' : 'sb-ok'}${ativa ? ' ativa' : ''}`} style={{ left: `${(f.de / totalSeg) * 100}%`, width: `${((f.ate - f.de) / totalSeg) * 100}%` }} title={`${seg(f.de)} · ${f.par.cena.peca}`} onClick={() => saltar(f)} />
               })}
               <i style={{ left: `${Math.min(100, (agora / totalSeg) * 100)}%` }} />
+              </div>
             </div>
           )}
           {cenaAgora && (
@@ -480,6 +495,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
           {(falha || rasc.erro) && !trabalhando && <p className="ruim">{falha || rasc.erro}</p>}
           {pendentes > 0 && (
             <div className="sb-mudancas" role="status">
+              {alteradas.length > 0 && <div className="sb-fichas"><span>Cenas</span>{fichas(alteradas)}</div>}
               <details>
                 <summary>
                   <b>{pendentes} {pendentes === 1 ? 'alteração aguarda' : 'alterações aguardam'} o próximo render</b>
@@ -489,7 +505,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
                 <ul>
                   {alt.map((a, i) => (
                     <li key={i}>
-                      <span className="sb-mud-cap">{a.capTitulo}</span>
+                      <span className="sb-mud-cap">{faixaDa(a) && `#${numeros.get(chaveDa(faixaDa(a)))} · `}{a.capTitulo}</span>
                       <span className="sb-mud-texto">{a.texto}</span>
                       <em className={`sb-tag ${a.claude ? 'usa' : 'nao'}`}>{a.claude ? 'Usa Claude' : 'Não usa Claude'}</em>
                       {a.desfazivel !== false ? <button type="button" className="sb-desfazer" disabled={ocupado || trabalhando} title="Volta esta alteração ao que está no vídeo" onClick={() => desfazer(a)}>Desfazer</button>   : <small className="sb-sem-volta" title="Foi feita antes do diário de alterações: não guardei como estava. O vídeo ainda mostra a versão anterior; o render atualiza.">só o render atualiza</small>}
@@ -507,6 +523,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
               {usaClaude > 0 && <small className="sb-mud-aviso">{usaClaude === 1 ? 'Uma mudança precisa' : `${usaClaude} mudanças precisam`} do Diretor: o botão "sem Claude" renderiza as outras e deixa essa como está.</small>}
             </div>
           )}
+          {ultimoRender.length > 0 && <div className="sb-fichas"><span>{trabalhando ? 'Indo para o render' : 'No último render'}</span>{fichas(ultimoRender)}</div>}
           <div className="sb-resumo">
             <span>{seg(rasc.segundos)} · {caps.length} {caps.length === 1 ? 'capítulo' : 'capítulos'}</span>
             {resumo && <><span className="sb-ok">{resumo.validados} validadas</span><span className="sb-meio">{resumo.naoValidados} a confirmar</span><span className="sb-sem">{resumo.semImagem} não achadas</span></>}
@@ -519,8 +536,8 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
         <section className="sb-direita" aria-label="Cenas">
           <nav className="sb-abas" aria-label="Capítulos">
             {caps.map((c, i) => (
-              <button key={c.n} className={i === capAtivo ? 'ativa' : ''} onClick={() => { setCapAtivo(i); setAberta(null) }}>
-                <b>{c.titulo}</b><small>{c.cenas.length} cenas · {seg(c.duracao)}</small>
+              <button key={c.n} className={`${i === capAtivo ? 'ativa' : ''}${c.pronto ? ' sb-pronto' : ''}`} title={c.pronto ? 'Capítulo pronto' : undefined} onClick={() => { setCapAtivo(i); setAberta(null) }}>
+                <b>{c.pronto && <Icone nome="feito" />}{c.titulo}</b><small>{c.cenas.length} cenas · {seg(c.duracao)}</small>
               </button>
             ))}
           </nav>
@@ -530,6 +547,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
             <button className={filtro === 'confirmar' ? 'ativa' : ''} onClick={() => setFiltro('confirmar')}>A confirmar ({contagem.confirmar})</button>
             {(contagem.video > 0 || filtro === 'video') && <button className={filtro === 'video' ? 'ativa' : ''} title="O trecho pediu vídeo e recebeu foto" onClick={() => setFiltro('video')}>Pediu vídeo ({contagem.video})</button>}
             {contagem.confirmar > 0 && <button className={`sb-confirmar-todas${confirmar2 ? ' sb-confirma' : ''}`} disabled={semConfirmar} title="Confirma as imagens que o sistema escolheu para as cenas deste capítulo" onClick={() => (confirmar2 ? (setConfirmar2(false), confirmarCapitulo(cap.n, contagem.confirmar)) : setConfirmar2(true))}>{confirmar2 ? `Clique de novo: confirmar ${contagem.confirmar}` : `✓ Confirmar todas deste capítulo (${contagem.confirmar})`}</button>}
+            {cap && !cap.travado && <button type="button" className={`sb-marcar${cap.pronto ? ' sb-marcado' : ''}`} aria-pressed={cap.pronto} disabled={ocupado} title="Só marca a aba: não trava nada. Se o capítulo mudar, a marca sai sozinha." onClick={() => fazer(cap.pronto ? `Marca tirada de “${cap.titulo}”` : `“${cap.titulo}” marcado como pronto`, () => marcarCapituloProntoNoRascunho(canal, formato, id, cap.n, !cap.pronto))}>✓ Capítulo pronto</button>}
           </div>
           {cap?.travado && (
             <div className="sb-travado" role="status">
@@ -569,7 +587,7 @@ export function Storyboard({ canal, formato, id, voltarAoCard }) {
               {linhas.map((par) => {
                 const chave = `${cap.n}-${par.cena.id}`
                 return (
-                  <Linha key={par.cena.id} quantosSons={rasc.som?.ligado ? (cap.som?.efeitos ?? []).filter((e) => e.cena === par.cena.id).length : 0}
+                  <Linha key={par.cena.id} numero={numeros.get(chave)} quantosSons={rasc.som?.ligado ? (cap.som?.efeitos ?? []).filter((e) => e.cena === par.cena.id).length : 0}
                     sons={rasc.som?.ligado && aberta === chave && <SonsDaCena canal={canal} formato={formato} video={id} cap={cap} cena={par.cena} info={rasc.som} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} ocupado={ocupado || trabalhando} salvar={salvarSom(cap.n, chave)} fazer={fazer} />}
                     buscaVideo={dir?.buscaVideo} desde={abertura && par.cena.inicio < comecoDoRoteiro && par.cena.fim > comecoDoRoteiro ? comecoDoRoteiro : undefined} escolherMomento={escolherMomento} repetida={intencaoRepetida} pedidos={(rasc.pedidos ?? []).filter((p) => p.cap === cap.n)} pedirClaude={pedirClaude(cap.n)} aprovarPedido={aprovarPedido} descartarPedido={descartarPedido} decidirVideo={decidirVideo} soDiretor={rasc.camposDoDiretor} rotulos={rasc.rotulosDosCampos?.[par.cena.peca]} ajuda={rasc.ajudaDosCampos?.[par.cena.peca]} artes={rasc.artesDasPecas?.[par.cena.peca]} modelos={rasc.modelos3d} camposDeModelo={rasc.camposDeModelo?.[par.cena.peca]} palavras={cap.palavras} nomes={rasc.nomesDasPecas} canal={canal} previa={{ formato, video: id, cap: cap.n }} cap={cap.n} par={par}
                     ativa={tocando.cap === capAtivo && tocando.cena === par.cena.id} aberta={aberta === chave} brilho={brilho === chave}

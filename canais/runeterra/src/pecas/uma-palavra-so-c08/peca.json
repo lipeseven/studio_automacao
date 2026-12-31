@@ -1,0 +1,20 @@
+{
+  "id": "uma-palavra-so-c08",
+  "nome": "Uma palavra só",
+  "descricao": "Página branca: um vídeo limpo de quem fala, o retrato redondo de quem ouve e um balão que se enche de linhas ilegíveis; na virada, as linhas caem do balão, ele fica vazio e nasce nele uma palavra só, que faz o ouvinte recuar. Para falas curtas que dizem tudo.",
+  "motor": "remotion",
+  "tecnica": "Diálogo de interação em dois círculos",
+  "ajuda": {
+    "tempoBalao": "Quando o balão abre: o vídeo encolhe um pouco e quem ouve desce para dar espaço.",
+    "nota": "Observação curta embaixo do vídeo (ex.: tradução livre).",
+    "tempoLimpa": "Quando as linhas ilegíveis caem e o balão fica vazio.",
+    "palavra": "A palavra enorme do balão (até umas 5 letras)."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.317Z"
+  },
+  "usos": []
+}

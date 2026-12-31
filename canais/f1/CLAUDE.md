@@ -4,7 +4,7 @@ O que vale para os dois formatos. Cada formato tem estilo de arte próprio, desc
 
 ## Modelos 3D e Assetto Corsa: comuns aos dois formatos
 Tudo que é modelo 3D ou veio do Assetto Corsa é um só para o vertical e o horizontal (a mesma pista, o mesmo carro). O que muda entre eles é o estilo (vertical: desenho animado; horizontal: realismo), aplicado no código de cada formato, nunca no modelo comum.
-O acervo guarda o original. O formato que precisar de outra pintura ou outra forma faz a cópia e adapta na pasta dele (`<formato>/dados/modelos3d/`), sem tocar no original.
+**O acervo guarda o original, e ele nunca é alterado, renomeado nem apagado:** vertical e horizontal usam os mesmos arquivos. O formato que precisar de outra pintura ou outra forma faz a cópia e adapta na pasta dele (`<formato>/dados/modelos3d/`), sem tocar no original.
 
 | Pasta | O que é |
 |---|---|

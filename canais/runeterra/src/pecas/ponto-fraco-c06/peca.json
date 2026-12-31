@@ -1,0 +1,20 @@
+{
+  "id": "ponto-fraco-c06",
+  "nome": "Mira no ponto fraco",
+  "descricao": "Arte em tela cheia: estrelas são ligadas por linhas de estudo no céu; depois uma mira percorre a paisagem, para num ponto e ele racha, deixando uma luz vazar. Para quem procura uma brecha.",
+  "motor": "remotion",
+  "tecnica": "Pan que revela a ameaça, com marcação à mão",
+  "ajuda": {
+    "ceuX": "Centro do desenho de estrelas na arte, da esquerda (0) para a direita (1).",
+    "tempoMira": "Quando as estrelas somem e a mira sai procurando.",
+    "pontoX": "Onde fica o ponto que racha, da esquerda (0) para a direita (1) da arte.",
+    "tempoVaza": "Quando a luz violeta começa a sair pelas rachaduras."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.603Z"
+  },
+  "usos": []
+}

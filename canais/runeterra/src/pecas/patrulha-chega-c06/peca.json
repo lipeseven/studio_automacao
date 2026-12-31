@@ -1,0 +1,20 @@
+{
+  "id": "patrulha-chega-c06",
+  "nome": "Patrulha chega ao posto",
+  "descricao": "Página branca: lanceiros entram marchando em fila até uma torre de vigia que se ergue do chão; a fronteira é riscada ao lado e a arte do lugar vizinho desce do outro lado dela, com a bandeira. Para situar um grupo que chega a um lugar de fronteira.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada e slot preenchido na palavra",
+  "ajuda": {
+    "quantos": "Número de lanceiros na fila (até 6 cabem antes da torre).",
+    "tempoChegam": "Quando a fila para de marchar.",
+    "tempoLugar": "Quando a torre de vigia sobe do chão e o nome dela aparece.",
+    "tempoFronteira": "Quando a linha tracejada da fronteira é riscada e a bandeira sobe."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.594Z"
+  },
+  "usos": []
+}

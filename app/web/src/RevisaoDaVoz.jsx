@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { agirNaGravacao, urlDaEscuta, verGravacaoDoCapitulo } from './api.js'
+import { agirNaGravacao, agirNoAjuste, urlDaEscuta, urlDaEscutaDoAjuste, verAjuste, verGravacaoDoCapitulo } from './api.js'
 import { devolver, duracaoDe, faixaDasPalavras, fundir, moverBorda, situacao, tirar, usarTomada } from '../../../nucleo/voz/pedacos.mjs'
 import { OndaDaVoz } from './OndaDaVoz.jsx'
 import { useTocador } from './tocador.js'
@@ -7,19 +7,24 @@ import { useTocador } from './tocador.js'
 export const tempo = (s) => (s == null ? '—' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`)
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`
 
+// De onde vem o corte: um capítulo da Gravação (horizontal) ou o áudio enviado inteiro (vertical). A edição é a mesma.
+const daGravacao = { ver: verGravacaoDoCapitulo, agir: agirNaGravacao, escuta: urlDaEscuta }
+const doVertical = { ver: (c, f, v) => verAjuste(c, f, v), agir: (c, f, v, _, acao, dados) => agirNoAjuste(c, f, v, acao, dados), escuta: (c, f, v, _, versao) => urlDaEscutaDoAjuste(c, f, v, versao) }
+
 // Abre um capítulo gravado: busca os dados e só então monta o editor.
-export function RevisaoDaVoz({ canal, formato, video, resumo, ultimo, avisar, mudou, complementar }) {
+export function RevisaoDaVoz({ canal, formato, video, resumo, ultimo, avisar, mudou, complementar, vertical = false, bloqueio = '' }) {
+  const meio = vertical ? doVertical : daGravacao
   const [cap, setCap] = useState(null)
   const [erro, setErro] = useState('')
-  const buscar = () => verGravacaoDoCapitulo(canal, formato, video, resumo.n).then((c) => { setCap(c); setErro('') }, (e) => setErro(e.message))
+  const buscar = () => meio.ver(canal, formato, video, resumo.n).then((c) => { setCap(c); setErro('') }, (e) => setErro(e.message))
   // Gravação nova, complemento ou edição feita em outra janela: a tela acompanha.
   useEffect(() => { if (resumo.revisao !== cap?.revisao) buscar() }, [resumo.revisao, resumo.n])
   if (erro) return <p className="ruim">{erro} <button type="button" onClick={buscar}>Tentar de novo</button></p>
-  if (!cap) return <div className="gv-carrega"><span>Abrindo o capítulo…</span><i className="barra-envio indefinida"><i style={{ width: '35%' }} /></i></div>
-  return <Editor key={cap.versao} {...{ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mudou, complementar }} />
+  if (!cap) return <div className="gv-carrega"><span>{vertical ? 'Preparando a faixa de áudio (na primeira vez leva alguns segundos)…' : 'Abrindo o capítulo…'}</span><i className="barra-envio indefinida"><i style={{ width: '35%' }} /></i></div>
+  return <Editor key={cap.versao} {...{ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mudou, complementar, meio, vertical, bloqueio }} />
 }
 
-function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mudou, complementar }) {
+function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mudou, complementar, meio, vertical, bloqueio }) {
   const { n, ouvidas, frases, pedacos, duracao } = cap
   const [ocupado, setOcupado] = useState(false)
   const [aba, setAba] = useState('ouvido')
@@ -28,8 +33,9 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
   const [cursor, setCursor] = useState(pedacos[0]?.de ?? 0)
   const [agora, setAgora] = useState(null)
   const [confirmar, setConfirmar] = useState(false)
+  const [aplicando, setAplicando] = useState(false)
   const caixa = useRef(null)
-  const som = useTocador(urlDaEscuta(canal, formato, video, n, cap.versao), duracao, (t) => {
+  const som = useTocador(meio.escuta(canal, formato, video, n, cap.versao), duracao, (t) => {
     setAgora(t)
     // A onda acompanha o que está tocando.
     if (t != null) setVista((v) => (t < v.de || t > v.de + v.dura ? { ...v, de: Math.max(0, Math.min(duracao - v.dura, t - v.dura * 0.1)) } : v))
@@ -61,12 +67,12 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
   }
   const mudar = (novos, texto) => {
     if (ocupado || JSON.stringify(novos) === JSON.stringify(pedacos)) return false
-    if (!novos.length) { avisar('O capítulo ficaria sem áudio nenhum.', { erro: true, titulo: 'Não dá para tirar tudo' }); return false }
+    if (!novos.length) { avisar(`${vertical ? 'O vídeo' : 'O capítulo'} ficaria sem áudio nenhum.`, { erro: true, titulo: 'Não dá para tirar tudo' }); return false }
     setCap((c) => ({ ...c, pedacos: novos }))
-    return gravar(() => agirNaGravacao(canal, formato, video, n, 'editar', { pedacos: novos, revisao: cap.revisao }), texto)
+    return gravar(() => meio.agir(canal, formato, video, n, 'editar', { pedacos: novos, revisao: cap.revisao }), texto)
   }
-  const desfazer = () => gravar(() => agirNaGravacao(canal, formato, video, n, 'desfazer'), 'Última mudança desfeita', false)
-  const automatico = () => gravar(() => agirNaGravacao(canal, formato, video, n, 'automatico'), 'O corte automático voltou')
+  const desfazer = () => gravar(() => meio.agir(canal, formato, video, n, 'desfazer'), 'Última mudança desfeita', false)
+  const automatico = () => gravar(() => meio.agir(canal, formato, video, n, 'automatico'), 'O corte automático voltou')
 
   const textoEm = (de, ate) => ordem.filter((w) => (w.i + w.f) / 2 >= de && (w.i + w.f) / 2 <= ate).map((w) => w.p).join(' ')
   const curto = (t) => (t.length > 60 ? `${t.slice(0, 57)}…` : t)
@@ -131,7 +137,7 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
     if (aprova && sit.faltam && !confirmar) return setConfirmar(true)
     setOcupado(true)
     try {
-      await agirNaGravacao(canal, formato, video, n, 'aprovar', { aprovar: aprova, mesmoFaltando: confirmar, revisao: cap.revisao })
+      await meio.agir(canal, formato, video, n, 'aprovar', { aprovar: aprova, mesmoFaltando: confirmar, revisao: cap.revisao })
       setCap((c) => ({ ...c, aprovado: aprova }))
       setConfirmar(false)
       avisar(aprova ? (ultimo ? 'Era o último: o vídeo está sendo finalizado com a sua voz e segue sozinho até a Publicação.' : `Áudio de “${cap.titulo}” aprovado. Ele já está sendo aplicado e renderizado; acompanhe na Fila.`) : `“${cap.titulo}” voltou para revisão`, { titulo: aprova ? 'Capítulo aprovado' : undefined })
@@ -143,6 +149,29 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
       setOcupado(false)
     }
   }
+
+  // Vertical: o corte ajustado vira o áudio do vídeo.
+  const aplicar = async () => {
+    if (sit.faltam && !confirmar) return setConfirmar(true)
+    setOcupado(true)
+    setAplicando(true)
+    som.parar()
+    try {
+      const { mudou: trocou, ...r } = await meio.agir(canal, formato, video, n, 'aplicar', { mesmoFaltando: confirmar, revisao: cap.revisao })
+      setCap((c) => ({ ...c, ...r }))
+      setConfirmar(false)
+      avisar(trocou ? `O áudio do vídeo agora tem ${tempo(duracaoDe(pedacos))}. O vídeo está sendo acertado à voz nova.` : 'Esse corte já era o do vídeo.', { titulo: 'Corte aplicado' })
+      mudou()
+    } catch (e) {
+      avisar(e.message, { erro: true, titulo: 'O corte não foi aplicado' })
+      await buscar()
+    } finally {
+      setAplicando(false)
+      setOcupado(false)
+    }
+  }
+  // De que arquivo é um instante da faixa, e em que segundo dele.
+  const deOnde = (t) => { const a = cap.arquivos?.length > 1 && cap.arquivos.findLast((x) => t >= x.desde - 0.15); return a ? `${a.nome} · ${tempo(Math.max(0, t - a.desde))}` : tempo(t) }
 
   const teclas = (e) => {
     if (/^(BUTTON|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.key === ' ') return
@@ -222,7 +251,7 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
                     return (
                       <span key={t.id} className={`gv-tomada${usada ? ' usada' : ''}`}>
                         <button type="button" disabled={!som.pronto} title="Ouvir esta tomada" onClick={() => { irPara(t.de); tocarOuParar(chave, t.partes) }}>{som.tocando === chave ? '■' : '▶'}</button>
-                        Tomada {k + 1} · {tempo(t.de)}{!t.completa && ' · incompleta'}{t.avisos.some((x) => x.tipo === 'nome') && <small title="Nome que a transcrição escreveu de outro jeito. Ficou no áudio."> ouvi {t.avisos.filter((x) => x.tipo === 'nome').map((x) => `“${x.ouvido}”`).join(', ')}</small>}
+                        Tomada {k + 1} · {deOnde(t.de)}{!t.completa && ' · incompleta'}{t.avisos.some((x) => x.tipo === 'nome') && <small title="Nome que a transcrição escreveu de outro jeito. Ficou no áudio."> ouvi {t.avisos.filter((x) => x.tipo === 'nome').map((x) => `“${x.ouvido}”`).join(', ')}</small>}
                         {usada ? <em>no áudio</em> : <button type="button" disabled={ocupado} onClick={() => trocarTomada(f, t, k)}>Usar esta</button>}
                       </span>
                     )
@@ -249,8 +278,12 @@ function Editor({ canal, formato, video, cap, setCap, ultimo, buscar, avisar, mu
       )}
 
       <footer className="gv-fim">
-        {confirmar && <p className="ruim" role="alert">{sit.faltam === 1 ? 'Uma frase do roteiro não está' : `${sit.faltam} frases do roteiro não estão`} neste áudio. As cenas dela{sit.faltam === 1 ? '' : 's'} passam depressa no vídeo. Aprovar mesmo assim?</p>}
-        {cap.aprovado
+        {confirmar && <p className="ruim" role="alert">{sit.faltam === 1 ? 'Uma frase do roteiro não está' : `${sit.faltam} frases do roteiro não estão`} neste áudio. As cenas dela{sit.faltam === 1 ? '' : 's'} passam depressa no vídeo. {vertical ? 'Aplicar' : 'Aprovar'} mesmo assim?</p>}
+        {aplicando && <div className="vz-barra" role="progressbar" aria-label="Aplicando o corte"><i className="gv-vaivem" style={{ width: '30%' }} /><span>Cortando o áudio e levando ao vídeo</span></div>}
+        {vertical ? (cap.aprovado
+          ? <b className="gv-ok">✓ É este o corte que está no vídeo</b>
+          : <><button type="button" className="principal" disabled={ocupado || !!bloqueio} onClick={aplicar}>{confirmar ? 'Aplicar mesmo faltando' : 'Aplicar ao vídeo'}</button><small>{bloqueio || 'Este corte ainda não está no vídeo. Ao aplicar, o áudio é refeito e o vídeo é acertado à voz nova.'}</small></>)
+          : cap.aprovado
           ? <><b className="gv-ok">✓ Áudio aprovado</b><button type="button" disabled={ocupado} onClick={() => aprovar(false)}>Voltar para revisão</button></>
           : <button type="button" className="principal" disabled={ocupado || cap.mudou} onClick={() => aprovar(true)}>{confirmar ? 'Aprovar mesmo faltando' : ultimo ? 'Aprovar e finalizar o vídeo' : 'Aprovar o áudio deste capítulo'}</button>}
         {confirmar && <button type="button" onClick={() => setConfirmar(false)}>Cancelar</button>}

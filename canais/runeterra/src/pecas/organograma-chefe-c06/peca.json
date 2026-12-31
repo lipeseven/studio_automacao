@@ -1,0 +1,49 @@
+{
+  "id": "organograma-chefe-c06",
+  "nome": "Organograma do chefe oculto",
+  "descricao": "Página branca: a arte num quadro e, ao lado, o personagem num círculo no pé de um organograma. A linha sobe até uma caixa tracejada vazia, onde olhos se abrem quando os chefes são citados. Para apresentar quem manda em alguém.",
+  "motor": "remotion",
+  "tecnica": "Diagrama de relação em círculos e slot vazio preenchido na palavra",
+  "ajuda": {
+    "tempoSobe": "Quando a linha à mão sai do personagem e sobe até a caixa.",
+    "tempoCaixa": "Quando a caixa tracejada com a interrogação aparece.",
+    "tempoChefes": "Quando a caixa escurece, três olhos se abrem nela e o personagem se encolhe."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 910,
+      "altura": 720,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Personagem no círculo",
+      "largura": 260,
+      "altura": 260,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.591Z"
+  },
+  "usos": []
+}

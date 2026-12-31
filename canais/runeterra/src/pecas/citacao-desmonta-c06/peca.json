@@ -1,0 +1,20 @@
+{
+  "id": "citacao-desmonta-c06",
+  "nome": "Citação que desmonta a arte",
+  "descricao": "Arte em tela cheia que recebe linhas de corte e se desmonta em peças que flutuam, como vista explodida, enquanto a citação é dita; no fim um olho se abre no vazio atrás das peças. Para falas sobre desmontar, analisar ou revelar.",
+  "motor": "remotion",
+  "tecnica": "Palavra-chave em vermelho na citação",
+  "ajuda": {
+    "tempoCorte": "Quando as linhas tracejadas de corte riscam a arte.",
+    "tempoDesmonta": "Quando as peças se soltam e passam a flutuar.",
+    "tempoOlho": "Quando as peças do meio se afastam e o olho se abre atrás delas.",
+    "destaques": "Palavras da citação que ficam em vermelho, separadas por |."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.532Z"
+  },
+  "usos": []
+}

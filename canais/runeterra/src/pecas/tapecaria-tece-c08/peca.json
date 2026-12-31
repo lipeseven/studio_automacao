@@ -1,0 +1,22 @@
+{
+  "id": "tapecaria-tece-c08",
+  "nome": "Tapeçaria que se tece",
+  "descricao": "Página branca: num tear pendurado, a arte é tecida fio a fio de cima para baixo com o nome da obra; depois a areia sobe embaixo, um grupo em viagem atravessa a página e barbatanas surgem entre ele e a cidade tracejada do destino. Para contos e travessias.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "tempoTece": "Quando a lançadeira começa a correr e a arte vai aparecendo de cima para baixo.",
+    "duracaoTece": "Quantos segundos a arte leva para ficar pronta.",
+    "obra": "Nome do conto, escrito embaixo do tear; sai quando o grupo entra.",
+    "nome": "Quem aparece na arte: escrito sobre a tapeçaria pronta.",
+    "tempoCidade": "Quando o destino aparece tracejado à direita.",
+    "lugar": "Nome do território, escrito na areia quando as barbatanas surgem."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:23:09.311Z"
+  },
+  "usos": []
+}

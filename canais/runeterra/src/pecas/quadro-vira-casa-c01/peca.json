@@ -1,0 +1,20 @@
+{
+  "id": "quadro-vira-casa-c01",
+  "nome": "Quadro que vira casa",
+  "descricao": "O quadro sai andando aos pulinhos, se arrepende e volta para o meio; um telhado despenca em cima dele e ele vira uma casa, com fumaça na chaminé. Para quem devia ter ficado em casa.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoSai": "O quadro começa a andar para a direita, aos pulos.",
+    "tempoVolta": "O quadro desiste e desliza de volta para o centro.",
+    "tempoTelhado": "Instante da batida: o telhado encosta e o quadro se amassa um pouco.",
+    "corTelhado": "Cor das telhas da casa."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.418Z"
+  },
+  "usos": []
+}

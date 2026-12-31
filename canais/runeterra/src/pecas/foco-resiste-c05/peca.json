@@ -1,0 +1,41 @@
+{
+  "id": "foco-resiste-c05",
+  "nome": "Foco de resistência",
+  "descricao": "Página branca com o quadro no meio: um bando de olhos e dentes devora a página pelas bordas, a mordidas, até sobrar só um círculo em volta dele; então o quadro incha, empurra a escuridão de volta e a legenda fecha a frase, com os filhotes espiando por trás. Para quem resiste cercado.",
+  "motor": "remotion",
+  "tecnica": "Página ferida",
+  "ajuda": {
+    "tempoBando": "Olhos se acendem e os dentes aparecem nas bordas da página.",
+    "temposMordidas": "Um instante por mordida; a cada uma, a página branca encolhe em volta do quadro.",
+    "tempoResiste": "O quadro incha e empurra a escuridão para trás.",
+    "palavra1": "Primeira palavra da legenda, até 4 letras.",
+    "tempoPalavra1": "A palavra entra e dois filhotes espiam por trás do quadro.",
+    "palavra2": "Segunda palavra da legenda, até 6 letras.",
+    "tempoPalavra2": "A palavra bate e a escuridão recua até as bordas."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 740,
+      "altura": 500,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:05:50.472Z"
+  },
+  "usos": []
+}

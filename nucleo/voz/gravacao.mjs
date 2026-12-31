@@ -15,21 +15,20 @@ import { comTarefa, enfileirar } from '@studio/fila'
 import { esperarMemoria } from '@studio/maquina'
 import { antesDeSair, aoEntrarNoPasso, limparRodando, marcarRodando, moverVideo, passosDe, registrarAtividade, verVideo } from '@studio/videos'
 import { emendarNoFim, extrairAudio, gravarCorte, medirNivel, prepararEscuta } from './audio.mjs'
-import { bordaFinal, bordaInicial, conferirPedacos, duracaoDe, noComecoDaFala, situacao, tirar, usarTomada } from './pedacos.mjs'
+import { automatico, desfazer, editar, gravarMudanca, hashDosPedacos } from './mudancas.mjs'
+import { bordaFinal, bordaInicial, duracaoDe, noComecoDaFala, situacao, tirar, usarTomada } from './pedacos.mjs'
 import { secoesDoVideo } from './secoes.mjs'
 import { conferirCorte, cortarPeloRoteiro, naGravacao } from './tomadas.mjs'
 import { transcrever } from './whisper.mjs'
 
 const ACEITOS = /\.(mp4|mkv|mov|webm|flv|ts|m4v|avi|mp3|wav|flac|ogg|opus|m4a|aac)$/i
 const TAMANHO_MAXIMO = 40 * 1024 ** 3
-const DESFAZER_MAXIMO = 200
 
 const dirVoz = (id, video, pasta) => join(pastaDoVideo(id, video, pasta), 'voz')
 const dirDe = (id, video, pasta) => join(dirVoz(id, video, pasta), 'gravacao')
 const comTranca = criarTranca()
 const hashDoTexto = (s) => sha(s.paragrafos.join('\n\n'))
 const palavrasDe = (s) => s.paragrafos.join(' ').split(/\s+/).filter(Boolean)
-const hashDosPedacos = (pedacos) => sha(JSON.stringify(pedacos.map((p) => [p.de, p.ate])))
 // O que foi aprovado é exatamente este áudio para exatamente este texto: qualquer mudança desfaz a aprovação sozinha.
 export const hashDaEdicao = (cap) => sha(`gravada|${cap.original}|${hashDosPedacos(cap.pedacos)}|${cap.textoHash}`)
 
@@ -394,38 +393,16 @@ async function mudarEdicao(id, formato, video, n, pasta, mudar) {
   exigirSolto(s)
   const { dir } = s
   if (andamento.has(dir)) throw new ErroDeCanal('Essa gravação está sendo preparada. Espere terminar.')
-  await comTranca(dir, async () => {
-    const cap = await lerJson(join(dir, 'cap.json'), null)
-    const passado = await lerJson(join(dir, 'passado.json'), [])
-    const pedacos = mudar(cap, passado)
-    await gravarJson(join(dir, 'passado.json'), passado.slice(-DESFAZER_MAXIMO))
-    await gravarJson(join(dir, 'cap.json'), { ...cap, pedacos, revisao: cap.revisao + 1 })
-  })
+  await comTranca(dir, () => gravarMudanca(dir, 'cap.json', mudar))
   await voltar()
   // Só o que muda numa edição: o resto (volume, palavras) a tela já tem.
   const { pedacos, revisao, aprovado, desfazer, automatico } = await verGravacaoDoCapitulo(id, formato, video, n, pasta)
   return { pedacos, revisao, aprovado, desfazer, automatico }
 }
 
-// A lista inteira de pedaços vem da tela. `revisao` é a que ela tinha: edição feita sobre dado velho não apaga a mais nova.
-export const editarGravacao = (id, formato, video, n, { pedacos, revisao }, pasta = PASTA_CANAIS) => mudarEdicao(id, formato, video, n, pasta, (cap, passado) => {
-  if (revisao !== cap.revisao) throw new ErroDeCanal('Esse áudio mudou em outra janela. A tela foi atualizada: faça de novo.')
-  const lista = conferirPedacos(pedacos, cap.duracao)
-  if (!lista) throw new ErroDeCanal('Esse corte não é válido.')
-  if (!lista.length) throw new ErroDeCanal('O capítulo ficaria sem áudio nenhum.')
-  passado.push(cap.pedacos)
-  return lista
-})
-
-export const desfazerGravacao = (id, formato, video, n, pasta = PASTA_CANAIS) => mudarEdicao(id, formato, video, n, pasta, (_, passado) => {
-  if (!passado.length) throw new ErroDeCanal('Não há o que desfazer.')
-  return passado.pop()
-})
-
-export const voltarAoAutomatico = (id, formato, video, n, pasta = PASTA_CANAIS) => mudarEdicao(id, formato, video, n, pasta, (cap, passado) => {
-  passado.push(cap.pedacos)
-  return cap.automatico
-})
+export const editarGravacao = (id, formato, video, n, corpo, pasta = PASTA_CANAIS) => mudarEdicao(id, formato, video, n, pasta, editar(corpo))
+export const desfazerGravacao = (id, formato, video, n, pasta = PASTA_CANAIS) => mudarEdicao(id, formato, video, n, pasta, desfazer())
+export const voltarAoAutomatico = (id, formato, video, n, pasta = PASTA_CANAIS) => mudarEdicao(id, formato, video, n, pasta, automatico())
 
 export async function aprovarGravacao(id, formato, video, n, { aprovar = true, mesmoFaltando = false, revisao = null } = {}, pasta = PASTA_CANAIS) {
   const { voltar } = await podeMexer(id, formato, video, pasta)

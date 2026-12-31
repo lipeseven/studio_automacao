@@ -1,0 +1,22 @@
+{
+  "id": "tomba-explode-c02",
+  "nome": "Tomba e explode",
+  "descricao": "Arte em tela cheia que tomba e perde a cor quando é derrotada; pulsa cada vez mais forte e estoura numa mancha que voa para a câmera. Para quem ainda causa estrago depois de cair.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoTomba": "Quando a arte tomba, escurece e perde a cor.",
+    "temposPulso": "Instantes dos pulsos antes da explosão, separados por espaço. Cada um é mais forte que o anterior.",
+    "tempoExplode": "Quando tudo estoura em manchas.",
+    "centroX": "De onde a explosão sai na tela, da esquerda (0) para a direita (1).",
+    "centroY": "De onde a explosão sai na tela, do alto (0) para baixo (1).",
+    "corMancha": "Cor das manchas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:21:38.738Z"
+  },
+  "usos": []
+}

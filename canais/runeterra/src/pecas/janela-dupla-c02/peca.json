@@ -1,0 +1,20 @@
+{
+  "id": "janela-dupla-c02",
+  "nome": "Janela de vídeo que cede ou cresce",
+  "descricao": "Página branca: um vídeo limpo roda num quadro com legenda embaixo; depois ele cresce até tomar a tela, ou um segundo vídeo o empurra para fora e fica no lugar. Para mostrar um momento real e fechar a frase nele.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia e esteira",
+  "ajuda": {
+    "largura": "Largura do quadro do primeiro vídeo, em pixels. Use a proporção do vídeo para não cortar nada.",
+    "largura2": "Largura do quadro do segundo vídeo, em pixels.",
+    "tempoTroca": "Quando o segundo vídeo entra pela direita e empurra o primeiro para fora.",
+    "tempoCresce": "Quando o primeiro vídeo cresce até a tela cheia. Use -1 para não crescer."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:17:44.387Z"
+  },
+  "usos": []
+}

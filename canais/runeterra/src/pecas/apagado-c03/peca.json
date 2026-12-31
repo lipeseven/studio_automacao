@@ -1,0 +1,22 @@
+{
+  "id": "apagado-c03",
+  "nome": "Expulso do círculo e apagado",
+  "descricao": "O personagem está dentro do círculo do grupo, entre pegadas; é chutado para fora e uma borracha o esfrega até sobrar só um vulto no papel. O nome do grupo fecha embaixo do círculo. Para exílio e para quem foi apagado pelos seus.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "imagem": "Figura de corpo inteiro com fundo branco: o fundo some no papel.",
+    "tempoExpulsa": "O personagem voa para fora do círculo.",
+    "tempoApaga": "A borracha encosta e começa a esfregar, de cima para baixo.",
+    "duracaoApaga": "Quantos segundos a borracha leva para passar por ele inteiro.",
+    "resta": "0 apaga por completo; 0.16 deixa um vulto fraco; 1 não apaga nada.",
+    "tempoGrupo": "O nome do grupo bate embaixo do círculo, que engrossa."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.372Z"
+  },
+  "usos": []
+}

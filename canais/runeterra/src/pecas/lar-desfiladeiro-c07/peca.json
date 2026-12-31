@@ -1,0 +1,38 @@
+{
+  "id": "lar-desfiladeiro-c07",
+  "nome": "Lar no desfiladeiro",
+  "descricao": "Página branca: um casal espera, a filha pula entre os dois, a casa cai pronta atrás deles, a aldeia brota em volta e dois paredões sobem dos lados. Para mostrar uma vida em paz antes da perda.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "ajuda": {
+    "tempoFilha": "A menina pula entre o pai e a mãe.",
+    "tempoCasa": "A casa despenca pronta atrás da família e a fumaça começa.",
+    "tempoAldeia": "As outras casas brotam dos lados.",
+    "tempoParedoes": "Os paredões de pedra sobem nas bordas da tela."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1000,
+      "altura": 420,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.569Z"
+  },
+  "usos": []
+}

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { excluirVideo, travarVideo, verDirecao, verGravacao, verPublicacao, verRascunho, verRoteiro, verVideo, verVoz } from './api.js'
+import { useEffect, useRef, useState } from 'react'
+import { conferirAvisos, excluirVideo, travarVideo, verDirecao, verGravacao, verPublicacao, verRascunho, verRoteiro, verVideo, verVoz } from './api.js'
 import { Barras, feitos, Menu, pendencias, quando } from './Card.jsx'
 import { Icone } from './Icone.jsx'
 import { Capa } from './Capa.jsx'
@@ -80,6 +80,9 @@ function avisosDaVoz(passo, g, rasc) {
 function avisosDe(video, r, voz, dir, rasc, pub, g) {
   const itens = []
   let andamento = ''
+  // O que o canal não tem para este vídeo: vale em qualquer passo e some sozinho quando ele passa a ter.
+  // Com botão do canal (conferir se o que falta já chegou), ele entra no primeiro aviso, no lugar do atalho para o roteiro.
+  for (const [n, texto] of (video.avisos ?? []).entries()) itens.push({ titulo: 'Falta no canal', texto, etapa: 'roteiro', ...(video.conferirAvisos ? { conferir: n === 0 } : { botao: 'Ir para o roteiro' }) })
   if (video.atual === null) return { itens, andamento }
   const passo = video.passos[video.atual]?.id
   const noRascunho = video.atual >= video.passos.findIndex((p) => p.id === 'rascunho')
@@ -91,9 +94,11 @@ function avisosDe(video, r, voz, dir, rasc, pub, g) {
   }
   if (passo === 'roteiro' && voz?.enviada && r?.etapa === 'aprovado') {
     if (voz.erro) itens.push({ titulo: 'O áudio não serviu', texto: voz.erro, etapa: 'áudio', botao: 'Ir para o áudio', alvo: 'painel-audio' })
-    else if (!voz.arquivo) itens.push({ titulo: 'Envie o áudio', texto: 'O áudio pronto é a voz final do vídeo. O Rascunho começa com roteiro, capa e áudio.', etapa: 'áudio', botao: 'Ir para o áudio', alvo: 'painel-audio' })
+    else if (voz.pendente && !voz.gerando) itens.push({ titulo: 'A lista de áudios mudou', texto: 'O corte pelo roteiro começa quando você mandar. Se falta algum arquivo, acrescente antes.', etapa: 'áudio', botao: 'Ir para o áudio', alvo: 'painel-audio' })
+    else if (!voz.arquivo) itens.push({ titulo: 'Envie o áudio', texto: 'O áudio pronto é a voz final do vídeo. O Rascunho começa com roteiro e áudio.', etapa: 'áudio', botao: 'Ir para o áudio', alvo: 'painel-audio' })
     else if (voz.gerando) andamento = `${voz.etapa}.`
   }
+  if (passo !== 'roteiro' && voz?.ajuste?.pendente) itens.push({ titulo: 'Há um corte de áudio por aplicar', texto: 'O corte da faixa de áudio é diferente do que está no vídeo. Ouça e aplique no painel Áudio.', etapa: 'áudio', botao: 'Ir para o áudio', alvo: 'painel-audio' })
   // Direção ou montagem trabalhando: não há o que o Felipe fazer, só acompanhar.
   if (passo === 'rascunho' && (dir?.gerando || rasc?.gerando)) {
     return { itens, andamento: `O Diretor está trabalhando no vídeo: ${(rasc?.gerando ? rasc.mensagem : dir.mensagem) || 'preparando'}` }
@@ -109,8 +114,8 @@ function avisosDe(video, r, voz, dir, rasc, pub, g) {
       itens.push({ titulo: `Decida ${pend} ${pend === 1 ? 'ponto' : 'pontos'} da conferência`, texto: 'A conferência de fatos achou pontos que dependem de você: corrija ou mantenha a sua versão.', etapa: 'roteiro', botao: 'Ir para o roteiro' })
     } else if (r.etapa === 'conferido') {
       itens.push({ titulo: 'Aprove o roteiro', texto: 'A conferência terminou e as decisões estão tomadas. Se estiver bom, aprove; senão edite ou gere de novo.', etapa: 'roteiro', botao: 'Ir para o roteiro' })
-    } else if (r.etapa === 'aprovado' && r.capa !== 'aprovada') {
-      itens.push({ titulo: 'Aprove a capa', texto: `O roteiro está aprovado. O vídeo só segue para ${voz?.enviada ? 'o Rascunho' : 'a Voz guia'} com a capa aprovada: confira a prévia, ajuste o que quiser e aprove.`, etapa: 'capa', botao: 'Ir para a capa', alvo: 'painel-capa' })
+    } else if (r.etapa === 'aprovado' && video.formato !== 'vertical' && r.capa !== 'aprovada') {
+      itens.push({ titulo: 'Aprove a capa', texto: `O roteiro está aprovado. O vídeo só segue para a Voz guia com a capa aprovada: confira a prévia, ajuste o que quiser e aprove.`, etapa: 'capa', botao: 'Ir para a capa', alvo: 'painel-capa' })
     }
     if (r.etapa === 'conferindo') andamento = 'O Sonnet está conferindo os fatos do roteiro.'
     if (r.etapa === 'alterando') andamento = 'O Claude está alterando o roteiro.'
@@ -135,8 +140,95 @@ function avisosDe(video, r, voz, dir, rasc, pub, g) {
   return { itens, andamento }
 }
 
+// Resposta do canal ao botão do aviso: enquanto confere, a barra com o tempo; depois, o que ele achou.
+function RespostaDoCanal({ c }) {
+  const [s, setS] = useState(0)
+  useEffect(() => {
+    if (!c.conferindo) return
+    setS(0)
+    const t = setInterval(() => setS((x) => x + 1), 1000)
+    return () => clearInterval(t)
+  }, [c.conferindo])
+  if (c.conferindo) return <div className="av-resposta" role="status"><span>Conferindo o acervo… {s}s</span><span className="barra-conferindo"><i /></span></div>
+  return <p key={c.em} className={`av-resposta ${c.ok ? 'av-ok' : c.preparando ? '' : 'av-falta'}`} role="status"><b>{c.ok ? 'Tudo certo' : c.preparando ? 'Preparando' : c.erro ? 'Não deu para conferir' : 'Ainda falta'}</b> {c.texto}</p>
+}
+
+// Preparo que o canal começou pelo botão: o andamento vem do servidor, então continua aqui ao recarregar a página.
+function PreparoDoCanal({ p }) {
+  const [agora, setAgora] = useState(Date.now())
+  useEffect(() => {
+    if (p.estado !== 'rodando') return
+    const t = setInterval(() => setAgora(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [p.estado])
+  if (p.estado !== 'rodando') return <p className={`av-resposta ${p.erro ? 'av-falta' : 'av-ok'}`} role="status"><b>{p.erro ? 'O preparo parou' : 'Tudo certo'}</b> {p.erro ? `${p.erro}${/[.!?]$/.test(p.erro) ? '' : '.'} Aperte o botão para tentar de novo.` : p.texto}</p>
+  const s = Math.max(0, Math.round((agora - Date.parse(p.inicio)) / 1000))
+  return (
+    <div className="av-resposta" role="status">
+      <span><b>{p.nome}</b> · {p.pct}% · {s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}s` : `${s}s`}</span>
+      <span className="progresso av-progresso" role="progressbar" aria-label={p.nome} aria-valuenow={p.pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(3, p.pct)}%` }} /></span>
+      <span>{p.etapa}</span>
+    </div>
+  )
+}
+
 // Quadro de avisos, acima do roteiro: só o que precisa de você.
-function Avisos({ video, r, voz, dir, rasc, pub, g, abrirStoryboard }) {
+function Avisos(props) {
+  const { canal, formato, video, recarregar } = props
+  const [resposta, setResposta] = useState(null)
+  const [flutua, setFlutua] = useState(false)
+  const [acabou, setAcabou] = useState(null)
+  useEffect(() => {
+    if (!flutua) return
+    const t = setTimeout(() => setFlutua(false), 9000)
+    return () => clearTimeout(t)
+  }, [flutua, resposta])
+  // O preparo terminou com a tela aberta: avisa na hora.
+  const preparo = video.preparo
+  const antes = useRef(preparo?.estado)
+  useEffect(() => {
+    if (antes.current === 'rodando' && preparo && preparo.estado !== 'rodando') {
+      setResposta(null)
+      setAcabou(preparo)
+    }
+    antes.current = preparo?.estado
+  }, [preparo?.estado])
+  useEffect(() => {
+    if (!acabou) return
+    const t = setTimeout(() => setAcabou(null), 15000)
+    return () => clearTimeout(t)
+  }, [acabou])
+  const conferir = async () => {
+    setFlutua(false)
+    setAcabou(null)
+    setResposta({ conferindo: true })
+    const r = await conferirAvisos(canal, formato, video.id).catch((e) => ({ ok: false, erro: true, texto: e.message }))
+    setResposta({ ...r, em: Date.now() })
+    setFlutua(true)
+    recarregar() // o aviso resolvido some e a Atividade mostra a conferência
+  }
+  return (
+    <>
+      <QuadroDeAvisos {...props} resposta={resposta} conferir={conferir} />
+      {/* Resolvido, o aviso sai do quadro: a resposta fica logo abaixo dele. */}
+      {!video.avisos?.length && (resposta ? <RespostaDoCanal c={resposta} /> : preparo && <PreparoDoCanal p={preparo} />)}
+      {acabou && (
+        <div className={`aviso-flutuante${acabou.erro ? ' erro' : ''}`} role="status">
+          <span><b>{acabou.nome}:</b> {acabou.erro || acabou.texto}</span>
+          <button className="fechar" aria-label="Fechar" onClick={() => setAcabou(null)}>×</button>
+        </div>
+      )}
+      {flutua && resposta && (
+        <div className={`aviso-flutuante${resposta.ok || resposta.preparando ? '' : ' erro'}`} role="status">
+          <span><b>{video.conferirAvisos}:</b> {resposta.texto}</span>
+          <button className="fechar" aria-label="Fechar" onClick={() => setFlutua(false)}>×</button>
+        </div>
+      )}
+    </>
+  )
+}
+
+function QuadroDeAvisos({ video, r, voz, dir, rasc, pub, g, abrirStoryboard, resposta, conferir }) {
   const { itens, andamento } = avisosDe(video, r, voz, dir, rasc, pub, g)
   const ir = (alvo = 'painel-roteiro') => (alvo === 'storyboard' ? abrirStoryboard?.() : document.getElementById(alvo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   if (!itens.length) {
@@ -160,7 +252,9 @@ function Avisos({ video, r, voz, dir, rasc, pub, g, abrirStoryboard }) {
               <strong>{a.titulo}</strong>
               <p>{a.texto}</p>
               <small>etapa: {a.etapa}</small>
+              {a.conferir && (resposta && video.preparo?.estado !== 'rodando' ? <RespostaDoCanal c={resposta} /> : video.preparo && <PreparoDoCanal p={video.preparo} />)}
             </div>
+            {a.conferir && <button className="av-conferir" disabled={resposta?.conferindo || video.preparo?.estado === 'rodando'} onClick={conferir}>{resposta?.conferindo ? 'Conferindo…' : video.preparo?.estado === 'rodando' ? 'Preparando…' : video.conferirAvisos}</button>}
             {a.botao && <button onClick={() => ir(a.alvo)}>{a.botao}</button>}
           </li>
         ))}
@@ -272,7 +366,7 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
           {/* Abaixo da esteira: o trabalho do passo à esquerda e o diário à direita. */}
           <div className="video-layout">
             <div className="video-principal">
-              <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} pub={pub} g={grav} abrirStoryboard={abrirStoryboard} />
+              <Avisos canal={canal} formato={formato} recarregar={recarregar} video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} pub={pub} g={grav} abrirStoryboard={abrirStoryboard} />
               {naPublicacao && <Youtube canal={canal} formato={formato} video={id} versao={rasc?.versao} creditos={pub?.creditos} />}
               {naGravacao && grav && video.atual >= daGravacao && pub?.estado !== 'rodando' && <Gravacao canal={canal} formato={formato} video={id} passo={video.passos[video.atual]?.id} g={grav} rasc={rasc} recarregar={recarregarGrav} mudou={() => { recarregar(); recarregarRasc() }} abrirStoryboard={abrirStoryboard} />}
               {naPublicacao && pub && <Publicacao canal={canal} formato={formato} video={id} titulo={video.titulo} pub={pub} recarregar={recarregarPub} mudou={recarregar} />}
@@ -283,8 +377,8 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
               {video.atual !== null && (
                 <Roteiro canal={canal} formato={formato} video={id} r={roteiro} erro={erroRoteiro} mudou={() => { recarregar(); recarregarRoteiro() }} recarregar={recarregarRoteiro} />
               )}
-              {indiceDe('roteiro') === video.atual && roteiro?.texto && <Capa canal={canal} formato={formato} video={id} mudou={() => { recarregar(); recarregarRoteiro() }} />}
-              {vertical && video.atual !== null && voz?.enviada && <AudioEnviado canal={canal} formato={formato} video={id} voz={voz} recarregar={recarregarVoz} mudou={recarregar} liberado={roteiro?.etapa === 'aprovado'} />}
+              {!vertical && indiceDe('roteiro') === video.atual && roteiro?.texto && <Capa canal={canal} formato={formato} video={id} mudou={() => { recarregar(); recarregarRoteiro() }} />}
+              {vertical && video.atual !== null && voz?.enviada && <AudioEnviado canal={canal} formato={formato} video={id} voz={voz} recarregar={recarregarVoz} mudou={recarregar} liberado={roteiro?.etapa === 'aprovado'} trabalhando={video.passos.find((p) => p.estado === 'rodando')?.situacao} />}
             </div>
             <Atividade itens={video.atividade ?? []} />
           </div>

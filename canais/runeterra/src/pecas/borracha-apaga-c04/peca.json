@@ -1,0 +1,20 @@
+{
+  "id": "borracha-apaga-c04",
+  "nome": "Borracha que apaga a linhagem",
+  "descricao": "Página branca: uma prancha de desenhos surge aos poucos, envelhece como papel antigo e é apagada por uma borracha em zigue-zague, com farelo caindo e só um fantasma do traço no fim. Para povos e fatos apagados da história.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "imagem": "Prancha de desenhos com fundo branco, de preferência larga (cerca de 1,4 vez a altura).",
+    "legenda": "Nome do grupo, embaixo da prancha. A borracha apaga a legenda também.",
+    "tempoEnvelhece": "Quando o papel começa a amarelar.",
+    "duracaoApaga": "Segundos que a borracha leva para apagar tudo. Menor é mais violento."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.046Z"
+  },
+  "usos": []
+}

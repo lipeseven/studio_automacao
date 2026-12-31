@@ -1,0 +1,25 @@
+{
+  "id": "afoga-escoa-c07",
+  "nome": "Afoga na bebida, escoa no rumor",
+  "descricao": "Tela cheia: a bebida sobe até cobrir a arte, com canecas boiando; quando o rumor chega ela escoa e revela a figura de quem se fala, com nome e seta; depois o chão escurece e olhos se abrem embaixo. Para quem sai do fundo do poço por causa de uma pista.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "proporcaoArte": "Largura dividida pela altura da imagem; mantém a seta no lugar certo.",
+    "tempoAfoga": "A bebida sobe desde o começo e cobre a tela nesta palavra.",
+    "tempoEscoa": "A bebida baixa e a arte volta a ficar nítida.",
+    "nome": "Nome curto ao lado da seta, até 10 letras.",
+    "alvoX": "Onde está a figura na imagem: 0 é a esquerda, 1 a direita.",
+    "alvoY": "Onde está a figura na imagem: 0 é o alto, 1 a base.",
+    "tempoNome": "O nome e a seta aparecem.",
+    "tempoOlhos": "O pé da tela escurece e os olhos se abrem.",
+    "tempoSobe": "A escuridão com olhos sobe mais um degrau."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.508Z"
+  },
+  "usos": []
+}

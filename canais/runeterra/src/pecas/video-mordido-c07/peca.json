@@ -1,0 +1,18 @@
+{
+  "id": "video-mordido-c07",
+  "nome": "Vídeo engolido no fim",
+  "descricao": "Vídeo limpo em tela cheia, sem nada por cima, até que duas mandíbulas se fecham e engolem a tela no fim. Para fechar um momento de ameaça e emendar na cena seguinte.",
+  "motor": "remotion",
+  "tecnica": "Cinemática limpa com saída própria",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "tempoFecha": "As mandíbulas se fecham em cerca de um terço de segundo. Deixe antes do fim do vídeo."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:15:24.638Z"
+  },
+  "usos": []
+}

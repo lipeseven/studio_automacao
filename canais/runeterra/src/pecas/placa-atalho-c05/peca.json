@@ -1,0 +1,40 @@
+{
+  "id": "placa-atalho-c05",
+  "nome": "Placa de falso atalho",
+  "descricao": "Página branca: a arte num quadro e, ao lado, um malandro encapuzado finca uma placa que aponta para um buraco; um viajante com o nariz no mapa passa e cai. Depois um medidor de perigo sobe e estoura. Para armadilhas contadas com ironia.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "placa": "Palavra da placa que engana, até 7 letras.",
+    "tempoPlaca": "A placa cai do alto e finca na areia.",
+    "tempoViajante": "O viajante sai de trás do quadro lendo o mapa.",
+    "tempoCai": "Ele chega ao buraco e cai; o tempo da caminhada vai até aqui.",
+    "medidor": "O que o medidor mede, até 18 letras.",
+    "tempoEstoura": "O ponteiro passa do vermelho e o medidor solta pedaços."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 720,
+      "altura": 690,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.118Z"
+  },
+  "usos": []
+}

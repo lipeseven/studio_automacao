@@ -1,0 +1,20 @@
+{
+  "id": "prova-destranca-c09",
+  "nome": "Prova destrancada",
+  "descricao": "Página branca: o quadro escuro, acorrentado e com cadeado numerado, se agita; na palavra o cadeado abre, as correntes caem e a arte acende. Paga a promessa da peça Duas provas lacradas.",
+  "motor": "remotion",
+  "tecnica": "Promessa de cobrança adiante",
+  "ajuda": {
+    "numero": "Número escrito no cadeado; o mesmo que foi prometido antes.",
+    "fonte": "Legenda embaixo do quadro com a fonte da prova. Até 26 letras.",
+    "tempoAgita": "O quadro treme cada vez mais até o cadeado abrir.",
+    "tempoAbre": "O cadeado abre, tudo cai e a arte ganha luz."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.631Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "desvio-contorna-c05",
+  "nome": "Desvio em volta da toca",
+  "descricao": "Página branca: a arte numa faixa no alto e, embaixo, a areia vista de cima. Uma caravana armada caminha, a rota reta dá numa toca e o caminho se curva numa volta enorme, enquanto olhos no buraco a acompanham. Para rotas que evitam um perigo.",
+  "motor": "remotion",
+  "tecnica": "Ficha no mapa com câmera que segue (adaptada: a rota se dobra)",
+  "ajuda": {
+    "tempoDesvio": "A linha tracejada da volta começa a ser riscada.",
+    "distancia": "Tamanho do desvio, até 16 letras (use | para quebrar a linha).",
+    "casa": "O que há no buraco, escrito em cima dele, até 12 letras.",
+    "tempoOlhos": "Olhos acendem na toca e passam a seguir a caravana."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1440,
+      "altura": 385,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:31:39.069Z"
+  },
+  "usos": []
+}

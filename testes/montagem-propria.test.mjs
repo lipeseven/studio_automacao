@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { verRascunho } from '@studio/edicao'
+import { gerarRascunho, verRascunho } from '@studio/edicao'
 import { guardarAjuste, produzirPropria } from '../nucleo/edicao/propria.mjs'
 
 async function ambiente(t) {
@@ -54,4 +54,13 @@ test('sem o Claude, um vídeo nunca escrito não sai', async (t) => {
   await rodar({ semClaude: true })
   assert.equal(registro.pedidos.length, 0)
   assert.match((await verRascunho('c', 'vertical', 'v', pasta)).erro, /precisa do Claude/)
+})
+
+test('montar um card que ainda não tem a pasta edicao/ não dá ENOENT', async (t) => {
+  const { pasta } = await ambiente(t)
+  await gerarRascunho('c', 'vertical', 'v', {}, pasta)
+  // O módulo vazio falha em segundo plano; espera terminar antes de apagar a pasta.
+  let r
+  do { await new Promise((ok) => setTimeout(ok, 50)); r = await verRascunho('c', 'vertical', 'v', pasta) } while (r.gerando)
+  assert.equal(r.etapa, 'erro')
 })

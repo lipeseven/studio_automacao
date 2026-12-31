@@ -1,0 +1,20 @@
+{
+  "id": "apaga-quer-c09",
+  "nome": "Apaga tudo, depois quer tudo",
+  "descricao": "Arte em tela cheia esfregada por uma borracha até a página ficar em branco; no branco nasce um buraco com olhos que, em vez de apagar, puxa a palavra para si e toma a tela. Para opor quem destrói a quem deseja.",
+  "motor": "remotion",
+  "tecnica": "Página ferida + troca de estado",
+  "ajuda": {
+    "tempoApaga": "A borracha começa a esfregar; termina pouco antes de o buraco nascer.",
+    "tempoNasce": "O buraco com olhos surge no centro da página em branco.",
+    "palavra": "Aparece acima do buraco e é sugada no fim. Até 9 letras.",
+    "tempoEngole": "O buraco cresce até cobrir tudo. Deixe uns 0,4 s até o fim da cena."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T05:30:03.546Z"
+  },
+  "usos": []
+}

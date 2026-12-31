@@ -1,0 +1,71 @@
+{
+  "id": "cai-na-partida-c03",
+  "nome": "Briga que cai no mapa",
+  "descricao": "Sobre um mapa em tela cheia, a folha de um conto traz dois rivais em círculos que se batem; eles saltam para fora do papel, que voa embora, e despencam dentro do mapa, onde continuam brigando. Para uma história que vira outra coisa.",
+  "motor": "remotion",
+  "tecnica": "Círculo citado sobre a arte",
+  "ajuda": {
+    "texto": "Título escrito na folha, até 14 letras.",
+    "tempoSai": "Os dois saltam do papel e a folha voa para fora da tela.",
+    "tempoCai": "Os dois despencam no mapa; o impacto vem 0,4 s depois.",
+    "pontoX": "Onde eles caem, em pixels da tela (0 a 1920).",
+    "pontoY": "Onde eles caem, em pixels da tela (0 a 1080)."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Mapa",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Rival da esquerda",
+      "largura": 380,
+      "altura": 380,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Rival da direita",
+      "largura": 380,
+      "altura": 380,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todos-os-campeoes-do-vazio-lillominecon8-b60d758f",
+    "em": "2026-12-31T04:25:41.380Z"
+  },
+  "usos": []
+}

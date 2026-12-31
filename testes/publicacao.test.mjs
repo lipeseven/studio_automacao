@@ -77,7 +77,7 @@ test('publicação: aprende, guarda, promove e só então apaga a pasta', async 
   assert.deepEqual(resumo.sons.map((s) => s.id), ['a', 'b'])
   assert.match(readFileSync(join(canal, 'dados/publicados/inteiro/resumo.md'), 'utf8'), /## Créditos para a descrição do vídeo\n\nSons usados/)
   assert.equal(readFileSync(capaDoPublicado('x', 'inteiro', pasta), 'utf8'), 'PNG')
-  assert.deepEqual((await listarPublicados('x', 'horizontal', pasta)).map((v) => v.titulo), ['Vídeo inteiro'])
+  assert.deepEqual((await listarPublicados('x', 'horizontal', pasta)).map((v) => [v.titulo, v.capa]), [['Vídeo inteiro', true]])
   assert.equal((await listarRegras('x', 'horizontal', pasta)).pendentes[0].regra, 'Usar vermelho nos destaques')
 })
 

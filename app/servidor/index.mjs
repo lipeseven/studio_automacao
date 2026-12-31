@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { pipeline } from 'node:stream'
 import { createReadStream, existsSync, statSync } from 'node:fs'
-import { extname, join, resolve, sep } from 'node:path'
+import { basename, extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { baixarLink, caminhoDoItem, editarItem, estadoDoAcervo, etiquetasDoAcervo, excluirItem, listarAcervo, receberArquivo, retomarAcervos } from '@studio/acervo'
 import { acharLogo, criar, ErroDeCanal, excluir, listar } from '@studio/canais'
@@ -12,14 +12,16 @@ import { estado } from '@studio/maquina'
 import { estadoDaFila } from '@studio/fila'
 import { correcoes } from '@studio/correcoes'
 import { ErroDeConta, adicionarConta, ativarConta, definirAutomatica, desistir, entrarNaConta, enviarCodigo, removerConta, verContas } from '@studio/claude'
-import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, aprovarRascunho, aprovarVoz, pedirRessincronizacao, verRessincronizacao, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { buscarSons, caminhoDoSom, confirmarSom, descartarSom, editarSom, informarLicenca, licencaDoAudio, trazerSom, aprovarPedido, decidirVideoDoPedido, descartarPedido, pedirParaCena, converterCena, desfazerAlteracao, editarCena, editarEntrada, destravarCapitulo, exigirImagemSolta, travarDeNovo, aprovarRascunho, aprovarVoz, pedirRessincronizacao, verRessincronizacao, caminhoDoRascunho, gerarRascunho, retomarRascunhos, verRascunho } from '@studio/edicao'
+import { aplicarDoChat, desfazerDoChat, falarNoChat, verChat } from '@studio/edicao/chat'
 import { escolherMomento, buscarNaInternet, confirmarTrechos, segurarCor, descartarImagem, gerarDirecao, procurarDeNovo, retomarDirecoes, trocarImagem, usarLink, verDirecao } from '@studio/direcao'
 import { caminhoDaEscuta, caminhoDoAudio, descartarEnvio, desfazerGravacao, editarGravacao, gerarVoz, prepararDeNovo, receberAudio, receberGravacao, retomarGravacoes, retomarVozes, verGravacao, verGravacaoDoCapitulo, verVoz, voltarAoAutomatico } from '@studio/voz'
-import { aprovarCapa, decidirImagem, pedirCorrecao, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa } from '@studio/capa'
+import { aprovarCapa, decidirImagem, pedirCorrecao, editarCapa, editarThumb, imagemDaCapa, mudarItensDaCapa, verCapa, verCapaB } from '@studio/capa'
 import { alterarRoteiro, aprovarRoteiro, conferirDeNovo, decidirAchado, verificarComLink, enviarRoteiro, gerarRoteiro, lerVersao, listarVersoes, restaurarVersao, retomarRoteiros, verRoteiro } from '@studio/roteiro'
 import { adicionarReferencia, anotarPropostaDoCanal, caminhoDoClipe, contarPropostasDoCanal, decidirPropostaDoCanal, excluirReferencia, listarPropostasDoCanal, listarReferencias, refazerReferencia, retomarReferencias, verReferencia } from '@studio/referencias'
 import { adicionar, decidir, editar, listarRegras, remover } from '@studio/regras'
-import { capaDoPublicado, listarPublicados, publicarVideo, resumoDoPublicado, retomarPublicacoes, verPublicacao } from '@studio/publicacao'
+import { capaDoPublicado, arquivoFinal, gerarYoutube, verYoutube, listarPublicados, publicarVideo, resumoDoPublicado, retomarPublicacoes, verPublicacao, avancarDocumento, decidirDocumento, refazerDocumento, verDocumento } from '@studio/publicacao'
+import { atenderPrevia, ROTA_DA_PREVIA } from './previa.mjs'
 import { criarVideo, excluirVideo, listarVideos, moverVideo, travarVideo, verVideo } from '@studio/videos'
 
 // Chaves de API ficam no .env da raiz (fora do git).
@@ -123,6 +125,9 @@ const filtrosDoAcervo = (q) => ({
   pular: q.get('pular'),
 })
 
+// Regra decidida ou mexida: se o documento de arte esperava por isso, o Claude começa a proposta (sem segurar a resposta).
+const andarDocumento = (id, formato) => void avancarDocumento(id, formato).catch((e) => console.error(`direção de arte ${id}: ${e.message}`))
+
 // Canais com a contagem de regras esperando aprovação, por formato.
 async function canaisComPendentes() {
   return Promise.all(
@@ -132,7 +137,8 @@ async function canaisComPendentes() {
       for (const formato of canal.erro ? [] : canal.formatos) {
         // Arquivo estragado não derruba a tela inicial.
         const regras = await listarRegras(canal.id, formato).catch((e) => console.error(e))
-        pendentes[formato] = regras?.pendentes.length ?? 0
+        const documento = await verDocumento(canal.id, formato).catch((e) => console.error(e))
+        pendentes[formato] = (regras?.pendentes.length ?? 0) + (documento?.estado === 'proposta' ? 1 : 0)
         propostas[formato] = (await contarPropostasDoCanal(canal.id, formato).catch((e) => console.error(e))) ?? 0
       }
       return { ...canal, pendentes, propostas }
@@ -145,6 +151,13 @@ async function atender(req, res) {
   if (REDE && !privado(req.socket.remoteAddress)) return json(res, 403, { erro: 'Só a rede local.' })
   const url = new URL(req.url, 'http://localhost')
   const caminho = url.pathname
+  if (caminho === '/api/chat') {
+    const lugar = (o) => ({ canal: String(o.canal ?? ''), formato: String(o.formato ?? ''), video: String(o.video ?? '') })
+    if (req.method === 'GET') return json(res, 200, await verChat(lugar(Object.fromEntries(url.searchParams))))
+    const corpo = await corpoJson(req) // exigir JSON barra pedido vindo de outra página
+    const { fim, ...conversa } = corpo.acao === 'aplicar' ? await aplicarDoChat(lugar(corpo), String(corpo.id ?? '')) : corpo.acao === 'desfazer' ? await desfazerDoChat(lugar(corpo), String(corpo.id ?? '')) : await falarNoChat(lugar(corpo), corpo.texto)
+    return json(res, 200, conversa)
+  }
   if (caminho === '/api/maquina' && req.method === 'GET') return json(res, 200, await estado())
   if (caminho === '/api/claude' && req.method === 'GET') return json(res, 200, await verContas())
   const conta = req.method === 'POST' && caminho.match(/^\/api\/claude\/(adicionar|ativar|automatica|entrar|codigo|remover|desistir)$/)
@@ -182,6 +195,22 @@ async function atender(req, res) {
       return enviar(logo.caminho, res)
     }
   }
+  const documento = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/documento\/([a-z]+)$/)
+  if (documento) {
+    const [, id, formato] = documento
+    if (req.method === 'GET') return json(res, 200, await verDocumento(id, formato))
+    if (req.method === 'POST') {
+      const { aprovar, refazer } = await corpoJson(req)
+      try {
+        if (refazer === true) await refazerDocumento(id, formato)
+        else if (typeof aprovar === 'boolean') await decidirDocumento(id, formato, aprovar)
+        else throw new ErroDeCanal('Diga se aprova ou descarta.')
+      } finally {
+        andarDocumento(id, formato)
+      }
+      return json(res, 200, {})
+    }
+  }
   const regras = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/regras\/([a-z]+)(?:\/([0-9a-f-]+))?$/)
   if (regras) {
     const [, id, formato, idRegra] = regras
@@ -189,22 +218,26 @@ async function atender(req, res) {
     if (req.method === 'POST' && !idRegra) {
       const { regra } = await corpoJson(req)
       await adicionar(id, formato, regra)
+      andarDocumento(id, formato)
       return json(res, 201, {})
     }
     if (req.method === 'PUT' && !idRegra) {
       const { de, para } = await corpoJson(req)
       await editar(id, formato, de, para)
+      andarDocumento(id, formato)
       return json(res, 200, {})
     }
     if (req.method === 'DELETE' && !idRegra) {
       const { regra } = await corpoJson(req)
       await remover(id, formato, regra)
+      andarDocumento(id, formato)
       return json(res, 200, {})
     }
     if (req.method === 'POST' && idRegra) {
       const { aprovar } = await corpoJson(req)
       if (typeof aprovar !== 'boolean') throw new ErroDeCanal('Diga se aprova ou reprova.')
       await decidir(id, formato, idRegra, aprovar)
+      andarDocumento(id, formato)
       return json(res, 200, {})
     }
   }
@@ -220,17 +253,18 @@ async function atender(req, res) {
       if (acao === 'achados' && numero !== undefined && depois === 'link') return json(res, 200, await verificarComLink(id, formato, video, Number(numero), corpo.url))
       if (acao === 'achados' && numero !== undefined) return json(res, 200, await decidirAchado(id, formato, video, Number(numero), corpo.decisao))
       if (acao === 'alterar') return json(res, 200, await alterarRoteiro(id, formato, video, corpo.pedido))
-      if (acao === 'gerar') return json(res, 200, await gerarRoteiro(id, formato, video, corpo.instrucao, corpo.estrutura))
+      if (acao === 'gerar') return json(res, 200, await gerarRoteiro(id, formato, video, corpo.instrucao, corpo.estrutura, undefined, { link: typeof corpo.link === 'string' ? corpo.link : null }))
       if (acao === 'aprovar') return json(res, 200, await aprovarRoteiro(id, formato, video))
       if (acao === 'conferir') return json(res, 200, await conferirDeNovo(id, formato, video, corpo.tudo === true))
     }
   }
-  const capa = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/capa\/([a-z]+)\/([a-z0-9-]+)(?:\/(imagem|aprovar|itens|thumb|correcao|confirmar))?(?:\/(\d{1,3}))?$/)
+  const capa = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/capa\/([a-z]+)\/([a-z0-9-]+)(?:\/(imagem|imagem-b|b|aprovar|itens|thumb|correcao|confirmar))?(?:\/(\d{1,3}))?$/)
   if (capa) {
     const [, id, formato, video, acao, numero] = capa
     if (req.method === 'GET' && !acao) return json(res, 200, await verCapa(id, formato, video))
-    if (req.method === 'GET' && acao === 'imagem') {
-      const arquivo = await imagemDaCapa(id, video)
+    if (req.method === 'GET' && acao === 'b') return json(res, 200, await verCapaB(id, formato, video))
+    if (req.method === 'GET' && (acao === 'imagem' || acao === 'imagem-b')) {
+      const arquivo = await imagemDaCapa(id, video, undefined, acao === 'imagem-b')
       if (!existsSync(arquivo)) return json(res, 404, { erro: 'A capa ainda não foi montada.' })
       return servirComFaixa(req, res, arquivo, 'image/png', 'no-cache')
     }
@@ -239,6 +273,7 @@ async function atender(req, res) {
       if (acao === 'aprovar') return json(res, 200, await aprovarCapa(id, formato, video, corpo.aprovar !== false))
       if (acao === 'correcao') return json(res, 200, await pedirCorrecao(id, formato, video, corpo.texto))
       if (acao === 'confirmar') return json(res, 200, await decidirImagem(id, formato, video, numero === undefined ? null : Number(numero), corpo.aceitar === true))
+      if (acao === 'b') return json(res, 200, await editarThumb(id, formato, video, corpo, undefined, true))
       if (acao === 'thumb') return json(res, 200, await editarThumb(id, formato, video, corpo))
       if (acao === 'itens' && numero !== undefined) return json(res, 200, await editarCapa(id, formato, video, Number(numero), corpo))
       if (acao === 'itens') return json(res, 200, await mudarItensDaCapa(id, formato, video, { adicionar: corpo.adicionar, remover: corpo.remover }))
@@ -310,6 +345,8 @@ async function atender(req, res) {
       if (acao === 'procurar') return json(res, 200, await procurarDeNovo(id, formato, video))
       if (acao === 'cor') { await segurarCor(id, formato, video, Number(corpo.capitulo), String(corpo.trecho), corpo.cor); return json(res, 200, {}) }
       if (acao === 'confirmar') return json(res, 200, { confirmados: await confirmarTrechos(id, formato, video, { capitulo: Number.isInteger(corpo.capitulo) ? corpo.capitulo : null, trecho: typeof corpo.trecho === 'string' ? corpo.trecho : null }) })
+      // Trocar a imagem de um trecho respeita a trava do capítulo.
+      if (trecho) await exigirImagemSolta(id, video, Number(capitulo))
       if (acao === 'descartar' && trecho) return json(res, 200, await descartarImagem(id, formato, video, Number(capitulo), trecho))
       if (acao === 'internet' && trecho) return json(res, 200, await buscarNaInternet(id, formato, video, Number(capitulo), trecho, undefined, { so: corpo.so === 'video' ? 'video' : null }))
       if (acao === 'link' && trecho) return json(res, 200, await usarLink(id, formato, video, Number(capitulo), trecho, corpo.link))
@@ -317,6 +354,7 @@ async function atender(req, res) {
       if (acao === 'trecho' && trecho) return json(res, 200, await trocarImagem(id, formato, video, Number(capitulo), trecho, typeof corpo.item === 'string' ? corpo.item : null))
     }
   }
+  if (req.method === 'GET' && ROTA_DA_PREVIA.test(caminho)) return atenderPrevia(req, res, caminho, servirComFaixa)
   const rascunho = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)(?:\/(gerar|aprovar|video|desfazer|pedido-aprovar|pedido-descartar|pedido-video))?$/)
   if (rascunho) {
     const [, id, formato, video, acao] = rascunho
@@ -336,7 +374,7 @@ async function atender(req, res) {
       if (acao === 'desfazer') return json(res, 200, await desfazerAlteracao(id, formato, video, String(corpo.id ?? ''), { dispensar: corpo.dispensar === true }))
     }
   }
-  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter|pedido|som)\/(\d{1,3})(?:\/([\w-]+))?$/)
+  const edicaoManual = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/rascunho\/([a-z]+)\/([a-z0-9-]+)\/(cena|entrada|converter|pedido|som|destravar|travar)\/(\d{1,3})(?:\/([\w-]+))?$/)
   if (edicaoManual && req.method === 'POST') {
     const [, id, formato, video, tipo, cap, cena] = edicaoManual
     const corpo = await corpoJson(req, tipo === 'som' ? 200_000 : undefined)
@@ -344,6 +382,8 @@ async function atender(req, res) {
     if (tipo === 'cena' && cena) return json(res, 200, await editarCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'converter' && cena) return json(res, 200, await converterCena(id, formato, video, Number(cap), cena, corpo))
     if (tipo === 'pedido' && cena) return json(res, 200, await pedirParaCena(id, formato, video, Number(cap), cena, corpo))
+    if (tipo === 'destravar') return json(res, 200, await destravarCapitulo(id, formato, video, Number(cap)))
+    if (tipo === 'travar') return json(res, 200, await travarDeNovo(id, formato, video, Number(cap)))
     if (tipo === 'entrada') return json(res, 200, await editarEntrada(id, formato, video, Number(cap), corpo.entrada ?? null))
   }
   // Sons do formato: ouvir, procurar (acervo e Freesound), trazer, confirmar e descartar; e a licença de um áudio do acervo.
@@ -395,7 +435,7 @@ async function atender(req, res) {
     }
     if (req.method === 'GET') return json(res, 200, await verPublicacao(id, formato, video))
     // corpoJson exige o cabeçalho de JSON: pedido vindo de outra página é barrado pelo navegador.
-    if (req.method === 'POST' && video && !arquivo) { await corpoJson(req); return json(res, 200, await publicarVideo(id, formato, video)) }
+    if (req.method === 'POST' && video && !arquivo) { const corpo = await corpoJson(req); return json(res, 200, await publicarVideo(id, formato, video, undefined, { link: corpo.link })) }
   }
   const clipe = req.method === 'GET' && caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/clipes\/([a-z]+)\/([\w-]{11})\/([0-9a-f]{10}_\d+\.mp4)$/)
   if (clipe) {
@@ -438,6 +478,20 @@ async function atender(req, res) {
       if (typeof corpo.nota === 'string') await anotarPropostaDoCanal(id, formato, proposta, corpo.nota)
       else await decidirPropostaDoCanal(id, formato, proposta, corpo.estado)
       return json(res, 200, {})
+    }
+  }
+  const youtube = caminho.match(/^\/api\/canais\/([a-z0-9-]+)\/youtube\/([a-z]+)\/([a-z0-9-]+)(?:\/(pasta))?$/)
+  if (youtube) {
+    const [, id, formato, video, acao] = youtube
+    if (req.method === 'GET' && !acao) return json(res, 200, await verYoutube(id, formato, video))
+    if (req.method === 'POST') {
+      await corpoJson(req)
+      if (!acao) return json(res, 200, await gerarYoutube(id, formato, video))
+      // Abre uma janela nesta máquina: só faz sentido (e só vale) para quem está nela.
+      if (!/^(::ffff:)?127\.|^::1$/.test(req.socket.remoteAddress ?? '')) return json(res, 403, { erro: 'A pasta só abre no computador da Oficina.' })
+      const arquivo = await arquivoFinal(id, formato, video)
+      spawn('explorer', [`/select,"${arquivo}"`], { detached: true, windowsVerbatimArguments: true }).unref()
+      return json(res, 200, { arquivo: basename(arquivo) })
     }
   }
   const correcao = caminho.match(/^\/api\/correcoes(?:\/([0-9a-f]{8})(?:\/(responder|autorizar|tentar)|\/imagem\/(\d\.(?:png|jpg|webp)))?)?$/)

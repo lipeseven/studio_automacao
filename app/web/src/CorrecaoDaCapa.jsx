@@ -32,7 +32,7 @@ export function useCorrecaoDaCapa({ canal, formato, video, capa, recarregar, faz
         </form>
       )}
       {corrigindo && <div className="cp-barra" role="progressbar" aria-label="Claude corrigindo a capa"><i /><span>{correcao.etapa}… {Math.max(0, Math.round((Date.now() - correcao.inicio) / 1000))} s</span></div>}
-      {correcao && !corrigindo && (
+      {correcao && !corrigindo && !capa.aprovada && (
         <div className={`cp-resposta${correcao.estado === 'erro' ? ' cp-resposta-erro' : ''}`}>
           <b>Seu pedido:</b> {correcao.pedido}<br />
           {correcao.estado === 'erro' ? <><b>Falhou:</b> {correcao.erro}</> : <><b>Claude:</b> {correcao.resposta}</>}

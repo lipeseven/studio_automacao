@@ -81,10 +81,12 @@ export async function pedirAoClaude(pedido, { tarefa = 'outra', minutos = 15, co
     // Cada tentativa (uma por conta) entra na medição.
     return await comTrocaDeConta(async (conta, env) => {
       const inicio = Date.now()
+      // Pedido em função é montado a cada tentativa: a que vem depois de um corte aproveita o que ficou no disco.
+      const texto = typeof pedido === 'function' ? await pedido() : pedido
       let resultado = null
       let erro = ''
       try {
-        const { codigo, saida, erros, estourou } = await executar(args, pedido, minutos, env, cwd)
+        const { codigo, saida, erros, estourou } = await executar(args, texto, minutos, env, cwd)
         resultado = lerResultado(saida)
         if (estourou) throw new Error(`o Claude passou de ${minutos} min e foi interrompido`)
         if (codigo !== 0 || !resultado || resultado.is_error) {

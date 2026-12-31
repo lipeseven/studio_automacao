@@ -13,10 +13,12 @@ export function CardPublicado({ canal, formato, video }) {
         <img src={urlDaCapaPublicada(canal, formato, video.id)} alt="" loading="lazy" />
         <b>{video.titulo}</b>
       </button>
+      {video.documento && <p className={`dc-selo dc-${video.documento}`}>{{ esperando: 'Direção de arte: decida as regras', gerando: 'Direção de arte: o Claude está escrevendo…', proposta: 'Direção de arte: proposta esperando você', erro: 'Direção de arte: a proposta falhou' }[video.documento]}</p>}
       {aberto && (
         <div className="pb-resumo">
           <p>{video.capitulos.join(' · ')}</p>
           <p>{video.regras} {video.regras === 1 ? 'regra proposta' : 'regras propostas'}, {video.pecas} {video.pecas === 1 ? 'peça nova' : 'peças novas'}</p>
+          {video.link && <a href={video.link} target="_blank" rel="noreferrer">Abrir o vídeo no ar</a>}
           <a href={urlDoResumo(canal, formato, video.id)} target="_blank" rel="noreferrer">Ver o resumo completo</a>
         </div>
       )}

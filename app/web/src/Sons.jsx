@@ -59,6 +59,22 @@ function Volume({ valor, tipo, ocupado, mudar }) {
   )
 }
 
+// Por quanto tempo o efeito toca, do começo dele. No máximo, o som inteiro (em gravação longa o pedaço fica declarado).
+function Duracao({ valor, total, ocupado, mudar }) {
+  const max = Math.max(0.2, Math.floor(total * 10) / 10)
+  const atual = Math.round(Math.min(max, valor ?? Math.min(LONGO, max)) * 10) / 10
+  const [v, setV] = useState(atual)
+  useEffect(() => setV(atual), [atual])
+  const gravar = () => v !== atual && mudar(v >= max && total <= LONGO ? null : v)
+  return (
+    <label className="sn-volume" title="Onde o som para: arraste para a esquerda para cortar o final">
+      <span>Duração</span>
+      <input type="range" min="0.2" max={max} step="0.1" value={v} disabled={ocupado} onChange={(e) => setV(Number(e.target.value))} onPointerUp={gravar} onKeyUp={gravar} onBlur={gravar} />
+      <output>{v.toFixed(1)} s</output>
+    </label>
+  )
+}
+
 // Barra animada com o tempo decorrido, para o que não dá para medir.
 function Andando({ texto }) {
   const [desde] = useState(Date.now)
@@ -263,11 +279,22 @@ export function SonsDaCena({ canal, formato, video, cap, cena, info, rotulos, oc
             <LinhaDeSom key={i} duraNaTela={duraDoEfeito(e)} canal={canal} formato={formato} video={video} tipo="efeito" item={e} s={doCatalogo.get(e.som)} ocupado={ocupado} fazer={fazer} trocando={aberto === i} trocar={() => setAberto(aberto === i ? null : i)}
               mudar={(novo, texto) => gravar(trocarEm(som.efeitos, i, novo), texto)} tirar={() => { setAberto(null); gravar(trocarEm(som.efeitos, i, null), 'Som tirado da cena. Falta renderizar.') }}>
               <label className="sn-momento"><span>Quando</span>
-                <select value={e.em ?? 'inicio'} disabled={ocupado} onChange={(x) => { const { desvio, ...resto } = e; gravar(trocarEm(som.efeitos, i, { ...resto, em: x.target.value }), 'Momento do som trocado. Falta renderizar.') }}>
+                <select value={e.em ?? 'inicio'} disabled={ocupado} onChange={(x) => {
+                  const { desvio, ate, ...resto } = e
+                  // O fim escolhido só continua se ainda vier depois do novo começo.
+                  const fica = ate !== undefined && instante(ate) - instante(x.target.value) >= 0.05
+                  gravar(trocarEm(som.efeitos, i, { ...resto, em: x.target.value, ...(fica && { ate }) }), `Momento do som trocado${ate !== undefined && !fica ? '; o fim voltou a ser o do som' : ''}. Falta renderizar.`)
+                }}>
                   {!momentos.some(([k]) => k === (e.em ?? 'inicio')) && <option value={e.em}>{e.em} (não existe mais na cena)</option>}
                   {momentos.map(([k, t]) => <option key={k} value={k}>{t}{k === (e.em ?? 'inicio') && e.desvio ? ` (${e.desvio > 0 ? '+' : ''}${e.desvio} s)` : ''}</option>)}
                 </select>
               </label>
+              {!e.efeito && doCatalogo.get(e.som) && (
+                <Duracao total={doCatalogo.get(e.som).duracao - (e.de ?? 0)} valor={duraDoEfeito(e) ?? e.dura} ocupado={ocupado} mudar={(dura) => {
+                  const { ate, dura: antes, ...resto } = e
+                  gravar(trocarEm(som.efeitos, i, dura === null ? resto : { ...resto, dura }), `${dura === null ? 'O som toca até o fim' : `O som para em ${tamanho(dura)}`}. Falta renderizar.`)
+                }} />
+              )}
             </LinhaDeSom>
           ))}
         </ul>

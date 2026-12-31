@@ -68,15 +68,30 @@ const aprovada = (s) => !!s.cap?.pedacos && !s.cap.chegando && s.cap.textoHash =
 const travada = (s) => aprovada(s) && s.cap.travado === s.cap.aprovado
 const exigirSolto = (s) => { if (travada(s)) throw new ErroDeCanal('Esse capítulo já foi renderizado com a sua voz e está travado.') }
 
-export const capitulosTravados = async (id, video, pasta = PASTA_CANAIS) => new Set((await capitulosDe(id, video, pasta)).filter(travada).map((s) => s.n))
+// Destravado para corrigir: só a imagem e o vídeo das cenas mudam. A voz segue aprovada e travada, e o próximo render trava o capítulo de novo.
+const emCorrecao = (s) => travada(s) && !!s.cap.corrigindo
+
+export const capitulosTravados = async (id, video, pasta = PASTA_CANAIS) => new Set((await capitulosDe(id, video, pasta)).filter((s) => travada(s) && !emCorrecao(s)).map((s) => s.n))
+export const capitulosEmCorrecao = async (id, video, pasta = PASTA_CANAIS) => new Set((await capitulosDe(id, video, pasta)).filter(emCorrecao).map((s) => s.n))
+
+export async function marcarCorrecao(id, video, n, ligar, pasta = PASTA_CANAIS) {
+  const s = (await capitulosDe(id, video, pasta)).find((x) => x.n === Number(n))
+  if (!s || !travada(s)) throw new ErroDeCanal('Esse capítulo não está travado.')
+  await comTranca(s.dir, async () => {
+    const { corrigindo, ...cap } = await lerJson(join(s.dir, 'cap.json'), null)
+    await gravarJson(join(s.dir, 'cap.json'), ligar ? { ...cap, corrigindo: true } : cap)
+  })
+}
 
 // Chamado quando um render termina bem: trava os aprovados cuja voz já está no vídeo.
-export async function travarRenderizados(id, video, pasta = PASTA_CANAIS) {
+export async function travarRenderizados(id, video, pasta = PASTA_CANAIS, { depoisDoRender = false } = {}) {
   const noVideo = new Set((await gravadasDe(id, video, pasta)).map((g) => g.hash))
   for (const s of await capitulosDe(id, video, pasta)) {
-    if (!aprovada(s) || travada(s) || !noVideo.has(hashDaEdicao(s.cap))) continue
+    // Em correção, só um render terminado agora fecha o capítulo (ao ligar a Oficina a troca pode ainda não estar no vídeo).
+    const fecha = travada(s) ? depoisDoRender && emCorrecao(s) : aprovada(s) && noVideo.has(hashDaEdicao(s.cap))
+    if (!fecha) continue
     await comTranca(s.dir, async () => {
-      const cap = await lerJson(join(s.dir, 'cap.json'), null)
+      const { corrigindo, ...cap } = await lerJson(join(s.dir, 'cap.json'), null)
       await gravarJson(join(s.dir, 'cap.json'), { ...cap, travado: cap.aprovado })
     })
   }

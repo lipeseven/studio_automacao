@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { publicarVideo } from './api.js'
 import { CreditosDosSons } from './Sons.jsx'
+import { DocumentoDeArte } from './DocumentoDeArte.jsx'
 
 const SELO = { feito: '✓ feito', rodando: 'rodando…', erro: 'falhou', parado: 'na espera' }
 
@@ -9,6 +10,7 @@ export function Publicacao({ canal, formato, video, titulo, pub, recarregar, mud
   const [confirmando, setConfirmando] = useState(false)
   const [ocupado, setOcupado] = useState(false)
   const [aviso, setAviso] = useState(null)
+  const [link, setLink] = useState(pub.link ?? '')
   const antes = useRef(pub.estado)
 
   // Falha avisa ali, onde o Felipe está olhando. O sucesso troca a tela inteira (ver Video.jsx).
@@ -22,7 +24,7 @@ export function Publicacao({ canal, formato, video, titulo, pub, recarregar, mud
     setOcupado(true)
     setAviso(null)
     try {
-      await publicarVideo(canal, formato, video)
+      await publicarVideo(canal, formato, video, link)
       setConfirmando(false)
     } catch (e) {
       setAviso(e.message)
@@ -45,6 +47,10 @@ export function Publicacao({ canal, formato, video, titulo, pub, recarregar, mud
         <span className={`vz-selo ${rodando ? 'roda' : ''}`}>{rodando ? 'Publicando…' : pub.estado === 'erro' ? 'Parou' : 'Esperando você'}</span>
         {!confirmando && <button className="principal" disabled={rodando || ocupado} onClick={() => setConfirmando(true)}>{pub.estado === 'erro' ? 'Continuar de onde parou' : 'Vídeo publicado'}</button>}
       </header>
+      <label className="pb-link">
+        <span>Link do vídeo publicado</span>
+        <input type="url" value={link} disabled={rodando || ocupado} placeholder="https://youtu.be/…" onChange={(e) => setLink(e.target.value)} />
+      </label>
       {confirmando && !rodando && (
         <div className="pb-confirma" role="alertdialog" aria-label="Confirmar publicação">
           <p>
@@ -79,13 +85,15 @@ export function Publicacao({ canal, formato, video, titulo, pub, recarregar, mud
   )
 }
 
-export function Publicado({ titulo, pub, voltar }) {
+export function Publicado({ canal, formato, titulo, pub, voltar }) {
   return (
     <section className="roteiro cartao-roteiro vz-painel pb-fim" role="status">
       <h2>✓ {titulo} publicado</h2>
       <p>{pub.regras ? `${pub.regras} ${pub.regras === 1 ? 'regra nova espera' : 'regras novas esperam'} você em "Regras aprendidas".` : 'Nenhuma regra nova desta vez.'} {pub.pecas ? `${pub.pecas} ${pub.pecas === 1 ? 'peça entrou' : 'peças entraram'} na biblioteca.` : 'Nenhuma peça nova entrou na biblioteca.'}</p>
       <p>O resumo e a capa ficaram guardados e a pasta do vídeo foi apagada.</p>
+      {pub.link && <p><a href={pub.link} target="_blank" rel="noreferrer">Abrir o vídeo no ar</a></p>}
       <CreditosDosSons texto={pub.creditos} />
+      <DocumentoDeArte canal={canal} formato={formato} />
       <button className="principal" onClick={voltar}>Voltar ao quadro</button>
     </section>
   )

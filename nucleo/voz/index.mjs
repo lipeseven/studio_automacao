@@ -21,11 +21,11 @@ import { gravadaDaSecao } from './gravacao.mjs'
 import { secoesDoVideo } from './secoes.mjs'
 import { transcrever } from './whisper.mjs'
 
-export { aprovarGravacao, caminhoDaEscuta, capitulosTravados, travarRenderizados, descartarEnvio, desfazerGravacao, editarGravacao, gravacaoAprovada, prepararDeNovo, prepararGravadas, receberGravacao, retomarGravacoes, usarGravadas, verGravacao, verGravacaoDoCapitulo, voltarAoAutomatico } from './gravacao.mjs'
+export { aprovarGravacao, caminhoDaEscuta, capitulosEmCorrecao, capitulosTravados, marcarCorrecao, travarRenderizados, descartarEnvio, desfazerGravacao, editarGravacao, gravacaoAprovada, prepararDeNovo, prepararGravadas, receberGravacao, retomarGravacoes, usarGravadas, verGravacao, verGravacaoDoCapitulo, voltarAoAutomatico } from './gravacao.mjs'
 
 const dirVideo = pastaDoVideo
 const dirDe = (id, video, pasta) => join(dirVideo(id, video, pasta), 'voz')
-const CONCORRENCIA = 2 // o plano gratuito tem limite de uso: poucos pedidos ao mesmo tempo
+const CONCORRENCIA = 5 // o grátis deixa cada pedido lento, mas anda 5 ao mesmo tempo (medido em 30/12/2026)
 const TAMANHO_MAXIMO = 1800 // caracteres por pedido; parágrafos inteiros, nunca cortados no meio
 
 const VOZ_COMUM = fileURLToPath(new URL('../../voz.toml', import.meta.url))
@@ -176,7 +176,9 @@ async function produzir({ id, formato, video, pasta, dir, config, motor, secoes,
         const r = await gerarCapitulo({ dir, n: s.n, hash, texto: s.paragrafos, config, motor, chave })
         await comTranca(dir, async () => {
           const d = await lerJson(join(dir, 'voz.json'), { capitulos: [] })
-          d.capitulos = [...d.capitulos.filter((c) => c.hash !== hash), { n: s.n, hash, ...r, em: Date.now() }]
+          // Mesmo texto, áudio novo: a marca `tomada` muda a identidade, para o alinhamento e a montagem não usarem o que ouviram antes.
+          const refeita = d.capitulos.some((c) => c.hash === hash)
+          d.capitulos = [...d.capitulos.filter((c) => c.hash !== hash), { n: s.n, hash, ...r, em: Date.now(), ...(refeita && { tomada: Date.now().toString(36) }) }]
           d.fazendo = (d.fazendo ?? []).filter((n) => n !== s.n)
           await gravarJson(join(dir, 'voz.json'), d)
         })
@@ -209,8 +211,15 @@ async function produzir({ id, formato, video, pasta, dir, config, motor, secoes,
   }
   if (fazer.length) await registrarAtividade(id, formato, video, `Voz guia pronta: ${secoes.length} ${secoes.length === 1 ? 'capítulo' : 'capítulos'}, uma voz só`, 'ok', pasta)
   const estado = await verVoz(id, formato, video, pasta).catch(() => null)
-  if (estado?.pronta) await avancarVideo(id, formato, video, 'voz-guia', pasta)
+  if (!estado?.pronta) return
+  const v = await verVideo(id, formato, video, pasta)
+  if (v.passos[v.atual]?.id === 'voz-guia') await avancarVideo(id, formato, video, 'voz-guia', pasta)
+  // Voz refeita com o vídeo já adiante: quem tem a montagem (a edição) a atualiza.
+  else if (fazer.length) for (const ouvir of aoRefazer) await ouvir(id, formato, video, pasta)
 }
+
+const aoRefazer = []
+export const aoRefazerVoz = (ouvir) => aoRefazer.push(ouvir)
 
 // O áudio que vale para cada capítulo do roteiro de agora, achado pelo texto (nunca pela posição). Map n -> { hash, arquivo }.
 // No horizontal, a voz gravada pelo Felipe (já aprovada e ressincronizada) toma o lugar da voz guia; `guia` pede só a guia.
@@ -226,7 +235,7 @@ export async function vozesDoVideo(id, video, pasta = PASTA_CANAIS, { guia = fal
     if (!vertical && !config) continue
     const hash = vertical ? hashDoEnviado(dados.enviado, s) : hashDaSecao(config, s)
     const achado = dados.capitulos.find((c) => c.hash === hash && existsSync(join(dir, c.arquivo ?? '-')))
-    if (achado) vozes.set(s.n, { hash, arquivo: join(dir, achado.arquivo) })
+    if (achado) vozes.set(s.n, { hash: achado.tomada ? `${hash}-${achado.tomada}` : hash, arquivo: join(dir, achado.arquivo) })
   }
   return vozes
 }

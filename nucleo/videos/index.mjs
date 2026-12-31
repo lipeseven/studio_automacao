@@ -48,6 +48,10 @@ export const aoEntrarNoPasso = (passo, fazer) => ganchos.set(passo, fazer)
 const porteiros = new Map()
 export const antesDeSair = (passo, pode) => porteiros.set(passo, pode)
 
+// O que o passo espera do Felipe agora, dito por quem conhece o andamento dele; sem isto vale o texto fixo do passo.
+const pedidos = new Map()
+export const oQueFalta = (passo, dizer) => pedidos.set(passo, dizer)
+
 function dispararGancho(id, formato, video, pasta, antes, depois) {
   if (depois.atual === antes || depois.atual === null || depois.travado) return depois // travado: começa ao destravar (ver travarVideo)
   Promise.resolve(ganchos.get(passosDe(formato)[depois.atual]?.id)?.(id, formato, video, pasta)).catch((e) => console.error(`passo ${passosDe(formato)[depois.atual]?.id}: ${e.message}`))
@@ -68,7 +72,12 @@ function montar(id, { atual = null, alcancado = -1, travado = false, esteira: _,
   return { id, ...dados, atualizado: dados.atualizado ?? dados.criado, atual, alcancado, travado, etapa, passos }
 }
 
-const lerVideo = async (raiz, video, canal) => montar(video, await lerDados(raiz, video), canal)
+async function lerVideo(raiz, video, canal) {
+  const v = montar(video, await lerDados(raiz, video), canal)
+  const passo = v.passos[v.atual]
+  if (passo?.estado === 'voce') Object.assign(passo, await pedidos.get(passo.id)?.(join(raiz, video), v).catch(() => null))
+  return v
+}
 
 export async function listarVideos(id, formato, pasta = PASTA_CANAIS) {
   await exigirCanal(id, formato, pasta)
@@ -122,6 +131,15 @@ const alterar = (id, formato, video, pasta, mudar) =>
       await gravarJson(arquivo, dados)
     }
     return achar(id, formato, video, pasta)
+  })
+
+// Volta o card a um passo anterior sem começar nada nele (correção num vídeo pronto). Antes desse passo, o card fica onde está.
+export const voltarAoPasso = (id, formato, video, passo, pasta = PASTA_CANAIS) =>
+  alterar(id, formato, video, pasta, ({ atual }) => {
+    const i = passosDe(formato).findIndex((p) => p.id === passo)
+    if (i < 0 || atual === null || atual <= i) return null
+    registrarAtividade(id, formato, video, `O card voltou para "${passosDe(formato)[i].nome}"`, 'info', pasta)
+    return { atual: i, espera: null }
   })
 
 // Arrastar no quadro: começa o vídeo ou volta para refazer. Nada do que foi feito é apagado.

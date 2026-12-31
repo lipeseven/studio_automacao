@@ -8,6 +8,7 @@
 // no disco (os vídeos que a usam seguem renderizando), mas nunca mais é oferecida ao Diretor. Peça e histórico guardam o formato: o que
 // nasceu num formato não aparece para o outro.
 import { spawn } from 'node:child_process'
+import { folhasDeContato, textoDasFolhas } from './folha.mjs'
 import { freemem } from 'node:os'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
@@ -22,7 +23,7 @@ import { cameraDaCapa, esferaDoCapitulo, nomeDoCapitulo } from '@studio/capa'
 import { ErroDeCanal, estiloDoVideo, ler, listar, PASTA_CANAIS, pastaDoEstilo, pastaDoVideo, pastasDeVideos } from '@studio/canais'
 import { pedirAoClaude } from '@studio/claude'
 import { acompanhar, comTarefa, enfileirar } from '@studio/fila'
-import { antesDeSair, aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo } from '@studio/videos'
+import { antesDeSair, aoEntrarNoPasso, avancarVideo, limparRodando, marcarRodando, moverVideo, registrarAtividade, verVideo, voltarAoPasso } from '@studio/videos'
 import { aplicarVozNaDirecao, garantirDirecao, limparDaInternet, procurarVideoParaCena, restaurarTrecho, verDirecao } from '@studio/direcao'
 import { opcoesDaDirecao } from '@studio/direcao/opcoes'
 import { juntar, pendente } from './cartoes.mjs'
@@ -42,7 +43,7 @@ import { dicasDasPecas } from './ajuda.mjs'
 import { arquivoDoSom, limiteDeEfeitos, conferirSom, creditosDosSons, desfazerSom, erroDoItem, gravarSom, guardarSomRenderizado, lerSom, listarSons, arrumarSom, misturarVideo, porSoAVoz, opcoesDeSom, ligarEfeitos, sonsDoVideo, sonsPendentes, textoDosSons } from './som.mjs'
 import { buscaDeSomLigada, descartarSom as descartarDoCatalogo, sonsDosEfeitos, sonsQueFaltam, trazerSonsQueFaltam } from './sons.mjs'
 import { CAMPOS_DE_ENQUADRE, CAMPOS_DE_ENQUADRE_TEXTO, MAX_PONTOS_DE_CAMERA, enquadreAutomatico, limitesDoCampoDeEnquadre } from './enquadre.mjs'
-import { aprovarGravacao, caminhoDoAudio, capitulosTravados, travarRenderizados, gravacaoAprovada, prepararGravadas, usarGravadas, verGravacao, vozesDoVideo } from '@studio/voz'
+import { aoRefazerVoz, aprovarGravacao, caminhoDoAudio, capitulosEmCorrecao, capitulosTravados, marcarCorrecao, travarRenderizados, gravacaoAprovada, prepararGravadas, usarGravadas, verGravacao, vozesDoVideo } from '@studio/voz'
 import { alinhar } from '../direcao/alinhar.mjs'
 import { transcrever } from '../voz/whisper.mjs'
 import { conferirCorte } from '../voz/tomadas.mjs'
@@ -557,7 +558,17 @@ async function fazerIdentidade({ aoEsperar, contexto, ...dados }) {
   return arrumarIdentidade(JSON.parse(bruto.slice(ini, fim + 1)), dados.config)
 }
 
-export function promptDoCapitulo({ id, formato, video, canal, esfera, camera, capitulo, posicao, total, notas, trechos, identidade, pecas, historicoTexto, dirRel, erro, dados = '', modelos = '', sons = '' }) {
+// Peças que uma tentativa cortada no meio (cota) deixou no disco: ainda sem estado, porque o carimbo só vem no fim.
+export async function sobrasDoCorte(raiz, sufixo) {
+  const sobras = []
+  for (const e of await readdir(raiz, { withFileTypes: true }).catch(() => [])) {
+    if (e.isDirectory() && e.name.endsWith(sufixo) && motorDe(join(raiz, e.name)) && !(await lerJson(join(raiz, e.name, 'peca.json'), {}).catch(() => ({}))).estado) sobras.push(e.name)
+  }
+  return sobras
+}
+const avisoDeRetomada = (sobras, dirRel) => (sobras.length ? `\n\nUma tentativa anterior deste capítulo foi interrompida no meio e deixou no disco: ${sobras.join(', ')} (em src/pecas/). Antes de criar peça, leia essas e aproveite as que estiverem completas; confira também se ${dirRel}/linha.json já existe e continue dele. Não refaça o que está pronto.` : '')
+
+export function promptDoCapitulo({ id, formato, video, canal, esfera, camera, capitulo, posicao, total, notas, trechos, identidade, pecas, historicoTexto, dirRel, erro, dados = '', modelos = '', sons = '', folhas = '' }) {
   return `Você é um subagente do Diretor de edição de um vídeo do canal "${canal.nome}". Sua tarefa: montar o capítulo "${capitulo.titulo}" (${capitulo.duracao.toFixed(2)} s). O manual no seu contexto diz o formato da linha do tempo, como criar peças e as regras.
 
 As regras do canal, também no contexto, são OBRIGATÓRIAS e valem mais que a folha de estilo e que a identidade: cumpra todas.
@@ -576,7 +587,7 @@ Referências de estilo: o repertório inteiro está no contexto. Use a intençã
 
 Direção aprovada deste capítulo (o que aparece em cada trecho; os tempos são em segundos desde o começo do capítulo; "midia.arquivo" é o caminho dentro de public/ do vídeo):
 ${JSON.stringify(trechos, null, 1)}
-${dados}${modelos}${sons}
+${folhas}${dados}${modelos}${sons}
 Posição: capítulo ${posicao + 1} de ${total}. ${camera ? `Este capítulo abre com a câmera da capa (feita pelo sistema, por cima do seu trabalho): nos primeiros ${camera.duracao.toFixed(1)} s a capa inteira aparece com zoom no ícone deste capítulo e, nos últimos 0,35 s, some em fusão revelando a página. O trecho "capa" (o nome e o epíteto) é só dela: não ponha cena nele. Não ponha nada importante nesse intervalo e não crie campo "entrada" (ignorado): a primeira cena deve estar boa quando a câmera sair, em ${(camera.duracao - 0.35).toFixed(2)} s.` : posicao > 0 ? 'Ele pode ter uma entrada de capítulo (campo opcional "entrada" no linha.json, veja o manual): o capítulo anterior sai enquanto este entra, durante o começo dele.' : 'É o primeiro: não tem entrada de capítulo.'}
 ${notas ? `\nPedidos do Felipe para este vídeo (valem mais que a identidade e que a folha de estilo, e se aplicam ao que cada um disser respeito):\n${notas}\n` : ''}
 Tempo das trocas: qualquer troca de imagem, de layout ou de efeito num trecho novo começa no instante em que a primeira palavra desse trecho é dita (o campo "inicio" do trecho), nunca no meio da frase anterior nem depois do começo da nova. Se quiser sobreposição suave, a cena nova começa no "inicio" do trecho e a anterior termina um pouco depois.
@@ -832,6 +843,19 @@ async function alteracoesDe(id, video, pasta, dir) {
 }
 
 // ---------------------------------------------------------------- orquestração
+// O que a prévia ao vivo precisa para desenhar uma cena: a cena como está gravada, a identidade do vídeo, a peça e o public/.
+export async function materialDaPrevia(id, formato, video, n, cenaId, pasta = PASTA_CANAIS) {
+  await verVideo(id, formato, video, pasta)
+  const dir = dirDe(id, video, pasta)
+  const linha = await lerJson(join(dir, `cap-${nome2(n)}`, 'linha.json'), null)
+  const cena = linha?.cenas.find((c) => c.id === cenaId)
+  const identidade = await lerJson(join(dir, 'identidade.json'), null)
+  if (!cena || !identidade) throw new ErroDeCanal('Essa cena não existe mais. Recarregue a tela.')
+  if (arquivoDoClipe(join(dirPecas(id, pasta), cena.peca))) throw new ErroDeCanal('Cena feita em HyperFrames ou canvas ainda não tem prévia ao vivo.')
+  const arquivo = arqDaPeca(id, pasta, cena.peca)
+  return { canal: join(pasta, id), publico: join(dir, 'public'), identidade, fps: 60, titulo: linha.titulo ?? '', duracao: linha.duracao, pecas: existsSync(arquivo) ? { [cena.peca]: arquivo } : {} }
+}
+
 export async function verRascunho(id, formato, video, pasta = PASTA_CANAIS) {
   if (await montagemPropria(id, formato, pasta)) return verPropria(id, formato, video, pasta, rodandoAgora.has(`${id}/${video}`))
   const v = await verVideo(id, formato, video, pasta)
@@ -840,13 +864,14 @@ export async function verRascunho(id, formato, video, pasta = PASTA_CANAIS) {
   const identidade = await lerJson(join(dir, 'identidade.json'), null)
   const blocos = await lerJson(join(dir, 'blocos', 'blocos.json'), {})
   const travados = await capitulosTravados(id, video, pasta).catch(() => new Set())
+  const corrigindo = await capitulosEmCorrecao(id, video, pasta).catch(() => new Set())
   const capa = await lerJson(join(dirVideo(id, video, pasta), 'capa', 'capa.json'), { itens: [] })
   const capitulos = []
   for (const e of (await readdir(dir, { withFileTypes: true }).catch(() => [])).filter((x) => x.isDirectory() && x.name.startsWith('cap-')).sort((a, b) => a.name.localeCompare(b.name))) {
     const linha = await lerJson(join(dir, e.name, 'linha.json'), null)
     const n = Number(e.name.slice(4)) - 1
     const al = await lerJson(arqAlinhamento(id, video, pasta, n), null)
-    if (linha) capitulos.push({ n, travado: travados.has(n), som: await lerSom(dir, n), palavras: (al?.palavras ?? []).map((w) => ({ p: w.p, i: w.i, f: w.f })), titulo: linha.titulo, duracao: linha.duracao, cenas: linha.cenas, entrada: linha.entrada ?? null, camera: capa.itens.some((i) => i.item && semAcento(i.nome) === semAcento(nomeDoCapitulo(linha.titulo, capa.itens.map((x) => x.nome)))), bloco: !!blocos[n] && existsSync(join(dir, 'blocos', `cap-${nome2(n)}.mp4`)) })
+    if (linha) capitulos.push({ n, travado: travados.has(n), corrigindo: corrigindo.has(n), som: await lerSom(dir, n), palavras: (al?.palavras ?? []).map((w) => ({ p: w.p, i: w.i, f: w.f })), titulo: linha.titulo, duracao: linha.duracao, cenas: linha.cenas, entrada: linha.entrada ?? null, camera: capa.itens.some((i) => i.item && semAcento(i.nome) === semAcento(nomeDoCapitulo(linha.titulo, capa.itens.map((x) => x.nome)))), bloco: !!blocos[n] && existsSync(join(dir, 'blocos', `cap-${nome2(n)}.mp4`)) })
   }
   const gerando = rodandoAgora.has(`${id}/${video}`)
   const feito = await stat(join(dir, 'rascunho.mp4')).catch(() => null)
@@ -907,7 +932,7 @@ export async function gerarRascunho(id, formato, video, { refazer = null, tudo =
   if (rodandoAgora.has(chave)) return verRascunho(id, formato, video, pasta)
   // O pedido mexe na mesma linha do tempo que o render lê: ao mesmo tempo, a mudança dele ficaria fora do vídeo sem aviso.
   if (pedidosAtivos.has(chave)) throw new ErroDeCanal('Há um pedido ao Claude em andamento neste vídeo. Espere terminar para renderizar.')
-  if ((tudo || refazer !== null) && (await capitulosTravados(id, video, pasta).catch(() => new Set())).size) throw new ErroDeCanal('Há capítulos travados (já renderizados com a sua voz): não dá para montar de novo.')
+  if ((tudo || refazer !== null) && (await comVozFechada(id, video, pasta)).size) throw new ErroDeCanal('Há capítulos travados (já renderizados com a sua voz): não dá para montar de novo.')
   rodandoAgora.add(chave)
   const dir = dirDe(id, video, pasta)
   await mkdir(dir, { recursive: true })
@@ -916,8 +941,41 @@ export async function gerarRascunho(id, formato, video, { refazer = null, tudo =
   return verRascunho(id, formato, video, pasta)
 }
 
+const TRAVADO = 'Esse capítulo já foi renderizado com a sua voz e está travado.'
+const SO_IMAGEM = 'Capítulo destravado só para trocar imagem ou vídeo: texto, tempos e som continuam travados.'
+const emCorrecao = async (id, video, n, pasta) => (await capitulosEmCorrecao(id, video, pasta).catch(() => new Set())).has(Number(n))
+const comVozFechada = async (id, video, pasta) => new Set([...(await capitulosTravados(id, video, pasta).catch(() => new Set())), ...(await capitulosEmCorrecao(id, video, pasta).catch(() => new Set()))])
+// Imagem e vídeo: passa no capítulo solto e no destravado para correção.
+export async function exigirImagemSolta(id, video, n, pasta = PASTA_CANAIS) {
+  if ((await capitulosTravados(id, video, pasta).catch(() => new Set())).has(Number(n))) throw new ErroDeCanal(TRAVADO)
+  if (rodandoAgora.has(`${id}/${video}`) && (await emCorrecao(id, video, n, pasta))) throw new ErroDeCanal('O vídeo está sendo renderizado: espere terminar para trocar.')
+}
+// O resto (texto, tempos, som, pedido ao Claude): só no capítulo sem trava.
 const exigirSolto = async (id, video, n, pasta) => {
-  if ((await capitulosTravados(id, video, pasta).catch(() => new Set())).has(Number(n))) throw new ErroDeCanal('Esse capítulo já foi renderizado com a sua voz e está travado.')
+  await exigirImagemSolta(id, video, n, pasta)
+  if (await emCorrecao(id, video, n, pasta)) throw new ErroDeCanal(SO_IMAGEM)
+}
+
+// Vídeo pronto com uma imagem errada: o capítulo abre só para imagem e vídeo, sem mexer na voz. O card sai da Publicação e volta quando o render terminar.
+export async function destravarCapitulo(id, formato, video, n, pasta = PASTA_CANAIS) {
+  if (rodandoAgora.has(`${id}/${video}`)) throw new ErroDeCanal('O vídeo está sendo montado agora: espere terminar.')
+  const v = await verVideo(id, formato, video, pasta)
+  if (v.passos[v.atual]?.estado === 'rodando') throw new ErroDeCanal('Esse vídeo tem trabalho rodando agora. Espere terminar.')
+  await marcarCorrecao(id, video, n, true, pasta)
+  if (['render', 'publicacao'].includes(v.passos[v.atual]?.id)) await voltarAoPasso(id, formato, video, 'render', pasta)
+  await registrarAtividade(id, formato, video, `Capítulo ${Number(n) + 1} destravado para trocar imagem ou vídeo (a voz continua aprovada)`, 'aviso', pasta)
+  return verRascunho(id, formato, video, pasta)
+}
+
+// Desistiu da correção: só sem troca pendente.
+export async function travarDeNovo(id, formato, video, n, pasta = PASTA_CANAIS) {
+  const estado = await verRascunho(id, formato, video, pasta)
+  if (estado.gerando) throw new ErroDeCanal('O vídeo está sendo montado agora: espere terminar.')
+  if (estado.editados.includes(Number(n))) throw new ErroDeCanal('Há troca que ainda não está no vídeo: renderize (ou desfaça) antes de travar.')
+  await marcarCorrecao(id, video, n, false, pasta)
+  await registrarAtividade(id, formato, video, `Capítulo ${Number(n) + 1} travado de novo, sem mudança`, 'info', pasta)
+  await seguirSozinho(id, formato, video, pasta)
+  return verRascunho(id, formato, video, pasta)
 }
 
 // Andamento do render de cada capítulo, para a barra dele na tela: chave do vídeo -> { n: { etapa, pct, feito } }.
@@ -1085,6 +1143,7 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
         await andar('capitulos', `O Diretor está ajustando só a parte alterada: ${c.titulo}`, progresso())
       }
       const sufixo = `${pasta}/${id}/-c${nome2(posicao)}`
+      const folhas = ajuste ? '' : textoDasFolhas(`${dirRelBase}/cap-${nome2(c.n)}`, await folhasDeContato(pub, trechos.map((t) => t.midia?.arquivo), dirCap).catch(() => []))
       const desde = Date.now()
       let erro = ''
       let linha = null
@@ -1111,8 +1170,8 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
           const comum = { id, formato, video, posicao, capitulo: { titulo, duracao: c.duracao }, trechos, pecas: await pecasParaODiretor(id, formato, pasta), dirRel: `${dirRelBase}/cap-${nome2(c.n)}`, erro, dados: textoDosDados(dados, c.n), modelos: textoModelos, sons: textoDosSons(sons, opcoesSom, { duracao: c.duracao, dirRel: `${dirRelBase}/cap-${nome2(c.n)}`, ajuste: !!ajuste, busca: buscaSom }) }
           const prompt = ajuste
             ? promptDoAjuste({ ...comum, ...parteAlterada(guardado.palavras, palavras), afetadas: ajuste.afetadas })
-            : promptDoCapitulo({ ...comum, canal, esfera: esferas[c.n] ?? null, camera: cameras[c.n] ?? null, total: capitulos.length, notas, identidade, historicoTexto })
-          await pedirAoDiretor(prompt, { tarefa: ajuste ? 'ajuste-capitulo' : 'capitulo', contexto, escrever: [`canais/${id}/src/pecas`, `${dirRelBase}/cap-${nome2(c.n)}`], aoEsperar: (volta) => andar('capitulos', `Cota do Claude esgotada: retomo sozinho às ${volta}`, progresso()) })
+            : promptDoCapitulo({ ...comum, folhas, canal, esfera: esferas[c.n] ?? null, camera: cameras[c.n] ?? null, total: capitulos.length, notas, identidade, historicoTexto })
+          await pedirAoDiretor(ajuste ? prompt : async () => prompt + avisoDeRetomada(await sobrasDoCorte(dirPecas(id, pasta), `-c${nome2(posicao)}`), `${dirRelBase}/cap-${nome2(c.n)}`), { tarefa: ajuste ? 'ajuste-capitulo' : 'capitulo', contexto, escrever: [`canais/${id}/src/pecas`, `${dirRelBase}/cap-${nome2(c.n)}`], aoEsperar: (volta) => andar('capitulos', `Cota do Claude esgotada: retomo sozinho às ${volta}`, progresso()) })
         } catch (e) {
           if (servia) { await voltarAQueServia(); break }
           if (await voltarAoQueHavia(`o Diretor não pôde rodar (${String(e.message).split('\n')[0].slice(0, 140)})`)) return
@@ -1198,6 +1257,8 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
     const { renderBloco } = await import(pathToFileURL(join(RAIZ, 'motores', 'remotion', 'render.mjs')).href)
     const { juntar } = await import(pathToFileURL(join(RAIZ, 'motores', 'comum', 'video.mjs')).href)
     const arquivosDosBlocos = []
+    // Numa correção, os capítulos que seguem travados não são refeitos, mesmo que o código de uma peça tenha mudado desde então.
+    const fechados = (await capitulosEmCorrecao(id, video, pasta)).size ? await capitulosTravados(id, video, pasta) : new Set()
     const doCapitulo = {}
     rendersPorCapitulo.set(chave, doCapitulo)
     await mkdir(join(pub, 'transicao'), { recursive: true })
@@ -1227,6 +1288,7 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
         if (!usaFim) return rm(arqFim, { force: true })
         if (existsSync(saida)) await ultimoQuadro(saida, arqFim).catch(() => {}) // só atrapalha a transição do próximo
       }
+      if (fechados.has(c.n) && existsSync(saida)) { if (usaFim && !existsSync(arqFim)) await guardarFim(); doCapitulo[c.n] = { feito: true }; renderizados++; continue }
       if (blocos[c.n] === (await hash()) && existsSync(saida)) { if (!usaFim || !existsSync(arqFim)) await guardarFim(); await guardarLinha(); doCapitulo[c.n] = { feito: true }; renderizados++; continue }
       doCapitulo[c.n] = { etapa: 'Esperando a vez de renderizar', pct: 0 }
       await andar('renderizando', `Renderizando o capítulo "${c.titulo}" (${renderizados}/${capitulos.length}) em 1080p`, progresso())
@@ -1363,7 +1425,7 @@ async function produzir({ id, formato, video, pasta, dir, refazer, tudo, semClau
     const nv = ((await lerJson(join(dir, 'versao.json'), { n: 0 })).n ?? 0) + 1
     await gravarJson(join(dir, 'versao.json'), { n: nv, em: new Date().toISOString() })
     await gravarEstado(dir, { etapa: 'pronta', mensagem: '', erro: '', feitos: capitulos.length, total: capitulos.length })
-    await travarRenderizados(id, video, pasta)
+    await travarRenderizados(id, video, pasta, { depoisDoRender: true })
     const novas = (await lerPecas(id, pasta)).filter((p) => p.origem?.video === video && p.estado !== 'reprovada').length
     await registrarAtividade(id, formato, video, `Rascunho v${nv} pronto: ${capitulos.length} ${capitulos.length === 1 ? 'capítulo' : 'capítulos'} em 1080p${textoDoVolume(mixagem.volume)}${novas ? `, ${novas} peça(s) nova(s) criada(s) pelo Diretor` : ''}`, 'ok', pasta)
   } catch (e) {
@@ -1450,7 +1512,7 @@ function cenaBase(cena, tipo, arquivo, nome = '', dims = null) {
 
 // Troca o tipo da cena: sem imagem, imagem simples ou vídeo simples (peças base). A cena perde o layout próprio; início, fim e camada ficam.
 export async function converterCena(id, formato, video, capitulo, cenaId, { para, item, nome }, pasta = PASTA_CANAIS) {
-  await exigirSolto(id, video, capitulo, pasta)
+  await exigirImagemSolta(id, video, capitulo, pasta)
   if (rodandoAgora.has(`${id}/${video}`)) throw new ErroDeCanal('O rascunho está sendo feito agora: espere terminar para editar.')
   if (!['imagem', 'video', 'sem-imagem', 'auto'].includes(para)) throw new ErroDeCanal('Tipo de cena inválido.')
   const dir = dirDe(id, video, pasta)
@@ -1478,7 +1540,7 @@ export async function converterCena(id, formato, video, capitulo, cenaId, { para
 
 // mudanca: { props: { campo: valor }, midia: { campo: itemDoAcervo }, inicio, fim }. Cada campo precisa existir na cena e manter o tipo.
 export async function editarCena(id, formato, video, capitulo, cenaId, mudanca, pasta = PASTA_CANAIS) {
-  await exigirSolto(id, video, capitulo, pasta)
+  await exigirImagemSolta(id, video, capitulo, pasta)
   if (rodandoAgora.has(`${id}/${video}`)) throw new ErroDeCanal('O rascunho está sendo feito agora: espere terminar para editar.')
   const dir = dirDe(id, video, pasta)
   const arq = join(dir, `cap-${nome2(capitulo)}`, 'linha.json')
@@ -1489,6 +1551,11 @@ export async function editarCena(id, formato, video, capitulo, cenaId, mudanca, 
   // Campo de enquadramento de uma arte específica (ex.: focoX2) vale pelas regras do campo comum (focoX).
   const artes = await artesDaPeca(id, pasta, cena.peca)
   const comum = Object.fromEntries(artes.flatMap((a) => Object.entries(a.nomes ?? {}).map(([base, real]) => [real, base])))
+  if (await emCorrecao(id, video, capitulo, pasta)) {
+    const deEnquadre = (campo) => CAMPOS_DE_ENQUADRE.has(comum[campo] ?? campo) || !!CAMPOS_DE_ENQUADRE_TEXTO[comum[campo] ?? campo]
+    const outroTempo = ['inicio', 'fim'].some((k) => mudanca[k] !== undefined && Number(mudanca[k]) !== cena[k])
+    if (outroTempo || mudanca.modelos || !Object.keys(mudanca.props ?? {}).every(deEnquadre)) throw new ErroDeCanal(SO_IMAGEM)
+  }
   for (const [campo, valor] of Object.entries(mudanca.props ?? {})) {
     const base = comum[campo] ?? campo
     const texto = CAMPOS_DE_ENQUADRE_TEXTO[base]
@@ -1867,6 +1934,163 @@ export async function pedirParaCena(id, formato, video, capitulo, cenaId, { text
   return verRascunho(id, formato, video, pasta)
 }
 
+// ---------------------------------------------------------------- correção do chat (vale para o vídeo inteiro)
+const arqDaCorrecao = (dir) => join(dir, 'correcao-chat.json')
+async function arquivosDasPecas(id, pasta) {
+  const mapa = new Map()
+  for (const p of await lerPecas(id, pasta)) {
+    const arquivos = {}
+    for (const e of await readdir(join(dirPecas(id, pasta), p.id), { withFileTypes: true })) if (e.isFile()) arquivos[e.name] = await readFile(join(dirPecas(id, pasta), p.id, e.name), 'utf8')
+    mapa.set(p.id, arquivos)
+  }
+  return mapa
+}
+const mesmosArquivos = (a, b) => JSON.stringify(Object.entries(a ?? {}).sort()) === JSON.stringify(Object.entries(b ?? {}).sort())
+async function regravarPeca(id, pasta, peca, arquivos) {
+  const destino = join(dirPecas(id, pasta), peca)
+  await mkdir(destino, { recursive: true })
+  for (const [nome, texto] of Object.entries(arquivos)) await writeFile(join(destino, nome), texto)
+}
+
+const promptDaCorrecao = ({ canal, texto, capitulos, minhas, erro, sufixo }) => `Você é o Diretor de edição de um vídeo do canal "${canal.nome}". O Felipe pediu, pelo chat, uma correção que vale para o VÍDEO INTEIRO. O manual e as regras do canal (obrigatórias) estão no seu contexto.
+
+PEDIDO: ${texto}
+
+Linhas do tempo, uma por capítulo:
+${capitulos.map((c) => `- ${c.rel} (${c.titulo})`).join('\n')}
+
+Peças criadas para este vídeo (pode editar o código delas): ${minhas.join(', ') || 'nenhuma'}.
+Qualquer outra peça é da biblioteca, usada em outros vídeos: NÃO a edite. Para mudá-la aqui, copie-a para uma peça nova com o id terminado em ${sufixo} e aponte as cenas deste vídeo para a cópia.
+
+Antes de mudar, ache TODAS as ocorrências (Grep nas linhas do tempo e nas peças usadas). Mude só o que o pedido pede; mantenha as cenas, os ids e os tempos.${erro ? `\n\nATENÇÃO: o que você gravou deu este erro; corrija só ele:\n${erro}` : ''}
+Ao terminar, responda em até 3 frases o que mudou e em quais capítulos.`
+
+// Muda a montagem de todos os capítulos soltos. Recusa na hora o que não dá; o trabalho segue em `fim`. Se não passar na conferência, tudo volta.
+export async function corrigirVideo(id, formato, video, texto, pasta = PASTA_CANAIS, { etapa = () => {}, perguntar = pedirAoDiretor, compila = compilar } = {}) {
+  texto = String(texto ?? '').trim().slice(0, 2000)
+  if (texto.length < 8) throw new ErroDeCanal('Descreva a correção com um pouco mais de detalhe.')
+  if (await montagemPropria(id, formato, pasta)) throw new ErroDeCanal('Neste formato, peça o ajuste no painel Rascunho.')
+  const chave = `${id}/${video}`
+  const ocupado = () => { if (rodandoAgora.has(chave) || pedidosAtivos.has(chave)) throw new ErroDeCanal('O vídeo está sendo montado ou renderizado agora. Aplique quando terminar.') }
+  ocupado()
+  const dir = dirDe(id, video, pasta)
+  const direcao = await lerJson(join(dirVideo(id, video, pasta), 'direcao', 'direcao.json'), null)
+  const fechados = await comVozFechada(id, video, pasta)
+  const capitulos = (direcao?.capitulos ?? []).filter((c) => !fechados.has(c.n) && existsSync(join(dir, `cap-${nome2(c.n)}`, 'linha.json')))
+    .map((c) => ({ n: c.n, titulo: c.titulo, duracao: c.duracao, arq: join(dir, `cap-${nome2(c.n)}`, 'linha.json') }))
+  if (!capitulos.length) throw new ErroDeCanal('Não há capítulo montado e solto para corrigir.')
+  ocupado()
+  rodandoAgora.add(chave)
+
+  const fazer = async () => {
+    const tarefa = acompanhar({ nome: `Correção no vídeo: ${texto.slice(0, 50)}`, canal: id, tipo: 'pedido' })
+    const v = await verVideo(id, formato, video, pasta).catch(() => null)
+    const marca = 'O Claude está aplicando a sua correção no vídeo'
+    marcarRodando(id, video, v?.passos[v.atual]?.id ?? 'rascunho', marca)
+    let falhou = ''
+    try {
+      const canal = await ler(id, pasta)
+      const antes = await Promise.all(capitulos.map((c) => readFile(c.arq, 'utf8')))
+      const pecasAntes = await arquivosDasPecas(id, pasta)
+      const lidas = await lerPecas(id, pasta)
+      const minhas = lidas.filter((p) => p.estado === 'candidata' && p.origem?.video === video).map((p) => p.id)
+      const pub = join(dir, 'public')
+      const usadas = new Set(antes.flatMap((t) => JSON.parse(t).cenas.map((x) => x.peca)))
+      const vetadas = new Set(lidas.filter((p) => p.estado === 'reprovada' && !usadas.has(p.id)).map((p) => p.id))
+      // Só o que é deste vídeo pode voltar atrás: outra montagem do canal pode estar mexendo nas dela ao mesmo tempo.
+      const sufixo = `-ajuste-${Date.now().toString(36).slice(-4)}`
+      const doVideo = new Set([...usadas, ...minhas])
+      const nova = (p) => !pecasAntes.has(p) && p.endsWith(sufixo)
+      const conferir = (linha, c, ids) => validarLinha(linha, { capitulo: { duracao: c.duracao }, vetadas, pecasIds: ids, pub, inicios: [] })
+      const sistema = ['sem-imagem', 'imagem', 'video', PECA_3D]
+      const jaTinha = new Set(capitulos.flatMap((c, i) => conferir(JSON.parse(antes[i]), c, new Set([...sistema, ...pecasAntes.keys()]))))
+
+      // Devolve tudo ao que era: linhas do tempo, peças tocadas e sem as novas.
+      const voltar = async () => {
+        for (const [i, c] of capitulos.entries()) await writeFile(c.arq, antes[i])
+        for (const p of await lerPecas(id, pasta)) if (nova(p.id)) await rm(join(dirPecas(id, pasta), p.id), { recursive: true, force: true })
+        for (const [peca, arquivos] of pecasAntes) if (doVideo.has(peca)) await regravarPeca(id, pasta, peca, arquivos)
+        await regenerarRegistro(id, pasta)
+      }
+      let erro = ''
+      let resumo = ''
+      try {
+        const contextoDoDiretor = await contextoDaEdicao(canal, formato, pasta)
+        for (let tentativa = 0; tentativa < 2; tentativa++) {
+          await etapa(tentativa ? 'O Diretor está acertando um erro da própria correção' : 'O Diretor está aplicando a correção nos capítulos')
+          tarefa.etapa('O Diretor está aplicando a correção')
+          resumo = await perguntar(promptDaCorrecao({ canal, texto, capitulos: capitulos.map((c) => ({ ...c, rel: relativo(c.arq) })), minhas, erro, sufixo }), { tarefa: 'correcao-do-chat', minutos: 30, contexto: contextoDoDiretor, escrever: [relativo(dirPecas(id, pasta)), ...capitulos.map((c) => relativo(dirname(c.arq)))] })
+          // Peça da biblioteca não muda por causa de um vídeo.
+          for (const [peca, arquivos] of pecasAntes) if (doVideo.has(peca) && !minhas.includes(peca) && !mesmosArquivos(arquivos, (await arquivosDasPecas(id, pasta)).get(peca))) await regravarPeca(id, pasta, peca, arquivos)
+          await carimbarNovas(id, formato, video, pasta)
+          const pecas = await regenerarRegistro(id, pasta)
+          await etapa('Conferindo o que mudou')
+          const ids = new Set([...sistema, ...pecas.map((p) => p.id)])
+          const problemas = []
+          for (const c of capitulos) problemas.push(...conferir(await lerJson(c.arq, null), c, ids).filter((p) => !jaTinha.has(p)))
+          erro = problemas.join('\n') || (await compila(id, pasta) ?? '')
+          if (!erro) break
+        }
+        if (erro) throw new Error(`A correção não passou na conferência e nada mudou: ${resumoDoErro(erro).slice(0, 200)}`)
+      } catch (e) {
+        await voltar()
+        throw e
+      }
+
+      const pecasDepois = await arquivosDasPecas(id, pasta)
+      const codigoMudou = new Set([...pecasDepois.keys()].filter((p) => minhas.includes(p) && !mesmosArquivos(pecasAntes.get(p), pecasDepois.get(p))))
+      const mudados = []
+      for (const [i, c] of capitulos.entries()) {
+        const linha = await lerJson(c.arq, null)
+        const usaPecaMudada = linha.cenas.some((x) => codigoMudou.has(x.peca))
+        if (JSON.stringify(linha.cenas) === JSON.stringify(JSON.parse(antes[i]).cenas) && !usaPecaMudada) continue
+        // A marca faz o capítulo aparecer como pendente mesmo quando só o código da peça mudou.
+        await gravarJson(c.arq, { ...linha, revisao: Date.now() })
+        await ancorarArquivo(id, video, pasta, c.n)
+        await marcarEditado(dir, c.n)
+        mudados.push({ n: c.n, i })
+      }
+      if (!mudados.length) throw new Error(`Nada mudou no vídeo. ${String(resumo).trim().slice(0, 200)}`)
+      await gravarJson(arqDaCorrecao(dir), {
+        capitulos: await Promise.all(mudados.map(async ({ n, i }) => ({ n, antes: antes[i], depois: await readFile(capitulos.find((c) => c.n === n).arq, 'utf8') }))),
+        pecas: Object.fromEntries([...codigoMudou].map((p) => [p, pecasAntes.get(p)])),
+        novas: [...pecasDepois.keys()].filter(nova),
+      })
+      await registrarAtividade(id, formato, video, `Correção do chat aplicada em ${mudados.length} capítulo(s): "${texto.slice(0, 100)}"`, 'ok', pasta)
+      return { capitulos: mudados.map((m) => m.n + 1), resumo: String(resumo).trim().slice(0, 600) }
+    } catch (e) {
+      falhou = String(e.message).split('\n')[0]
+      await registrarAtividade(id, formato, video, `Correção do chat falhou: ${falhou}`, 'erro', pasta)
+      throw e
+    } finally {
+      rodandoAgora.delete(chave)
+      limparRodando(id, video, marca)
+      tarefa.fim(falhou)
+    }
+  }
+  return { fim: fazer() }
+}
+
+// Desfaz a última correção do chat, se nada foi mexido nesses capítulos depois dela.
+export async function desfazerCorrecaoDoChat(id, formato, video, pasta = PASTA_CANAIS) {
+  if (rodandoAgora.has(`${id}/${video}`)) throw new ErroDeCanal('O vídeo está sendo trabalhado agora: espere terminar.')
+  const dir = dirDe(id, video, pasta)
+  const foto = await lerJson(arqDaCorrecao(dir), null)
+  if (!foto) throw new ErroDeCanal('Não há correção do chat para desfazer.')
+  const arq = (n) => join(dir, `cap-${nome2(n)}`, 'linha.json')
+  const semMarcas = (t) => { const o = JSON.parse(t); delete o.ancoras; delete o.revisao; return JSON.stringify(o) }
+  for (const c of foto.capitulos) if (semMarcas(await readFile(arq(c.n), 'utf8')) !== semMarcas(c.depois)) throw new ErroDeCanal('Esses capítulos já mudaram depois da correção: não dá mais para desfazer por aqui.')
+  for (const [peca, arquivos] of Object.entries(foto.pecas)) await regravarPeca(id, pasta, peca, arquivos)
+  for (const c of foto.capitulos) {
+    await gravarJson(arq(c.n), { ...JSON.parse(c.antes), revisao: Date.now() })
+    await marcarEditado(dir, c.n)
+  }
+  for (const p of foto.novas) await rm(join(dirPecas(id, pasta), p), { recursive: true, force: true })
+  await regenerarRegistro(id, pasta)
+  await rm(arqDaCorrecao(dir), { force: true })
+  await registrarAtividade(id, formato, video, 'Correção do chat desfeita', 'info', pasta)
+}
+
 async function modelosDoPedido(id, formato, pasta, dir, canal) {
   const modelos = await modelosDoFormato(canal, formato, pasta)
   const fichas = join(dir, 'modelos3d.txt')
@@ -2150,6 +2374,19 @@ async function nascerVideo(id, formato, video, pasta) {
   try { await garantirDirecao(id, formato, video, pasta) } finally { limparRodando(id, video, marca) }
   await gerarRascunho(id, formato, video, {}, pasta)
 }
+// Voz guia refeita depois do vídeo montado: a direção e os tempos se acertam à fala nova e só o capítulo dela é renderizado.
+aoRefazerVoz(async (id, formato, video, pasta) => {
+  if (!existsSync(join(dirDe(id, video, pasta), 'rascunho.mp4')) || (await montagemPropria(id, formato, pasta))) return
+  const chave = `${id}/${video}`
+  if (rodandoAgora.has(chave) || pedidosAtivos.has(chave)) return void (await registrarAtividade(id, formato, video, 'A voz foi refeita enquanto o vídeo era trabalhado: quando terminar, refaça a voz do capítulo de novo para ela entrar no vídeo', 'aviso', pasta))
+  try {
+    await registrarAtividade(id, formato, video, 'Voz refeita: atualizando no vídeo só o que mudou', 'info', pasta)
+    await nascerVideo(id, formato, video, pasta)
+  } catch (e) {
+    await registrarAtividade(id, formato, video, `A voz nova não entrou no vídeo: ${String(e.message).split('\n')[0]}`, 'erro', pasta)
+  }
+})
+
 aoEntrarNoPasso('rascunho', (id, formato, video, pasta) =>
   nascerVideo(id, formato, video, pasta).catch((e) => console.error(`rascunho ${id}/${video}: ${e.message}`)))
 
@@ -2340,6 +2577,7 @@ async function faltaParaSair(id, formato, video, pasta) {
   const vozes = await vozesDoVideo(id, video, pasta)
   if ((await prepararGravadas(id, video, pasta)).some((g) => vozes.get(g.n)?.hash !== g.hash)) return 'O vídeo ainda não está com a sua voz aprovada. Ressincronize de novo.'
   if ((await lerJson(arqRessinc(id, video, pasta), {})).etapa !== 'aplicada') return 'A ressincronização ainda não terminou.'
+  if ((await capitulosEmCorrecao(id, video, pasta)).size) return 'Há capítulo destravado para correção. Renderize (ou trave de novo) no Storyboard.'
   const estado = await verRascunho(id, formato, video, pasta)
   if (!estado.pronta) return 'O vídeo com a sua voz ainda não ficou pronto.'
   if (estado.editados.length) return 'Há alterações que ainda não estão no vídeo. Renderize no Storyboard: depois o vídeo segue sozinho.'

@@ -3,6 +3,7 @@ import { gerarRascunho } from './api.js'
 import { Escolher } from './Capa.jsx'
 import { EdicaoManual } from './EdicaoManual.jsx'
 import { Gatilho } from './Gatilho.jsx'
+import { PreviaDaCena } from './PreviaDaCena.jsx'
 
 export const seg = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const resumoDosCampos = (props) =>
@@ -118,7 +119,7 @@ function EscolherModelo({ modelos, valor, vazio, aoMudar, ocupado }) {
   )
 }
 
-export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pedidos = [], pedir, aprovarPedido, descartarPedido, decidirVideo, soDiretor = [], rotulos = {}, ajuda = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
+export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pedidos = [], previa, pedir, aprovarPedido, descartarPedido, decidirVideo, soDiretor = [], rotulos = {}, ajuda = {}, palavras = [], canal, cena, salvar, converter, ocupado }) {
   const [convertendo, setConvertendo] = useState(null)
   const [nomeSem, setNomeSem] = useState(cena.props.nome ?? '')
   const [rascunho, setRascunho] = useState({})
@@ -128,6 +129,7 @@ export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pe
   const valor = (k) => (k in rascunho ? rascunho[k] : cena.props[k])
   // Edição manual (janela à parte): o enquadramento da arte e os recursos manuais que vierem. Só há enquadramento quando a peça lê zoom/foco e tem uma imagem.
   const [manual, setManual] = useState(false)
+  const [vendo, setVendo] = useState(false)
   const arte = Object.values(cena.props).map((x) => typeof x === 'string' && MIDIA.exec(x)).find((m) => m && m[1] === 'img')
   const temEnquadre = !!arte && ('zoomDe' in cena.props || 'focoX' in cena.props)
   // Peça com várias artes: uma entrada por imagem presente, com a moldura e os nomes de campo dela.
@@ -163,8 +165,24 @@ export function EditorDeCena({ modelos = [], camposDeModelo = [], artes = [], pe
     setErroJson('')
     salvar({ props, midia, ...(Object.keys(novosModelos).length && { modelos: novosModelos }), inicio: Number(inicio), fim: Number(fim) }, () => setRascunho({}))
   }
+  // A cena como ficaria se salvasse agora: os campos digitados por cima dos gravados (mídia e modelo trocados só depois de salvar).
+  const cenaDaPrevia = () => {
+    const props = { ...cena.props }
+    for (const [k, v] of Object.entries(rascunho)) {
+      const orig = cena.props[k]
+      if ((v && typeof v === 'object') || camposDeModelo.includes(k)) continue
+      try { props[k] = typeof orig === 'number' ? Number(v) : typeof orig === 'object' && orig !== null ? (Array.isArray(orig) && orig.every((x) => typeof x === 'string') ? String(v).split('\n').filter((l) => l.trim()) : JSON.parse(v)) : v } catch { /* JSON pela metade: fica o gravado */ }
+    }
+    return { ...cena, props, inicio: Number(inicio), fim: Number(fim) }
+  }
   return (
     <div className="rs-ed">
+      {previa && (
+        <>
+          <button type="button" className="rs-ed-manual pv-abrir" aria-expanded={vendo} onClick={() => setVendo(!vendo)}>{vendo ? 'Fechar a prévia' : 'Ver prévia ao vivo'}</button>
+          {vendo && <PreviaDaCena canal={canal} {...previa} cena={cenaDaPrevia()} rotulos={rotulos} aoMudar={(p) => setRascunho((r) => ({ ...r, ...Object.fromEntries(Object.entries(p).map(([k, v]) => [k, String(v)])) }))} />}
+        </>
+      )}
       <div className="rs-ed-tempos">
         <small className="rs-ed-ancora">⚓ Os tempos ficam presos às palavras do roteiro: com a sua voz, eles acompanham a fala.</small>
         {palavras.length ? (

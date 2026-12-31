@@ -9,6 +9,12 @@
 //   instrucoes({ video, dir, motivo, ajustes, erro, folhas }) -> pedido ao Diretor (motivo: primeira, voz, ajuste ou revisao)
 //   conferir({ video, dir, passo }) -> { marcas, erros, folhas }
 //   renderizar({ video, dir, marcas, tudo, passo }) -> caminho do .mp4 final
+// Opcionais:
+//   aoPublicar({ video, dir, passo })  a publicação chama antes de apagar a pasta do card, para o canal guardar o que reaproveita.
+//       Se lançar erro, nada é apagado e "Continuar de onde parou" chama de novo: precisa poder rodar mais de uma vez.
+//       passo(mensagem) conta o andamento (Fila e card).
+//   DIRECAO = 'arquivo.md'  documento de direção de arte, relativo à pasta do módulo. Depois que o Felipe decide as regras do vídeo
+//       publicado, o Opus propõe o texto novo e só o aprovado é gravado (nucleo/publicacao/documento.mjs).
 import { mkdir, readFile, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'

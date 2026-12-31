@@ -4,6 +4,7 @@ import { Barras, feitos, Menu, pendencias, quando } from './Card.jsx'
 import { Icone } from './Icone.jsx'
 import { Capa } from './Capa.jsx'
 import { Publicacao, Publicado } from './Publicacao.jsx'
+import { Youtube } from './Youtube.jsx'
 import { RascunhoNoCard } from './Rascunho.jsx'
 import { MontagemPropria } from './MontagemPropria.jsx'
 import { Roteiro } from './Roteiro.jsx'
@@ -116,6 +117,8 @@ function avisosDe(video, r, voz, dir, rasc, pub, g) {
     if (r.etapa === 'gerando') andamento = 'O Sonnet está escrevendo o roteiro.'
   } else if (passo === 'voz-guia' && voz && (voz.aviso || voz.erro) && !voz.gerando) {
     itens.push({ titulo: voz.erro ? 'A voz guia falhou' : 'A voz guia não pode ser gerada', texto: voz.erro || voz.aviso, etapa: 'voz-guia', botao: 'Ir para a voz guia', alvo: 'painel-voz' })
+  } else if (passo === 'render' && !rasc?.gerando && rasc?.capitulos?.some((c) => c.corrigindo)) {
+    itens.push({ titulo: 'Capítulo destravado para correção', texto: 'Troque a imagem ou o vídeo no Storyboard e renderize (sem Claude). O card volta sozinho para a Publicação.', etapa: passo, botao: 'Ir para o rascunho', alvo: 'painel-rascunho' })
   } else if ((passo === 'rascunho' || passo === 'render') && rasc?.erro && !rasc.gerando) {
     itens.push({ titulo: passo === 'render' ? 'O render final parou' : 'O rascunho falhou', texto: rasc.erro, etapa: passo, botao: 'Ir para o rascunho', alvo: 'painel-rascunho' })
   } else if (passo === 'rascunho' && dir?.erro && !dir.gerando) {
@@ -219,7 +222,7 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
         <span aria-hidden="true">/</span>
         <span>{video?.titulo}</span>
       </nav>
-      {publicado && <Publicado titulo={video.titulo} pub={pub} voltar={voltar} />}
+      {publicado && <Publicado canal={canal} formato={formato} titulo={video.titulo} pub={pub} voltar={voltar} />}
       {(falha || erro) && !publicado && <p className="ruim">{falha || erro}</p>}
       {video && !publicado && (
         <>
@@ -270,6 +273,7 @@ export function Video({ canal, formato, id, voltar, abrirStoryboard }) {
           <div className="video-layout">
             <div className="video-principal">
               <Avisos video={video} r={roteiro} voz={voz} dir={dir} rasc={rasc} pub={pub} g={grav} abrirStoryboard={abrirStoryboard} />
+              {naPublicacao && <Youtube canal={canal} formato={formato} video={id} versao={rasc?.versao} creditos={pub?.creditos} />}
               {naGravacao && grav && video.atual >= daGravacao && pub?.estado !== 'rodando' && <Gravacao canal={canal} formato={formato} video={id} passo={video.passos[video.atual]?.id} g={grav} rasc={rasc} recarregar={recarregarGrav} mudou={() => { recarregar(); recarregarRasc() }} abrirStoryboard={abrirStoryboard} />}
               {naPublicacao && pub && <Publicacao canal={canal} formato={formato} video={id} titulo={video.titulo} pub={pub} recarregar={recarregarPub} mudou={recarregar} />}
               {/* Publicando, o vídeo sai da tela: tocando, ele prende o arquivo e a pasta não pode ser apagada. */}

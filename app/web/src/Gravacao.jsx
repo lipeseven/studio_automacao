@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { agirNaGravacao, enviarGravacao, ressincronizarVideo, urlDoRascunho } from './api.js'
+import { agirNaGravacao, enviarGravacao, ressincronizarVideo, urlDoRascunho, abrirPastaDoFinal } from './api.js'
 import { RevisaoDaVoz, tempo } from './RevisaoDaVoz.jsx'
 
 const ACEITA = '.mp4,.mkv,.mov,.webm,.flv,.ts,.m4v,.avi,.mp3,.wav,.flac,.ogg,.opus,.m4a,.aac'
@@ -90,6 +90,7 @@ export function Gravacao({ canal, formato, video, passo, g, rasc, recarregar, mu
           {rasc.editados?.length > 0 && <p className="ruim">Há alterações que ainda não estão neste vídeo. Renderize no Storyboard.</p>}
           <div className="gv-acoes">
             <button type="button" onClick={abrirStoryboard}>Abrir storyboard</button>
+            <button type="button" onClick={() => abrirPastaDoFinal(canal, formato, video).then((r) => avisar(`Pasta aberta com “${r.arquivo}” selecionado`), (e) => avisar(e.message))}>Ir para a pasta do vídeo</button>
             <small>Assista se quiser: não há mais o que aprovar. Capítulo já renderizado com a sua voz fica travado.</small>
           </div>
         </div>

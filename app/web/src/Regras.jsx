@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { decidirRegra, listarRegras } from './api.js'
 import { Valendo } from './Valendo.jsx'
+import { DocumentoDeArte } from './DocumentoDeArte.jsx'
 
 export function Regras({ canal, formato, mudou }) {
   const [regras, setRegras] = useState(null)
@@ -30,6 +31,7 @@ export function Regras({ canal, formato, mudou }) {
   return (
     <div className="regras">
       {erro && <p className="ruim">{erro}</p>}
+      <DocumentoDeArte canal={canal} formato={formato} mudou={mudou} />
       {regras && (
         <>
           <h2>Esperando você</h2>

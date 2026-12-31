@@ -46,8 +46,11 @@ def voz_de(audio):
     return rms > max(np.percentile(rms, 10) * 4, np.percentile(rms, 95) * 0.08)
 
 
+IDIOMA = "pt"  # o trabalho pode pedir outro; "" deixa o Whisper descobrir (vídeo-modelo em outra língua)
+
+
 def ouvir(audio, inicio=0.0):
-    segmentos, _ = modelo.transcribe(audio, language="pt", word_timestamps=True, vad_filter=False, condition_on_previous_text=False, beam_size=5)
+    segmentos, _ = modelo.transcribe(audio, language=IDIOMA or None, word_timestamps=True, vad_filter=False, condition_on_previous_text=False, beam_size=5)
     return [{"p": p.word.strip(), "i": round(inicio + p.start, 3), "f": round(inicio + p.end, 3)} for s in segmentos for p in s.words or []]
 
 
@@ -77,6 +80,7 @@ def completar(palavras, audio, voz, a, b, fundo=0):
 
 
 for i, t in enumerate(trabalhos):
+    IDIOMA = t.get("idioma", "pt")
     audio = ler_audio(t["audio"])
     duracao = len(audio) / TAXA
     palavras = ouvir(audio)

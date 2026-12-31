@@ -154,3 +154,13 @@ test('thumb: devolve a caixa da figura, da palavra e das marcas, para o ímã da
     await rm(pasta, { recursive: true, force: true })
   }
 })
+
+test('cartaz: a barra quebra a palavra em duas linhas, na cor escolhida', async () => {
+  const { desenharThumb, ESTILOS } = await import('../nucleo/capa/thumb.mjs')
+  const sharp = (await import('sharp')).default
+  assert.ok(ESTILOS.cartaz.recortar)
+  const caixas = {}
+  const png = await desenharThumb({ estilo: 'cartaz', palavra: 'ELE NUNCA / SUBIU', cor: '#ffd21f', marcas: [] }, null, { largura: 640, altura: 360, caixas })
+  const { channels } = await sharp(png).stats()
+  assert.ok(channels[0].max > 200 && caixas.texto.h > 0.3)
+})

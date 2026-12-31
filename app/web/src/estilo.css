@@ -166,8 +166,19 @@ main:has(.quadro-de-producao) { max-width: none; padding-top: 28px; }
 .chat { position: fixed; right: 22px; bottom: 22px; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; --h: 255; }
 .chat-botao { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(135deg, #7b5cff, #00b8e6); box-shadow: 0 8px 28px rgb(123 92 255 / 0.55); }
 .chat-botao:hover { box-shadow: 0 0 30px rgb(0 212 255 / 0.7); }
-.chat-painel { width: 300px; min-height: 140px; padding: 16px; border: 1px solid var(--borda); border-radius: 16px; background: #101219; box-shadow: 0 20px 60px rgb(0 0 0 / 0.6); }
-.chat-painel p { margin-top: 8px; color: var(--apagado); font-size: 13px; }
+.chat-painel { display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 40px)); max-height: min(560px, calc(100vh - 120px)); padding: 16px; border: 1px solid var(--borda); border-radius: 16px; background: #101219; box-shadow: 0 20px 60px rgb(0 0 0 / 0.6); }
+.chat-painel p { font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-vazio { color: var(--apagado); }
+.chat-conversa { display: flex; flex-direction: column; gap: 8px; min-height: 90px; overflow-y: auto; }
+.chat-msg { max-width: 92%; padding: 8px 11px; border: 1px solid var(--borda); border-radius: 12px; align-self: flex-start; }
+.chat-msg.chat-eu { align-self: flex-end; background: rgb(123 92 255 / 0.2); border-color: rgb(123 92 255 / 0.5); }
+.chat-msg.chat-erro { border-color: rgb(255 90 90 / 0.6); }
+.chat-correcao { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--borda); display: grid; gap: 6px; }
+.chat-correcao small { color: var(--apagado); font-size: 12px; }
+.chat-barra { height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, #00b8e6, transparent) 0 0 / 50% 100% no-repeat, rgb(255 255 255 / 0.08); animation: chat-anda 1.2s linear infinite; }
+@keyframes chat-anda { from { background-position: -100% 0, 0 0; } to { background-position: 200% 0, 0 0; } }
+.chat-escrever { display: flex; gap: 8px; }
+.chat-escrever textarea { flex: 1; resize: none; min-width: 0; padding: 8px 10px; border: 1px solid var(--borda); border-radius: 10px; background: #0b0c11; color: inherit; font: inherit; font-size: 13px; }
 
 /* Regras aprendidas e contadores */
 .lateral .item { position: relative; }
@@ -1341,3 +1352,65 @@ em.gv-video { --h: 150; }
 .cp-resposta { margin: 10px 0; padding: 10px 14px; border: 1px solid hsl(var(--h) 80% 60% / .35); border-radius: 12px; line-height: 1.5; }
 .cp-resposta-erro { border-color: hsl(0 80% 60% / .6); }
 .cp-confirmar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid hsl(38 90% 60% / .5); color: hsl(38 90% 70%); }
+div.sb-travado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+div.sb-travado span { flex: 1 1 260px; }
+
+/* Modelar um vídeo */
+input.rt-link { width: 100%; margin-bottom: 10px; padding: 10px 12px; font: inherit; color: inherit; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; }
+input.rt-link:focus { outline: none; border-color: hsl(var(--h) 90% 60%); box-shadow: 0 0 0 3px hsl(var(--h) 90% 55% / 0.25); }
+.rt-modelo { margin: 0 0 12px; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; }
+.rt-modelo summary { cursor: pointer; }
+.rt-modelo pre { white-space: pre-wrap; font: inherit; font-size: 13px; opacity: 0.85; }
+
+/* Para o YouTube */
+.yt .yt-bloco { margin-top: 12px; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; background: rgba(255, 255, 255, 0.02); }
+.yt .yt-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.yt .yt-cab h3 { margin: 0; font-size: 14px; }
+.yt pre { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13.5px; line-height: 1.55; max-height: 260px; overflow: auto; user-select: text; }
+.yt .yt-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: stretch; }
+.yt .yt-descricao, .yt .yt-lado { display: flex; flex-direction: column; }
+.yt .yt-descricao .yt-bloco, .yt .yt-lado .yt-bloco { flex: 1; }
+.yt .yt-descricao pre { max-height: 520px; }
+@media (max-width: 900px) { .yt .yt-grade { grid-template-columns: 1fr; } }
+
+.pb-link { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; font-size: 13px; }
+.pb-link input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); color: inherit; font: inherit; }
+.pb-link input:focus { outline: none; border-color: hsl(var(--h, 210) 90% 60%); box-shadow: 0 0 0 3px hsl(var(--h, 210) 90% 60% / 0.2); }
+.pb-resumo a { display: block; }
+/* Alças de redimensionar e girar na prévia da thumb */
+.th-escolhida b { pointer-events: auto; width: 14px; height: 14px; border-radius: 3px; cursor: nwse-resize; }
+.th-escolhida b:nth-of-type(1) { left: -7px; top: -7px; }
+.th-escolhida b:nth-of-type(2) { right: -7px; top: -7px; cursor: nesw-resize; }
+.th-escolhida b:nth-of-type(3) { left: -7px; bottom: -7px; cursor: nesw-resize; }
+.th-escolhida b:nth-of-type(4) { right: -7px; bottom: -7px; }
+.th-girar { position: absolute; left: 50%; top: -30px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #22d3ff; pointer-events: auto; cursor: grab; text-decoration: none; }
+.th-girar::after { content: ''; position: absolute; left: 7px; top: 16px; width: 2px; height: 14px; background: #22d3ff; }
+
+/* Documento de direção de arte depois da publicação */
+.dc-caixa { display: grid; gap: 10px; margin-bottom: 24px; padding: 14px 16px; border: 1px solid hsl(var(--h) 100% 65% / 0.5); border-radius: 14px; background: #101219; box-shadow: 0 0 14px hsl(var(--h) 100% 60% / 0.15); text-align: left; }
+.dc-caixa h3 { font-size: 14px; }
+.dc-caixa h3 small { color: var(--apagado); font-weight: 400; margin-left: 6px; }
+.dc-caixa p { font-size: 13px; }
+.dc-lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.dc-lados > div { display: grid; align-content: start; gap: 4px; max-height: 420px; overflow: auto; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 12px; background: rgb(0 0 0 / 0.25); overflow-wrap: anywhere; }
+.dc-saiu { border-color: rgb(255 122 122 / 0.45) !important; }
+.dc-saiu b { color: var(--ruim); }
+.dc-entrou { border-color: hsl(150 80% 55% / 0.45) !important; }
+.dc-entrou b { color: hsl(150 80% 65%); }
+.dc-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.dc-selo { font-size: 12px; color: hsl(36 100% 70%); }
+.dc-selo.dc-gerando { color: #19e6d8; animation: dc-pulsa 1.4s ease-in-out infinite; }
+.dc-selo.dc-erro { color: var(--ruim); }
+@keyframes dc-pulsa { 50% { opacity: 0.45; } }
+
+/* Prévia ao vivo da cena */
+.pv-abrir { justify-self: start; }
+.pv { display: grid; gap: 8px; }
+.pv-quadro { position: relative; aspect-ratio: 16 / 9; border: 1px solid hsl(var(--h) 100% 65% / 0.5); border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 0 16px hsl(var(--h) 100% 60% / 0.2); }
+.pv-quadro iframe { width: 100%; height: 100%; border: 0; display: block; }
+.pv-ponto { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: hsl(var(--h) 100% 55% / 0.55); box-shadow: 0 0 0 1px #000, 0 0 12px hsl(var(--h) 100% 60%); cursor: grab; touch-action: none; }
+.pv-ponto.ativo { cursor: grabbing; transform: scale(1.25); }
+.pv-ponto span { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; color: #fff; background: rgb(0 0 0 / 0.75); border-radius: 6px; padding: 1px 6px; pointer-events: none; }
+.pv-tempo { display: flex; align-items: center; gap: 10px; }
+.pv-tempo input { flex: 1; min-width: 0; accent-color: #4dffc3; }
+.pv small { color: var(--apagado); font-size: 12px; }

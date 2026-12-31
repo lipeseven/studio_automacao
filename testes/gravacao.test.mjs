@@ -6,9 +6,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { sha } from '@studio/base'
-import { aprovarVoz, pedirRessincronizacao, ressincronizar, retomarRascunhos } from '@studio/edicao'
+import { aprovarVoz, destravarCapitulo, editarCena, editarEntrada, pedirRessincronizacao, travarDeNovo, ressincronizar, retomarRascunhos } from '@studio/edicao'
 import { avancarVideo, moverVideo, travarVideo, verVideo } from '@studio/videos'
 import { aprovarGravacao, desfazerGravacao, editarGravacao, verGravacao, verGravacaoDoCapitulo } from '@studio/voz'
+import { publicarVideo } from '@studio/publicacao'
+import { travarRenderizados } from '@studio/voz'
 import { levarAlteracoes } from '../nucleo/edicao/ressincronizar.mjs'
 import { cortarPeloRoteiro, conferirCorte, naGravacao } from '../nucleo/voz/tomadas.mjs'
 import { bordaFinal, bordaInicial, conferirPedacos, devolver, duracaoDe, faixaDasPalavras, fundir, moverBorda, noComecoDaFala, situacao, tirar, usarTomada } from '../nucleo/voz/pedacos.mjs'
@@ -335,4 +337,35 @@ test('capítulo aprovado é adiantado ainda na Gravação; no final não se rend
   await ressincronizar('c', 'horizontal', 'v', pasta, { ouvir, renderizarVideo: render })
   assert.equal(renders, 1)
   assert.ok(await ateQue(async () => (await passo()) === 'publicacao'), await passo())
+})
+
+test('capítulo travado é destravado só para imagem: a voz fica, o card sai da Publicação e volta', async (t) => {
+  const { pasta, dir, passo, ler, gravar } = await videoGravado(t, { aprovado: true })
+  await ressincronizar('c', 'horizontal', 'v', pasta, { ouvir, renderizarVideo: renderDeMentira(dir, gravar), parcial: true })
+  await gravar('video.json', { titulo: 'v', formato: 'horizontal', criado: '2026-01-01', atual: 4, alcancado: 4 })
+  await ressincronizar('c', 'horizontal', 'v', pasta, { ouvir, renderizarVideo: renderDeMentira(dir, gravar) })
+  assert.ok(await ateQue(async () => (await passo()) === 'publicacao'), await passo())
+  const cap = async () => (await verGravacao('c', 'horizontal', 'v', pasta)).capitulos[0]
+  const cena = (await ler('edicao/cap-01/linha.json')).cenas[0]
+  await assert.rejects(editarCena('c', 'horizontal', 'v', 0, cena.id, { props: {} }, pasta), /travado/)
+
+  const aberto = await destravarCapitulo('c', 'horizontal', 'v', 0, pasta)
+  assert.deepEqual([aberto.capitulos[0].travado, aberto.capitulos[0].corrigindo], [false, true])
+  assert.equal(await passo(), 'render')
+  assert.deepEqual([(await cap()).estado, (await cap()).noVideo], ['aprovado', true])
+  await assert.rejects(aprovarGravacao('c', 'horizontal', 'v', 0, { aprovar: false }, pasta), /travado/)
+  await assert.rejects(editarCena('c', 'horizontal', 'v', 0, cena.id, { inicio: cena.inicio + 0.2 }, pasta), /só para trocar imagem/)
+  await assert.rejects(editarEntrada('c', 'horizontal', 'v', 0, null, pasta), /só para trocar imagem/)
+  await gravar('video.json', { titulo: 'v', formato: 'horizontal', criado: '2026-01-01', atual: 6, alcancado: 6 })
+  await assert.rejects(publicarVideo('c', 'horizontal', 'v', pasta), /destravado/)
+
+  // Ligar a Oficina não fecha a correção; um render terminado fecha.
+  await travarRenderizados('c', 'v', pasta)
+  assert.equal((await cap()).travado, true)
+  assert.equal((await destravarCapitulo('c', 'horizontal', 'v', 0, pasta)).capitulos[0].corrigindo, true)
+  await travarRenderizados('c', 'v', pasta, { depoisDoRender: true })
+  assert.equal((await destravarCapitulo('c', 'horizontal', 'v', 0, pasta)).capitulos[0].corrigindo, true)
+  await travarDeNovo('c', 'horizontal', 'v', 0, pasta)
+  assert.ok(await ateQue(async () => (await passo()) === 'publicacao'), await passo())
+  assert.equal((await cap()).travado, true)
 })

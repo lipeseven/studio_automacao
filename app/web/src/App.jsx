@@ -180,7 +180,7 @@ export function App() {
       </main>
       <Indicadores />
       <Contas />
-      <Chat />
+      <Chat canal={tela?.canal.id} formato={tela?.formato} video={video?.[1]} />
     </div>
   )
 }

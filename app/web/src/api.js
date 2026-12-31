@@ -19,6 +19,9 @@ export const adicionarReferencia = (canal, formato, dados) => pedir(referencias(
 export const refazerReferencia = (canal, formato, ref) => pedir(referencias(canal, formato, ref), comJson('POST'))
 export const excluirReferencia = (canal, formato, ref) => pedir(referencias(canal, formato, ref), comJson('DELETE'))
 
+export const verChat = (lugar) => pedir(`/api/chat?${new URLSearchParams(lugar)}`)
+export const agirNoChat = (lugar, dados) => pedir('/api/chat', comJson('POST', { ...lugar, ...dados }))
+
 export const lerMaquina = () => pedir('/api/maquina')
 
 export const listarCanais = () => pedir('/api/canais')
@@ -32,6 +35,8 @@ export const criarCanal = (dados) =>
 
 export const excluirCanal = (id) => pedir(`/api/canais/${id}`, { method: 'DELETE' })
 
+export const verDocumento = (canal, formato) => pedir(`/api/canais/${canal}/documento/${formato}`)
+export const decidirDocumento = (canal, formato, corpo) => pedir(`/api/canais/${canal}/documento/${formato}`, comJson('POST', corpo))
 export const listarRegras = (canal, formato) => pedir(`/api/canais/${canal}/regras/${formato}`)
 
 export const decidirRegra = (canal, formato, id, aprovar) =>
@@ -120,7 +125,7 @@ const roteiro = (canal, formato, video, resto = '') => `/api/canais/${canal}/rot
 export const verRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video))
 export const enviarRoteiro = (canal, formato, video, texto, origem = 'colado') => pedir(roteiro(canal, formato, video), comJson('POST', { texto, origem }))
 export const verificarPontoComLink = (canal, formato, video, numero, url) => pedir(roteiro(canal, formato, video, `/achados/${numero}/link`), comJson('POST', { url }))
-export const gerarRoteiro = (canal, formato, video, instrucao = '', estrutura = '') => pedir(roteiro(canal, formato, video, '/gerar'), comJson('POST', { instrucao, estrutura }))
+export const gerarRoteiro = (canal, formato, video, instrucao = '', estrutura = '', link = null) => pedir(roteiro(canal, formato, video, '/gerar'), comJson('POST', { instrucao, estrutura, ...(link !== null && { link }) }))
 export const alterarRoteiro = (canal, formato, video, pedido) => pedir(roteiro(canal, formato, video, '/alterar'), comJson('POST', { pedido }))
 export const listarVersoesDoRoteiro = (canal, formato, video) => pedir(roteiro(canal, formato, video, '/versoes'))
 export const lerVersaoDoRoteiro = (canal, formato, video, n) => pedir(roteiro(canal, formato, video, `/versoes/${n}`))
@@ -171,6 +176,8 @@ export const verRascunho = (canal, formato, video) => pedir(rascunho(canal, form
 export const gerarRascunho = (canal, formato, video, opcoes = {}) => pedir(rascunho(canal, formato, video, '/gerar'), comJson('POST', opcoes))
 export const editarCenaDoRascunho = (canal, formato, video, cap, cena, mudanca) => pedir(rascunho(canal, formato, video, `/cena/${cap}/${cena}`), comJson('POST', mudanca))
 export const converterCenaDoRascunho = (canal, formato, video, cap, cena, corpo) => pedir(rascunho(canal, formato, video, `/converter/${cap}/${cena}`), comJson('POST', corpo))
+export const destravarCapituloDoRascunho = (canal, formato, video, cap) => pedir(rascunho(canal, formato, video, `/destravar/${cap}`), comJson('POST', {}))
+export const travarCapituloDoRascunho = (canal, formato, video, cap) => pedir(rascunho(canal, formato, video, `/travar/${cap}`), comJson('POST', {}))
 export const editarEntradaDoRascunho = (canal, formato, video, cap, entrada) => pedir(rascunho(canal, formato, video, `/entrada/${cap}`), comJson('POST', { entrada }))
 export const pedirClaudeNaCena = (canal, formato, video, cap, cena, texto, refazer = false) => pedir(rascunho(canal, formato, video, `/pedido/${cap}/${cena}`), comJson('POST', { texto, refazer }))
 export const aprovarPedidoDoClaude = (canal, formato, video, id, modo) => pedir(rascunho(canal, formato, video, '/pedido-aprovar'), comJson('POST', { id, modo }))
@@ -202,9 +209,18 @@ export const conferirRoteiroDeNovo = (canal, formato, video, tudo = false) => pe
 const publicacao = (canal, formato, video = '') => `/api/canais/${canal}/publicacao/${formato}${video && `/${video}`}`
 export const listarPublicados = (canal, formato) => pedir(publicacao(canal, formato))
 export const verPublicacao = (canal, formato, video) => pedir(publicacao(canal, formato, video))
-export const publicarVideo = (canal, formato, video) => pedir(publicacao(canal, formato, video), comJson('POST', {}))
+export const publicarVideo = (canal, formato, video, link) => pedir(publicacao(canal, formato, video), comJson('POST', { link }))
 export const urlDaCapaPublicada = (canal, formato, video) => `${publicacao(canal, formato, video)}/capa`
 export const urlDoResumo = (canal, formato, video) => `${publicacao(canal, formato, video)}/resumo`
 
 export const verContas = () => pedir('/api/claude')
 export const mudarConta = (acao, dados = {}) => pedir(`/api/claude/${acao}`, comJson('POST', dados))
+
+const youtube = (canal, formato, video, resto = '') => `/api/canais/${canal}/youtube/${formato}/${video}${resto}`
+export const verYoutube = (canal, formato, video) => pedir(youtube(canal, formato, video))
+export const gerarTextosDoYoutube = (canal, formato, video) => pedir(youtube(canal, formato, video), comJson('POST', {}))
+export const abrirPastaDoFinal = (canal, formato, video) => pedir(youtube(canal, formato, video, '/pasta'), comJson('POST', {}))
+
+export const verCapaB = (canal, formato, video) => pedir(capa(canal, formato, video, '/b'))
+export const urlDaCapaB = (canal, formato, video, versao) => `${capa(canal, formato, video, '/imagem-b')}?v=${versao}`
+export const ajustarCapaB = (canal, formato, video, mudanca) => pedir(capa(canal, formato, video, '/b'), comJson('POST', mudanca))

@@ -14,7 +14,7 @@ import { definirCapa, secoesDoRoteiro, verRoteiro } from '@studio/roteiro'
 import { limparRodando, marcarRodando, registrarAtividade, verVideo } from '@studio/videos'
 import sharp from 'sharp'
 import { circulo, desenharCapa, layout } from './desenho.mjs'
-import { desenharThumb, ESTILOS, MARCAS, motor, VISTAS } from './thumb.mjs'
+import { CORES_DA_PALAVRA, desenharThumb, ESTILOS, MARCAS, motor, VISTAS } from './thumb.mjs'
 import { verCorrecao } from './correcao.mjs'
 
 export { motor } from './thumb.mjs'
@@ -305,7 +305,13 @@ async function thumbAutomatica(id, estilo, titulo, texto, pasta) {
 
 // De onde vem a figura: a imagem do acervo, ou o render do modelo (guardado pela combinação modelo + vista + luz).
 async function figuraDaThumb(id, thumb, estilo, dir, pasta) {
-  if (thumb.figura === 'acervo') return { arquivo: thumb.item ? (await caminhoDoItem(id, thumb.item, 'arquivo', pasta))?.caminho ?? null : null }
+  if (thumb.figura === 'acervo') {
+    const arquivo = thumb.item ? (await caminhoDoItem(id, thumb.item, 'arquivo', pasta))?.caminho ?? null : null
+    if (!arquivo || !(thumb.recorte ?? ESTILOS[thumb.estilo]?.recortar) || !(await sharp(arquivo).stats()).isOpaque) return { arquivo }
+    const info = await stat(arquivo)
+    const saida = join(dir, 'render', `recorte-${sha(JSON.stringify([thumb.item, info.size, info.mtimeMs]))}.png`)
+    return { arquivo: saida, pedido: { entrada: await lidaEmPng(arquivo, saida), saida }, nome: 'arte', recorte: true }
+  }
   const modelo = (await modelosDaCapa(id, estilo, pasta)).find((m) => m.id === thumb.modelo)
   if (!modelo) return { arquivo: null }
   const escuro = !!ESTILOS[thumb.estilo]?.escuro
@@ -316,8 +322,18 @@ async function figuraDaThumb(id, thumb, estilo, dir, pasta) {
   return { arquivo, pedido, nome: modelo.nome }
 }
 
+// O Python não lê todo formato do acervo (avif): a entrada do recorte vai sempre em PNG.
+async function lidaEmPng(arquivo, saida) {
+  const entrada = saida.replace(/\.png$/, '.entrada.png')
+  if (!(await stat(entrada).catch(() => null))) {
+    await mkdir(join(entrada, '..'), { recursive: true })
+    await sharp(await readFile(arquivo)).rotate().png().toFile(entrada)
+  }
+  return entrada
+}
+
 // O número sobe quando o desenho muda, para as thumbs já montadas serem refeitas.
-const chaveDaThumb = (thumb, estilo) => sha(JSON.stringify([2, thumb, estilo.fonte, estilo.familia, estilo.largura, estilo.altura]))
+const chaveDaThumb = (thumb, estilo) => sha(JSON.stringify([5, thumb, estilo.fonte, estilo.familia, estilo.largura, estilo.altura]))
 
 async function compor(dir, dados, figura, estilo) {
   const caixas = {}
@@ -331,12 +347,12 @@ async function compor(dir, dados, figura, estilo) {
 function renderizarModelo({ id, formato, video, pasta, dir, estilo }, fig) {
   if (emRender.has(fig.arquivo)) return
   falhas.delete(fig.arquivo)
-  const texto = 'Renderizando o modelo 3D da thumb'
+  const texto = fig.recorte ? 'Tirando o fundo da arte da thumb' : 'Renderizando o modelo 3D da thumb'
   marcarRodando(id, video, 'roteiro', texto)
   const tarefa = enfileirar(async ({ etapa }) => {
-    etapa('Blender', null)
-    await motor.render(fig.pedido)
-  }, { nome: `Thumb: render 3D (${fig.nome})`, canal: id, tipo: 'capa' })
+    etapa(fig.recorte ? 'Recortando' : 'Blender', null)
+    await (fig.recorte ? motor.recorte : motor.render)(fig.pedido)
+  }, { nome: fig.recorte ? 'Thumb: tirar o fundo' : `Thumb: render 3D (${fig.nome})`, canal: id, tipo: 'capa' })
     .then(() => comTranca(dir, async () => {
       const dados = await lerJson(join(dir, 'capa.json'), null)
       if (!dados?.thumb) return
@@ -371,7 +387,7 @@ async function verThumb(ctx) {
     if (!dados?.thumb || dados.tipo !== 'thumb') {
       // Primeira thumb, ou o roteiro deixou de ser catálogo: os círculos ficam guardados e a aprovação antiga cai.
       const grade = dados?.itens ?? []
-      dados = { tipo: 'thumb', itens: [], grade, thumb: dados?.thumb ?? await thumbAutomatica(id, estilo, titulo, roteiro.texto, pasta), feita: null }
+      dados = { tipo: 'thumb', itens: [], grade, thumb: dados?.thumb ?? (ctx.inicial ? await ctx.inicial(estilo) : await thumbAutomatica(id, estilo, titulo, roteiro.texto, pasta)), feita: null }
       await gravarJson(join(dir, 'capa.json'), dados)
       await rm(join(dir, 'capa.png'), { force: true })
       if (grade.length && roteiro.capa === 'aprovada') {
@@ -393,7 +409,7 @@ async function verThumb(ctx) {
     return {
       disponivel: true, tipo: 'thumb', correcao: await verCorrecao(dir), itens: [], thumb: dados.thumb, caixas: dados.caixas ?? {}, aprovada: situacao === 'aprovada',
       versao: imagem ? Math.round(imagem.mtimeMs) : 0, temImagem: !!imagem, tem: !!imagem && !falta && dados.feita === chaveDaThumb(dados.thumb, estilo),
-      renderizando: emRender.has(fig.arquivo), erro: (falta && falhas.get(fig.arquivo)) || '',
+      renderizando: emRender.has(fig.arquivo), vazado: !!(dados.thumb.vazado ?? ESTILOS[dados.thumb.estilo]?.vazar), recortando: !!fig.recorte && emRender.has(fig.arquivo), recorte: !!(dados.thumb.recorte ?? ESTILOS[dados.thumb.estilo]?.recortar), cores: ESTILOS[dados.thumb.estilo]?.cor ? CORES_DA_PALAVRA : [], cor: dados.thumb.cor ?? ESTILOS[dados.thumb.estilo]?.cor ?? null, erro: (falta && falhas.get(fig.arquivo)) || '',
       estilos: Object.entries(ESTILOS).map(([k, v]) => ({ id: k, nome: v.nome })), vistas: VISTAS, tiposDeMarca: MARCAS,
       modelos: (await modelosDaCapa(id, estilo, pasta)).map(({ id: m, nome }) => ({ id: m, nome })),
     }
@@ -404,12 +420,13 @@ const entre = (v, a, b, padrao) => (Number.isFinite(Number(v)) ? Math.min(Math.m
 const ponto = (p, atual) => (p ? { x: entre(p.x, -0.6, 0.6, atual?.x ?? 0), y: entre(p.y, -0.6, 0.6, atual?.y ?? 0) } : atual)
 
 // Muda a thumb: estilo, palavra, rótulo, figura, posição, tamanho, marcas. { automatico: true } volta ao começo; { tentar: true } repete o render que falhou.
-export async function editarThumb(id, formato, video, mudanca, pasta = PASTA_CANAIS) {
-  const antes = await verCapa(id, formato, video, pasta)
+export async function editarThumb(id, formato, video, mudanca, pasta = PASTA_CANAIS, b = false) {
+  const ver = b ? verCapaB : verCapa
+  const antes = await ver(id, formato, video, pasta)
   if (antes.tipo !== 'thumb') throw new ErroDeCanal('A capa deste formato não é uma thumb.')
   const canal = await ler(id, pasta)
   const estilo = estiloDaThumb(canal, formato)
-  const dir = dirDe(id, video, pasta)
+  const dir = b ? dirDaB(id, video, pasta) : dirDe(id, video, pasta)
   let mudou = false
   let sobra = null // imagem da internet não confirmada que deixou de ser a figura
   await comTranca(dir, async () => {
@@ -421,11 +438,15 @@ export async function editarThumb(id, formato, video, mudanca, pasta = PASTA_CAN
     let t = { ...dados.thumb }
     if (mudanca.automatico) {
       const { titulo } = await verVideo(id, formato, video, pasta)
-      t = await thumbAutomatica(id, estilo, titulo, (await verRoteiro(id, formato, video, pasta)).texto, pasta)
+      const { texto } = await verRoteiro(id, formato, video, pasta)
+      t = b ? await thumbB(id, estilo, titulo, texto, video, pasta) : await thumbAutomatica(id, estilo, titulo, texto, pasta)
     } else {
       if (mudanca.estilo !== undefined) {
         if (!ESTILOS[mudanca.estilo]) throw new ErroDeCanal('Estilo de thumb desconhecido.')
         // Estilo novo traz a vista e as posições dele; palavra e figura continuam.
+        delete t.recorte
+        delete t.vazado
+        delete t.rotuloPos
         Object.assign(t, { estilo: mudanca.estilo, vista: ESTILOS[mudanca.estilo].vista, carro: { x: 0, y: 0 }, texto: { x: 0, y: 0 }, tamanho: 1, tamanhoTexto: 1 })
       }
       if (mudanca.palavra !== undefined) t.palavra = String(mudanca.palavra).slice(0, 24)
@@ -437,20 +458,27 @@ export async function editarThumb(id, formato, video, mudanca, pasta = PASTA_CAN
       if (mudanca.figura === 'modelo' || mudanca.figura === 'acervo') t.figura = mudanca.figura
       if (mudanca.item !== undefined) {
         if (mudanca.item && !(await caminhoDoItem(id, mudanca.item, 'arquivo', pasta))) throw new ErroDeCanal('Essa imagem não está mais no acervo.')
-        Object.assign(t, { item: mudanca.item || null, figura: 'acervo' })
+        Object.assign(t, { item: mudanca.item || null, figura: 'acervo', foco: null })
       }
       if (mudanca.vista !== undefined) {
         if (!VISTAS[mudanca.vista]) throw new ErroDeCanal('Vista desconhecida.')
         t.vista = mudanca.vista
       }
       if (mudanca.virar !== undefined) t.virar = !!mudanca.virar
+      if (mudanca.recorte !== undefined) t.recorte = !!mudanca.recorte
+      if (mudanca.vazado !== undefined) t.vazado = !!mudanca.vazado
+      if (mudanca.espelhar !== undefined) t.espelhar = !!mudanca.espelhar
+      if (mudanca.rotuloPos !== undefined) t.rotuloPos = mudanca.rotuloPos ? { x: entre(mudanca.rotuloPos.x, 0, 1, 0.5), y: entre(mudanca.rotuloPos.y, 0, 1, 0.2) } : null
+      if (mudanca.tamanhoRotulo !== undefined) t.tamanhoRotulo = entre(mudanca.tamanhoRotulo, 0.5, 3, t.tamanhoRotulo ?? 1)
+      if (/^#[0-9a-f]{6}$/i.test(mudanca.corRotulo ?? '')) t.corRotulo = mudanca.corRotulo
+      if (CORES_DA_PALAVRA.includes(mudanca.cor)) t.cor = mudanca.cor
       if (mudanca.tamanho !== undefined) t.tamanho = entre(mudanca.tamanho, 0.5, 1.8, t.tamanho)
       if (mudanca.tamanhoTexto !== undefined) t.tamanhoTexto = entre(mudanca.tamanhoTexto, 0.5, 1.2, t.tamanhoTexto)
       t.carro = ponto(mudanca.carro, t.carro)
       t.texto = ponto(mudanca.texto, t.texto)
       if (mudanca.destaque !== undefined && /^#[0-9a-f]{6}$/i.test(mudanca.destaque)) t.destaque = mudanca.destaque
       if (mudanca.marcas !== undefined) {
-        t.marcas = [].concat(mudanca.marcas).slice(0, 8).filter((m) => MARCAS[m?.tipo]).map((m) => ({ tipo: m.tipo, x: entre(m.x, 0, 1, 0.5), y: entre(m.y, 0, 1, 0.5), t: entre(m.t, 0.4, 2.5, 1) }))
+        t.marcas = [].concat(mudanca.marcas).slice(0, 8).filter((m) => MARCAS[m?.tipo]).map((m) => ({ tipo: m.tipo, x: entre(m.x, 0, 1, 0.5), y: entre(m.y, 0, 1, 0.5), t: entre(m.t, 0.4, 2.5, 1), ...(m.giro && { giro: entre(m.giro, -180, 180, 0) }), ...(m.lx && { lx: entre(m.lx, 0.2, 5, 1) }), ...(m.ly && { ly: entre(m.ly, 0.2, 5, 1) }), ...(/^#[0-9a-f]{6}$/i.test(m.cor ?? '') && { cor: m.cor }) }))
       }
     }
     const antiga = dados.thumb
@@ -463,14 +491,42 @@ export async function editarThumb(id, formato, video, mudanca, pasta = PASTA_CAN
   })
   if (sobra) await apagarNaoAprovados(id, [sobra], pasta)
   if (mudou) {
-    if ((await verRoteiro(id, formato, video, pasta)).capa === 'aprovada') await definirCapa(id, formato, video, 'pendente', pasta)
-    await registrarAtividade(id, formato, video, 'Thumb ajustada', 'info', pasta)
+    // A capa B é só do teste no YouTube: não mexe na aprovação da capa do vídeo.
+    if (!b && (await verRoteiro(id, formato, video, pasta)).capa === 'aprovada') await definirCapa(id, formato, video, 'pendente', pasta)
+    await registrarAtividade(id, formato, video, b ? 'Capa B ajustada' : 'Thumb ajustada', 'info', pasta)
   }
-  return verCapa(id, formato, video, pasta)
+  return ver(id, formato, video, pasta)
 }
 
-export async function imagemDaCapa(id, video, pasta = PASTA_CANAIS) {
-  return join(dirDe(id, video, pasta), 'capa.png')
+export async function imagemDaCapa(id, video, pasta = PASTA_CANAIS, b = false) {
+  return join(b ? dirDaB(id, video, pasta) : dirDe(id, video, pasta), 'capa.png')
+}
+
+// ---------------------------------------------------------------- capa B (teste A/B do YouTube)
+
+const dirDaB = (id, video, pasta) => join(dirDe(id, video, pasta), 'b')
+
+// Começa bem diferente da capa do vídeo: da grade sai uma thumb com o primeiro item em tela cheia; de uma thumb, outro estilo.
+async function thumbB(id, estilo, titulo, texto, video, pasta) {
+  const a = await lerJson(join(dirDe(id, video, pasta), 'capa.json'), { itens: [] })
+  if (a.tipo === 'thumb' && a.thumb) {
+    const nomes = Object.keys(ESTILOS)
+    const outro = nomes[(nomes.indexOf(a.thumb.estilo) + 1) % nomes.length]
+    const { aConfirmar, ...base } = a.thumb
+    return { ...base, estilo: outro, vista: ESTILOS[outro].vista, carro: { x: 0, y: 0 }, texto: { x: 0, y: 0 }, tamanho: 1, tamanhoTexto: 1 }
+  }
+  const limpo = String(titulo).replace(/\([^)]*\)/g, ' ').replace(/(explicad[oa]s?|explicando|em \S+ minutos)/giu, ' ')
+  const emCaixaAlta = limpo.split(/\s+/).find((p) => /^\p{Lu}{4,}$/u.test(p))
+  const primeiro = a.itens.find((i) => i.item && !i.aConfirmar)
+  return { ...(await thumbAutomatica(id, estilo, limpo, texto, pasta)), palavra: emCaixaAlta ?? palavraDoTitulo(limpo), ...(primeiro && { estilo: 'cartaz', vista: ESTILOS.cartaz.vista, figura: 'acervo', item: primeiro.item, foco: primeiro.x == null ? null : { x: primeiro.x, y: primeiro.y } }) }
+}
+
+export async function verCapaB(id, formato, video, pasta = PASTA_CANAIS) {
+  const { titulo } = await verVideo(id, formato, video, pasta)
+  const roteiro = await verRoteiro(id, formato, video, pasta)
+  if (!roteiro.texto) throw new ErroDeCanal('A capa nasce do roteiro: este vídeo ainda não tem um.')
+  const canal = await ler(id, pasta)
+  return verThumb({ id, formato, video, pasta, dir: dirDaB(id, video, pasta), canal, titulo, roteiro, inicial: (estilo) => thumbB(id, estilo, titulo, roteiro.texto, video, pasta) })
 }
 
 // Dados e imagem da câmera da capa (abertura e transição de capítulos): a capa em alta resolução e, por item, onde a câmera fecha.

@@ -62,6 +62,13 @@ export const baixarInteiro = (dir, link) => baixar(['-N', '8', '-f', 'bv*[height
   return caminho
 })
 
+// Só o áudio de um vídeo, para transcrever. `dir` é uma pasta sem outro arquivo "audio.*". Devolve o caminho.
+export const baixarAudio = (dir, link) => baixar(['-f', 'ba/b', '--force-overwrites', '-o', join(dir, 'audio.%(ext)s'), link], { minutos: 30 }, async () => {
+  const nome = (await readdir(dir)).find((n) => /^audio\.\w+$/.test(n) && !n.endsWith('.part'))
+  if (!nome) throw new Error('o áudio não foi baixado')
+  return join(dir, nome)
+})
+
 // Só o pedaço de `de` a `ate` (segundos), só a imagem, até 1080p. `dir` é uma pasta vazia desta chamada. Devolve o caminho.
 export function baixarTrecho({ link, de, ate, dir, aoProgresso = () => {} }) {
   const aoTexto = (texto) => {

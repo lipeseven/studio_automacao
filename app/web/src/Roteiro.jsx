@@ -56,7 +56,7 @@ function realcar(par, achados, foco) {
 const MODOS = [
   { id: 'pronto', nome: 'Já tenho o roteiro', ajuda: 'Você envia; o estúdio confere os fatos.' },
   { id: 'tema', nome: 'A partir de um tema', ajuda: 'O Sonnet pesquisa as fontes e escreve no estilo do canal.' },
-  { id: 'modelar', nome: 'Modelar um vídeo', ajuda: 'Em breve: adaptar um vídeo pronto, sem tradução 1:1.', bloqueado: true },
+  { id: 'modelar', nome: 'Modelar um vídeo', ajuda: 'O Sonnet estuda um vídeo pronto e escreve um melhor, sem tradução 1:1.' },
 ]
 
 // Conferência em andamento: barra que corre e o tempo desde que começou (o tamanho real não dá para saber).
@@ -220,6 +220,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
   const [modo, setModo] = useState('pronto') // porta escolhida quando ainda não há roteiro
   const [painelGerar, setPainelGerar] = useState(false) // "Gerar novamente" aberto
   const [instrucao, setInstrucao] = useState('')
+  const [link, setLink] = useState(null) // null: o link do modelo que o card já tem
   const [painelAlterar, setPainelAlterar] = useState(false)
   const [pedidoAlterar, setPedidoAlterar] = useState('')
   const [aviso, setAviso] = useState(null) // aviso flutuante da última ação
@@ -358,13 +359,26 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
         <>
           <div className="modos">
             {MODOS.map((m) => (
-              <button key={m.id} className="modo" aria-pressed={m.id === modo} disabled={m.bloqueado} title={m.ajuda} onClick={() => setModo(m.id)}>
+              <button key={m.id} className="modo" aria-pressed={m.id === modo} title={m.ajuda} onClick={() => setModo(m.id)}>
                 <b>{m.nome}</b>
                 <small>{m.ajuda}</small>
               </button>
             ))}
           </div>
-          {modo === 'tema' ? (
+          {r.erroEm === 'gerar' && r.erro && <p className="ruim" role="alert">{r.erro}</p>}
+          {modo === 'modelar' ? (
+            <>
+              <input type="url" className="rt-link" placeholder="Link do vídeo que vai servir de modelo (pode ser em outro idioma)" aria-label="Link do vídeo-modelo" value={link ?? r.modelo?.link ?? ''} onChange={(e) => setLink(e.target.value)} />
+              <Estruturas r={r} valor={estrutura || r.estrutura} mudar={setEstrutura} />
+              <textarea className="roteiro-texto" rows={4} value={instrucao} onChange={(e) => setInstrucao(e.target.value)} placeholder="O que você quer diferente do original? (opcional)" />
+              <div className="roteiro-acoes">
+                <button className="principal" disabled={ocupado || !/^https:\/\/\S{4,}$/i.test((link ?? r.modelo?.link ?? '').trim())} onClick={() => fazer(() => gerarRoteiro(canal, formato, video, instrucao, estrutura || r.estrutura || '', (link ?? r.modelo?.link ?? '').trim()).then(() => { setInstrucao(''); setLink(null); mostrarAviso('Modelo recebido: acompanhe aqui ou na Fila', null) }))}>
+                  Modelar com o Sonnet
+                </button>
+                {reenviar && <button onClick={() => setReenviar(false)}>Cancelar</button>}
+              </div>
+            </>
+          ) : modo === 'tema' ? (
             <>
               <Estruturas r={r} valor={estrutura || r.estrutura} mudar={setEstrutura} />
               <textarea
@@ -406,7 +420,7 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
       )}
 
       {r.etapa === 'gerando' && (
-        <Conferindo titulo="O Sonnet está escrevendo o roteiro" desde={r.atualizado} descricao="Ele lê as referências do canal, pesquisa as fontes e escreve; depois os fatos são conferidos sozinhos. Leva de 5 a 15 minutos; pode sair desta tela, o trabalho continua." />
+        <Conferindo titulo={r.passo || 'O Sonnet está escrevendo o roteiro'} desde={r.atualizado} descricao={r.modelo ? 'O vídeo-modelo é baixado (só o áudio), ouvido e estudado; depois o Sonnet escreve o seu e os fatos são conferidos. Leva de 10 a 20 minutos; pode sair desta tela.' : 'Ele lê as referências do canal, pesquisa as fontes e escreve; depois os fatos são conferidos sozinhos. Leva de 5 a 15 minutos; pode sair desta tela, o trabalho continua.'} />
       )}
 
       {r.etapa === 'erro' && r.erroEm === 'gerar' && !escolhendo && <p className="ruim">{r.erro}</p>}
@@ -453,6 +467,14 @@ export function Roteiro({ canal, formato, video, mudou, r, erro, recarregar }) {
             <button disabled={ocupado} onClick={() => setEditando(null)}>Cancelar</button>
           </div>
         </>
+      )}
+
+      {temTexto && editando === null && r.modelo?.analise && (
+        <details className="rt-modelo">
+          <summary>O que veio do vídeo-modelo{r.modelo.titulo ? `: ${r.modelo.titulo}` : ''}</summary>
+          <p><a href={r.modelo.link} target="_blank" rel="noreferrer noopener">Abrir o original</a></p>
+          <pre>{r.modelo.analise}</pre>
+        </details>
       )}
 
       {temTexto && editando === null && (

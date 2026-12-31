@@ -1,0 +1,58 @@
+{
+  "id": "voz-some-c05",
+  "nome": "Voz que some e volta",
+  "descricao": "Arte em tela cheia de quem canta, com ondas que saem da boca e crescem. No modo some, a luz se fecha em círculo sobre a pessoa e sobra só o microfone caído no escuro. No modo volta, o círculo se abre sobre outra arte e a voz retorna. Para desaparecimentos e retornos.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "modo": "some: a luz fecha e o microfone cai no escuro. volta: começa na arte de antes e o círculo se abre com quem canta.",
+    "proporcao": "Largura dividida pela altura do arquivo de quem canta; serve para as ondas saírem da boca.",
+    "bocaX": "Onde está a boca dentro da arte, na largura.",
+    "bocaY": "Onde está a boca dentro da arte, na altura.",
+    "direcao": "Para onde a voz vai, em graus: 0 é direita, 180 é esquerda, 270 é para cima.",
+    "tempoCanta": "As ondas começam a sair da boca.",
+    "tempoAuge": "As ondas engrossam e a tela vibra de leve.",
+    "tempoCirculo": "O círculo de luz fecha (some) ou abre (volta)."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem canta",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte de antes",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:15:47.842Z"
+  },
+  "usos": []
+}

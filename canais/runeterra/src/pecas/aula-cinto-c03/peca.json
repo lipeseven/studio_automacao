@@ -1,0 +1,21 @@
+{
+  "id": "aula-cinto-c03",
+  "nome": "Lousa e cinto de troféus",
+  "descricao": "Retrato numa lousa escolar com a aula escrita a giz; depois um cinto atravessa a página e joias se encaixam nele e se apagam. Para quem esconde um segredo sombrio atrás de um trabalho comum.",
+  "motor": "remotion",
+  "tecnica": "Par de imagens opostas",
+  "ajuda": {
+    "linha1": "Escrita a giz na lousa, à direita do retrato.",
+    "linha2": "Escrita a giz embaixo da primeira linha, com um risco por baixo.",
+    "tempoCinto": "O cinto entra pela esquerda e atravessa o pé da página.",
+    "tempoJoias": "Seis joias em estrela caem e se encaixam no cinto, uma a uma.",
+    "tempoApagam": "As joias ficam cinza e racham, uma a uma."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:53.923Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "conta-visualizacoes-c01",
+  "nome": "Contador sobre o clipe",
+  "descricao": "Vídeo em tela cheia, limpo, com um contador no pé da tela que dispara até o número dito e ganha o sinal de mais quando passa dele. Para números de alcance.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "numero": "Número inteiro, sem pontos; a tela põe os pontos sozinha. Tem de ser o mesmo da fala.",
+    "tempoChega": "Quando o contador para no número e ganha o sinal de mais."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.608Z"
+  },
+  "usos": []
+}

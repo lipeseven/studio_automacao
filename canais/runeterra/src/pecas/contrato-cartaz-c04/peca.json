@@ -1,0 +1,23 @@
+{
+  "id": "contrato-cartaz-c04",
+  "nome": "Contrato que vira cartaz de procurado",
+  "descricao": "Página branca: ao lado da arte, um contrato cai, ganha a cláusula e é assinado à mão; na virada, o papel gira e o verso é um cartaz de procurado, que leva tiros. Uma estrela de xerife pode se soltar do quadro. Para pactos que se voltam contra quem os propôs.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoEstrela": "Quando a estrela de xerife se solta do quadro e cai (-1 = sem estrela)",
+    "tempoContrato": "Quando o contrato cai na página",
+    "tempoAssina": "Quando a assinatura começa a ser riscada",
+    "clausula": "O que foi pedido em troca, escrito no contrato",
+    "tempoVira": "Quando o papel gira e mostra o cartaz",
+    "procurado": "Quem é procurado, embaixo do desenho com chifres",
+    "temposTiros": "Segundo de cada tiro no cartaz, separados por espaço"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.611Z"
+  },
+  "usos": []
+}

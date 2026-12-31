@@ -1,0 +1,22 @@
+{
+  "id": "mensagens-sem-resposta-c05",
+  "nome": "Mensagens sem resposta",
+  "descricao": "Arte em tela cheia: mensagens de gente pedindo ajuda chegam e empurram as anteriores para cima, enquanto o personagem só responde com reticências. Para o mestre enigmático que todo mundo procura.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "mensagens": "Frases curtas (até 22 letras). Cada nova empurra as anteriores para cima.",
+    "temposMensagens": "Um instante para cada mensagem, na mesma ordem.",
+    "mensagensX": "Onde começa a coluna de mensagens: 0 é a borda esquerda da tela.",
+    "tempoResposta": "O balão com três pontinhos surge ao lado do personagem.",
+    "respostaX": "Posição do balão de reticências na largura da tela.",
+    "respostaY": "Posição do balão de reticências na altura da tela."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.219Z"
+  },
+  "usos": []
+}

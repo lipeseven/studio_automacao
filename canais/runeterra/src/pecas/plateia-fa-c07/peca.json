@@ -1,0 +1,24 @@
+{
+  "id": "plateia-fa-c07",
+  "nome": "Rivais na plateia",
+  "descricao": "Um microfone de entrevista passa pela página; a arte dos veteranos vira palco e, embaixo, os rostos do outro grupo sobem como plateia, balançam bastões de luz e soltam corações. Para rivais que na verdade são fãs.",
+  "motor": "remotion",
+  "tecnica": "Os anteriores em pilha, com troca de papel entre dois grupos",
+  "ajuda": {
+    "tempoMicrofone": "O microfone sobe pelo pé da página, na palavra que fala de entrevista.",
+    "tempoMicSai": "O microfone desce e abre espaço para a plateia.",
+    "proporcao": "Largura dividida pela altura da arte de onde saem os rostos. Errada, os rostos ficam esticados.",
+    "ampliacao": "Quanto maior, mais perto fica cada rosto dentro do círculo.",
+    "rostos": "Um par x,y por pessoa, em frações da arte, separados por ponto e vírgula. Cada par vira um círculo.",
+    "tempoPlateia": "Os círculos sobem um a um.",
+    "tempoLuzes": "Os bastões e os fachos do palco acendem.",
+    "tempoAdmira": "A plateia pula e solta corações."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.949Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "porta-espiritos-c08",
+  "nome": "Porta que devolve os mortos",
+  "descricao": "Arte em tela cheia: uma porta de luz se desenha à mão no ar, abre as duas folhas e solta almas, que voam até as pessoas que as esperam ao pé da tela. Para passagens entre mundos e reencontros com quem partiu.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "portaX": "Onde a porta aparece na largura da tela (0 é a esquerda, 1 é a direita).",
+    "tempoPorta": "Quando o contorno da porta começa a se desenhar.",
+    "tempoAbre": "Quando as duas folhas se abrem e a luz sai.",
+    "tempoAlmas": "Quando as almas saem da porta e as pessoas aparecem para recebê-las.",
+    "quantidade": "Quantas almas saem da porta."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.858Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "post-viraliza-c01",
+  "nome": "Vídeo que viraliza",
+  "descricao": "Um vídeo da internet na página: o botão de tocar é apertado, o vídeo roda e, na palavra, ele cresce até tomar a tela com corações subindo. Para o que viralizou.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia",
+  "ajuda": {
+    "proporcao": "Use 1.78 para vídeo comum. Se o vídeo tem faixas pretas em cima e embaixo, use cerca de 2.4 para elas sumirem.",
+    "tempoToca": "Antes disso aparece só o botão de tocar.",
+    "tempoViraliza": "O quadro cresce até a tela cheia e os corações sobem pelos lados."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.645Z"
+  },
+  "usos": []
+}

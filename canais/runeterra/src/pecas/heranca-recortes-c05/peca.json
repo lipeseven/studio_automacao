@@ -1,0 +1,22 @@
+{
+  "id": "heranca-recortes-c05",
+  "nome": "Herdeira que vira o jogo",
+  "descricao": "Retrato ganha uma coroa e uma etiqueta de herdeira; palavras comuns entram ao lado e viram, letra por letra, recortes de colagem; no fim o quadro cresce por cima de tudo e a etiqueta se solta e cai. Para quem quer ser mais do que o sobrenome.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "etiqueta": "Palavra curta (até 9 letras) presa ao canto do quadro; ela cai no fim.",
+    "tempoCoroa": "Instante em que a coroa bate no alto do quadro.",
+    "palavras": "Entram comuns, em preto, e depois viram colagem. A segunda é maior: use palavra de até 4 letras.",
+    "tempoMuda": "As letras giram uma a uma e viram recortes de papel colorido.",
+    "tempoCresce": "O quadro alarga e cobre as palavras.",
+    "tempoSolta": "A etiqueta despenca para fora da tela."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.212Z"
+  },
+  "usos": []
+}

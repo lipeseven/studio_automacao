@@ -1,0 +1,20 @@
+{
+  "id": "pede-comentario-c03",
+  "nome": "Meme pede comentário",
+  "descricao": "Um meme de fundo branco dança solto na página enquanto um comentário é digitado e enviado, soltando corações. Para pedir comentários no meio do vídeo.",
+  "motor": "remotion",
+  "tecnica": "Pedido de comentário como fecho do item",
+  "ajuda": {
+    "imagem": "Meme de fundo branco: o branco some na página. Entra sem moldura.",
+    "chamada": "Texto grande acima da caixa de comentário.",
+    "comentario": "Digitado letra por letra. Até umas 24 letras cabem na caixa.",
+    "tempoEnvia": "A digitação termina, a caixa dá um pulo e os corações sobem."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:53.949Z"
+  },
+  "usos": []
+}

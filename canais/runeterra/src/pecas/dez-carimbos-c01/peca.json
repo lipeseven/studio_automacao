@@ -1,0 +1,18 @@
+{
+  "id": "dez-carimbos-c01",
+  "nome": "Carimbos que dançam",
+  "descricao": "Vídeo num quadro; carimbos numerados batem em volta dele, um por lugar, e depois quadro e carimbos balançam juntos em onda, como coreografia. Para quem viajou muito e dança.",
+  "motor": "remotion",
+  "tecnica": "Contagem sobre a imagem",
+  "ajuda": {
+    "quantidade": "Um carimbo para cada lugar, numerados a partir de 1. O máximo é 10.",
+    "tempoDanca": "Daqui em diante o quadro e os carimbos balançam no mesmo compasso."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.616Z"
+  },
+  "usos": []
+}

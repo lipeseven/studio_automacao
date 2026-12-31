@@ -1,0 +1,20 @@
+{
+  "id": "duas-laminas-c08",
+  "nome": "Duas lâminas, duas palavras",
+  "descricao": "Tela preta: uma imagem com duas armas, uma acima da outra, é separada ao meio. A de cima entra com a primeira palavra; a de baixo desliza depois, as duas se chocam com faísca e a segunda palavra fica vermelha na fala. Para dever contra sangue, lealdade contra desejo.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado; palavra-chave em vermelho sincronizada",
+  "ajuda": {
+    "imagem": "Imagem de fundo preto com duas armas, uma na metade de cima e outra na de baixo.",
+    "proporcao": "Largura dividida pela altura da imagem.",
+    "tempoSegunda": "Quando a arma de baixo desliza para dentro.",
+    "tempoChoque": "Quando as duas armas batem uma na outra."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.829Z"
+  },
+  "usos": []
+}

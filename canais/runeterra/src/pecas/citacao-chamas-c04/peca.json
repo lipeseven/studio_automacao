@@ -1,0 +1,22 @@
+{
+  "id": "citacao-chamas-c04",
+  "nome": "Citação que ganha chifres",
+  "descricao": "Página branca: retrato do autor com o nome embaixo e a citação que se escreve palavra a palavra ao lado; numa palavra, a frase ganha chifres e rabo à mão e as chamas sobem do pé da página. Para citações sobre o mal que está por perto.",
+  "motor": "remotion",
+  "tecnica": "Texto que se acumula",
+  "ajuda": {
+    "linha1": "Primeira parte da citação; as palavras aparecem uma a uma",
+    "temposLinha1": "Segundo em que cada palavra da primeira parte aparece, separados por espaço",
+    "linha2": "Segunda parte da citação",
+    "temposLinha2": "Segundo em que cada palavra da segunda parte aparece, separados por espaço",
+    "palavraChifre": "Palavra da segunda parte que ganha chifres e rabo (escreva igual está na citação)",
+    "tempoChifre": "Quando os chifres nascem e as chamas começam a subir"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.604Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "come-palavra-c08",
+  "nome": "Quadro que come a palavra",
+  "descricao": "Página branca: o vídeo roda limpo num quadro e, embaixo, uma palavra grande é puxada letra por letra para trás dele; a cada letra engolida o quadro incha. Para quem se alimenta de um sentimento.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "A palavra que é devorada.",
+    "tempoPalavra": "Quando a palavra aparece embaixo do quadro.",
+    "tempoCome": "Quando a primeira letra é puxada; as outras seguem em sequência."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.817Z"
+  },
+  "usos": []
+}

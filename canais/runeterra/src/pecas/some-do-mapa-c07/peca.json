@@ -1,0 +1,54 @@
+{
+  "id": "some-do-mapa-c07",
+  "nome": "Some do mapa",
+  "descricao": "Retrato ao lado de um vídeo limpo; o retrato perde a cor, o vídeo sai de cena e o próprio retrato foge pela borda, deixando o contorno tracejado e uma trilha de pontos. Para quem se desiludiu e desapareceu.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro, terminando em slot vazio",
+  "ajuda": {
+    "fama": "Por que a pessoa era conhecida. Cai junto com a cor do retrato.",
+    "tempoDesilude": "O retrato fica cinza e murcha.",
+    "tempoVideoSai": "O vídeo sai pela direita. Precisa ser antes do fim do vídeo.",
+    "tempoSome": "O retrato foge pela direita e sobra o contorno tracejado."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Retrato",
+      "largura": 540,
+      "altura": 690,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "video",
+      "rotulo": "Vídeo",
+      "largura": 940,
+      "altura": 529,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.965Z"
+  },
+  "usos": []
+}

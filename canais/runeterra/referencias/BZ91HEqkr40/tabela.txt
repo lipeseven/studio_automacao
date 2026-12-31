@@ -1,0 +1,374 @@
+{"n_cortes": 369, "n_suaves": 2, "dur_media_cena": 3.26, "dur_mediana_cena": 2.8, "corte_ate_batida_mediana": 0.1, "acaso_ate_batida_mediana": 0.08, "cortes_<=50ms_da_batida_%": 32.5, "acaso_<=50ms_da_batida_%": 34.8, "cortes_com_sfx_<=150ms_%": 20.3, "acaso_com_sfx_<=150ms_%": 7.0, "cortes_<=150ms_de_inicio_de_frase_%": 63.7, "cortes_<=150ms_de_qualquer_palavra_%": 79.7, "sfx_por_tipo": {"pop_clique": 23, "musica": 449, "bass_drop": 140, "vazamento_voz": 66, "beep_ui": 57, "dinheiro": 14, "whoosh": 10, "glitch": 25, "camera": 3}, "tempos_bpm": [{"t": 0.0, "bpm": 125.0, "forca": 0.04}, {"t": 30.0, "bpm": 63.2, "forca": 0.07}, {"t": 60.0, "bpm": 76.9, "forca": 0.04}, {"t": 90.0, "bpm": 69.8, "forca": 0.05}, {"t": 120.0, "bpm": 60.0, "forca": 0.04}, {"t": 150.0, "bpm": 176.5, "forca": 0.12}, {"t": 180.0, "bpm": 63.8, "forca": 0.14}, {"t": 210.0, "bpm": 74.1, "forca": 0.28}, {"t": 240.0, "bpm": 122.4, "forca": 0.2}, {"t": 270.0, "bpm": 122.4, "forca": 0.01}, {"t": 300.0, "bpm": 127.7, "forca": 0.15}, {"t": 330.0, "bpm": 111.1, "forca": 0.33}, {"t": 360.0, "bpm": 74.1, "forca": 0.23}, {"t": 390.0, "bpm": 64.5, "forca": 0.2}, {"t": 420.0, "bpm": 95.2, "forca": 0.07}, {"t": 450.0, "bpm": 63.8, "forca": 0.08}, {"t": 480.0, "bpm": 83.3, "forca": 0.02}, {"t": 510.0, "bpm": 136.4, "forca": 0.09}, {"t": 540.0, "bpm": 78.9, "forca": 0.13}, {"t": 570.0, "bpm": 74.1, "forca": 0.1}, {"t": 600.0, "bpm": 122.4, "forca": 0.02}, {"t": 630.0, "bpm": 61.9, "forca": 0.03}, {"t": 660.0, "bpm": 75.0, "forca": 0.04}, {"t": 690.0, "bpm": 64.5, "forca": 0.04}, {"t": 720.0, "bpm": 139.5, "forca": 0.1}, {"t": 750.0, "bpm": 100.0, "forca": 0.04}, {"t": 780.0, "bpm": 66.7, "forca": 0.11}, {"t": 810.0, "bpm": 62.5, "forca": 0.06}, {"t": 840.0, "bpm": 171.4, "forca": 0.03}, {"t": 870.0, "bpm": 65.9, "forca": 0.05}, {"t": 900.0, "bpm": 63.8, "forca": 0.05}, {"t": 930.0, "bpm": 96.8, "forca": 0.04}, {"t": 960.0, "bpm": 60.0, "forca": 0.09}, {"t": 990.0, "bpm": 176.5, "forca": 0.06}, {"t": 1020.0, "bpm": 75.9, "forca": 0.03}, {"t": 1050.0, "bpm": 63.2, "forca": 0.16}, {"t": 1080.0, "bpm": 74.1, "forca": 0.2}, {"t": 1110.0, "bpm": 96.8, "forca": 0.09}, {"t": 1140.0, "bpm": 82.2, "forca": 0.07}, {"t": 1170.0, "bpm": 100.0, "forca": 0.45}]}
+  1 00:00.00-00:04.17  4.17s mov  0.2 br   69 bat0.14 sfx=pop_clique(+0.03) pal=Tem(0.0) | Tem um T -rex nessa imagem, pode procurar. Você
+  2 00:04.17-00:07.20  3.03s mov  0.1 br  136 bat0.19 sfx=None pal=Você(-0.17) | procurou esse aqui, em pé no meio do campo com
+  3 00:07.20-00:09.30  2.10s mov  0.2 br  132 bat-0.11 sfx=None pal=com(-0.08) | a boca aberta e o chão tremendo. É
+  4 00:09.30-00:11.53  2.23s mov  0.1 br   65 bat0.16 sfx=None pal=É(-0.08) | o que você conhece desde criança. Só
+  5 00:11.53-00:13.93  2.40s mov  0.3 br   98 bat0.14 sfx=None pal=Só(-0.11) | que um T -rex desses não pegava ninguém,
+  6 00:13.93-00:16.27  2.33s mov  0.1 br  117 bat0.19 sfx=beep_ui(+0.05) pal=você(0.03) | você via ele de longe e ia embora. E
+  7 00:16.27-00:18.03  1.77s mov  0.2 br   66 bat-0.23 sfx=bass_drop(-0.10) pal=E(-0.13) | o de verdade pegava. Essa
+  8 00:18.03-00:21.37  3.33s mov  0.5 br  196 bat0.14 sfx=dinheiro(+0.03) pal=Essa(-0.11) | caveira é de um dinossauro enorme que só comia planta, e
+  9 00:21.37-00:23.67  2.30s mov  0.2 br   66 bat0.11 sfx=None pal=e(-0.03) | o apelido dele é Bico de Pato.
+ 10 00:23.67-00:25.30  1.63s mov  1.3 br  180 bat0.15 sfx=None pal=Dentro(0.09) | Dentro do osso do nariz dele tem
+ 11 00:25.30-00:28.67  3.37s mov  0.5 br   65 bat0.0 sfx=None pal=um(0.08) | um dente de T -rex quebrado, é esse aqui na foto.
+ 12 00:28.67-00:31.30  2.63s mov  0.3 br   72 bat0.24 sfx=None pal=Ele(0.05) | Ele estava de frente para o T -Rex e não correu. Quem
+ 13 00:31.30-00:34.67  3.37s mov  0.3 br   86 bat0.14 sfx=None pal=Quem(-0.08) | morre assim olhou para quem matou e não viu perigo nenhum. Mas
+ 14 00:34.67-00:36.53  1.87s mov  0.2 br   76 bat0.18 sfx=None pal=Mas(-0.05) | aquele bico de pato estava olhando para
+ 15 00:36.53-00:39.33  2.80s mov  0.5 br   90 bat0.16 sfx=None pal=um(0.05) | um T -Rex do tamanho de um ônibus. Se
+ 16 00:39.33-00:43.93  4.60s mov  0.4 br   98 bat-0.1 sfx=None pal=Se(-0.21) | você pensou em camuflagem, eu também pensei. E não é só isso. O
+ 17 00:43.93-00:46.57  2.63s mov  0.1 br  210 bat0.07 sfx=None pal=O(-0.07) | T -Rex pesava quase 9 toneladas.
+ 18 00:46.57-00:51.03  4.47s mov  0.2 br   68 bat0.12 sfx=None pal=E(0.03) | E aquele bico de pato tinha um olho melhor que o seu. Então o que foi que ele viu? Agora
+ 19 00:51.03-00:55.93  4.90s mov  0.2 br   69 bat0.16 sfx=dinheiro(-0.13) pal=Agora(-0.09) | olha a mata de novo. O T -Rex não saiu daí e está a 100 metros de você. Eu
+ 20 00:55.93-01:00.83  4.90s mov  0.1 br  222 bat0.14 sfx=beep_ui(-0.25) pal=Eu(-0.05) | ainda vou te mostrar essa mata 3 vezes. e em cada uma ele vai estar mais perto.
+ 21 01:00.83-01:03.63  2.80s mov  2.3 br   85 bat-0.01 sfx=None pal=Na(0.01) | Na última, você vai estar do lado daquele bico de pato e
+ 22 01:03.63-01:04.97  1.33s mov  0.3 br   73 bat0.05 sfx=None pal=e(-0.09) | vai ver o que ele viu. Vamos
+ 23 01:04.97-01:07.27  2.30s mov  0.2 br   68 bat-0.05 sfx=None pal=Vamos(-0.05) | ver se você acha o T -Rex antes. E
+ 24 01:07.27-01:10.63  3.37s mov  0.6 br   11 bat0.13 sfx=None pal=E(-0.09) | eu já vou avisando que o retrato que te deram dele tá errado. Quem
+ 25 01:10.63-01:13.43  2.80s mov  1.4 br   63 bat-0.02 sfx=dinheiro(+0.01) pal=Quem(-0.01) | fez esse retrato quase não enxergava. O
+ 26 01:13.43-01:16.27  2.83s mov  1.2 br  113 bat-0.02 sfx=None pal=O(-0.03) | nome dele era Charles Knight. Um olho ele machucou
+ 27 01:16.27-01:19.20  2.93s mov  1.1 br   59 bat0.28 sfx=None pal=machucou(-0.09) | quando era criança e o outro também não era bom.
+ 28 01:19.20-01:23.07  3.87s mov  1.6 br   76 bat0.25 sfx=None pal=Pra(0.2) | Pra conseguir pintar, ele ficava com o rosto quase encostado na tela. E
+ 29 01:23.07-01:25.87  2.80s mov  1.6 br   60 bat0.39 sfx=None pal=E(-0.05) | mesmo assim, pouca gente pintava animal tão bem porque
+ 30 01:25.87-01:28.40  2.53s mov  2.2 br   73 bat-0.01 sfx=None pal=porque(-0.11) | ele passava horas no zoológico desenhando até
+ 31 01:28.40-01:30.57  2.17s mov  1.6 br   97 bat0.02 sfx=None pal=entender(0.12) | entender como cada um se mexia.
+ 32 01:30.57-01:32.83  2.27s mov  1.8 br   64 bat0.15 sfx=None pal=Só(0.05) | Só que não tem T -Rex no zoológico. O
+ 33 01:32.83-01:36.50  3.67s mov  1.9 br   74 bat0.07 sfx=bass_drop(+0.01) pal=O(-0.11) | que dava pra olhar era um esqueleto de museu, e ele tava montado errado.
+ 34 01:36.50-01:38.77  2.27s mov  1.2 br   57 bat-0.41 sfx=None pal=Ficava(0.08) | Ficava em pé com o rabo arrastando no chão porque
+ 35 01:38.77-01:41.40  2.63s mov  1.8 br   66 bat0.39 sfx=None pal=porque(-0.07) | era o único jeito dos ferros segurarem o peso.
+ 36 01:41.40-01:43.93  2.53s mov  0.3 br  116 bat-0.18 sfx=None pal=Ninguém(0.06) | Ninguém nunca achou um T -Rex nessa posição. Eu
+ 37 01:43.93-01:46.30  2.37s mov  0.3 br  145 bat-0.04 sfx=None pal=Eu(-0.01) | desenhei ele assim a infância inteira. Aí
+ 38 01:46.30-01:59.23 12.93s mov  0.7 br   83 bat0.17 sfx=None pal=Aí(-0.08) | o Knight pintou essa cena aqui. É um T -Rex indo pra cima de um Triceratops, que é aquele 
+ 39 01:59.23-02:05.83  6.60s mov  0.2 br   36 bat-0.05 sfx=None pal=Se(-0.07) | ele pintasse o T -rex no meio do mato, ninguém ia achar o T -rex no quadro. Ninguém paga i
+ 40 02:05.83-02:07.73  1.90s mov  0.1 br   46 bat0.14 sfx=None pal=Quase(0.03) | Quase todo mundo copiou.
+ 41 02:07.73-02:09.30  1.57s mov  0.2 br   86 bat0.08 sfx=None pal=Foi(0.05) | Foi pro livro da escola,
+ 42 02:09.30-02:10.13  0.83s mov  0.3 br  144 bat0.01 sfx=None pal=pro(0.0) | pro caderno e
+ 43 02:10.13-02:11.33  1.20s mov  0.2 br   44 bat-0.09 sfx=None pal=e(-0.09) | pro brinquedo, e
+ 44 02:11.33-02:14.00  2.67s mov  0.1 br   55 bat0.14 sfx=None pal=o(0.17) | o T -rex ficou morando no meio do campo. O
+ 45 02:14.00-02:16.27  2.27s mov  0.3 br   87 bat0.21 sfx=None pal=O(-0.1) | esqueleto o museu já arrumou. O
+ 46 02:16.27-02:18.67  2.40s mov  0.1 br   56 bat0.05 sfx=None pal=O(-0.15) | corpo do T -rex era igual uma gangorra.
+ 47 02:18.67-02:23.10  4.43s mov  0.1 br  211 bat-0.06 sfx=None pal=A(0.15) | A cabeça baixa na frente, o rabo no ar atrás e as pernas no meio. só
+ 48 02:23.10-02:26.47  3.37s mov  0.2 br   56 bat-0.06 sfx=None pal=que(0.22) | que na nossa cabeça ele continua em pé naquele campo, e
+ 49 02:26.47-02:28.93  2.47s mov  0.2 br   68 bat-0.01 sfx=None pal=e(-0.07) | foi esse que você procurou naquela mata. Mas
+ 50 02:28.93-02:31.63  2.70s mov  0.2 br   72 bat-0.04 sfx=None pal=Mas(-0.07) | pode ser que ele nem precisasse se esconder,
+ 51 02:31.63-02:35.53  3.90s mov  0.2 br   83 bat0.07 sfx=None pal=tem(0.03) | tem uma explicação bem mais simples para aquele bico de pato não ter corrido, ele
+ 52 02:35.53-02:36.80  1.27s mov  0.5 br   93 bat0.19 sfx=None pal=ele(-0.01) | já estava morto, e
+ 53 02:36.80-02:40.73  3.93s mov  0.1 br   41 bat0.13 sfx=None pal=e(-0.12) | um cientista famoso dizia que o T -Rex só comia animal assim. O
+ 54 02:40.73-02:43.07  2.33s mov  0.3 br   84 bat-0.15 sfx=bass_drop(-0.14) pal=O(-0.01) | cientista se chamava Jack Horner,
+ 55 02:43.07-02:46.20  3.13s mov  0.2 br   92 bat0.14 sfx=None pal=e(0.05) | e era um dos maiores caçadores de dinossauro do mundo, só
+ 56 02:46.20-02:48.93  2.73s mov  0.3 br   46 bat0.06 sfx=None pal=só(-0.02) | que ele olhava para o T -Rex e não via um caçador. Quase
+ 57 02:48.93-02:53.73  4.80s mov  0.1 br  211 bat0.23 sfx=None pal=Quase(-0.27) | não tem braço, não corre rápido, sente cheiro de longe e é enorme Pra
+ 58 02:53.73-02:55.87  2.13s mov  0.3 br   95 bat0.12 sfx=None pal=ele(0.21) | ele isso era corpo de urubu O
+ 59 02:55.87-02:58.90  3.03s mov  0.2 br   73 bat0.21 sfx=None pal=T(0.23) | T -Rex ia seguindo o cheiro até achar um animal morto E
+ 60 02:58.90-03:01.93  3.03s mov  0.3 br   69 bat0.08 sfx=None pal=E(-0.1) | aí o tamanho servia pra espantar quem já tava comendo O
+ 61 03:01.93-03:05.67  3.73s mov  0.2 br   94 bat0.58 sfx=None pal=meu(0.17) | meu dinossauro preferido virou um urubu de 9 toneladas Se
+ 62 03:05.67-03:11.03  5.37s mov  0.7 br   74 bat0.12 sfx=None pal=o(0.23) | o Horner tivesse certo, o T -Rex achou aquele bico de pato já morto e acabava o mistério E
+ 63 03:11.03-03:13.53  2.50s mov  0.2 br   68 bat-0.32 sfx=None pal=E(-0.07) | não tinha ninguém escondido naquela mata E
+ 64 03:13.53-03:16.30  2.77s mov  0.2 br   60 bat0.13 sfx=None pal=ninguém(0.17) | ninguém conseguia provar que ele tava errado Osso
+ 65 03:16.30-03:18.37  2.07s mov  0.1 br  212 bat0.12 sfx=None pal=com(0.24) | com marca de dente tem bastante Só
+ 66 03:18.37-03:21.93  3.57s mov  0.3 br   77 bat0.08 sfx=None pal=que(0.11) | que a marca não conta se o animal estava vivo ou morto na hora. Pensa
+ 67 03:21.93-03:24.80  2.87s mov  0.2 br   55 bat-0.02 sfx=None pal=Pensa(-0.21) | num osso de churrasco. Ele fica todo mordido e
+ 68 03:24.80-03:26.47  1.67s mov  0.6 br  103 bat-0.06 sfx=None pal=ninguém(0.12) | ninguém mordeu o boi vivo. Até
+ 69 03:26.47-03:28.73  2.27s mov  0.1 br  202 bat0.02 sfx=None pal=Até(-0.09) | que acharam um pedaço de rabo. Era
+ 70 03:28.73-03:30.47  1.73s mov  0.1 br  211 bat-0.08 sfx=None pal=Era(-0.19) | de outro bico de pato.
+ 71 03:30.47-03:36.90  6.43s mov  0.4 br  106 bat-0.07 sfx=None pal=Tinha(0.03) | Tinha um dente de T -rex enfiado no osso e o osso tinha crescido em volta dele. Osso de mo
+ 72 03:36.90-03:40.60  3.70s mov  0.2 br   84 bat-0.04 sfx=None pal=Esse(-0.1) | estava vivo. Um T -rex fechou a boca no rabo dele e
+ 73 03:40.60-03:42.03  1.43s mov  0.2 br  194 bat0.04 sfx=None pal=o(0.12) | o dente quebrou lá dentro.
+ 74 03:42.03-03:43.57  1.53s mov  0.2 br   89 bat-0.04 sfx=whoosh(+0.07) pal=Mesmo(0.17) | Mesmo assim ele escapou e
+ 75 03:43.57-03:46.93  3.37s mov  0.1 br   86 bat0.03 sfx=None pal=ainda(0.13) | ainda viveu meses ou até anos com aquele dente no rabo. Então
+ 76 03:46.93-03:49.90  2.97s mov  0.2 br   78 bat0.03 sfx=None pal=o(0.27) | o T -rex tinha ido atrás de um animal vivo.
+ 77 03:49.90-03:51.53  1.63s mov  0.3 br  112 bat0.04 sfx=None pal=Urubu(0.0) | Urubu nenhum faz isso.
+ 78 03:51.53-03:57.63  6.10s mov  0.2 br   79 bat0.02 sfx=None pal=Depois(0.09) | Depois disso, até o Horner passou a dizer que o T -rex caçava e também comia animal morto.
+ 79 03:57.63-03:59.20  1.57s mov  0.2 br   58 bat0.08 sfx=pop_clique(-0.02) pal=E(-0.17) | ele já tinha contado num livro que
+ 80 03:59.20-04:03.00  3.80s mov  0.2 br   42 bat0.03 sfx=None pal=que(-0.08) | às vezes discordava de todo mundo só pra ver os colegas brigando.
+ 81 04:03.00-04:05.13  2.13s mov  0.3 br   84 bat-0.12 sfx=None pal=Eu(0.02) | Eu faço isso em almoço de domingo.
+ 82 04:05.13-04:08.17  3.03s mov  0.3 br  117 bat0.06 sfx=None pal=Então(0.01) | Então o T -rex caçava e o mistério voltou. O
+ 83 04:08.17-04:10.10  1.93s mov  0.2 br   70 bat0.26 sfx=bass_drop(-0.04) pal=O(-0.09) | guico de pato do rabo fugiu.
+ 84 04:10.10-04:16.43  6.33s mov  0.2 br   65 bat-0.31 sfx=bass_drop(+0.01) pal=O(0.02) | O do nariz também tinha a perna pra fugir e ficou ali na frente do T -rex. Pode ser que nã
+ 85 04:16.43-04:20.60  4.17s mov  0.2 br  100 bat0.16 sfx=None pal=Horner(0.21) | Horner dizia que o T -Rex era lento e podia estar errado nisso também Só
+ 86 04:20.60-04:23.87  3.27s mov  0.2 br   76 bat0.02 sfx=bass_drop(-0.29) pal=que(0.12) | que isso dá pra conferir, porque o T -Rex deixou pegada No
+ 87 04:23.87-04:26.07  2.20s mov  0.2 br   53 bat0.1 sfx=pop_clique(+0.01) pal=ano(0.19) | ano passado, um professor de ciências foi
+ 88 04:26.07-04:28.43  2.37s mov  0.2 br   99 bat0.13 sfx=None pal=foi(-0.09) | passar as férias ajudando numa escavação Uma
+ 89 04:28.43-04:32.77  4.33s mov  0.2 br   99 bat-0.37 sfx=beep_ui(-0.11) pal=Uma(-0.17) | hora ele estava só procurando um jeito mais fácil de sair do meio das pedras E
+ 90 04:32.77-04:36.90  4.13s mov  0.3 br   71 bat0.01 sfx=dinheiro(+0.04) pal=viu(0.05) | viu uma marca no chão Ela tinha três dedos e quase um metro Aí
+ 91 04:36.90-04:39.30  2.40s mov  0.2 br  116 bat0.23 sfx=None pal=Aí(-0.26) | ele mandou uma mensagem pro chefe da escavação com
+ 92 04:39.30-04:41.13  1.83s mov  0.1 br  127 bat-0.14 sfx=None pal=com(-0.04) | seis pontos de exclamação Dizendo
+ 93 04:41.13-04:43.90  2.77s mov  0.4 br   64 bat0.04 sfx=None pal=Dizendo(-0.15) | que tinha achado uma pegada de T -Rex O
+ 94 04:43.90-04:45.07  1.17s mov  0.2 br   69 bat0.21 sfx=None pal=chefe(0.16) | chefe duvidou Só
+ 95 04:45.07-04:47.43  2.37s mov  0.3 br   64 bat-0.09 sfx=beep_ui(+0.03) pal=que(0.23) | que um pouco mais na frente tinha outra, e
+ 96 04:47.43-04:48.87  1.43s mov  0.6 br   93 bat0.19 sfx=None pal=e(-0.05) | depois mais duas. Na
+ 97 04:48.87-04:52.33  3.47s mov  0.5 br   76 bat0.25 sfx=None pal=Na(-0.03) | volta às aulas, a melhor redação das férias foi a do professor.
+ 98 04:52.33-04:55.33  3.00s mov  0.7 br  107 bat-0.03 sfx=None pal=Pegada(0.05) | Pegada solta de T -rex adulto já tinham achado,
+ 99 04:55.33-04:57.97  2.63s mov  0.4 br   62 bat0.27 sfx=None pal=mas(0.07) | mas uma atrás da outra foi a primeira vez. E
+100 04:57.97-05:00.77  2.80s mov  0.4 br   57 bat0.2 sfx=None pal=E(-0.05) | com uma atrás da outra, dá pra andar do lado dele. Bota
+101 05:00.77-05:05.17  4.40s mov  0.2 br   63 bat0.17 sfx=None pal=Bota(-0.05) | o seu pé na primeira. Só o dedo do meio dela já é maior que o seu pé.
+102 05:05.17-05:09.80  4.63s mov  0.2 br   80 bat0.38 sfx=None pal=Agora(0.15) | Agora anda. A próxima tá dois metros na frente, e a outra tá mais dois. e
+103 05:09.80-05:13.87  4.07s mov  0.3 br   55 bat-0.06 sfx=bass_drop(+0.00) pal=e(-0.28) | elas caem quase na mesma linha porque ele punha um pé na frente do outro igual
+104 05:13.87-05:15.87  2.00s mov  0.2 br   67 bat-0.1 sfx=None pal=igual(-0.05) | você quando anda em cima do meio fio olha
+105 05:15.87-05:19.77  3.90s mov  0.2 br   34 bat0.25 sfx=None pal=olha(-0.11) | pro lado e o quadril dele tá mais alto que o peto da sua sala e
+106 05:19.77-05:24.40  4.63s mov  0.2 br   70 bat0.27 sfx=beep_ui(+0.08) pal=você(0.17) | você nem precisou correr ele ia no máximo na velocidade de quem anda rápido e
+107 05:24.40-05:27.00  2.60s mov  0.4 br   92 bat-0.25 sfx=None pal=e(-0.16) | os cientistas acham que era até mais devagar e
+108 05:27.00-05:28.57  1.57s mov  0.4 br   63 bat0.24 sfx=dinheiro(+0.05) pal=se(0.16) | se ele resolvesse correr? com
+109 05:28.57-05:33.33  4.77s mov  0.9 br   44 bat0.06 sfx=beep_ui(-0.05) pal=com(-0.01) | quase 9 toneladas em cima de duas pernas um tropeção podia matar ele e
+110 05:33.33-05:35.80  2.47s mov  0.1 br   47 bat0.03 sfx=None pal=com(0.15) | com aquele bracinho não dava nem pra se segurar lá
+111 05:35.80-05:37.97  2.17s mov  0.7 br   61 bat0.19 sfx=beep_ui(-0.18) pal=lá(-0.24) | de longe ele não ia arriscar isso então
+112 05:37.97-05:42.20  4.23s mov  0.3 br   99 bat0.0 sfx=None pal=então(-0.27) | dava tempo Se você visse um T -Rex lá longe, você ia embora, e
+113 05:42.20-05:45.60  3.40s mov  0.2 br   83 bat-0.05 sfx=None pal=e(-0.12) | o bico de pato devia aguentar correr muito mais tempo que ele. Foi
+114 05:45.60-05:48.23  2.63s mov  0.3 br   89 bat-0.06 sfx=None pal=Foi(-0.06) | a primeira vez que eu gostei das minhas chances. Só
+115 05:48.23-05:51.37  3.13s mov  0.2 br   42 bat0.01 sfx=None pal=Só(-0.07) | que pra correr, você precisa saber que ele tá ali.
+116 05:51.37-05:53.53  2.17s mov  0.2 br   56 bat-0.01 sfx=None pal=O(0.01) | O tigre vive disso até hoje. Ele
+117 05:53.53-05:56.50  2.97s mov  0.2 br   60 bat-0.0 sfx=None pal=Ele(-0.03) | chega tão devagar que pode levar 20 minutos pra
+118 05:56.50-05:58.37  1.87s mov  0.2 br   69 bat0.02 sfx=None pal=pra(-0.06) | andar um pedaço que você anda em um,
+119 05:58.37-06:00.47  2.10s mov  0.3 br   81 bat0.02 sfx=None pal=e(0.09) | e só corre quando já tá do lado. O
+120 06:00.47-06:04.97  4.50s mov  0.0 br  221 bat-0.04 sfx=None pal=O(-0.07) | T -Rex tinha que chegar perto assim. Pela minha conta, era 30 metros de você, porque
+121 06:04.97-06:07.33  2.37s mov  0.7 br   92 bat0.05 sfx=None pal=porque(-0.01) | mais longe que isso ainda dava pra escapar. 30
+122 06:07.33-06:09.67  2.33s mov  0.2 br   41 bat-0.0 sfx=None pal=30(-0.07) | metros é uma quadra de basquete Um
+123 06:09.67-06:10.37  0.70s mov  0.3 br  156 bat-0.04 sfx=None pal=Um(-0.23) | tigre tem
+124 06:10.37-06:13.33  2.97s mov  0.2 br   79 bat-0.07 sfx=None pal=200(0.07) | 200 quilos E qualquer capim esconde ele O
+125 06:13.33-06:17.33  4.00s mov  0.1 br  214 bat0.28 sfx=None pal=O(-0.19) | T -Rex tinha quase 9 mil Era grande demais pra se esconder E
+126 06:17.33-06:19.57  2.23s mov  0.2 br   63 bat0.34 sfx=None pal=E(-0.11) | pesado demais pra não fazer barulho E
+127 06:19.57-06:22.10  2.53s mov  0.2 br   78 bat0.1 sfx=None pal=na(0.07) | na frente dele tinha um olho melhor que o seu Eu
+128 06:22.10-06:24.13  2.03s mov  0.3 br   54 bat-0.43 sfx=None pal=Eu(-0.24) | no lugar dele ia comer planta Começa
+129 06:24.13-06:27.17  3.03s mov  0.3 br   58 bat0.12 sfx=None pal=Começa(-0.19) | pelo tamanho Onde é que se esconde um ônibus? Primeiro
+130 06:27.17-06:29.23  2.07s mov  0.2 br  142 bat-0.02 sfx=bass_drop(-0.27) pal=Primeiro(-0.07) | tira ele daquele campo O
+131 06:29.23-06:37.50  8.27s mov  0.2 br   93 bat0.28 sfx=beep_ui(+0.01) pal=lugar(0.15) | lugar onde mais acha um T -Rex É o oeste dos Estados Unidos E no tempo dele não tinha camp
+132 06:37.50-06:38.97  1.47s mov  0.2 br   56 bat0.07 sfx=pop_clique(-0.08) pal=Agora(-0.3) | entra nela. Tem
+133 06:38.97-06:42.07  3.10s mov  0.2 br   69 bat0.01 sfx=bass_drop(+0.03) pal=Tem(-0.11) | árvore alta em cima, árvore menor embaixo dela e
+134 06:42.07-06:43.60  1.53s mov  0.2 br   69 bat0.05 sfx=bass_drop(+0.24) pal=folha(0.11) | folha até o chão. O
+135 06:43.60-06:47.10  3.50s mov  0.2 br   50 bat-0.05 sfx=bass_drop(-0.03) pal=sol(0.12) | sol chega todo picado e meio -dia parece fim de tarde. Você
+136 06:47.10-06:58.33 11.23s mov  0.3 br   72 bat0.07 sfx=whoosh(-0.05) pal=Você(-0.08) | foi com um amigo e ele tá 10 metros na sua frente. Aí ele para pra amarrar o tênis e some.
+137 06:58.33-07:00.63  2.30s mov  0.2 br   65 bat0.05 sfx=None pal=E(-0.13) | o seu amigo nem tava se escondendo. Vocês
+138 07:00.63-07:03.53  2.90s mov  0.2 br   64 bat-0.04 sfx=None pal=Vocês(-0.09) | andam mais um pouco e tem uma pegada na lama. Ela
+139 07:03.53-07:05.83  2.30s mov  0.1 br   61 bat0.06 sfx=None pal=Ela(-0.03) | tem três dedos e quase um metro igual
+140 07:05.83-07:06.87  1.03s mov  0.5 br   68 bat-0.01 sfx=None pal=igual(-0.03) | a do professor.
+141 07:06.87-07:09.23  2.37s mov  0.2 br   69 bat0.03 sfx=bass_drop(-0.09) pal=Só(0.17) | Só que essa ainda está enchendo de água.
+142 07:09.23-07:11.43  2.20s mov  0.3 br   67 bat0.05 sfx=None pal=O(0.11) | O T -Rex acabou de passar aqui. Você
+143 07:11.43-07:15.50  4.07s mov  0.2 br   43 bat0.12 sfx=bass_drop(-0.07) pal=Você(-0.11) | olha para um lado e é tronco. Olha para o outro e é tronco também.
+144 07:15.50-07:19.40  3.90s mov  0.1 br   41 bat0.08 sfx=bass_drop(-0.34) pal=É(0.08) | É um animal do tamanho de um ônibus e não tem uma folha mexendo. E
+145 07:19.40-07:23.30  3.90s mov  0.1 br   41 bat-0.03 sfx=pop_clique(+0.03) pal=E(-0.16) | ele sabe onde você está. O T -Rex sentia cheiro de longe e
+146 07:23.30-07:25.60  2.30s mov  0.3 br  135 bat0.09 sfx=None pal=e(-0.12) | até o cientista do urubu dizia isso. Ele
+147 07:25.60-07:28.20  2.60s mov  0.2 br   60 bat-0.05 sfx=beep_ui(-0.03) pal=já(0.16) | já sabia de você antes de você entrar.
+148 07:28.20-07:31.27  3.07s mov  0.3 br   65 bat0.02 sfx=None pal=E(0.0) | E é assim que ele está te vendo agora por trás das folhas.
+149 07:31.27-07:44.47 13.20s mov  0.1 br   69 bat-0.05 sfx=pop_clique(-0.02) pal=Volta(0.09) | Volta para a mata do começo. Dessa vez ele está a 60 metros. E ele não mostra o corpo inte
+150 07:44.47-07:47.30  2.83s mov  0.2 br   58 bat0.01 sfx=bass_drop(+0.04) pal=Então(-0.15) | dá pra esconder um ônibus E se você achou o
+151 07:47.30-07:49.20  1.90s mov  0.2 br   68 bat-0.05 sfx=None pal=T(0.04) | T -rex, ele também te achou Só
+152 07:49.20-07:51.70  2.50s mov  0.0 br  221 bat0.12 sfx=None pal=Só(-0.16) | que a 60 metros ainda dá pra correr E
+153 07:51.70-07:55.93  4.23s mov  0.3 br   80 bat0.09 sfx=bass_drop(-0.09) pal=um(0.12) | um animal desse tamanho pode até se esconder Mas você ia ouvir ele chegando Nos
+154 07:55.93-07:58.90  2.97s mov  0.2 br   51 bat0.11 sfx=None pal=desenhos,(0.23) | desenhos, o T -rex já chega rugindo Só
+155 07:58.90-08:01.53  2.63s mov  0.2 br   71 bat0.02 sfx=None pal=que(0.12) | que quem tá caçando não avisa que tá chegando O
+156 08:01.53-08:07.30  5.77s mov  0.1 br   42 bat0.34 sfx=None pal=O(-0.13) | som dele, ninguém sabe como era Mas se ele rugia, devia ser conversa com outro T -Rex. Eu
+157 08:07.30-08:09.20  1.90s mov  0.2 br   71 bat-0.02 sfx=None pal=Eu(-0.06) | também não grito com a minha comida.
+158 08:09.20-08:10.47  1.27s mov  0.2 br   49 bat-0.03 sfx=glitch(+0.00) pal=Então(0.04) | Então tira o rugido.
+159 08:10.47-08:14.83  4.37s mov  0.2 br   38 bat0.3 sfx=None pal=Só(0.13) | Só que ele pesa quase 9 toneladas. E o passo, você ia ouvir. O
+160 08:14.83-08:16.27  1.43s mov  0.2 br   79 bat0.13 sfx=None pal=O(-0.05) | chão ia tremer.
+161 08:16.27-08:17.90  1.63s mov  0.3 br  104 bat0.24 sfx=None pal=Dá(0.01) | Dá pra testar isso na África. É
+162 08:17.90-08:20.37  2.47s mov  0.1 br   51 bat-0.07 sfx=glitch(+0.32) pal=É(-0.04) | de noite e você tá deitado numa barraca.
+163 08:20.37-08:27.00  6.63s mov  0.2 br   49 bat-0.03 sfx=bass_drop(+0.00) pal=Avisaram(0.25) | Avisaram que tem elefante por ali. Cada um pesa umas 6 toneladas e você fica acordado espe
+164 08:27.00-08:29.27  2.27s mov  0.1 br   35 bat0.02 sfx=dinheiro(+0.05) pal=Passa(0.0) | Passa uma hora e não treme nada.
+165 08:29.27-08:31.33  2.07s mov  0.2 br   55 bat0.09 sfx=None pal=Lá(0.07) | Lá fora só tem sapo cantando. Depois
+166 08:31.33-08:34.23  2.90s mov  0.1 br   27 bat0.05 sfx=None pal=Depois(-0.27) | até os sapos param e você acaba dormindo. De
+167 08:34.23-08:36.10  1.87s mov  0.2 br   82 bat0.13 sfx=None pal=De(-0.03) | manhã, você abre a barraca e
+168 08:36.10-08:39.53  3.43s mov  0.3 br   97 bat0.18 sfx=None pal=e(-0.12) | tem uma pegada do tamanho de uma bandeja do lado da porta. Mas
+169 08:39.53-08:42.07  2.53s mov  0.1 br   88 bat0.25 sfx=glitch(-0.02) pal=Mas(-0.07) | na frente tem outra, e depois outra.
+170 08:42.07-08:45.33  3.27s mov  0.1 br   43 bat-0.08 sfx=None pal=Eles(0.09) | Eles passaram em fila a um metro da sua cabeça. O
+171 08:45.33-08:47.87  2.53s mov  0.2 br   87 bat-0.67 sfx=None pal=O(-0.13) | guia olha o chão e diz que eram onze. O
+172 08:47.87-08:50.97  3.10s mov  0.2 br  167 bat0.14 sfx=None pal=O(-0.05) | elefante tem uma almofada de gordura embaixo do pé.
+173 08:50.97-08:55.53  4.57s mov  0.2 br   69 bat0.2 sfx=glitch(-0.03) pal=Quando(0.01) | Quando ele pisa, ela vai se espalhando e o pé não bate no chão. Ele encosta. E
+174 08:55.53-09:00.93  5.40s mov  0.3 br   52 bat0.15 sfx=None pal=E(-0.09) | o pé do T -Rex também era almofadado. A almofada ficou marcada numa pegada que acharam.
+175 09:00.93-09:02.93  2.00s mov  0.4 br  123 bat-0.33 sfx=None pal=E(0.13) | E lembra da trilha do professor? Era
+176 09:02.93-09:05.70  2.77s mov  0.2 br   74 bat0.05 sfx=None pal=Era(-0.11) | um pé na frente do outro e sem pressa.
+177 09:05.70-09:09.20  3.50s mov  0.2 br   74 bat0.03 sfx=None pal=Que(0.0) | Que ele andava quieto, ninguém provou. Essa é por minha conta. Se
+178 09:09.20-09:12.17  2.97s mov  0.1 br   35 bat-0.51 sfx=None pal=um(0.1) | um elefante consegue, eu acho que ele também conseguia. Então
+179 09:12.17-09:15.03  2.87s mov  1.2 br   90 bat0.12 sfx=None pal=Então(-0.05) | aquele bico de pato podia não ter ouvido nada. Só
+180 09:15.03-09:18.10  3.07s mov  0.4 br   67 bat0.17 sfx=None pal=Só(-0.05) | que ele tava de frente pro T -Rex e de olho aberto. E
+181 09:18.10-09:20.83  2.73s mov  2.0 br   64 bat-0.34 sfx=None pal=E(-0.12) | aí não adianta ter mato nem almofada no pé. Agora
+182 09:20.83-09:25.07  4.23s mov  0.3 br   65 bat0.12 sfx=beep_ui(+0.03) pal=Agora(-0.03) | muda de lado. Você é o T -Rex e faz dias que não come.
+183 09:25.07-09:27.77  2.70s mov  0.3 br   80 bat-0.05 sfx=bass_drop(-0.32) pal=O(0.09) | O cheiro de um bando de bico de pato vem no vento e
+184 09:27.77-09:29.53  1.77s mov  0.2 br   56 bat0.26 sfx=None pal=e(-0.05) | você vai atrás sem pressa. Um
+185 09:29.53-09:31.33  1.80s mov  0.2 br   62 bat0.09 sfx=None pal=Um(-0.09) | pé na frente do outro. O
+186 09:31.33-09:34.70  3.37s mov  2.2 br   91 bat0.09 sfx=None pal=bico(0.07) | bico de pato não tem chifre, nem espinha, nem casca dura, e
+187 09:34.70-09:37.87  3.17s mov  0.2 br  190 bat0.01 sfx=dinheiro(+0.04) pal=nenhum(0.08) | nenhum animal de terra já mordeu mais forte que você. Parece
+188 09:37.87-09:38.93  1.07s mov  0.2 br   73 bat0.07 sfx=None pal=Parece(-0.03) | fácil,
+189 09:38.93-09:42.43  3.50s mov  0.7 br   72 bat-0.01 sfx=None pal=só(0.09) | só que ele tem um jeito de não morrer. Ele vê primeiro.
+190 09:42.43-09:44.43  2.00s mov  0.2 br   88 bat0.03 sfx=None pal=São(0.05) | São 30 cabeças na beira do rio e
+191 09:44.43-09:46.87  2.43s mov  0.2 br   64 bat0.07 sfx=None pal=e(-0.05) | cada uma tem um olho de cada lado. Você
+192 09:46.87-09:49.23  2.37s mov  0.2 br   70 bat0.01 sfx=None pal=Você(-0.09) | chega a 100 metros e ninguém notou.
+193 09:49.23-09:50.33  1.10s mov  0.2 br   77 bat0.03 sfx=None pal=Chega(0.09) | Chega a 80.
+194 09:50.33-09:53.33  3.00s mov  0.3 br   85 bat-0.1 sfx=None pal=Aí(0.09) | Aí uma delas para de beber e olha pra você. Ela
+195 09:53.33-09:54.23  0.90s mov  0.4 br   89 bat-0.04 sfx=None pal=Ela(-0.05) | grita e
+196 09:54.23-09:55.97  1.73s mov  0.3 br   89 bat0.06 sfx=None pal=o(0.09) | o bando inteiro vai embora. E
+197 09:55.97-09:59.27  3.30s mov  0.2 br   89 bat-0.1 sfx=None pal=E(-0.09) | você nem vai atrás porque eles aguentam correr mais que você. No
+198 09:59.27-10:01.80  2.53s mov  0.2 br   69 bat-0.01 sfx=None pal=outro(0.23) | outro dia, você faz tudo certo. Vem
+199 10:01.80-10:05.10  3.30s mov  0.3 br   72 bat0.04 sfx=pop_clique(-0.12) pal=Vem(-0.02) | com o vento na cara pra eles não sentirem o seu cheiro e
+200 10:05.10-10:08.70  3.60s mov  0.2 br   63 bat0.14 sfx=None pal=pisa(0.2) | pisa tão devagar que nenhum sapo para de cantar.
+201 10:08.70-10:11.37  2.67s mov  0.2 br   77 bat0.15 sfx=None pal=Ninguém(0.02) | Ninguém te ouviu e ninguém te cheirou. Você
+202 10:11.37-10:15.50  4.13s mov  0.2 br   75 bat0.09 sfx=bass_drop(-0.13) pal=Você(-0.17) | chega a 70 e dessa vez, quem te vê é um filhote.
+203 10:15.50-10:17.67  2.17s mov  0.2 br   76 bat0.13 sfx=None pal=Ser(0.02) | Ser o T -Rex parecia mais fácil. Então
+204 10:17.67-10:22.10  4.43s mov  0.3 br   66 bat0.11 sfx=bass_drop(+0.13) pal=Então(-0.13) | não bastava chegar quieto. O T -Rex precisava enganar aquele olho. O
+205 10:22.10-10:25.10  3.00s mov  0.4 br   91 bat-0.03 sfx=None pal=O(-0.1) | tigre consegue enganar o cervo e olha a cor dele.
+206 10:25.10-10:27.90  2.80s mov  0.3 br   63 bat-0.11 sfx=bass_drop(+0.14) pal=No(0.12) | No meio do verde, ele parece um cone de trânsito. Só
+207 10:27.90-10:30.27  2.37s mov  0.5 br   91 bat0.12 sfx=None pal=que(0.2) | que esse é o tigre que você vê.
+208 10:30.27-10:33.10  2.83s mov  0.2 br  174 bat0.01 sfx=None pal=Laranja(0.11) | Laranja e verde são a mesma cor pro olho do cervo.
+209 10:33.10-10:35.67  2.57s mov  0.2 br   74 bat0.27 sfx=None pal=Ele(0.0) | Ele levanta a cabeça e vê capim verde, folha
+210 10:35.67-10:37.87  2.20s mov  0.4 br  109 bat0.05 sfx=None pal=folha(-0.05) | verde e mais folha verde.
+211 10:37.87-10:39.13  1.27s mov  0.2 br   81 bat0.0 sfx=None pal=Aí(0.01) | Aí ele volta a comer. Um
+212 10:39.13-10:41.40  2.27s mov  0.4 br  109 bat0.03 sfx=None pal=Um(-0.03) | daqueles verdes era o tigre. Então
+213 10:41.40-10:43.50  2.10s mov  0.4 br   53 bat0.02 sfx=None pal=Então(-0.06) | era só o T -Rex ser laranja.
+214 10:43.50-10:45.63  2.13s mov  0.3 br   71 bat0.19 sfx=None pal=Com(0.0) | Com o bico de pato isso não colava. Ele
+215 10:45.63-10:50.93  5.30s mov  0.3 br   73 bat0.22 sfx=None pal=Ele(-0.13) | quase com certeza enxergava igual passarinho. E passarinho vê até cor que você não vê.
+216 10:50.93-10:54.13  3.20s mov  0.2 br   69 bat0.09 sfx=None pal=Pra(0.07) | Pra ele, um T -Rex laranja era laranja mesmo. E
+217 10:54.13-10:56.93  2.80s mov  0.2 br  174 bat0.02 sfx=whoosh(-0.08) pal=E(-0.15) | a cor do T -Rex ninguém achou até hoje. Mas
+218 10:56.93-11:00.43  3.50s mov  0.2 br   76 bat-0.01 sfx=None pal=pra(0.21) | pra enganar um olho desses tinha que ser a cor da mata de verdade.
+219 11:00.43-11:01.63  1.20s mov  0.3 br   66 bat-0.12 sfx=None pal=Casca(0.03) | Casca de árvore, folha
+220 11:01.63-11:02.50  0.87s mov  0.2 br   61 bat0.01 sfx=None pal=folha(-0.07) | seca e
+221 11:02.50-11:03.40  0.90s mov  0.2 br   88 bat0.13 sfx=None pal=sombra.(0.16) | sombra. E
+222 11:03.40-11:05.00  1.60s mov  0.2 br   61 bat0.13 sfx=None pal=E(-0.12) | só a cor não basta. Um
+223 11:05.00-11:10.03  5.03s mov  0.2 br   61 bat-0.01 sfx=None pal=Um(-0.08) | ônibus marrom no meio do mato continua sendo um ônibus. Faltava o desenho da pele.
+224 11:10.03-11:13.93  3.90s mov  0.2 br   51 bat0.2 sfx=None pal=E(0.05) | E pra descobrir que desenho some melhor, os cientistas fizeram um jogo.
+225 11:13.93-11:17.17  3.23s mov  0.2 br   60 bat0.13 sfx=None pal=O(0.01) | O jogo era na internet e qualquer um podia entrar.
+226 11:17.17-11:23.87  6.70s mov  0.2 br   70 bat-0.35 sfx=beep_ui(+0.06) pal=Aparecia(0.21) | Aparecia a foto de um pedaço de mato com uma bolinha escondida e você tinha que achar e cl
+227 11:23.87-11:26.23  2.37s mov  0.3 br   49 bat0.16 sfx=None pal=Eu(-0.07) | ia passar uma semana em cada foto. A
+228 11:26.23-11:37.40 11.17s mov  0.2 br  212 bat0.07 sfx=bass_drop(-0.29) pal=bolinha(0.15) | bolinha que achavam rápido saía do jogo. A que demoravam pra achar ficava e o computador f
+229 11:37.40-11:40.13  2.73s mov  0.3 br   55 bat0.15 sfx=None pal=Jogaram(0.06) | Jogaram mais de 1 .700 pessoas.
+230 11:40.13-11:44.80  4.67s mov  0.2 br  200 bat0.32 sfx=None pal=E(0.03) | E depois de 20 rodadas, sobraram umas bolinhas com um desenho que ninguém tinha feito. Nas
+231 11:44.80-11:48.10  3.30s mov  0.1 br  208 bat0.17 sfx=None pal=Nas(-0.04) | fotos com sol, elas foram ficando parecidas uma com a outra.
+232 11:48.10-11:51.23  3.13s mov  0.1 br   70 bat-0.1 sfx=None pal=Eram(0.04) | Eram escuras, com risco em pé e mais claras embaixo.
+233 11:51.23-11:55.40  4.17s mov  0.2 br   70 bat-0.59 sfx=None pal=É(0.23) | É que mato com sol é cheio de sombra riscada e elas sumiam ali no meio. Era
+234 11:55.40-11:58.80  3.40s mov  0.2 br   70 bat-0.07 sfx=None pal=bolinha(0.24) | bolinha de 3 centímetros, e não dinossauro. Só
+235 11:58.80-12:00.80  2.00s mov  0.2 br   83 bat-0.04 sfx=None pal=Só(-0.1) | que na mata valia a mesma regra.
+236 12:00.80-12:03.93  3.13s mov  0.2 br   61 bat-0.04 sfx=None pal=O(0.16) | O T -rex que o bico de pato via ficava sem comer. O
+237 12:03.93-12:08.13  4.20s mov  0.2 br   57 bat-0.03 sfx=None pal=O(-0.03) | que passava sem ser visto, comia e tinha filhote da mesma cor. E
+238 12:08.13-12:10.20  2.07s mov  0.2 br   83 bat0.26 sfx=None pal=E(-0.01) | foi assim por milhões de anos. Então
+239 12:10.20-12:14.37  4.17s mov  0.2 br   68 bat-0.01 sfx=None pal=Então(-0.16) | quem pintou o T -rex de verdade foi o olho do bico de pato. Vamos
+240 12:14.37-12:18.87  4.50s mov  0.1 br   48 bat0.11 sfx=None pal=Vamos(-0.09) | pintar ele de novo. Abaixa a cabeça, levanta o rabo e fecha a boca.
+241 12:18.87-12:22.50  3.63s mov  0.3 br  138 bat0.32 sfx=None pal=De(0.11) | De boca fechada, o mais provável é que não aparecia dente nenhum. Tira
+242 12:22.50-12:23.87  1.37s mov  0.1 br   49 bat0.12 sfx=None pal=essa(0.28) | essa pele de jacaré porque
+243 12:23.87-12:27.10  3.23s mov  0.2 br   54 bat0.16 sfx=None pal=a(0.13) | a escama dele era tão miúda que de longe parecia lisa.
+244 12:27.10-12:39.13 12.03s mov  0.2 br   55 bat-0.06 sfx=beep_ui(+0.08) pal=Escurece(0.32) | Escurece as costas até ficar da cor de musgo e clareia a barriga. E passa as riscas em pé 
+245 12:39.13-12:40.80  1.67s mov  0.3 br   73 bat0.16 sfx=None pal=Agora(-0.05) | põe ele na mata. A
+246 12:40.80-12:42.00  1.20s mov  0.1 br   65 bat0.09 sfx=beep_ui(+0.11) pal=A(-0.12) | risca vira galho,
+247 12:42.00-12:43.70  1.70s mov  0.2 br   66 bat0.25 sfx=None pal=as(0.14) | as costas viram casca e
+248 12:43.70-12:45.50  1.80s mov  0.2 br   50 bat0.1 sfx=None pal=a(0.12) | a barriga some na sombra. E
+249 12:45.50-12:46.77  1.27s mov  0.2 br   52 bat0.11 sfx=None pal=E(-0.14) | olha o que sumiu. É
+250 12:46.77-12:48.60  1.83s mov  0.2 br   65 bat-0.05 sfx=bass_drop(-0.22) pal=um(0.15) | um animal do tamanho de um ônibus que
+251 12:48.60-12:50.10  1.50s mov  0.2 br   69 bat-0.05 sfx=None pal=pisa(0.06) | pisa sem bater o pé e
+252 12:50.10-12:52.57  2.47s mov  0.2 br   71 bat0.06 sfx=None pal=sente(0.1) | sente o seu cheiro antes de você ver ele. E
+253 12:52.57-12:55.20  2.63s mov  0.2 br   75 bat0.11 sfx=None pal=E(-0.05) | agora ele tem a mata pintada nas costas. Vamos
+254 12:55.20-13:08.70 13.50s mov  0.1 br   68 bat0.1 sfx=None pal=Vamos(-0.04) | fazer um teste. É a mesma mata do começo e eu botei um tigre nela. Acho tigre. Foi fácil p
+255 13:08.70-13:13.97  5.27s mov  0.2 br   61 bat0.11 sfx=None pal=Então(0.04) | Então fica parado. Sempre disseram que se você não se mexer o T -Rex não te vê. Quem
+256 13:13.97-13:16.03  2.07s mov  0.2 br   73 bat-0.15 sfx=bass_drop(+0.04) pal=Quem(-0.05) | inventou isso nunca testou. O
+257 13:16.03-13:17.83  1.80s mov  0.1 br   28 bat-0.0 sfx=bass_drop(-0.12) pal=olho(0.21) | olho dele apontava pra frente,
+258 13:17.83-13:21.13  3.30s mov  0.2 br   71 bat0.34 sfx=bass_drop(-0.03) pal=e(0.11) | e os cientistas acham que ele podia enxergar melhor que uma águia.
+259 13:21.13-13:24.00  2.87s mov  0.2 br   50 bat-0.05 sfx=None pal=E(0.09) | E se não enxergasse, ainda sentia o seu cheiro.
+260 13:24.00-13:27.00  3.00s mov  0.2 br   59 bat0.1 sfx=bass_drop(-0.04) pal=Parado(0.02) | Parado na frente dele, você era só mais fácil de pegar. Mas
+261 13:27.00-13:37.80 10.80s mov  0.1 br   68 bat0.08 sfx=None pal=Mas(-0.08) | você também tem uma vantagem. Continue olhando pra mata, porque agora ele vai dar um passo
+262 13:37.80-13:42.37  4.57s mov  0.3 br   49 bat0.26 sfx=bass_drop(+0.05) pal=É(-0.12) | por isso que eu falei que não era só camuflagem. Ela só funciona com ele parado. O
+263 13:42.37-13:46.90  4.53s mov  0.2 br   68 bat-0.1 sfx=None pal=O(-0.09) | seu olho pega na hora qualquer coisa que se mexe, e tronco não anda. Então
+264 13:46.90-13:50.10  3.20s mov  0.2 br   77 bat0.45 sfx=bass_drop(-0.37) pal=ele(0.16) | ele não pode dar nem mais um passo enquanto você estiver olhando.
+265 13:50.10-13:52.73  2.63s mov  0.3 br   87 bat0.19 sfx=bass_drop(+0.06) pal=É(0.04) | É igual brincar de batatinha frita 1, 2, 3. Agora
+266 13:52.73-13:55.60  2.87s mov  0.3 br   74 bat0.26 sfx=None pal=Agora(-0.05) | pensa nisso com 9 toneladas. É
+267 13:55.60-13:58.03  2.43s mov  0.2 br   58 bat0.13 sfx=None pal=É(-0.1) | assim que o tigre chega no cervo. O
+268 13:58.03-14:01.20  3.17s mov  0.1 br   97 bat0.09 sfx=None pal=O(-0.15) | cervo levanta a cabeça e o tigre vira pedra. O
+269 14:01.20-14:03.83  2.63s mov  0.2 br   61 bat0.15 sfx=glitch(+0.02) pal=O(-0.12) | cervo volta a comer e o tigre anda. Só
+270 14:03.83-14:07.20  3.37s mov  0.2 br   71 bat0.19 sfx=bass_drop(-0.08) pal=Só(-0.03) | que num bando sempre tem alguém de cabeça levantada. Então
+271 14:07.20-14:11.20  4.00s mov  0.3 br   71 bat0.0 sfx=None pal=Então(-0.16) | se você caísse naquele tempo, era só ficar do lado dos bicos de pato. Enquanto
+272 14:11.20-14:13.67  2.47s mov  0.3 br   89 bat0.44 sfx=None pal=Enquanto(-0.12) | ninguém gritasse, tava tudo bem.
+273 14:13.67-14:17.83  4.17s mov  0.6 br   94 bat0.0 sfx=bass_drop(+0.03) pal=Vai(0.13) | Vai pra beira daquele rio. É cedo e ainda tem neblina em cima da água. Os
+274 14:17.83-14:19.13  1.30s mov  0.4 br   82 bat0.24 sfx=None pal=Os(-0.03) | sapos tão cantando e
+275 14:19.13-14:22.47  3.33s mov  0.2 br   76 bat0.29 sfx=None pal=e(-0.03) | um crocodilo tá parado na margem esperando o sol esquentar.
+276 14:22.47-14:26.97  4.50s mov  0.8 br   74 bat0.28 sfx=None pal=Na(0.01) | Na lama tem pegada de tudo que é tamanho, e uma delas você já conhece. Do
+277 14:26.97-14:29.80  2.83s mov  0.3 br   69 bat0.18 sfx=beep_ui(+0.13) pal=Do(-0.03) | seu lado tem um bando de bico de pato bebendo.
+278 14:29.80-14:32.27  2.47s mov  0.3 br   75 bat-0.01 sfx=pop_clique(+0.02) pal=Eles(0.02) | Eles são enormes e nem ligam pra você. Só
+279 14:32.27-14:36.17  3.90s mov  0.1 br   82 bat0.15 sfx=beep_ui(+0.07) pal=Só(-0.01) | um deles não desceu pra água, e ele tem uma cicatriz no meio do rabo. É
+280 14:36.17-14:38.67  2.50s mov  0.2 br   78 bat-0.07 sfx=beep_ui(-0.27) pal=É(-0.09) | aquele que já escapou de um T -Rex uma vez. Agora
+281 14:38.67-14:41.47  2.80s mov  0.1 br   82 bat0.32 sfx=pop_clique(-0.01) pal=Agora(-0.25) | ele fica sempre longe das árvores A
+282 14:41.47-14:43.40  1.93s mov  0.2 br   66 bat0.1 sfx=beep_ui(-0.03) pal=mata(0.19) | mata começa ali do lado Um
+283 14:43.40-14:47.47  4.07s mov  0.3 br   75 bat0.44 sfx=None pal=bico(0.18) | bico de pato levanta a cabeça e olha pra ela E você olha também Um
+284 14:47.47-14:53.23  5.77s mov  0.2 br   66 bat0.09 sfx=None pal=tronco,(0.19) | tronco, tem folha, tem mancha de sol E tem uma árvore torta lá no fundo Ele
+285 14:53.23-14:56.60  3.37s mov  0.2 br   73 bat0.19 sfx=bass_drop(-0.16) pal=abaixa(0.21) | abaixa a cabeça e volta a beber Ninguém gritou Aí
+286 14:56.60-14:59.27  2.67s mov  0.2 br   71 bat0.15 sfx=None pal=um(0.24) | um filhote escorrega na lama e cai de barriga Ele
+287 14:59.27-15:02.50  3.23s mov  0.2 br   70 bat0.27 sfx=None pal=Ele(-0.09) | levanta todo sujo e vai correndo pra perto da mãe E
+288 15:02.50-15:04.33  1.83s mov  0.3 br   72 bat-0.01 sfx=None pal=todo(0.12) | todo mundo fica olhando pra ele Outro
+289 15:04.33-15:08.03  3.70s mov  0.2 br   78 bat0.09 sfx=None pal=Outro(-0.27) | bico de pato levanta a cabeça E você olha pra mata de novo Tem
+290 15:08.03-15:15.67  7.63s mov  0.0 br   57 bat0.4 sfx=None pal=tronco,(0.23) | tronco, tem folha e tem mancha de sol. E a árvore torta tá no meio do caminho. Você jurava
+291 15:15.67-15:17.87  2.20s mov  0.2 br   77 bat0.41 sfx=beep_ui(+0.35) pal=O(-0.17) | bico de pato olha um tempão pra ela com
+292 15:17.87-15:20.13  2.27s mov  0.1 br   75 bat0.05 sfx=None pal=com(-0.09) | aquele olho que vê cor que você não vê. E
+293 15:20.13-15:22.37  2.23s mov  0.2 br   73 bat-0.0 sfx=None pal=E(-0.09) | volta a beber. Ninguém gritou. Você
+294 15:22.37-15:24.80  2.43s mov  0.0 br   57 bat-0.01 sfx=None pal=Você(-0.05) | continua olhando e ela não mexe. Tem
+295 15:24.80-15:28.47  3.67s mov  0.0 br   30 bat-0.05 sfx=None pal=Tem(-0.06) | até um passarinho pousado em cima dela. É só uma árvore. Aí
+296 15:28.47-15:31.03  2.57s mov  0.2 br   78 bat-0.11 sfx=bass_drop(-0.08) pal=Aí(-0.01) | o crocodilo entra na água fazendo barulho e
+297 15:31.03-15:33.07  2.03s mov  0.3 br   74 bat0.18 sfx=None pal=todo(0.07) | todo mundo vira a cabeça pra ver. Você
+298 15:33.07-15:36.13  3.07s mov  0.0 br   57 bat-0.08 sfx=beep_ui(-0.10) pal=Você(-0.15) | olha de novo e a árvore torta parece maior. E
+299 15:36.13-15:37.50  1.37s mov  0.2 br   80 bat-0.2 sfx=None pal=E(-0.13) | os sapos pararam. Igual
+300 15:37.50-15:39.17  1.67s mov  0.1 br   27 bat0.01 sfx=None pal=Igual(-0.32) | naquela noite da barraca.
+301 15:39.17-15:42.63  3.47s mov  0.3 br   82 bat-0.07 sfx=None pal=O(0.09) | O do rabo mordido também notou e já deu um passo pra trás.
+302 15:42.63-15:45.37  2.73s mov  0.2 br   70 bat-0.06 sfx=None pal=Bate(0.11) | Bate um vento e a mata inteira balança.
+303 15:45.37-15:49.73  4.37s mov  0.2 br   60 bat-0.27 sfx=bass_drop(-0.24) pal=As(0.09) | As manchas de sol saem correndo pelo chão e tudo se mexe ao mesmo tempo.
+304 15:49.73-15:51.43  1.70s mov  0.3 br   56 bat0.22 sfx=whoosh(-0.30) pal=Você(0.03) | Você não sabe pra onde olhar. Aí
+305 15:51.43-15:59.77  8.33s mov  0.1 br   36 bat0.16 sfx=None pal=Aí(-0.01) | o vento para e você procura a árvore torta. Dez metros. Dá pra ver até a casca, Bela. E um
+306 15:59.77-16:02.97  3.20s mov  0.3 br   80 bat-0.05 sfx=camera(-0.26) pal=O(-0.15) | do rabo mordido já tá correndo e o bando sai atrás dele.
+307 16:02.97-16:05.03  2.07s mov  0.2 br   74 bat-0.18 sfx=bass_drop(+0.32) pal=Agora(0.21) | Agora sim o chão treme. só
+308 16:05.03-16:07.63  2.60s mov  0.2 br   96 bat-0.02 sfx=bass_drop(-0.00) pal=que(0.17) | que quem faz ele tremer é o bando, e
+309 16:07.63-16:13.70  6.07s mov  0.3 br   84 bat0.24 sfx=bass_drop(-0.08) pal=e(-0.15) | tem um que ainda estava com a boca dentro da água, ele levanta a cabeça para ver do que to
+310 16:13.70-16:15.57  1.87s mov  0.1 br   37 bat0.01 sfx=bass_drop(+0.34) pal=olha(0.04) | olha direto para a árvore torta, e
+311 16:15.57-16:16.97  1.40s mov  0.2 br   70 bat0.12 sfx=None pal=e(-0.01) | não vê nada,
+312 16:16.97-16:19.53  2.57s mov  0.0 br   35 bat0.21 sfx=bass_drop(-0.25) pal=aí(0.01) | aí a árvore torta abre a boca, a
+313 16:19.53-16:21.60  2.07s mov  0.3 br   83 bat-0.0 sfx=None pal=a(-0.07) | boca fecha no nariz dele, e
+314 16:21.60-16:23.57  1.97s mov  0.2 br   55 bat-0.02 sfx=None pal=e(-0.1) | você não ouviu um passo, o
+315 16:23.57-16:26.13  2.57s mov  0.3 br   91 bat0.28 sfx=None pal=o(-0.09) | bando só para de correr lá longe,
+316 16:26.13-16:28.57  2.43s mov  0.3 br   66 bat-0.11 sfx=None pal=depois(0.07) | depois de um tempo os sapos voltam a cantar,
+317 16:28.57-16:32.03  3.47s mov  0.2 br   67 bat0.13 sfx=pop_clique(-0.11) pal=e(0.01) | e naquela mata não tem mais árvore torta nenhuma,
+318 16:32.03-16:36.80  4.77s mov  0.3 br  118 bat0.06 sfx=None pal=a(0.01) | a cena é minha, mas o nariz é de verdade, É aquele do começo do vídeo. O
+319 16:36.80-16:38.27  1.47s mov  0.3 br   70 bat0.2 sfx=pop_clique(-0.19) pal=O(-0.16) | do rabo escapou e o osso
+320 16:38.27-16:40.53  2.27s mov  0.3 br  106 bat0.06 sfx=None pal=osso(-0.07) | teve tempo de crescer em volta do dente.
+321 16:40.53-16:43.97  3.43s mov  0.4 br  114 bat0.13 sfx=pop_clique(+0.02) pal=E(0.03) | E o nariz não cresceu nada porque esse não saiu vivo dali. E
+322 16:43.97-16:46.73  2.77s mov  0.3 br  196 bat0.12 sfx=None pal=E(-0.15) | a caveira tem mais umas 20 marcas de dente. Primeiro
+323 16:46.73-16:50.03  3.30s mov  0.2 br   74 bat-0.05 sfx=bass_drop(-0.02) pal=Primeiro(-0.01) | o T -Rex segurou pelo nariz e depois ele comeu. Pode
+324 16:50.03-16:53.20  3.17s mov  0.2 br   75 bat-0.03 sfx=bass_drop(-0.00) pal=Pode(-0.01) | ser que o bico de pato já tivesse morto? Pode. Mas
+325 16:53.20-16:57.13  3.93s mov  0.2 br   81 bat0.2 sfx=None pal=Mas(-0.02) | quem estudou essa caveira acha que o mais provável é que foi ataque. Eu
+326 16:57.13-17:00.23  3.10s mov  0.2 br   62 bat-0.03 sfx=pop_clique(-0.00) pal=Eu(-0.07) | fico com eles, ninguém começa a comer pelo nariz. E
+327 17:00.23-17:07.00  6.77s mov  0.2 br   68 bat0.14 sfx=None pal=E(-0.11) | se a pintura tiver certa, a gente sabe o que ele viu. Ele olhou pra quem ia matar ele e vi
+328 17:07.00-17:21.53 14.53s mov  0.2 br   71 bat-0.01 sfx=beep_ui(+0.14) pal=E(-0.14) | não foi só ele. Volta na primeira imagem desse vídeo. Agora eu te mostro o T -Rex. 100 met
+329 17:21.53-17:24.83  3.30s mov  0.3 br   77 bat0.05 sfx=None pal=eu(0.11) | eu comecei a falar de um pintor e você parou de olhar pra mata. Ele
+330 17:24.83-17:31.23  6.40s mov  0.1 br   69 bat-0.08 sfx=bass_drop(-0.06) pal=Ele(-0.07) | andou. 60 metros. Você procurou um pedaço de rosto e ele tava aqui do lado do rio. Só
+331 17:31.23-17:35.90  4.67s mov  0.3 br   76 bat0.04 sfx=bass_drop(-0.25) pal=Só(-0.11) | aparece metade da cara. O resto do corpo fica escondido atrás da árvore. Aí
+332 17:35.90-17:38.10  2.20s mov  0.2 br   51 bat0.01 sfx=dinheiro(-0.06) pal=você(0.08) | você foi dormir numa barraca na África. Ele
+333 17:38.10-17:43.37  5.27s mov  0.2 br   69 bat0.2 sfx=None pal=Ele(-0.06) | andou de novo. 30 metros. Aqui eu avisei que ele ia dar um passo e você viu na hora.
+334 17:43.37-17:45.80  2.43s mov  0.3 br   72 bat0.22 sfx=None pal=Aí(0.13) | Aí você foi olhar um filhote sujo de lama. Ele
+335 17:45.80-17:47.33  1.53s mov  0.2 br   58 bat0.15 sfx=None pal=Ele(-0.1) | andou mais um pouco. 10
+336 17:47.33-17:52.67  5.33s mov  0.1 br   37 bat-0.08 sfx=None pal=10(-0.13) | metros. Esse pedaço inteiro aqui é ele e nem tinha folha na frente. Da
+337 17:52.67-17:56.10  3.43s mov  0.0 br  221 bat-0.01 sfx=None pal=Da(-0.09) | primeira imagem até essa, foram 45 passos.
+338 17:56.10-18:00.43  4.33s mov  0.3 br   52 bat0.05 sfx=bass_drop(+0.07) pal=Eu(0.02) | Eu botei todos eles no som desse vídeo bem baixinho. Pode voltar e contar. Tirando
+339 18:00.43-18:04.77  4.33s mov  0.2 br   71 bat0.04 sfx=None pal=Tirando(-0.27) | aquele passo, o T -rex só andou quando você tava olhando pra outro lado.
+340 18:04.77-18:07.53  2.77s mov  0.2 br   88 bat0.02 sfx=glitch(-0.18) pal=E(0.05) | E lembra quanto tempo um tigre pode levar pra chegar? É
+341 18:07.53-18:09.10  1.57s mov  0.2 br   56 bat0.12 sfx=None pal=É(-0.11) | o tempo desse vídeo. Faz
+342 18:09.10-18:13.50  4.40s mov  0.3 br   88 bat-0.01 sfx=None pal=Faz(-0.12) | quase 20 minutos que você tá brincando de batatinha frita com o T -rex. E
+343 18:13.50-18:13.97  0.47s mov  0.2 br   76 bat0.03 sfx=None pal=E(-0.04) | quem te
+344 18:13.97-18:14.40  0.43s mov  0.1 br   55 bat-0.09 sfx=None pal=te(-0.01) | distraiu
+345 18:14.40-18:14.87  0.47s mov  0.1 br   43 bat0.04 sfx=None pal=fui(0.22) | fui eu.
+346 18:14.87-18:15.30  0.43s mov  0.1 br   50 bat-0.12 sfx=glitch(+0.33) pal=eu.(-0.03) | Te
+347 18:15.30-18:18.53  3.23s mov  0.2 br   64 bat0.09 sfx=glitch(-0.10) pal=Te(-0.02) | contaram que se você ficasse parado, o T -rex não te via.
+348 18:18.53-18:22.97  4.43s mov  0.2 br   76 bat0.08 sfx=None pal=Só(0.01) | Só que quem ficou parado foi ele. E quem não viu, foi você. Agora
+349 18:22.97-18:24.47  1.50s mov  0.1 br  204 bat0.04 sfx=dinheiro(+0.07) pal=Agora(-0.09) | olha os dois. Esse
+350 18:24.47-18:27.47  3.00s mov  0.3 br  137 bat0.1 sfx=None pal=Esse(-0.09) | é o T -rex que você procurou no primeiro segundo. em
+351 18:27.47-18:31.20  3.73s mov  1.4 br  130 bat-0.18 sfx=None pal=em(-0.23) | pé no meio do campo com a boca aberta e o chão tremendo.
+352 18:31.20-18:38.57  7.37s mov  0.2 br   74 bat-0.24 sfx=None pal=E(0.14) | E esse é o que estava na sua frente, com a cabeça baixa, o rabo no ar, a boca fechada e a 
+353 18:38.57-18:42.93  4.37s mov  0.2 br   91 bat0.16 sfx=None pal=Essa(-0.01) | mata não existe mais. Virou uma terra seca, quase sem árvore, e
+354 18:42.93-18:46.23  3.30s mov  0.2 br   80 bat0.19 sfx=None pal=e(-0.07) | quando chove, às vezes aparece um osso dele no chão. Só
+355 18:46.23-18:48.67  2.43s mov  0.1 br  115 bat0.11 sfx=None pal=Só(-0.05) | acharam o T -Rex porque a mata acabou. Se
+356 18:48.67-18:52.33  3.67s mov  0.1 br   62 bat0.3 sfx=None pal=Se(-0.03) | você contar essa história no almoço de domingo, alguém vai duvidar. O
+357 18:52.33-19:07.23 14.90s mov  0.1 br  192 bat0.2 sfx=None pal=O(-0.01) | T -Rex caçava, vivia numa terra de mata e tinha o corpo igual uma gangorra. Isso é certeza
+358 19:07.23-19:09.43  2.20s mov  0.3 br   65 bat0.29 sfx=None pal=E(-0.09) | o que a gente sabe muda rápido. Os
+359 19:09.43-19:10.80  1.37s mov  0.3 br   59 bat0.16 sfx=None pal=Os(-0.03) | estudos do nariz,
+360 19:10.80-19:11.70  0.90s mov  0.2 br   70 bat0.27 sfx=None pal=do(0.04) | do jogo e da trilha
+361 19:11.70-19:14.17  2.47s mov  0.1 br   64 bat0.05 sfx=None pal=trilha(-0.02) | do professor saíram todos esse ano. Se
+362 19:14.17-19:17.57  3.40s mov  0.2 br   99 bat0.13 sfx=None pal=Se(-0.05) | um dia acharem a cor e eu tiver errado, eu volto aqui e conto. Faz
+363 19:17.57-19:21.63  4.07s mov  1.7 br   71 bat0.15 sfx=None pal=Faz(-0.01) | mais de 100 anos que pintam ele no meio do campo pra todo mundo ver. Eu
+364 19:21.63-19:23.73  2.10s mov  0.2 br   49 bat0.16 sfx=None pal=Eu(-0.05) | acho que o retrato certo é esse aqui. Tem
+365 19:23.73-19:30.97  7.23s mov  0.2 br   69 bat0.13 sfx=None pal=um(0.23) | um T -Rex nessa imagem, só que agora você acha. E teve uma hora nesse vídeo em que ele apa
+366 19:30.97-19:33.40  2.43s mov  0.1 br   21 bat0.14 sfx=None pal=Se(-0.03) | você viu, escreve um minuto aqui embaixo. A
+367 19:33.40-19:37.57  4.17s mov  0.3 br   97 bat0.19 sfx=None pal=A(-0.04) | gente leva muito tempo pra fazer um vídeo desses e gosta muito do que faz.
+368 19:37.57-19:43.70  6.13s mov  0.4 br   60 bat0.38 sfx=None pal=Então(0.11) | Então se você gostou, deixa o like, se inscreve e ativa as notificações porque isso motiva
+369 19:43.70-19:47.77  4.07s mov  0.2 br   69 bat0.37 sfx=None pal=E(0.08) | E tem mais dois vídeos aqui na tela, só não tira o olho da mata.
+370 19:47.77-20:07.77 20.00s mov  0.0 br   20 bat0.22 sfx=None pal=mata.(-0.99) | 
+--- suaves
+05:06.27-05:06.47 0.2s en58.1 br110.7->64.5 sfx=None bat0.14 pal=A
+17:14.70-17:18.97 4.27s en446.4 br68.1->75.5 sfx=None bat0.19 pal=Esse

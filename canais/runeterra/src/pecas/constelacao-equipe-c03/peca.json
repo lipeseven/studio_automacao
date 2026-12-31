@@ -1,0 +1,24 @@
+{
+  "id": "constelacao-equipe-c03",
+  "nome": "Equipe em constelação",
+  "descricao": "Do quadro da líder saltam estrelas, uma por nome citado, ligadas por um traço à mão até formar uma constelação. Para apresentar uma equipe nome a nome.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "ajuda": {
+    "membros": "Um nome por estrela, separados por |. Até quatro.",
+    "temposMembros": "Quando cada estrela salta do quadro, na ordem dos nomes.",
+    "retrato1": "Recorte sem fundo que cobre a estrela. Vazio, fica só a estrela com o nome.",
+    "retrato2": "Recorte sem fundo que cobre a estrela. Vazio, fica só a estrela com o nome.",
+    "retrato3": "Recorte sem fundo que cobre a estrela. Vazio, fica só a estrela com o nome.",
+    "retrato4": "Recorte sem fundo que cobre a estrela. Vazio, fica só a estrela com o nome.",
+    "luzX": "Ponto do quadro de onde as estrelas saem: 0 é a esquerda da tela, 1 a direita.",
+    "luzY": "Ponto do quadro de onde as estrelas saem: 0 é o topo da tela, 1 a base."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.607Z"
+  },
+  "usos": []
+}

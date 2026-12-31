@@ -1,0 +1,65 @@
+{
+  "id": "fio-perdao-c08",
+  "nome": "Fio que não se encontra",
+  "descricao": "Página branca: dois quadros encostados, que formam uma arte só, se afastam; de cada um sai um fio à mão que procura o outro, quase encosta e não fecha, com uma interrogação no vão. Para relações sem desfecho.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio e diagrama de relação",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quadro da esquerda",
+      "largura": {
+        "campo": "largura",
+        "padrao": 700
+      },
+      "altura": {
+        "campo": "altura",
+        "padrao": 740
+      },
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quadro da direita",
+      "largura": {
+        "campo": "largura",
+        "padrao": 700
+      },
+      "altura": {
+        "campo": "altura",
+        "padrao": 740
+      },
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "ajuda": {
+    "tempoSepara": "Quando os dois quadros se afastam.",
+    "tempoFios": "Quando os fios saem de cada quadro em busca do outro.",
+    "tempoInterroga": "Quando a interrogação aparece no vão e os fios desistem de se encontrar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.835Z"
+  },
+  "usos": []
+}

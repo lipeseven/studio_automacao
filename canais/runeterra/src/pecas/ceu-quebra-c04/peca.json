@@ -1,0 +1,22 @@
+{
+  "id": "ceu-quebra-c04",
+  "nome": "Céu que quebra",
+  "descricao": "Arte em tela cheia cuja metade de cima trinca como vidro a partir de um ponto e despenca em cacos, deixando o mesmo lugar escuro e avermelhado por trás. Para um céu, uma ordem ou um mundo destruído de verdade.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "impactoX": "De onde as trincas partem, na horizontal: 0 é a esquerda da tela, 1 a direita",
+    "impactoY": "De onde as trincas partem, na vertical: 0 é o topo da tela",
+    "alturaCeu": "Até onde a arte quebra: 0.6 derruba os 60% de cima da tela",
+    "tempoRacha": "Quando as trincas começam a correr pela arte",
+    "tempoCai": "Quando os cacos se soltam e caem",
+    "frase": "Texto branco que aparece embaixo depois da queda; vazio = sem texto"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.602Z"
+  },
+  "usos": []
+}

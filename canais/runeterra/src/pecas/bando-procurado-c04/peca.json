@@ -1,0 +1,121 @@
+{
+  "id": "bando-procurado-c04",
+  "nome": "Bando nos cartazes",
+  "descricao": "Arte em tela cheia onde até cinco cartazes de papel são pregados, um por integrante citado; o da vez cresce e ganha uma palavra que o resume. Integrante sem arte recebe um símbolo desenhado (auréola partida ou caixão). Para apresentar um grupo nome a nome.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Fundo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "foto1",
+      "rotulo": "Cartaz 1",
+      "largura": 276,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe1",
+        "zoomAte": "zoomAte1",
+        "focoX": "focoX1",
+        "focoY": "focoY1",
+        "focoXAte": "focoXAte1",
+        "focoYAte": "focoYAte1",
+        "temposEnquadre": "temposEnquadre1",
+        "pontosEnquadre": "pontosEnquadre1"
+      }
+    },
+    {
+      "campo": "foto2",
+      "rotulo": "Cartaz 2",
+      "largura": 276,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "foto3",
+      "rotulo": "Cartaz 3",
+      "largura": 276,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    },
+    {
+      "campo": "foto4",
+      "rotulo": "Cartaz 4",
+      "largura": 276,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe4",
+        "zoomAte": "zoomAte4",
+        "focoX": "focoX4",
+        "focoY": "focoY4",
+        "focoXAte": "focoXAte4",
+        "focoYAte": "focoYAte4",
+        "temposEnquadre": "temposEnquadre4",
+        "pontosEnquadre": "pontosEnquadre4"
+      }
+    },
+    {
+      "campo": "foto5",
+      "rotulo": "Cartaz 5",
+      "largura": 276,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe5",
+        "zoomAte": "zoomAte5",
+        "focoX": "focoX5",
+        "focoY": "focoY5",
+        "focoXAte": "focoXAte5",
+        "focoYAte": "focoYAte5",
+        "temposEnquadre": "temposEnquadre5",
+        "pontosEnquadre": "pontosEnquadre5"
+      }
+    }
+  ],
+  "ajuda": {
+    "grupo": "Nome do grupo, em branco no alto da tela",
+    "simbolo1": "Desenho que aparece no cartaz 1 quando ele não tem arte",
+    "simbolo2": "Desenho que aparece no cartaz 2 quando ele não tem arte",
+    "simbolo3": "Desenho que aparece no cartaz 3 quando ele não tem arte",
+    "simbolo4": "Desenho que aparece no cartaz 4 quando ele não tem arte",
+    "simbolo5": "Desenho que aparece no cartaz 5 quando ele não tem arte",
+    "tempoNota1": "Quando a palavra do cartaz 1 aparece; o símbolo, se houver, reage junto"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.599Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,103 @@
+{
+  "id": "rainha-irmandade-e-o-fim-de-um-c02",
+  "nome": "Rainha, irmandade e o fim de um reinado",
+  "descricao": "O quadro da rainha desce com peso e é coroado, duas aliadas saem de trás dele, um deus se ergue atrás das três e a sombra dele apaga e derruba um castelinho, cuja coroa rola para fora da tela.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Fica fixo no topo da página, em preto, durante a cena toda.",
+    "esfera": "Círculo da capa que fica no canto superior esquerdo; é o arquivo dado pelo sistema.",
+    "imagem": "Arte do quadro central, que cai do alto e recebe a coroa desenhada.",
+    "imagem2": "Arte do quadro que desliza de trás da rainha para a esquerda.",
+    "imagem3": "Arte do quadro que desliza de trás da rainha para a direita.",
+    "imagem4": "Arte larga que sobe por trás dos três quadros; deixe os olhos na metade de cima, porque os quadros cobrem a base.",
+    "nome": "Texto preto embaixo do quadro central; vazio tira o rótulo.",
+    "tempoNome": "Quando o texto embaixo da rainha aparece.",
+    "tempoSaiNome": "Quando o texto embaixo da rainha começa a sumir; deixe antes de o deus se erguer.",
+    "tempoCoroa": "Instante em que a coroa bate na quina do quadro; ela começa a cair 0,36 s antes.",
+    "tempoAliada1": "Quando o quadro da esquerda começa a sair de trás da rainha.",
+    "tempoAliada2": "Quando o quadro da direita começa a sair de trás da rainha.",
+    "tempoDeus": "Quando os três quadros encolhem para a esquerda e o deus sobe por trás deles.",
+    "tempoCastelo": "Quando o castelo desenhado brota do chão, à direita.",
+    "tempoSombra": "Quando a sombra com chifres começa a crescer sobre a página; as janelas se apagam 0,4 s depois.",
+    "tempoQueda": "Quando o castelo desmorona e a coroa dele salta do alto.",
+    "tempoRola": "Quando a coroa toca o chão e parte para a direita; leva 0,7 s para sair da tela.",
+    "corSombra": "Pinta a silhueta que cresce atrás do castelo.",
+    "corOlhos": "Pinta os três olhos que se abrem dentro da sombra.",
+    "corLuz": "Pinta as janelas acesas do castelo e a coroa que rola."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Rainha",
+      "largura": 540,
+      "altura": 650,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Aliada da esquerda",
+      "largura": 430,
+      "altura": 540,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Aliada da direita",
+      "largura": 430,
+      "altura": 540,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    },
+    {
+      "campo": "imagem4",
+      "rotulo": "Deus que se ergue",
+      "largura": 1150,
+      "altura": 620,
+      "nomes": {
+        "zoomDe": "zoomDe4",
+        "zoomAte": "zoomAte4",
+        "focoX": "focoX4",
+        "focoY": "focoY4",
+        "focoXAte": "focoXAte4",
+        "focoYAte": "focoYAte4",
+        "temposEnquadre": "temposEnquadre4",
+        "pontosEnquadre": "pontosEnquadre4"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T16:43:07.511Z"
+  },
+  "usos": []
+}

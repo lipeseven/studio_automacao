@@ -1,0 +1,20 @@
+{
+  "id": "arsenal-volta-c06",
+  "nome": "Arsenal que volta contra o dono",
+  "descricao": "Peças de tecnologia saltam de uma torre com nome e se encaixam numa manopla, que cresce, recua e avança contra a torre, parando a um palmo dela. Para quem usa as armas do inimigo contra ele.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "dono": "Nome escrito na torre de onde as peças saem; até 9 letras.",
+    "temposPecas": "Um instante por peça (engrenagem, raio e chip); meio segundo depois ela encaixa na manopla.",
+    "tempoRecua": "Quando a manopla toma impulso para trás.",
+    "tempoGolpe": "Quando a manopla dispara contra a torre e freia antes de tocar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.903Z"
+  },
+  "usos": []
+}

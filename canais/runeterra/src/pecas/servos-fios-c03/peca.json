@@ -1,0 +1,23 @@
+{
+  "id": "servos-fios-c03",
+  "nome": "Caídos que voltam por fios",
+  "descricao": "Numa lua desenhada, o vilão derruba dois personagens, que perdem a cor e tombam; depois fios saem dele e os erguem como marionetes. Para derrota seguida de servidão.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoLua": "A lua sobe do pé da tela com os dois em cima.",
+    "tempoVilao": "O vilão entra pela direita, com o nome embaixo.",
+    "tempoEnlouquece": "O vilão treme, incha e solta faíscas.",
+    "tempoGolpe": "O vilão investe contra os dois e a lua balança.",
+    "tempoMorrem": "Os dois perdem a cor e tombam, um logo depois do outro.",
+    "tempoFios": "O vilão vai ao centro e os fios puxam os dois de volta.",
+    "tempoServos": "Os dois passam a sacudir pendurados nos fios."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.656Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "palco-real-virtual-c01",
+  "nome": "Virtual ao lado do real",
+  "descricao": "Vídeo limpo num quadro da página; embaixo, um termo vazado, só de contorno, que oscila como holograma, e outro cheio que cai com peso ao lado dele. Para o encontro do virtual com o real.",
+  "motor": "remotion",
+  "tecnica": "Soma de figuras com sinal",
+  "ajuda": {
+    "largura": "Largura do quadro do vídeo; a altura é sempre 720. Use a proporção do vídeo para não cortar ninguém.",
+    "virtual": "Aparece só em contorno e flutua, como holograma.",
+    "real": "Aparece cheio e cai com peso, com um tranco no quadro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.639Z"
+  },
+  "usos": []
+}

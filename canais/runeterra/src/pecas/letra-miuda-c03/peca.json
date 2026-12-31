@@ -1,0 +1,21 @@
+{
+  "id": "letra-miuda-c03",
+  "nome": "Letra miúda do contrato",
+  "descricao": "Um contrato se desenrola ao lado do quadro e a lupa revela, na fala, a cláusula escondida; no fim o selo e a arte se apagam. Para acordos com preço escondido.",
+  "motor": "remotion",
+  "tecnica": "Documento percorrido pela câmera",
+  "ajuda": {
+    "tempoAbala": "O quadro da arte treme e uma rachadura desce por ele.",
+    "tempoContrato": "O papel se desenrola à direita.",
+    "tempoLupa": "A lupa entra pela direita e para sobre a letra miúda.",
+    "linhas": "O que se lê dentro da lupa. Linhas de até 11 letras cabem melhor.",
+    "tempoApaga": "O selo fica cinza e a arte perde a cor."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:32.365Z"
+  },
+  "usos": []
+}

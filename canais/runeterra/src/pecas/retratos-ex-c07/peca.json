@@ -1,0 +1,21 @@
+{
+  "id": "retratos-ex-c07",
+  "nome": "Grupo desfeito em retratos",
+  "descricao": "Uma arte de grupo se parte em retratos altos que se afastam uns dos outros; na palavra, cada um perde a cor e leva a mesma marca curta. Para lembrar o que cada um era sozinho.",
+  "motor": "remotion",
+  "tecnica": "Mosaico com troca de estado no mesmo quadro",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura da arte. Errada, os rostos ficam esticados.",
+    "ampliacao": "Quanto maior, mais perto fica cada rosto dentro do retrato.",
+    "rostos": "Um par x,y por pessoa, em frações da arte, na ordem da esquerda para a direita. Cada par vira um retrato.",
+    "marca": "Texto curto que bate em todos os retratos, com até 4 letras.",
+    "tempoMarca": "As marcas batem em sequência a partir daqui e a cor vai embora."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.956Z"
+  },
+  "usos": []
+}

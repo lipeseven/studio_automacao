@@ -1,0 +1,21 @@
+{
+  "id": "floresta-cinzas-c08",
+  "nome": "Lillia e a floresta que vira cinzas",
+  "descricao": "Página branca desenhada: a Lillia tímida no meio da floresta em flor; as copas se desfazem em cinzas, ela murcha junto, e depois brotos nascem um a um até ela erguer a cabeça.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "exclusiva": true,
+  "ajuda": {
+    "tempoTimida": "Quando ela se encolhe de timidez.",
+    "tempoCinzas": "Quando as copas das árvores viram cinzas e ela abaixa a cabeça.",
+    "tempoBrotos": "Quando os brotos começam a nascer no lugar das árvores.",
+    "tempoEsperanca": "Quando ela ergue a cabeça e a flor do cajado se acende."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.838Z"
+  },
+  "usos": []
+}

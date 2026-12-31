@@ -1,0 +1,20 @@
+{
+  "id": "cordas-rompem-c07",
+  "nome": "Cordas que se rompem",
+  "descricao": "Arte em tela cheia atravessada por cordas de instrumento: elas tocam uma a uma, emudecem e depois arrebentam, até sobrar uma só, quase sem som. Para músicos, vozes perdidas e silêncios forçados.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "temposToca": "Um instante por corda, de cima para baixo. A quantidade de instantes é a quantidade de cordas (até 5).",
+    "tempoCala": "As cordas param de vibrar e a arte perde um pouco da cor.",
+    "temposRompe": "Um instante por corda que arrebenta. Deixe um a menos que o número de cordas para sobrar uma.",
+    "alturaCordas": "Onde fica a corda de cima, contando do topo da tela. Deixe o rosto livre."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.914Z"
+  },
+  "usos": []
+}

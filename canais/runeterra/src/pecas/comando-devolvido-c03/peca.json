@@ -1,0 +1,55 @@
+{
+  "id": "comando-devolvido-c03",
+  "nome": "Coroa devolvida",
+  "descricao": "Um quadro oferece uma coroa ao outro, que a rebate de volta. Os nomes do time saltam de trás do primeiro. Para cargo recusado.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoJunta": "Os dois quadros se aproximam.",
+    "time": "Nomes que saltam de trás do primeiro quadro, separados por |. Até quatro.",
+    "palavra": "Texto que viaja junto com a coroa.",
+    "tempoOferece": "A coroa sai do primeiro quadro e vai até o segundo.",
+    "tempoRecusa": "O segundo quadro rebate a coroa, que volta girando."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem oferece",
+      "largura": 600,
+      "altura": 530,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem recusa",
+      "largura": 600,
+      "altura": 530,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.606Z"
+  },
+  "usos": []
+}

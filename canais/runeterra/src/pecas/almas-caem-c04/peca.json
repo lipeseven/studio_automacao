@@ -1,0 +1,20 @@
+{
+  "id": "almas-caem-c04",
+  "nome": "Almas que caem no quadro",
+  "descricao": "Página branca: almas desenhadas à mão despencam do alto da página e são engolidas pela arte num quadro largo, que incha a cada uma e clareia no fim. Para um destino que recebe todo mundo.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "quantidade": "Quantas almas caem ao longo da cena",
+    "tempoAlmas": "Quando a primeira alma despenca",
+    "tempoEnche": "Quando a arte dá o tranco e clareia, já cheia",
+    "esferaEntra": "Ligado: título e esfera aparecem crescendo, para quando a cena anterior era de tela cheia"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.594Z"
+  },
+  "usos": []
+}

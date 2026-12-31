@@ -1,0 +1,56 @@
+{
+  "id": "sobe-despenca-c07",
+  "nome": "Sobe e despenca",
+  "descricao": "O quadro do personagem sobe na ponta de uma linha riscada à mão, chega ao auge, despenca com ela e arrebenta a corda que o prendia a uma placa, virando a versão nova dele. Para fama curta e rompimento.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro, com a tela reagindo ao verbo",
+  "ajuda": {
+    "tempoSobe": "A linha acelera e leva o quadro até o alto.",
+    "auge": "O que aconteceu no auge, escrito ao lado do quadro no alto.",
+    "carimbo": "Ressalva que bate como carimbo embaixo do texto do auge. Vazio não mostra.",
+    "tempoCai": "A linha vira para baixo e o quadro perde a cor.",
+    "placa": "De quem ou do que o personagem se solta. Vazio tira a placa e a corda.",
+    "tempoSolta": "A corda arrebenta e o quadro gira para a versão nova."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Versão antiga",
+      "largura": 400,
+      "altura": 440,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Versão nova",
+      "largura": 400,
+      "altura": 440,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:15:47.831Z"
+  },
+  "usos": []
+}

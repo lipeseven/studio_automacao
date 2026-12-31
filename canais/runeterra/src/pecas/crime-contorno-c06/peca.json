@@ -1,0 +1,20 @@
+{
+  "id": "crime-contorno-c06",
+  "nome": "Contorno do crime",
+  "descricao": "O quadro do acusado leva um carimbo que é riscado e despenca; depois um contorno de giz se desenha no chão e a interrogação vira o nome da vítima. Para acusações injustas e identidades suspeitas.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra + troca de estado",
+  "ajuda": {
+    "carimbo": "Acusação que bate sobre o quadro; uma palavra.",
+    "tempoNega": "Quando o carimbo é riscado à mão; meio segundo depois ele cai.",
+    "tempoChao": "Quando o quadro desliza para a direita e o chão do crime entra pela esquerda.",
+    "vitima": "Nome que toma o lugar da interrogação dentro do contorno."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:15:47.783Z"
+  },
+  "usos": []
+}

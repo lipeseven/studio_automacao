@@ -1,0 +1,42 @@
+{
+  "id": "meme-esmagado-c02",
+  "nome": "Meme esmagado",
+  "descricao": "Um meme recortado reage solto na página branca; na ressalva séria, uma arte enorme desce do alto, achata o meme e toma a tela. Para piada interrompida por má notícia.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação + painel que cai sobre a página",
+  "ajuda": {
+    "recorteX": "Onde o meme começa dentro do arquivo, da esquerda. Serve para tirar fundo e bordas que sobram.",
+    "recorteY": "Onde o meme começa dentro do arquivo, do topo.",
+    "recorteL": "Quanto da largura do arquivo o meme ocupa.",
+    "recorteA": "Quanto da altura do arquivo o meme ocupa.",
+    "proporcaoMeme": "Largura dividida pela altura do arquivo inteiro do meme.",
+    "tracoLimpo": "Para meme de desenho em preto e branco e pequeno: tira a cor e deixa o traço nítido.",
+    "tempoDesce": "Quando a arte começa a descer; prenda na primeira palavra da má notícia.",
+    "duracaoDesce": "Mais tempo dá mais peso à descida."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte que desce",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.634Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,213 @@
+[
+  {
+    "secao": "Roteiro",
+    "titulo": "Fórmula de mistério com jogo contra o espectador",
+    "texto": "Estrutura de história corrida: desafio na primeira frase, erro comum exposto, vestígio verdadeiro que não combina com a versão conhecida, uma só pergunta e uma contagem prometida (tudo em 67 s); depois a hipótese mais simples é derrubada, cada bloco fecha um obstáculo, uma cena usa só peças já apresentadas e termina no vestígio, e a revelação final mostra que o vídeo aplicou a ideia em quem assistia. O último passo volta à primeira imagem. Na referência, 20 minutos sem capítulos se sustentam em uma única pergunta, feita em 0:49 e respondida em 17:02."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Desafio de busca na primeira frase",
+    "texto": "Abrir pedindo uma ação que se faz sem sair do lugar (achar algo escondido na imagem), calar por 1 a 1,5 s e então dizer o que a pessoa procurou e por que era a coisa errada. Na referência o pedido leva 2,6 s, o silêncio 1,36 s e a virada chega em 4 s. O elemento precisa estar mesmo na imagem, para poder ser mostrado depois.",
+    "momentos": [
+      { "inicio": 0, "fim": 7.2 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Contagem regressiva declarada",
+    "texto": "Prometer no gancho quantas vezes algo vai voltar e em que direção avança (distância, tempo, número de sobreviventes), e cumprir em intervalos ao longo do vídeo, com a situação pior a cada volta. Na referência a ameaça passa de 100 para 60, 30 e 10 metros, com uma régua que guarda as posições anteriores em cinza, e o texto muda de \"ainda dá pra correr\" para \"não dá mais pra correr\". Dá espinha a uma história corrida sem dividi-la em capítulos.",
+    "momentos": [
+      { "inicio": 55.9, "fim": 60.8 },
+      { "inicio": 360.5, "fim": 365 },
+      { "inicio": 1072.7, "fim": 1076.1 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "O espectador sofre a tese",
+    "texto": "Escolher a ideia central e fazer a própria forma do vídeo aplicá-la em quem assiste, com a confissão só perto do fim. Na referência a ideia é que o caçador só anda quando a presa olha para outro lado; em 17:06 o texto volta às imagens do jogo, mostra onde ele estava e cita cada bloco anterior como a distração que o deixou andar. Escreva a revelação primeiro e deixe pistas honestas pelo caminho; use raramente, porque repetida ela vira truque previsível.",
+    "momentos": [
+      { "inicio": 1033.5, "fim": 1041.5 },
+      { "inicio": 1041.5, "fim": 1048.5 },
+      { "inicio": 1063.4, "fim": 1071 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Escada de saídas fechadas",
+    "texto": "Cada bloco elimina uma explicação ou uma saída, termina concedendo esse ponto, e a frase seguinte aponta a falha que abre o próximo: \"dá para esconder\", \"mas você ia ouvir\"; \"podia não ter ouvido\", \"só que estava de olho aberto\". Teste de roteiro: se um bloco puder ser tirado ou trocado de lugar sem quebrar o seguinte, a história virou lista. Na referência, \"Só que\" ou \"Mas\" abre uma linha a cada 44 s."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Hipótese rival levada a sério até quebrar",
+    "texto": "Dar à explicação concorrente um bloco próprio, com o melhor defensor e o melhor argumento, e dizer o que aconteceria com o mistério se ela estivesse certa. Só depois derrubá-la com uma prova concreta, e não com opinião. Na referência ela ocupa 100 s (2:28 a 4:08), cai diante de um único objeto e reabre a pergunta com \"o mistério voltou\"; serve bem a versões divergentes de uma história."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Objeto-refrão que muda de função",
+    "texto": "Escolher uma imagem, objeto ou frase e fazê-lo voltar várias vezes, sempre com outro papel. Na referência a mesma paisagem é desafio (0:00), teste (7:31 e 12:55), prova (17:08) e retrato final dentro da moldura (19:21); uma ferida mostrada como prova em 3:28 volta em 14:32 como personagem que aprendeu a ter medo. A repetição dispensa explicação, porque o público já conhece o objeto.",
+    "momentos": [
+      { "inicio": 451.3, "fim": 458 },
+      { "inicio": 1161.6, "fim": 1168 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Troca de lado em segunda pessoa",
+    "texto": "No meio da história, pôr o espectador no lugar do adversário e deixá-lo tentar e falhar. Na referência ele vira o caçador em 9:20, é visto a 80 metros, refaz tudo certo no dia seguinte e falha a 70 por causa de um filhote; em cerca de um minuto entende por que a tarefa era difícil. Usar uma vez, em trecho curto e com fatos já apresentados.",
+    "momentos": [
+      { "inicio": 560.8, "fim": 567.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Rotina com um detalhe que muda",
+    "texto": "Suspense sem adjetivo de medo: repetir a mesma lista de coisas calmas e alterar só um item a cada volta, com uma distração inocente antes de cada mudança. Na referência uma árvore está no fundo (14:50), no meio do caminho (15:10), parece maior (15:33) e fica a dez metros (15:54), entre um filhote que cai, um bicho que mergulha e um vento; \"ninguém gritou\" dá o alívio falso. O texto não diz o que ela é, e o público percebe antes. Conflito a decidir: é uma cena inventada, e o canal trabalha com história conferida em fonte; só serve se o que é encenação for declarado.",
+    "momentos": [
+      { "inicio": 887.5, "fim": 893.2 },
+      { "inicio": 908, "fim": 915.6 },
+      { "inicio": 951.4, "fim": 959.4 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Dado entregue dentro de um causo",
+    "texto": "Antes de explicar um fato técnico, contar um acontecimento pequeno em que ele se prova: lugar, espera, sinal estranho, descoberta. Na referência são 31 s numa barraca, à noite, esperando o chão tremer, até surgirem pegadas na porta; a explicação do pé que não faz barulho vem depois e cabe em duas frases. O causo deve vir de fonte da história ou de comparação real."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Medida que o espectador usa com o corpo",
+    "texto": "Trocar o número solto por uma ação ou um lugar que a pessoa conhece: \"bota o seu pé na primeira\", \"agora anda\", a altura da sala de casa, andar em cima do meio-fio. Na referência, 21 s (5:00 a 5:21) passam tamanho, distância entre os passos, altura e velocidade como uma caminhada ao lado da criatura, sem lista de medidas.",
+    "momentos": [
+      { "inicio": 300.8, "fim": 308.8 },
+      { "inicio": 313.9, "fim": 319.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Montagem por ordens ao espectador",
+    "texto": "Descrever uma figura com verbos de comando, na ordem em que ela se transforma na tela: abaixa a cabeça, levanta o rabo, fecha a boca, tira a pele antiga, escurece as costas, passa as riscas. Na referência são 24 s (12:15 a 12:39), e a imagem muda no mesmo quadro a cada ordem. Substitui a lista de características e serve para refazer uma figura que o público imaginava de outro jeito.",
+    "momentos": [
+      { "inicio": 734.4, "fim": 738.9 },
+      { "inicio": 747.1, "fim": 755.1 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Comentário pessoal de uma linha",
+    "texto": "Depois de um trecho denso, uma única frase do narrador em primeira pessoa ou em tom de conversa, ligada ao fato que acabou de ser dito, e a história segue sem pausa. Na referência há cerca de dez em 20 minutos, e as melhores também carregam argumento, como a de que ninguém começa a comer pelo nariz (16:57). Limite sugerido: no máximo uma por bloco e nunca dentro da cena de tensão."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Fronteira declarada entre fato e aposta",
+    "texto": "Dizer em voz alta, na hora, o que é provado, o que é provável e o que é interpretação do narrador: \"ninguém provou, essa é por minha conta\" (9:05), \"a cena é minha, mas o nariz é de verdade\" (16:32). No fim, um quadro de 14,9 s liga cada parte a certeza, provável ou aposta, no ritmo da fala. A franqueza permite imaginar sem perder a confiança.",
+    "momentos": [
+      { "inicio": 992, "fim": 996.8 },
+      { "inicio": 1138.8, "fim": 1146.8 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Apelido fixo no lugar do nome técnico",
+    "texto": "Dar a cada figura secundária um apelido ou uma função logo na entrada e mantê-lo até o fim, guardando nomes próprios para quem pesa na história. Na referência só dois especialistas têm nome em 20 minutos; os outros são o professor, o chefe e o guia, e uma vítima vira \"o do rabo mordido\". Vale para figuras sem nome conhecido; personagem famoso mantém o seu."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Primeira frase que volta mudada",
+    "texto": "Fechar com a mesma imagem e quase a mesma frase da abertura, trocando só o que o público aprendeu. Na referência o desafio de 0:00 volta em 19:23 com \"só que agora você acha\", e as palavras que descreviam a versão errada em 0:04 voltam em 18:27 ao lado da versão certa. Fecha o arco sem parágrafo de resumo.",
+    "momentos": [
+      { "inicio": 1163.5, "fim": 1168 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Chamada como continuação do jogo",
+    "texto": "Pedir o comentário como mais uma tarefa da história: o texto revela que houve uma aparição não avisada e pede o minuto exato a quem viu (19:27 a 19:33). Comentar vira provar que prestou atenção, e há motivo para rever. A última frase do vídeo também continua o jogo ao indicar os próximos vídeos. O segredo precisa existir de verdade.",
+    "momentos": [
+      { "inicio": 1167.4, "fim": 1173.4 },
+      { "inicio": 1183.7, "fim": 1187.7 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Um puxão a cada 25-30 s",
+    "texto": "Nesta referência a média é mais curta: 61 puxões em 1187 s, um a cada 19,5 s, alternando pergunta, virada, pagamento e tarefa para o espectador. O maior vão, de 60 s, é um processo com regra e resultado. A contagem é julgamento de leitura."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Promessa de cobrança adiante",
+    "texto": "Aqui a promessa tem número e destino (a imagem volta três vezes, cada vez mais perto), e o texto lembra o que tinha dito quando paga: \"não é só isso\", de 0:42, é cobrado em 13:37 com \"é por isso que eu falei\"."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Objeção antecipada do público",
+    "texto": "Aqui as objeções são a estrutura: sete dúvidas que o público teria (é camuflagem, já estava morto, não deu tempo, é grande demais, faria barulho, seria visto, basta ficar parado) aparecem na ordem natural e cada uma move um bloco. A mais forte volta depois do clímax e recebe uma resposta honesta (16:50)."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Gancho de contraste entre duas versões",
+    "texto": "Aqui a versão errada é a que o espectador já tinha na cabeça: o texto a mostra em 4 s, diz por que ela não funcionaria e anuncia que a verdadeira funcionava, sem mostrá-la. As duas só ficam lado a lado em 18:22.",
+    "momentos": [
+      { "inicio": 4.2, "fim": 11.5 },
+      { "inicio": 1102.9, "fim": 1107.4 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Plantio só visual",
+    "texto": "A sombra do animal cruza a lona da barraca em 8:31 enquanto a voz diz apenas que os sapos pararam; a passagem dele só é contada em 8:42. Quem notou se sente esperto, e quem não notou tem motivo para voltar.",
+    "momentos": [
+      { "inicio": 511.3, "fim": 514.3 },
+      { "inicio": 522, "fim": 525.4 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Analogia de fora com imagem ao lado",
+    "texto": "Comparações com coisas de casa, em uma frase e com a imagem correspondente: gangorra para o equilíbrio do corpo (2:16), osso de churrasco para a marca que não prova ataque (3:21), quadra de basquete para 30 metros (6:07), cone de trânsito para a cor que chama atenção (10:25). A do churrasco também desmonta um argumento.",
+    "momentos": [
+      { "inicio": 201.7, "fim": 206.5 },
+      { "inicio": 625.1, "fim": 630.3 }
+    ]
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Pergunta curta com resposta imediata",
+    "texto": "Depois do clímax, a dúvida mais incômoda é feita em voz alta e respondida com uma única palavra que a aceita: \"Pode\" (16:50 a 16:53). Só então vem o motivo para preferir a outra leitura."
+  },
+  {
+    "secao": "Roteiro",
+    "titulo": "Mistério final que reinterpreta o vídeo",
+    "texto": "Depois da resposta à pergunta central (17:02), uma frase curta abre uma segunda camada, \"e não foi só ele\" (17:06), que muda o sentido de tudo o que foi visto. No fecho, um último segredo fica sem solução (19:27) e empurra para rever.",
+    "momentos": [
+      { "inicio": 1022.8, "fim": 1030.3 }
+    ]
+  },
+  {
+    "secao": "Layout e uso do espaço",
+    "titulo": "Resumo montado com painéis já vistos",
+    "texto": "Versão rápida: quatro cenas já vistas passam em 1,8 s (0,43 a 0,47 s cada) enquanto a voz confessa que foi ela quem distraiu. As imagens servem de prova da frase, sem que o texto precise listar os trechos.",
+    "momentos": [
+      { "inicio": 1092.5, "fim": 1096.5 }
+    ]
+  },
+  {
+    "secao": "Ritmo",
+    "titulo": "Silêncio só onde o espectador age",
+    "texto": "Guardar as pausas longas da voz para os pontos em que o público tem algo a fazer ou a engolir. Na referência só quatro pausas passam de 0,8 s: procurar na imagem (1,36 s), pausar o vídeo (1,54 s), esperar o movimento (0,82 s) e a acusação final (0,92 s). A imagem do jogo também fica de 10 a 13 s na tela, contra 3,26 s de média; a pausa deve ser marcada no roteiro.",
+    "momentos": [
+      { "inicio": 459, "fim": 465 },
+      { "inicio": 809, "fim": 815.3 },
+      { "inicio": 1098.5, "fim": 1104.4 }
+    ]
+  },
+  {
+    "secao": "Som",
+    "titulo": "Música que recua na cena",
+    "texto": "Baixar o leito quando começa a cena de tensão e trazê-lo de volta na revelação, para que a voz e os sons do lugar conduzam. Na referência ele fica em geral entre -18 e -30 dB, cai para cerca de -33 dB em média entre 14:00 e 17:40 e volta na contagem final. Conflito a decidir: o canal é de catálogo e hoje não usa música nem efeitos.",
+    "momentos": [
+      { "inicio": 846, "fim": 854 },
+      { "inicio": 1059, "fim": 1067 }
+    ]
+  }
+]

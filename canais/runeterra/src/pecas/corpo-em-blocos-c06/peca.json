@@ -1,0 +1,56 @@
+{
+  "id": "corpo-em-blocos-c06",
+  "nome": "Corpo que se desfaz em blocos",
+  "descricao": "Arte em tela cheia que falha, se parte em blocos e despenca; sobra uma luz que foge por um túnel de dados, e os blocos voltam para montar a arte de novo. Para corpos destruídos, consciências digitais e renascimentos.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "cabecaX": "Onde fica a cabeça na arte (0 esquerda, 1 direita); a luz da mente sai dali e volta para lá.",
+    "cabecaY": "Altura da cabeça na arte (0 topo, 1 base).",
+    "tempoFalha": "Quando as faixas da arte começam a tremer.",
+    "tempoFoge": "Quando a luz dispara pelo túnel de dados.",
+    "tempoProjeto": "Quando as linhas do projeto somem e a arte fica inteira.",
+    "corDados": "Cor do túnel e das falhas; combine com a arte."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte antes",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte depois",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:15:47.760Z"
+  },
+  "usos": []
+}

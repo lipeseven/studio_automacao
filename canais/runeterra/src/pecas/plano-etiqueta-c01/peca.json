@@ -1,0 +1,19 @@
+{
+  "id": "plano-etiqueta-c01",
+  "nome": "Plano com etiqueta",
+  "descricao": "Arte panorâmica num quadro; embaixo, um item do plano ganha visto à mão e, na palavra, uma etiqueta de loja despenca do canto do quadro e balança. Para planos com intenção de venda.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "item": "Frase curta ao lado da caixinha que recebe o visto. Até umas 16 letras.",
+    "etiqueta": "O que está à venda. Uma palavra curta, até 5 letras, para caber na etiqueta.",
+    "tempoEtiqueta": "A etiqueta despenca aqui e puxa o quadro com o tranco."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.643Z"
+  },
+  "usos": []
+}

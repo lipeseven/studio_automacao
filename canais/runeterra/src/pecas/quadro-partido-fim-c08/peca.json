@@ -1,0 +1,19 @@
+{
+  "id": "quadro-partido-fim-c08",
+  "nome": "Quadro partido e fim",
+  "descricao": "Página branca: um golpe corta o quadro do duelo na diagonal, as duas metades tombam cada uma para um lado e somem, e uma palavra seca cai sozinha na página vazia. Para finais em que os dois lados perdem.",
+  "motor": "remotion",
+  "tecnica": "Quadro que sofre a frase; respiro com palavra sozinha",
+  "ajuda": {
+    "tempoGolpe": "Quando o risco corta o quadro e as metades começam a cair.",
+    "palavra": "A palavra que fica sozinha na página.",
+    "tempoPalavra": "Quando a palavra cai no meio da página."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.862Z"
+  },
+  "usos": []
+}

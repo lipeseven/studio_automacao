@@ -1,0 +1,21 @@
+{
+  "id": "duas-contas-c08",
+  "nome": "Duas contas em aberto",
+  "descricao": "Página branca em zigue-zague: um GIF solto com o seu bilhete e, na segunda pergunta, uma arte em quadro com outro bilhete do lado oposto; no fim os dois bilhetes são circulados à mão. Para cobrar duas promessas feitas antes no vídeo.",
+  "motor": "remotion",
+  "tecnica": "Promessa de cobrança adiante",
+  "ajuda": {
+    "gif": "GIF ou imagem do primeiro assunto, solto na página.",
+    "bilhete1": "O que está escrito no primeiro bilhete.",
+    "tempoSegunda": "Quando a segunda arte entra, na segunda pergunta.",
+    "bilhete2": "O que está escrito no segundo bilhete.",
+    "tempoCirculo": "Quando os dois bilhetes são circulados, um depois do outro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.827Z"
+  },
+  "usos": []
+}

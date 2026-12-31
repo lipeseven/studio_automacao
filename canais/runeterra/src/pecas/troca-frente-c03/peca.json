@@ -1,0 +1,21 @@
+{
+  "id": "troca-frente-c03",
+  "nome": "O que estava na frente",
+  "descricao": "Sob neve e lanternas, o quadro se curva num pedido de desculpas e a placa que cobria a outra vai para trás. Para prioridades corrigidas.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoLanternas": "As lanternas do alto acendem uma a uma.",
+    "tempoCurva": "O quadro se inclina para a frente, como quem pede desculpas.",
+    "frente": "Placa escura que chega cobrindo a outra.",
+    "tras": "Placa clara que começa atrás e termina na frente.",
+    "tempoTroca": "As placas se separam e trocam de ordem."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.240Z"
+  },
+  "usos": []
+}

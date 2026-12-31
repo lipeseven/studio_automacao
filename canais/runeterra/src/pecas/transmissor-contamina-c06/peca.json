@@ -1,0 +1,20 @@
+{
+  "id": "transmissor-contamina-c06",
+  "nome": "Transmissor que contamina",
+  "descricao": "Um vírus salta do quadro central e toma três robôs; depois o quadro ganha antenas, emite ondas e contamina os implantes de três pessoas. Para contágio, controle e propagação.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoVirus": "Quando o vírus sai do quadro; ele toma um robô a cada 0,4 s.",
+    "tempoAntena": "Quando as antenas saem do quadro e as ondas começam.",
+    "tempoPessoas": "Quando a primeira pessoa é contaminada.",
+    "intervalo": "Quanto demora de uma pessoa contaminada para a outra."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.969Z"
+  },
+  "usos": []
+}

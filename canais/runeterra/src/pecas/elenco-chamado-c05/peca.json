@@ -1,0 +1,20 @@
+{
+  "id": "elenco-chamado-c05",
+  "nome": "Elenco chamado ao palco",
+  "descricao": "Vídeo limpo num quadro da página; cada nome dito salta de trás dele e pousa na fila embaixo, e no fim a fila inteira ondula como quem canta junto. Para apresentar elenco nome a nome sem apontar quem é quem.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "nomes": "Até 5 nomes; a soma deve ficar perto de 40 letras no tamanho 60.",
+    "temposNomes": "Um instante para cada nome, na mesma ordem.",
+    "tempoCoro": "Os nomes passam a subir e descer em onda."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:15:47.790Z"
+  },
+  "usos": []
+}

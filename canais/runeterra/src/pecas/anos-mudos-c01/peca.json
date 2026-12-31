@@ -1,0 +1,20 @@
+{
+  "id": "anos-mudos-c01",
+  "nome": "Anos mudos",
+  "descricao": "Capa de disco ao lado de barras de som que tocam e desabam até virar uma linha reta; sobre a linha muda, os anos giram um a um enquanto a capa perde a cor. Para hiatos e silêncios longos.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoSilencio": "As barras de som desabam e sobra só a linha reta.",
+    "tempoDestaque": "A capa se endireita e cresce um pouco, na hora em que o disco é citado.",
+    "anoDe": "Ano em que o contador começa.",
+    "anoAte": "Ano em que o contador para. Cada ano ganha um risco na linha."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.596Z"
+  },
+  "usos": []
+}

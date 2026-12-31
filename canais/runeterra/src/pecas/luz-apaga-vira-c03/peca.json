@@ -1,0 +1,72 @@
+{
+  "id": "luz-apaga-vira-c03",
+  "nome": "A luz apaga e vira monstro",
+  "descricao": "Riscos de contagem marcam os anos, a luz da pessoa míngua e apaga, olhos vermelhos se abrem no escuro e o quadro cresce até a tela cheia com o monstro. Para quedas e transformações sombrias.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia",
+  "ajuda": {
+    "tempoContagem": "Os riscos de contagem começam a ser feitos à mão, dos dois lados do quadro.",
+    "tempoMingua": "O brilho em volta da pessoa encolhe e pisca.",
+    "tempoApaga": "A arte perde a cor e fica quase preta.",
+    "tempoOlhos": "Dois olhos vermelhos se abrem no escuro.",
+    "tempoVira": "O quadro cresce até a tela cheia já com o monstro.",
+    "imagem3": "Arte que estava ao lado na cena anterior e sai pela direita. Vazia, nada sai."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem era",
+      "largura": 790,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "No que virou",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Quadro vizinho",
+      "largura": 790,
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:32.367Z"
+  },
+  "usos": []
+}

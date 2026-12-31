@@ -1,0 +1,57 @@
+{
+  "id": "profecia-partes-c04",
+  "nome": "Profecia em duas partes",
+  "descricao": "Arte em tela cheia com as duas partes de uma profecia, cada uma com a sua caixa desenhada à mão. A primeira pode ser marcada como cumprida enquanto a arte tomba e cai, revelando outra por trás, e a parte que falta é circulada. Para promessas plantadas e cobradas depois.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte da frente",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Arte de trás",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "ajuda": {
+    "parte1": "O que precisa acontecer primeiro (linha de cima)",
+    "parte2": "O que vem depois (linha de baixo)",
+    "partesX": "Onde as duas linhas começam: 0 é a borda esquerda da tela, 1 a direita",
+    "tempoMarca": "Quando a caixa da primeira parte recebe o visto (-1 = fica vazia)",
+    "tempoTomba": "Quando a arte da frente se solta de um lado e pende (-1 = não)",
+    "tempoCai": "Quando a arte da frente cai e mostra a de trás (-1 = não)",
+    "tempoCirculo": "Quando a segunda parte é circulada à mão (-1 = não)"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:32.378Z"
+  },
+  "usos": []
+}

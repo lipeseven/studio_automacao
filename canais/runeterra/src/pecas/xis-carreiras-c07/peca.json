@@ -1,0 +1,20 @@
+{
+  "id": "xis-carreiras-c07",
+  "nome": "Xis que caem do grupo",
+  "descricao": "Arte de grupo num quadro largo: cada integrante leva um X à mão, um por vez; na virada, o quadro dá um pulo e todos os X despencam. Para um grupo de fracassados que recomeça junto.",
+  "motor": "remotion",
+  "tecnica": "Contagem sobre a imagem com sobreposição literal do verbo",
+  "ajuda": {
+    "pontos": "Onde cada X cai, em frações da arte 16:9 (0,0 é o canto de cima à esquerda). Um par x,y por pessoa, separados por ponto e vírgula.",
+    "temposXis": "Um instante por X, na mesma ordem dos rostos.",
+    "tamanhoXis": "Metade da largura do X. Maior cobre mais o rosto.",
+    "tempoCaem": "O quadro pula e todos os X se soltam."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.246Z"
+  },
+  "usos": []
+}

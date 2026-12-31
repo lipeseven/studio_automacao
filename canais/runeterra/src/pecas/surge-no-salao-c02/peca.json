@@ -1,0 +1,42 @@
+{
+  "id": "surge-no-salao-c02",
+  "nome": "Surge no salão",
+  "descricao": "Arte com dois estados do mesmo lugar empilhados (vazio em cima, ocupado embaixo): um círculo de ritual se desenha, a figura se materializa e a sombra desce. Para rituais, retornos e invocações.",
+  "motor": "remotion",
+  "tecnica": "Dissolve semântico + troca de estado no mesmo quadro",
+  "ajuda": {
+    "imagem": "Precisa ser uma arte só, com o lugar vazio na metade de cima e o mesmo lugar ocupado na metade de baixo.",
+    "proporcaoArte": "Largura dividida pela altura da arte inteira. Errada, a figura surge fora do lugar.",
+    "pedestalX": "Onde o círculo de luz fica, na horizontal.",
+    "pedestalY": "Onde o círculo de luz fica, contando só a metade de cima da arte.",
+    "raio": "Tamanho do círculo de luz no chão.",
+    "tempoSurge": "Quando a figura começa a se formar de baixo para cima (leva 1,5 s).",
+    "tempoEscurece": "Quando a sombra desce do alto e encobre a luz.",
+    "corMagia": "Cor do círculo, das faíscas e do brilho."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.661Z"
+  },
+  "usos": []
+}

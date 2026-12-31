@@ -1,0 +1,18 @@
+{
+  "id": "volta-do-chao-c08",
+  "nome": "Volta de debaixo da terra",
+  "descricao": "Página branca com uma linha de chão: a terra racha, torrões voam e o quadro do personagem sobe de baixo dela, aos trancos, com o vídeo limpo rodando dentro. Para quem volta da morte ou do esquecimento.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoSobe": "Quando o quadro termina de romper o chão, aos trancos.",
+    "rotulo": "Texto embaixo da linha do chão."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.875Z"
+  },
+  "usos": []
+}

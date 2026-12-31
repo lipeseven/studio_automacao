@@ -1,0 +1,20 @@
+{
+  "id": "muro-som-c05",
+  "nome": "Muro que vira som",
+  "descricao": "Vídeo limpo num quadro da página; em volta dele um muro de tijolos se desenha à mão e, na palavra, barras de som pintadas a spray saltam dos dois lados e escorrem. Para artistas de rua.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "videoInicio": "Segundo do vídeo em que a cena começa.",
+    "tempoMuro": "Os tijolos se riscam dos dois lados do quadro.",
+    "tempoSom": "As barras de tinta saltam de trás do quadro, que passa a pulsar na batida.",
+    "tempoAuge": "As barras ficam mais altas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.221Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "meme-rotulado-c06",
+  "nome": "Meme com rótulos que se choca",
+  "descricao": "Um meme solto na página chega em duas metades que se chocam na palavra; cada lado leva um rótulo e um terceiro cai no ponto de encontro. Para alianças improváveis e coisas em comum.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação com meme",
+  "ajuda": {
+    "proporcao": "Largura do arquivo dividida pela altura; se estiver errada, o meme estica.",
+    "corte": "Ponto do meme em que as duas metades se encontram (0 esquerda, 1 direita).",
+    "tempoChoque": "Quando as metades batem uma na outra.",
+    "rotulo3": "O que os dois lados têm em comum; cai sobre o ponto de encontro."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.937Z"
+  },
+  "usos": []
+}

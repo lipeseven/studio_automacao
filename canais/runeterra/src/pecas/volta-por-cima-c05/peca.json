@@ -1,0 +1,19 @@
+{
+  "id": "volta-por-cima-c05",
+  "nome": "Volta por cima",
+  "descricao": "Um papel enorme barra o caminho do quadro; na fala, o quadro dá uma volta completa no ar por cima dele, cai em cima, esmaga o papel e fica maior. Para superação dita ao pé da letra.",
+  "motor": "remotion",
+  "tecnica": "Trocadilho visual da palavra",
+  "ajuda": {
+    "obstaculo": "O que está no caminho, escrito no papel (até 9 letras).",
+    "tempoVolta": "O quadro toma impulso, salta e gira por cima do papel.",
+    "tempoCai": "O quadro aterrissa e esmaga o papel."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.244Z"
+  },
+  "usos": []
+}

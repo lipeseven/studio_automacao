@@ -1,0 +1,23 @@
+{
+  "id": "flor-responde-c08",
+  "nome": "A flor do túmulo responde",
+  "descricao": "Página branca contínua: num túmulo desenhado, uma flor desabrocha e a alma descansa; a página anda para o lado e, no túmulo seguinte, outra flor murcha em vídeo enquanto a alma não para quieta. Para sinais opostos de paz e de tormento.",
+  "motor": "remotion",
+  "tecnica": "Página contínua com pan lateral e par de imagens opostas",
+  "ajuda": {
+    "imagem": "A flor aberta. O fundo escuro da imagem é retirado, e ela fica solta sobre a página.",
+    "video": "A flor que murcha, gravada em fundo branco: o branco some na página.",
+    "velocidade": "Rapidez do vídeo da flor murchando (1 = original).",
+    "tempoAbre": "Quando a primeira flor desabrocha.",
+    "tempoAlma": "Quando a alma tranquila sai do túmulo.",
+    "tempoVira": "Quando a página anda até o segundo túmulo; é também quando a flor começa a murchar.",
+    "tempoAlma2": "Quando a alma inquieta aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.837Z"
+  },
+  "usos": []
+}

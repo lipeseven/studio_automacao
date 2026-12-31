@@ -1,0 +1,21 @@
+{
+  "id": "acusado-saca-c08",
+  "nome": "Acusado saca a arma",
+  "descricao": "Página branca: gente comemora em volta do quadro do personagem; na acusação, papéis chovem de todos os lados e cobrem o quadro, até um golpe de espada cortar todos ao meio. Para quem perde o respeito e reage para limpar o nome.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "rotulo": "Quem é a pessoa, embaixo do quadro.",
+    "palavra": "O que está escrito em cada papel de acusação.",
+    "tempoRespeito": "Quando as pessoas aparecem de braços erguidos em volta do quadro.",
+    "tempoAcusa": "Quando o primeiro papel bate no quadro; os outros vêm em seguida.",
+    "tempoGolpe": "Quando a espada corta todos os papéis e afasta as pessoas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.804Z"
+  },
+  "usos": []
+}

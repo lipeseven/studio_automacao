@@ -1,0 +1,20 @@
+{
+  "id": "portal-salva-c03",
+  "nome": "Portais que salvam",
+  "descricao": "Estrelas caem ao lado de uma já apagada, mas um portal se abre embaixo de cada uma e a devolve ao alto; o quadro ao lado fica torto. Para quem evita que a tragédia se repita.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoTorto": "O quadro da arte escorrega e fica inclinado.",
+    "tempoCaem": "A primeira estrela cai; as outras três vêm logo atrás, cada uma salva por um portal.",
+    "nome": "Nome escrito acima da estrela apagada.",
+    "tempoNome": "A estrela apagada é circulada à mão e o nome aparece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:32.377Z"
+  },
+  "usos": []
+}

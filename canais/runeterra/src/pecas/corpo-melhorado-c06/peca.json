@@ -1,0 +1,19 @@
+{
+  "id": "corpo-melhorado-c06",
+  "nome": "Corpo trocado por peças",
+  "descricao": "Ao lado do quadro, uma pessoa desenhada ganha etiqueta de loja e tem o corpo trocado parte por parte por peças de metal que saem do quadro. Para implantes, melhorias e promessas de superar o corpo.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "etiqueta": "Texto curto da etiqueta de loja que cai do alto; até 8 letras.",
+    "temposPecas": "Quatro instantes, nesta ordem: braço, perna, tronco e cabeça. Em cada um, a parte de carne cai e a de metal encaixa.",
+    "corLuz": "Cor das luzes das peças de metal; combine com a arte."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.198Z"
+  },
+  "usos": []
+}

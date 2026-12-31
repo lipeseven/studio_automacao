@@ -1,0 +1,52 @@
+{
+  "id": "feed-acha-c01",
+  "nome": "Achada no feed",
+  "descricao": "Arte de quem procura em tela cheia; um celular sobe, o feed rola depressa por publicações vazias e freia na pessoa achada, que ganha um coração. Para descobertas pelas redes sociais.",
+  "motor": "remotion",
+  "tecnica": "Rolagem da lista oficial até o escolhido",
+  "ajuda": {
+    "celularX": "Empurra o celular para a direita. Deixe o rosto da arte de fundo livre.",
+    "tempoAcha": "A rolagem para na publicação de quem é achado."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem procura",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem é achado",
+      "largura": 476,
+      "altura": 500,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.624Z"
+  },
+  "usos": []
+}

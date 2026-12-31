@@ -1,0 +1,21 @@
+{
+  "id": "cracha-vira-c06",
+  "nome": "Crachá que vira",
+  "descricao": "Um crachá enorme balança no cordão com foto, nome e cargo; na virada ele gira e o verso escuro mostra o novo lado. Para quem trabalhava para um grupo e passou para o outro.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "cargo": "Função da pessoa no lado antigo; uma palavra curta.",
+    "cargo2": "Função no lado novo, vista no verso; uma palavra curta.",
+    "tempoVira": "Quando o crachá gira e mostra o verso.",
+    "corFrente": "Cor do cordão e da faixa enquanto a pessoa está no lado antigo.",
+    "corVerso": "Cor do cordão e da faixa depois da virada."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.201Z"
+  },
+  "usos": []
+}

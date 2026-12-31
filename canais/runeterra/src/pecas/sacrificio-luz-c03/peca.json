@@ -1,0 +1,19 @@
+{
+  "id": "sacrificio-luz-c03",
+  "nome": "Luz dada até sumir",
+  "descricao": "Um personagem manda a própria luz para outro, coberto de rabiscos escuros, e desaparece em penas quando o outro fica limpo. Para sacrifício.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoLuz": "Centelhas começam a sair do primeiro personagem em direção ao segundo.",
+    "tempoLimpa": "Os rabiscos escuros se desfazem e a cor do segundo volta.",
+    "tempoSome": "O primeiro vira penas e fica só o contorno tracejado no lugar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.654Z"
+  },
+  "usos": []
+}

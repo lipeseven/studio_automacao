@@ -1,0 +1,55 @@
+{
+  "id": "briga-titulo-c07",
+  "nome": "Briga que vira título",
+  "descricao": "Dois quadros se trombam no meio da página; embaixo sobe uma folha onde o título se escreve palavra a palavra e, no verbo, o primeiro quadro salta por cima do segundo. Para rivalidade anunciada em título de obra.",
+  "motor": "remotion",
+  "tecnica": "Empurrar e sobrepor, com texto que se acumula",
+  "ajuda": {
+    "temposTromba": "Um instante por batida entre os dois quadros.",
+    "chamada": "Diz o que é a obra, em letra menor, no alto da folha.",
+    "frase": "O título inteiro em uma linha. Até uns 30 caracteres.",
+    "temposFrase": "Um instante por palavra do título, na ordem.",
+    "tempoSupera": "O quadro da esquerda salta e pousa em cima do da direita."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem desafia",
+      "largura": 720,
+      "altura": 450,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem é desafiado",
+      "largura": 720,
+      "altura": 450,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.907Z"
+  },
+  "usos": []
+}

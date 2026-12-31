@@ -1,0 +1,22 @@
+{
+  "id": "luz-repartida-c03",
+  "nome": "Luz que se reparte",
+  "descricao": "Uma estrela acende sobre uma arte de grupo no escuro e manda um pedaço de luz a cada pessoa, que se ilumina. Para poder entregue a escolhidos.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura da arte (1920x1080 = 1.778). Serve para a luz cair no lugar certo.",
+    "pontos": "Rosto de cada pessoa na arte, de 0 a 1. Exemplo: 0.52,0.2;0.66,0.47",
+    "estrelaX": "Onde a estrela nasce: 0 é a esquerda da tela, 1 a direita.",
+    "estrelaY": "Onde a estrela nasce: 0 é o topo da tela, 1 a base.",
+    "tempoReparte": "Os pedaços de luz saem da estrela, um depois do outro.",
+    "tempoTodas": "Uma onda de luz atravessa a tela e o grupo todo brilha."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.632Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "placas-tregua-c06",
+  "nome": "Três bandeiras em trégua",
+  "descricao": "Sob um quadro largo, três bandeiras são fincadas, uma por grupo citado, e brigam com espadas em riste; na trégua as espadas caem e as bandeiras se encostam. Para rivais obrigados a se unir.",
+  "motor": "remotion",
+  "tecnica": "Fileira montada nome a nome",
+  "ajuda": {
+    "grupo1": "Nome na bandeira da esquerda; uma palavra de até 10 letras.",
+    "grupo2": "Nome na bandeira do meio; uma palavra de até 10 letras.",
+    "grupo3": "Nome na bandeira da direita; uma palavra de até 10 letras.",
+    "tempoTregua": "Quando as espadas caem e as bandeiras param de brigar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.946Z"
+  },
+  "usos": []
+}

@@ -13,6 +13,10 @@
     {
       "video": "zz-teste-completo-87b816c4",
       "em": "2026-12-20T00:38:37.804Z"
+    },
+    {
+      "video": "os-aspectos-do-monte-targon-explicados-p-f7515cfc",
+      "em": "2026-12-30T04:45:50.003Z"
     }
   ],
   "ajuda": {
@@ -23,7 +27,53 @@
     "destaque": "Parte exata da citação que fica em vermelho, no ritmo da fala."
   },
   "artes": [
-    {"campo": "imagemA", "rotulo": "Arte principal", "largura": {"total": 1580, "fatia": "divisao", "padrao": 0.52, "resto": false, "quando": {"layout": "dupla"}}, "altura": 780, "nomes": {"zoomDe": "zoomADe", "zoomAte": "zoomAAte", "focoX": "focoAX", "focoY": "focoAY", "focoXAte": "focoAXAte", "focoYAte": "focoAYAte", "temposEnquadre": "temposEnquadreA", "pontosEnquadre": "pontosEnquadreA"}},
-    {"campo": "imagemB", "rotulo": "Arte do slot", "largura": {"total": 1580, "fatia": "divisao", "padrao": 0.52, "resto": true, "quando": {"layout": "dupla"}}, "altura": 780, "nomes": {"zoomDe": "zoomBDe", "zoomAte": "zoomBAte", "focoX": "focoBX", "focoY": "focoBY", "focoXAte": "focoBXAte", "focoYAte": "focoBYAte", "temposEnquadre": "temposEnquadreB", "pontosEnquadre": "pontosEnquadreB"}}
+    {
+      "campo": "imagemA",
+      "rotulo": "Arte principal",
+      "largura": {
+        "total": 1580,
+        "fatia": "divisao",
+        "padrao": 0.52,
+        "resto": false,
+        "quando": {
+          "layout": "dupla"
+        }
+      },
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomADe",
+        "zoomAte": "zoomAAte",
+        "focoX": "focoAX",
+        "focoY": "focoAY",
+        "focoXAte": "focoAXAte",
+        "focoYAte": "focoAYAte",
+        "temposEnquadre": "temposEnquadreA",
+        "pontosEnquadre": "pontosEnquadreA"
+      }
+    },
+    {
+      "campo": "imagemB",
+      "rotulo": "Arte do slot",
+      "largura": {
+        "total": 1580,
+        "fatia": "divisao",
+        "padrao": 0.52,
+        "resto": true,
+        "quando": {
+          "layout": "dupla"
+        }
+      },
+      "altura": 780,
+      "nomes": {
+        "zoomDe": "zoomBDe",
+        "zoomAte": "zoomBAte",
+        "focoX": "focoBX",
+        "focoY": "focoBY",
+        "focoXAte": "focoBXAte",
+        "focoYAte": "focoBYAte",
+        "temposEnquadre": "temposEnquadreB",
+        "pontosEnquadre": "pontosEnquadreB"
+      }
+    }
   ]
 }

@@ -1,0 +1,71 @@
+{
+  "id": "laco-rompe-c03",
+  "nome": "Laço que rompe as correntes",
+  "descricao": "O rival prende um vídeo com correntes; dois amigos ligados por um laço acendem uma estrela, as correntes arrebentam, o vídeo toma a tela e o rival cai. Para amizade que liberta todo mundo.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia",
+  "ajuda": {
+    "tempoPrende": "Correntes saem do rival e prendem os quatro cantos do vídeo.",
+    "tempoLaco": "O laço dourado vai de um amigo ao outro.",
+    "tempoEstrela": "Uma estrela acende no meio do laço.",
+    "tempoSolta": "As correntes voam e o vídeo cresce até a tela cheia.",
+    "tempoCai": "O rival despenca para fora da tela."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Amigo da esquerda",
+      "largura": 330,
+      "altura": 330,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Amigo da direita",
+      "largura": 330,
+      "altura": 330,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Rival",
+      "largura": 250,
+      "altura": 250,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:11:01.262Z"
+  },
+  "usos": []
+}

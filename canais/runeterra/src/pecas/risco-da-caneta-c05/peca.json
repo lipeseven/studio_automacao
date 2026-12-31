@@ -1,0 +1,21 @@
+{
+  "id": "risco-da-caneta-c05",
+  "nome": "Risco da caneta",
+  "descricao": "Foto de um contrato sendo assinado em tela cheia; a tinta escapa da ponta da caneta, corre até a palavra escrita embaixo e a risca à mão. Para contratos que tiram alguma coisa de quem assina.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "proporcao": "Largura dividida pela altura do arquivo da foto; serve para a tinta sair do lugar certo.",
+    "pontaX": "Onde está a ponta da caneta dentro da foto, na largura.",
+    "pontaY": "Onde está a ponta da caneta dentro da foto, na altura.",
+    "palavra": "Até 20 letras. É escrita embaixo e depois riscada.",
+    "tempoTinta": "A linha de tinta sai da caneta e, logo em seguida, risca a palavra."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.234Z"
+  },
+  "usos": []
+}

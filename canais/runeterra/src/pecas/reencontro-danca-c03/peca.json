@@ -1,0 +1,22 @@
+{
+  "id": "reencontro-danca-c03",
+  "nome": "Reencontro que vira dança",
+  "descricao": "O sol nasce no horizonte e traz de volta quem estava perdido; ele descansa e depois os dois giram juntos numa dança. Para final feliz de um par.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "palavra": "Nome escrito embaixo de quem volta. Some devagar quando ele descansa.",
+    "tempoVolta": "Quem estava perdido sobe de trás do horizonte.",
+    "tempoEstrela": "Uma estrela dourada cai e pousa em quem voltou.",
+    "tempoDescansa": "Quem voltou se inclina e respira devagar.",
+    "tempoDanca": "Os dois vão ao centro e começam a girar, soltando corações.",
+    "voltas": "Número de giros entre o começo e o fim da dança."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.652Z"
+  },
+  "usos": []
+}

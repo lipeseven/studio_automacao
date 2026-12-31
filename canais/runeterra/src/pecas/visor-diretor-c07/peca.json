@@ -1,0 +1,21 @@
+{
+  "id": "visor-diretor-c07",
+  "nome": "Visor que não cabe na tela",
+  "descricao": "Arte em tela cheia vista pelo visor de uma câmera que grava; na palavra, o enquadramento cresce, se multiplica e estoura as bordas da tela. Para diretores e para ambição grande demais.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoVisor": "Os quatro cantos do visor se fecham em volta da pessoa e o REC acende.",
+    "tempoCresce": "Novos visores, cada vez maiores, se abrem um depois do outro.",
+    "tempoEstoura": "Todos os visores passam das bordas da tela e somem.",
+    "visorX": "Move o visor e o nome para os lados. 0 é a esquerda, 1 a direita.",
+    "visorY": "Move o visor para cima ou para baixo. 0 é o topo, 1 a base."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.976Z"
+  },
+  "usos": []
+}

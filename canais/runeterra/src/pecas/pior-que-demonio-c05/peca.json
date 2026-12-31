@@ -1,0 +1,22 @@
+{
+  "id": "pior-que-demonio-c05",
+  "nome": "Pior que demônio",
+  "descricao": "O retrato ganha chifres desenhados à mão que furam o quadro; então um meme solto entra, empurra o demônio para o lado e um sinal de menor decide quem é pior, enquanto os chifres murcham. Para comparação irônica entre dois vilões.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro e empurrão",
+  "ajuda": {
+    "chifreX": "Onde fica o meio da cabeça na arte (use arte quadrada); os chifres e o brilho dos olhos se alinham por aqui.",
+    "chifreY": "Altura de onde os chifres nascem na arte.",
+    "olhoY": "Altura dos olhos na arte, para o brilho vermelho.",
+    "tempoMeme": "O meme entra pela direita e joga o retrato para a esquerda.",
+    "tempoSinal": "O sinal de menor é riscado entre os dois e os chifres murcham.",
+    "legenda2": "Até 17 letras, embaixo do meme."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:14:59.227Z"
+  },
+  "usos": []
+}

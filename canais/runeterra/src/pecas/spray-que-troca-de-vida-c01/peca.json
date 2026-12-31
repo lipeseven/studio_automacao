@@ -1,0 +1,66 @@
+{
+  "id": "spray-que-troca-de-vida-c01",
+  "nome": "Spray que troca de vida",
+  "descricao": "Tela cheia: a câmera avança pela vida antiga até jatos de spray cobrirem tudo e revelarem a vida nova; uma palavra é pichada ao lado da pessoa e a fita demo que ela envia volta carimbada.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "exclusiva": true,
+  "ajuda": {
+    "imagem": "Ocupa a tela desde o primeiro quadro e é coberta pela tinta.",
+    "imagem2": "Aparece por baixo das passadas de spray. Funciona melhor com a pessoa no centro e espaço à esquerda para a palavra.",
+    "lugar": "Texto branco embaixo à direita, coberto pela tinta junto com a paisagem. Vazio, some.",
+    "tempoLugar": "O nome do lugar sobe e assenta. Prenda à palavra dita.",
+    "tempoSpray": "A primeira das cinco passadas cruza a tela; as outras vêm logo atrás, alternando os lados.",
+    "tempoCoberto": "A última passada termina e só a arte nova fica. Mais perto do começo do spray, jatos mais rápidos.",
+    "cor1": "Pinta a borda de metade das passadas, a névoa atrás da palavra e a faixa da etiqueta da fita.",
+    "cor2": "Pinta a borda das outras passadas e parte da névoa.",
+    "pichacao": "É escrita letra a letra à esquerda da pessoa e escorre. Palavra comprida diminui a letra. Vazio, some.",
+    "tempoPichacao": "A primeira letra é pichada; a palavra inteira leva meio segundo.",
+    "fita": "Palavra curta escrita à mão no papel da fita cassete.",
+    "tempoFita": "A fita sobe de baixo da tela, à direita.",
+    "tempoEnvia": "A fita toma impulso e sai voando pela direita.",
+    "carimbo": "Vem batido em vermelho sobre a fita quando ela volta. Vazio, a fita volta sem carimbo.",
+    "tempoVolta": "A fita é jogada de volta, já carimbada, e a arte sente o tranco. Fica sempre pelo menos 0,4 s depois do envio."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Vida antiga",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Vida nova",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T14:14:21.230Z"
+  },
+  "usos": []
+}

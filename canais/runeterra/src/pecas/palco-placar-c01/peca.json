@@ -1,0 +1,18 @@
+{
+  "id": "palco-placar-c01",
+  "nome": "Palco com placar",
+  "descricao": "Arte de um grupo num quadro varrido por fachos de luz de palco; embaixo, um placar cai com números girando e trava nas letras do nome. Para apresentar um grupo cujo nome é uma sigla.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "letras": "Cada letra vira uma placa do placar. Separe com barra: K/D/A.",
+    "tempoTrava": "Instante em que os números param de girar e viram letras, uma placa logo depois da outra."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.638Z"
+  },
+  "usos": []
+}

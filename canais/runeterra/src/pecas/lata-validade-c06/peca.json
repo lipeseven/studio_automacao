@@ -1,0 +1,20 @@
+{
+  "id": "lata-validade-c06",
+  "nome": "Lata com prazo de validade",
+  "descricao": "Uma lata de conserva com uma palavra no rótulo recebe a etiqueta de validade ao lado do quadro; gente se junta em volta e ela começa a estufar. Para acordos e uniões que já nascem com data para acabar.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "rotulo": "O que está dentro da lata; uma palavra de até 6 letras.",
+    "prazo": "O prazo escrito na etiqueta, em letra maior; uma palavra curta.",
+    "tempoGente": "Quando as pessoas chegam correndo dos dois lados.",
+    "tempoEstufa": "Quando a lata incha e treme, prestes a estourar."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.932Z"
+  },
+  "usos": []
+}

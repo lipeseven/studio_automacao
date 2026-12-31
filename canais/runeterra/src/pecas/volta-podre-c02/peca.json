@@ -1,0 +1,38 @@
+{
+  "id": "volta-podre-c02",
+  "nome": "Morre e volta podre",
+  "descricao": "Arte em tela cheia que tomba e perde a cor na morte, volta com um tranco e é tomada por uma podridão que escorre das bordas. Para quem morre e retorna como algo pior.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoMorre": "Quando a arte tomba de leve, escurece e fica em preto e branco.",
+    "tempoVolta": "Quando a cor volta de uma vez, com clarão e tranco.",
+    "tempoPodre": "Quando a podridão começa a escorrer do alto e a crescer nos lados.",
+    "corPodre": "Cor da borda da podridão e do clarão da volta."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.670Z"
+  },
+  "usos": []
+}

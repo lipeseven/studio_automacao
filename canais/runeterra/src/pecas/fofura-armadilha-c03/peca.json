@@ -1,0 +1,22 @@
+{
+  "id": "fofura-armadilha-c03",
+  "nome": "Fofura que desaba",
+  "descricao": "Um mascote pula de palavra em palavra ao lado do quadro; na virada tudo despenca e um meme em vídeo sobe com a frase seca. Para isca fofa seguida de alerta.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação e par de imagens opostas",
+  "ajuda": {
+    "tempo1": "O mascote pula até a palavra 1 e ela aparece.",
+    "tempo2": "O mascote pula até a palavra 2 e ela aparece.",
+    "tempo3": "O mascote pula até a palavra 3 e ela aparece.",
+    "tempoFofo": "O mascote pula para o quadro e solta corações.",
+    "tempoVira": "Quadro, palavras e mascote caem, e o meme sobe no lugar.",
+    "video": "Vídeo em pé, mostrado inteiro e sem moldura."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.626Z"
+  },
+  "usos": []
+}

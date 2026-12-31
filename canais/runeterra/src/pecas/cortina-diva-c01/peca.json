@@ -1,0 +1,19 @@
+{
+  "id": "cortina-diva-c01",
+  "nome": "Cortina da diva",
+  "descricao": "Arte em tela cheia sob um refletor; a cortina do palco fecha e deixa só o rosto numa fresta, a onda da música toca por cima, leva um X à mão e a cortina bate de vez. Para quem abandona o palco.",
+  "motor": "remotion",
+  "tecnica": "Sobreposição literal do verbo",
+  "ajuda": {
+    "fresta": "Espaço aberto entre as cortinas, no meio da tela. Ajuste para caber o rosto.",
+    "tempoX": "A onda da música emudece aqui, junto com o X vermelho.",
+    "tempoFecha": "A cortina bate e esconde a arte até o fim da cena."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.612Z"
+  },
+  "usos": []
+}

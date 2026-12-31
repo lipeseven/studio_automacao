@@ -1,0 +1,37 @@
+{
+  "id": "vaga-com-teia-c02",
+  "nome": "Vaga com teia",
+  "descricao": "Ao lado de uma data, um lugar vazio cheio de teia de aranha; na palavra, a arte desce com peso, toma o lugar e levanta poeira. Para o que volta depois de muito tempo sumido.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra",
+  "ajuda": {
+    "linha1": "Primeira linha da data, à esquerda (cabem uns 9 caracteres).",
+    "linha2": "Segunda linha da data, embaixo da primeira.",
+    "tempoVolta": "Quando a arte despenca no lugar vazio; ela bate 0,5 s depois."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte que volta",
+      "largura": 930,
+      "altura": 800,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.666Z"
+  },
+  "usos": []
+}

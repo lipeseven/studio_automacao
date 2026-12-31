@@ -1,0 +1,21 @@
+{
+  "id": "janela-video-cresce-c08",
+  "nome": "Janela de vídeo que cresce",
+  "descricao": "Página branca: um vídeo roda num quadro com o nome embaixo e, na palavra, cresce até tomar a tela. Pode começar como lugar tracejado com uma interrogação à mão, que o vídeo preenche. Para apresentar alguém ou responder a uma pergunta com o lugar.",
+  "motor": "remotion",
+  "tecnica": "Janela que cresce até a tela cheia; slot vazio preenchido na palavra",
+  "ajuda": {
+    "vazioAntes": "Ligado: o quadro começa vazio e tracejado, com uma interrogação, e o vídeo só entra quando cresce.",
+    "rotulo": "Nome que aparece embaixo do quadro.",
+    "complemento": "Continuação do nome, na mesma linha, que entra depois.",
+    "tempoInterroga": "Quando a interrogação é riscada no lugar vazio.",
+    "tempoCresce": "Quando o vídeo cresce até cobrir a tela inteira."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.842Z"
+  },
+  "usos": []
+}

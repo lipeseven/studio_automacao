@@ -1,0 +1,39 @@
+{
+  "id": "elos-na-arte-c02",
+  "nome": "Elos na arte",
+  "descricao": "Arte de grupo num quadro da página: arcos à mão saem de cada pessoa e chegam à criatura ou ao aliado dela dentro da própria arte. Para dizer quem serve ou pertence a quem.",
+  "motor": "remotion",
+  "tecnica": "Rótulos e setas sobre o quadro + diagrama de relação",
+  "ajuda": {
+    "elos": "Um elo por bloco, separados por ponto e vírgula: ponto de saída (X,Y) e ponto de chegada (X,Y), de 0 a 1 na arte. Ex.: 0.3,0.4,0.1,0.2",
+    "temposElos": "Segundo em que cada elo começa a ser desenhado, na mesma ordem dos elos.",
+    "raio": "Tamanho do círculo torto que se fecha no ponto de chegada.",
+    "proporcaoArte": "Largura dividida pela altura da arte. Errada, os elos caem fora do lugar.",
+    "legenda": "Texto preto embaixo do quadro."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte do grupo",
+      "largura": 1440,
+      "altura": 800,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.620Z"
+  },
+  "usos": []
+}

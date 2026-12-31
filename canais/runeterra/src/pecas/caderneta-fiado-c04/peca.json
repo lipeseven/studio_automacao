@@ -1,0 +1,40 @@
+{
+  "id": "caderneta-fiado-c04",
+  "nome": "Caderneta de fiado",
+  "descricao": "Página branca: ao lado da arte, uma caderneta anota à mão até três dívidas do espectador; na cobrança, o botão de like e inscrição sobe e empurra a arte para fora, um cursor clica nele, as dívidas são riscadas e a caderneta leva um carimbo. Para um CTA tratado como favor.",
+  "motor": "remotion",
+  "tecnica": "Empurrão vertical",
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 580,
+      "altura": 730,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "ajuda": {
+    "botao": "Imagem de fundo vazado com o botão de like e inscrição",
+    "tempoTroca": "Quando o botão sobe e empurra a arte para fora da página",
+    "cobranca": "Linha que cobra o favor, embaixo das dívidas",
+    "tempoClique1": "Primeiro clique do cursor, no lado esquerdo do botão (like)",
+    "tempoClique2": "Segundo clique, no meio do botão (inscrição)",
+    "tempoCarimbo": "Quando as dívidas são riscadas e o carimbo bate"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:32.346Z"
+  },
+  "usos": []
+}

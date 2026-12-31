@@ -1,0 +1,50 @@
+{
+  "id": "guarda-na-gaveta-e-entra-na-fl-c01",
+  "nome": "Guarda na gaveta e entra na floresta",
+  "descricao": "Um bilhete se dobra, cai numa gaveta desenhada à mão e é trancado com uma pontinha para fora; troncos brotam em volta e a câmera avança entre eles até a arte da floresta tomar a tela.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Texto preto no topo da página, coberto quando a floresta toma a tela. Vazio, some.",
+    "esfera": "Círculo fixo no canto superior esquerdo, coberto quando a floresta toma a tela. Vazio, some.",
+    "bilhete": "O que está escrito no papel que vai para a gaveta. O que vem antes dos dois-pontos fica na linha de cima e o resto na de baixo; texto comprido diminui a letra.",
+    "imagem": "Aparece dentro da clareira e cresce até a tela cheia. Funciona melhor com uma passagem ou ponto de luz no foco.",
+    "tempoDobra": "Até aqui o bilhete fica aberto para leitura; neste instante ele se dobra ao meio e começa a cair.",
+    "tempoGaveta": "O papel termina de cair e a gaveta se fecha com um tranco. Fica sempre pelo menos 0,34 s depois da dobra.",
+    "tempoChave": "A chave, que chega um pouco antes pela direita, dá a volta na fechadura.",
+    "tempoTroncos": "O primeiro tronco sai do chão; os outros vêm logo atrás, um a um.",
+    "tempoClareira": "Um buraco na folhagem se abre atrás da gaveta e mostra a arte pela primeira vez.",
+    "tempoAvanca": "A câmera passa por cima da gaveta e entre os troncos. Prenda perto do verbo de entrar.",
+    "tempoToma": "A arte cobre a tela inteira. Prenda à palavra do lugar.",
+    "corMadeira": "Pinta o móvel e a frente da gaveta; o traço continua preto.",
+    "corTroncoPerto": "Pinta os troncos que passam rente à câmera e a parte de dentro da folhagem.",
+    "corTroncoLonge": "Pinta os troncos do fundo e a borda da folhagem; os do meio misturam as duas cores.",
+    "focoX": "Ponto da arte para onde a câmera avança, de 0 (esquerda) a 1 (direita). A clareira também se abre nessa posição da tela."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte da floresta",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T13:07:41.583Z"
+  },
+  "usos": []
+}

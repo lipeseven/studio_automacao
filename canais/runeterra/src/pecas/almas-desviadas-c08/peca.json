@@ -1,0 +1,20 @@
+{
+  "id": "almas-desviadas-c08",
+  "nome": "Almas desviadas e trancadas",
+  "descricao": "Página branca: almas desenhadas sobem em fila rumo à luz, até uma lanterna sair de trás do quadro do vilão, entortar o caminho delas e trancar todas com um cadeado. O vídeo do quadro fica limpo. Para quem captura, desvia ou aprisiona.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "rotulo": "Nome ou título do vilão, embaixo do quadro.",
+    "tempoLanterna": "Quando a lanterna sai de trás do quadro.",
+    "tempoDesvia": "Quando o caminho das almas entorta na direção da lanterna e a luz se apaga.",
+    "tempoTranca": "Quando a tampa desce, o cadeado fecha e a lanterna treme."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:23:31.807Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "suga-vida-c02",
+  "nome": "Suga a vida",
+  "descricao": "Arte em tela cheia: fios de luz correm das bordas para um ponto da arte enquanto a cor vai embora de fora para dentro. Para quem drena ou consome a vida dos outros.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "alvoX": "Ponto da tela para onde os fios de luz correm, na horizontal (mão, boca, objeto).",
+    "alvoY": "Ponto da tela para onde os fios de luz correm, na vertical.",
+    "tempoAtrai": "Quando os primeiros fios, mais finos, começam a chegar.",
+    "tempoSuga": "Quando vêm todos os fios e a cor da arte começa a sumir pelas bordas.",
+    "duracao": "Tempo até só o entorno do ponto continuar colorido.",
+    "destino": "Texto branco no pé da tela com o nome de quem fica com a vida sugada.",
+    "corVida": "Cor dos fios e do brilho no ponto."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.659Z"
+  },
+  "usos": []
+}

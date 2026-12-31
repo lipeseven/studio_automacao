@@ -1,0 +1,199 @@
+{
+  "id": "cantoras-reais-e-suas-personag-c01",
+  "nome": "Cantoras reais e suas personagens",
+  "descricao": "Quatro personagens apagadas ganham cor quando o cabo do microfone sobe da foto real de cada cantora e se encaixa no quadro; depois uma convidada tenta entrar, a fila se fecha e ela sobra do lado de fora com o cabo solto.",
+  "motor": "remotion",
+  "tecnica": "Pessoa real ao lado do personagem",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Texto preto no topo da página. Vazio, some.",
+    "esfera": "Círculo fixo no canto superior esquerdo. Vazio, some.",
+    "avisoSemFoto": "Aparece dentro da moldura tracejada enquanto a foto da cantora não é colocada. Some assim que há foto.",
+    "foto1": "Entra na moldura de foto impressa, em cor natural. Vazio, mostra o aviso com o nome dela.",
+    "foto2": "Entra na moldura de foto impressa, em cor natural. Vazio, mostra o aviso com o nome dela.",
+    "foto3": "Entra na moldura de foto impressa, em cor natural. Vazio, mostra o aviso com o nome dela.",
+    "foto4": "Entra na moldura de foto impressa, em cor natural. Vazio, mostra o aviso com o nome dela.",
+    "cantora1": "Escrito em preto logo abaixo da foto. Acima de 13 letras, a fonte diminui para caber.",
+    "cantora2": "Escrito em preto logo abaixo da foto. Acima de 13 letras, a fonte diminui para caber.",
+    "cantora3": "Escrito em preto logo abaixo da foto. Acima de 13 letras, a fonte diminui para caber.",
+    "cantora4": "Escrito em preto logo abaixo da foto. Acima de 13 letras, a fonte diminui para caber.",
+    "tempoCantora1": "A foto, o microfone e o nome sobem do pé da tela. Prenda ao nome da cantora.",
+    "tempoCantora2": "A foto, o microfone e o nome sobem do pé da tela. Prenda ao nome da cantora.",
+    "tempoCantora3": "A foto, o microfone e o nome entram pela direita. Prenda ao nome da cantora.",
+    "tempoCantora4": "A foto, o microfone e o nome entram pela direita. Prenda ao nome da cantora.",
+    "imagem1": "Arte do primeiro quadro de cima. Começa em cinza e ganha cor quando o cabo se encaixa.",
+    "imagem2": "Arte do segundo quadro de cima. Começa em cinza e ganha cor quando o cabo se encaixa.",
+    "imagem3": "Arte do terceiro quadro de cima. Começa em cinza e ganha cor quando o cabo se encaixa.",
+    "imagem4": "Arte do quarto quadro de cima. Começa em cinza e ganha cor quando o cabo se encaixa.",
+    "personagem1": "Aparece em branco no pé do primeiro quadro quando o cabo se encaixa.",
+    "personagem2": "Aparece em branco no pé do segundo quadro quando o cabo se encaixa.",
+    "personagem3": "Aparece em branco no pé do terceiro quadro quando o cabo se encaixa.",
+    "personagem4": "Aparece em branco no pé do quarto quadro quando o cabo se encaixa.",
+    "tempoLiga1": "O plugue encosta no quadro, a luz sobe pelo cabo e a personagem ganha cor e nome. O cabo começa a subir 0,4 s antes.",
+    "tempoLiga2": "O plugue encosta no quadro, a luz sobe pelo cabo e a personagem ganha cor e nome. O cabo começa a subir 0,4 s antes.",
+    "tempoLiga3": "O plugue encosta no quadro, a luz sobe pelo cabo e a personagem ganha cor e nome. O cabo começa a subir 0,4 s antes.",
+    "tempoLiga4": "O plugue encosta no quadro, a luz sobe pelo cabo e a personagem ganha cor e nome. O cabo começa a subir 0,4 s antes.",
+    "imagem5": "Arte do quadro menor, o de quem tenta entrar e fica de fora.",
+    "convidada": "Aparece em branco no pé do quadro menor, o de quem fica de fora.",
+    "tempoConvidada": "A fila anda para a esquerda e o quadro dela entra pela direita com o cabo solto.",
+    "tempoNomeConvidada": "O nome dela surge no pé do quadro.",
+    "tempoTenta": "Ela avança um pouco na direção da fila.",
+    "tempoInsiste": "Ela avança de novo, passa na frente do último quadro e o faz inclinar.",
+    "tempoFecha": "As quatro colunas se juntam e o espaço entre elas quase some.",
+    "tempoFora": "A fila dá um tranco para a direita; ela é jogada para o canto, entorta e perde a cor.",
+    "corCabo": "Pinta os cabos dos quatro microfones e o cabo solto da convidada."
+  },
+  "artes": [
+    {
+      "campo": "foto1",
+      "rotulo": "Foto da cantora 1",
+      "largura": 262,
+      "altura": 272,
+      "nomes": {
+        "zoomDe": "zoomDeFoto1",
+        "zoomAte": "zoomAteFoto1",
+        "focoX": "focoXFoto1",
+        "focoY": "focoYFoto1",
+        "focoXAte": "focoXAteFoto1",
+        "focoYAte": "focoYAteFoto1",
+        "temposEnquadre": "temposEnquadreFoto1",
+        "pontosEnquadre": "pontosEnquadreFoto1"
+      }
+    },
+    {
+      "campo": "foto2",
+      "rotulo": "Foto da cantora 2",
+      "largura": 262,
+      "altura": 272,
+      "nomes": {
+        "zoomDe": "zoomDeFoto2",
+        "zoomAte": "zoomAteFoto2",
+        "focoX": "focoXFoto2",
+        "focoY": "focoYFoto2",
+        "focoXAte": "focoXAteFoto2",
+        "focoYAte": "focoYAteFoto2",
+        "temposEnquadre": "temposEnquadreFoto2",
+        "pontosEnquadre": "pontosEnquadreFoto2"
+      }
+    },
+    {
+      "campo": "foto3",
+      "rotulo": "Foto da cantora 3",
+      "largura": 262,
+      "altura": 272,
+      "nomes": {
+        "zoomDe": "zoomDeFoto3",
+        "zoomAte": "zoomAteFoto3",
+        "focoX": "focoXFoto3",
+        "focoY": "focoYFoto3",
+        "focoXAte": "focoXAteFoto3",
+        "focoYAte": "focoYAteFoto3",
+        "temposEnquadre": "temposEnquadreFoto3",
+        "pontosEnquadre": "pontosEnquadreFoto3"
+      }
+    },
+    {
+      "campo": "foto4",
+      "rotulo": "Foto da cantora 4",
+      "largura": 262,
+      "altura": 272,
+      "nomes": {
+        "zoomDe": "zoomDeFoto4",
+        "zoomAte": "zoomAteFoto4",
+        "focoX": "focoXFoto4",
+        "focoY": "focoYFoto4",
+        "focoXAte": "focoXAteFoto4",
+        "focoYAte": "focoYAteFoto4",
+        "temposEnquadre": "temposEnquadreFoto4",
+        "pontosEnquadre": "pontosEnquadreFoto4"
+      }
+    },
+    {
+      "campo": "imagem1",
+      "rotulo": "Personagem 1",
+      "largura": 370,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe1",
+        "zoomAte": "zoomAte1",
+        "focoX": "focoX1",
+        "focoY": "focoY1",
+        "focoXAte": "focoXAte1",
+        "focoYAte": "focoYAte1",
+        "temposEnquadre": "temposEnquadre1",
+        "pontosEnquadre": "pontosEnquadre1"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Personagem 2",
+      "largura": 370,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Personagem 3",
+      "largura": 370,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    },
+    {
+      "campo": "imagem4",
+      "rotulo": "Personagem 4",
+      "largura": 370,
+      "altura": 350,
+      "nomes": {
+        "zoomDe": "zoomDe4",
+        "zoomAte": "zoomAte4",
+        "focoX": "focoX4",
+        "focoY": "focoY4",
+        "focoXAte": "focoXAte4",
+        "focoYAte": "focoYAte4",
+        "temposEnquadre": "temposEnquadre4",
+        "pontosEnquadre": "pontosEnquadre4"
+      }
+    },
+    {
+      "campo": "imagem5",
+      "rotulo": "Convidada",
+      "largura": 270,
+      "altura": 365,
+      "nomes": {
+        "zoomDe": "zoomDe5",
+        "zoomAte": "zoomAte5",
+        "focoX": "focoX5",
+        "focoY": "focoY5",
+        "focoXAte": "focoXAte5",
+        "focoYAte": "focoYAte5",
+        "temposEnquadre": "temposEnquadre5",
+        "pontosEnquadre": "pontosEnquadre5"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T14:19:15.406Z"
+  },
+  "usos": []
+}

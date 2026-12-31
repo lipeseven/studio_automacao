@@ -1,0 +1,39 @@
+{
+  "id": "sozinha-ou-grupo-c02",
+  "nome": "Sozinha ou com o grupo",
+  "descricao": "Câmera fechada numa pessoa dentro de uma arte de grupo: a floresta fecha, a luz encolhe até sobrar só ela e, na segunda opção, tudo se abre e o grupo aparece. Para propostas e isolamento.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "pessoaX": "Onde a luz fica quando tudo escurece, na horizontal: ponha no rosto da pessoa.",
+    "pessoaY": "Onde a luz fica quando tudo escurece, na vertical.",
+    "tempoFloresta": "Quando os troncos entram pelos lados e a arte começa a escurecer.",
+    "opcao1": "Texto do lado esquerdo; a luz encolhe junto com ele.",
+    "opcao2": "Texto do lado direito; a floresta se abre junto com ele. Combine com um ponto de câmera de zoom 1 no mesmo instante."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte do grupo",
+      "largura": 1920,
+      "altura": 1080,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.657Z"
+  },
+  "usos": []
+}

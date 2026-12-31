@@ -1,0 +1,46 @@
+{
+  "id": "inquieta-que-monta-a-banda-c01",
+  "nome": "Inquieta que monta a banda",
+  "descricao": "O pedaço da arte com a Akali quica de um lado para o outro da página; quando assenta, os outros integrantes chegam em pedaços que se encaixam em volta dela até formar a arte do grupo.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Texto preto no topo da página. Vazio, some.",
+    "esfera": "Círculo fixo no canto superior esquerdo. Vazio, some.",
+    "imagem": "É cortada em quatro pedaços que se completam. O canto de baixo à esquerda é o que quica, então quem não para quieto precisa estar ali.",
+    "temposPulos": "Instantes, separados por espaço, em que ela bate no chão e pula para o outro lado. Mais números, mais pulos.",
+    "tempoAssenta": "Ela cai no lugar dela na arte, já no tamanho final, e para de quicar. Prenda ao verbo de montar.",
+    "tempoPedaco1": "O canto de baixo à direita termina de subir do pé da tela e bate ao lado dela.",
+    "tempoPedaco2": "O canto de cima à esquerda chega pela lateral esquerda e empurra o conjunto.",
+    "tempoPedaco3": "O canto de cima à direita chega pela lateral direita e completa a arte; as linhas entre os pedaços somem. Prenda à palavra do grupo.",
+    "tempoPulinho": "A arte já montada dá um salto curto, como se ela ainda não parasse quieta.",
+    "escalaInquieta": "1 é o tamanho que ela tem na arte montada; 1.4 a deixa 40% maior durante os pulos. Acima de 1.5 encosta no título.",
+    "alturaPulo": "Quanto ela sai do chão em cada salto. Acima de 220 encosta no título."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Arte do grupo",
+      "largura": 860,
+      "altura": 860,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T13:00:40.218Z"
+  },
+  "usos": []
+}

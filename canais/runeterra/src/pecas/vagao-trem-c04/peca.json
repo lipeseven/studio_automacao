@@ -1,0 +1,22 @@
+{
+  "id": "vagao-trem-c04",
+  "nome": "Trem infernal",
+  "descricao": "Página branca com trilhos desenhados. No modo leva, o quadro do personagem ganha rodas, engata numa locomotiva com chifres e viaja enquanto moedas de ouro caem em cima dele. No modo encara, a locomotiva vem com tudo e freia na cara do quadro, que não sai do lugar. Para quem manda numa máquina ou resolve enfrentá-la.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "modo": "leva: o quadro vira vagão e viaja com o trem. encara: o trem vem da esquerda e freia diante do quadro",
+    "tempoTrem": "leva: quando a locomotiva engata. encara: quando ela aparece correndo",
+    "tempoFreia": "Só no modo encara: quando o trem para diante do quadro",
+    "tempoOuro": "leva: quando as moedas caem sobre o quadro. encara: quando elas saltam do trem na direção do quadro e voltam",
+    "tempoVolta": "Só no modo encara: quando a seta à mão vai do trem até o quadro (-1 = sem seta)",
+    "nome2": "Segunda parte da legenda, que entra ao lado da primeira"
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.667Z"
+  },
+  "usos": []
+}

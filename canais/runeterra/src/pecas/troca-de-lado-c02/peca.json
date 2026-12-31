@@ -1,0 +1,74 @@
+{
+  "id": "troca-de-lado-c02",
+  "nome": "Troca de lado",
+  "descricao": "Dois campos separados por um risco à mão: um cartão atravessa e vira no caminho, mostrando a versão nova; outro faz o trajeto contrário e puxa um objeto brilhante por uma corda. Para traições e trocas de time.",
+  "motor": "remotion",
+  "tecnica": "Arte que encolhe para o canto + painel viajante",
+  "ajuda": {
+    "ladoA": "Nome do campo da esquerda.",
+    "ladoB": "Nome do campo da direita.",
+    "imagem": "Começa em tela cheia e encolhe até virar o cartão da esquerda. Use a mesma arte da cena anterior para emendar.",
+    "imagem2": "Arte que aparece quando o cartão 1 vira, no meio da travessia.",
+    "tempoPassa1": "Quando o cartão 1 vai da esquerda para a direita.",
+    "tempoPassa2": "Quando o cartão 2 vai da direita para a esquerda.",
+    "objeto": "Texto que nomeia o objeto levado; fica do lado que ele abandonou.",
+    "tempoObjeto": "Quando a corda puxa o objeto para o outro lado."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Cartão 1: antes",
+      "largura": 540,
+      "altura": 304,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Cartão 1: depois",
+      "largura": 540,
+      "altura": 304,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Cartão 2",
+      "largura": 540,
+      "altura": 304,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.664Z"
+  },
+  "usos": []
+}

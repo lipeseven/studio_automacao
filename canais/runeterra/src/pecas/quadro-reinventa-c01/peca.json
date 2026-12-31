@@ -1,0 +1,18 @@
+{
+  "id": "quadro-reinventa-c01",
+  "nome": "Quadro que se reinventa",
+  "descricao": "Quadro pequeno e desbotado ganha uma estrela pregada no canto; ela se solta e cai, e então o quadro gira sobre si e volta maior e com toda a cor. Para quem perde a fama antiga e recomeça.",
+  "motor": "remotion",
+  "tecnica": "Troca de estado no mesmo quadro",
+  "ajuda": {
+    "tempoCai": "A estrela gira pendurada por um instante e despenca para fora da tela.",
+    "tempoGira": "O quadro dá uma volta inteira e volta maior, com as cores acesas."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.649Z"
+  },
+  "usos": []
+}

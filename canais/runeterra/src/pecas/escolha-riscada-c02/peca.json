@@ -1,0 +1,26 @@
+{
+  "id": "escolha-riscada-c02",
+  "nome": "Escolha riscada",
+  "descricao": "Um meme de dúvida, solto na página, olha para duas opções que são marcadas e riscadas à mão até sobrar uma interrogação. Para escolhas sem resposta certa.",
+  "motor": "remotion",
+  "tecnica": "Beat de reação + sobreposição literal do verbo",
+  "ajuda": {
+    "recorteX": "Onde o meme começa dentro do arquivo, da esquerda. Serve para tirar texto e fundo que sobram.",
+    "recorteY": "Onde o meme começa dentro do arquivo, do topo.",
+    "recorteL": "Quanto da largura do arquivo o meme ocupa.",
+    "recorteA": "Quanto da altura do arquivo o meme ocupa.",
+    "proporcaoMeme": "Largura dividida pela altura do arquivo inteiro do meme.",
+    "opcao1": "Texto da primeira caixinha (cabem uns 11 caracteres).",
+    "opcao2": "Texto da segunda caixinha (cabem uns 11 caracteres).",
+    "tempoRisca1": "Quando o X vermelho desfaz a primeira marca.",
+    "tempoRisca2": "Quando o X vermelho desfaz a segunda marca.",
+    "tempoDuvida": "Quando a interrogação sobe e o meme se aproxima."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:09:32.357Z"
+  },
+  "usos": []
+}

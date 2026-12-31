@@ -1,0 +1,55 @@
+{
+  "id": "alter-ego-c07",
+  "nome": "Alter ego atrás do quadro",
+  "descricao": "Uma palavra é amassada e cai na lixeira; o quadro do personagem, de birra, bate o pé e chuta a lixeira para longe; de trás dele sai um segundo quadro, com o alter ego. Para rebeldes de duas caras.",
+  "motor": "remotion",
+  "tecnica": "Slot vazio preenchido na palavra, com a peça nova saindo de trás da âncora",
+  "ajuda": {
+    "palavra": "O que foi parar no lixo. Curta, para caber à direita.",
+    "tempoLixo": "A palavra se amassa e cai dentro da lixeira.",
+    "tempoBirra": "O quadro bate o pé duas vezes antes deste instante e então chuta a lixeira.",
+    "tempoEspia": "O segundo quadro aparece um pouco por trás do primeiro.",
+    "tempoSai": "O segundo quadro sai inteiro para a direita."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Personagem",
+      "largura": 560,
+      "altura": 680,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Alter ego",
+      "largura": 830,
+      "altura": 680,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:15:47.742Z"
+  },
+  "usos": []
+}

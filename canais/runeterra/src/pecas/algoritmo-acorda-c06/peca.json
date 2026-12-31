@@ -1,0 +1,20 @@
+{
+  "id": "algoritmo-acorda-c06",
+  "nome": "Escudo que acorda",
+  "descricao": "Um tabuleiro é virado no ar e sobe um escudo que rebate setas; a marca de quem o criou se abre num olho vermelho que encara o espectador. Para sistemas de proteção que ganham vontade própria.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "ajuda": {
+    "tempoVira": "Quando o tabuleiro e as peças voam pelos ares.",
+    "tempoSetas": "Quando a primeira das quatro setas bate no escudo e cai.",
+    "tempoMarca": "Quando o triângulo do criador aparece no centro do escudo.",
+    "tempoOlho": "Quando o triângulo vira olho e o escudo escurece."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.900Z"
+  },
+  "usos": []
+}

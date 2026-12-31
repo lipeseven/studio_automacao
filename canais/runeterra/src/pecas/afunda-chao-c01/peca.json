@@ -1,0 +1,20 @@
+{
+  "id": "afunda-chao-c01",
+  "nome": "Afunda no chão",
+  "descricao": "O quadro do personagem está de pé no chão, ao lado do lugar de onde veio; essa palavra é derrubada, o chão sobe e o quadro vai parar debaixo da terra, enquanto lá em cima uma placa foge aos pulos. Para quem é underground ou fica fora do circuito.",
+  "motor": "remotion",
+  "tecnica": "Trocadilho visual da palavra",
+  "ajuda": {
+    "origem": "Palavra curta ao lado do quadro, que ele empurra e derruba.",
+    "fundo": "Palavra branca que aparece na terra, à esquerda do quadro.",
+    "placa": "O que a pessoa não consegue alcançar. Até umas 10 letras.",
+    "tempoFoge": "A placa sai pulando para a direita, fora do alcance."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.592Z"
+  },
+  "usos": []
+}

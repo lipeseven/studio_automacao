@@ -1,0 +1,18 @@
+{
+  "id": "cruza-universo-c03",
+  "nome": "Cruza o universo atrás de alguém",
+  "descricao": "O recorte de quem procura dispara pelo espaço seguindo penas soltas até a sombra translúcida de quem sumiu, que se afasta. Para buscas no espaço.",
+  "motor": "remotion",
+  "tecnica": "Ficha no mapa com câmera que segue",
+  "ajuda": {
+    "tempoDispara": "As estrelas viram riscos e quem procura acelera.",
+    "tempoSombra": "A imagem translúcida de quem sumiu aparece à direita e continua se afastando."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.614Z"
+  },
+  "usos": []
+}

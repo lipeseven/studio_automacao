@@ -1,0 +1,73 @@
+{
+  "id": "empurra-dentro-c07",
+  "nome": "Empurrado para dentro do grupo",
+  "descricao": "Uma pergunta cai sobre um quadro calado; outro quadro entra na frente, rebate a pergunta e responde por ele. Depois o empurra aos trancos até ele entrar na arte do grupo. Para porta-vozes, empresários e irmãos mandões.",
+  "motor": "remotion",
+  "tecnica": "Empurrar e sobrepor, com painel viajante",
+  "ajuda": {
+    "tempoResponde": "O quadro de quem empurra entra pela esquerda e joga a interrogação para fora.",
+    "cargo": "O que a pessoa faz, embaixo do nome.",
+    "tempoGrupo": "A arte do grupo entra pela direita e os dois quadros abrem espaço.",
+    "tempoEmpurra": "Primeiro de dois empurrões.",
+    "tempoEntra": "O quadro encolhe e some no lugar dele dentro da arte do grupo.",
+    "lugarX": "Onde a pessoa está dentro do quadro do grupo: 0 é a esquerda, 1 a direita.",
+    "lugarY": "Onde a pessoa está dentro do quadro do grupo: 0 é o topo, 1 a base."
+  },
+  "artes": [
+    {
+      "campo": "imagem",
+      "rotulo": "Quem empurra",
+      "largura": 440,
+      "altura": 600,
+      "nomes": {
+        "zoomDe": "zoomDe",
+        "zoomAte": "zoomAte",
+        "focoX": "focoX",
+        "focoY": "focoY",
+        "focoXAte": "focoXAte",
+        "focoYAte": "focoYAte",
+        "temposEnquadre": "temposEnquadre",
+        "pontosEnquadre": "pontosEnquadre"
+      }
+    },
+    {
+      "campo": "imagem2",
+      "rotulo": "Quem é empurrado",
+      "largura": 440,
+      "altura": 600,
+      "nomes": {
+        "zoomDe": "zoomDe2",
+        "zoomAte": "zoomAte2",
+        "focoX": "focoX2",
+        "focoY": "focoY2",
+        "focoXAte": "focoXAte2",
+        "focoYAte": "focoYAte2",
+        "temposEnquadre": "temposEnquadre2",
+        "pontosEnquadre": "pontosEnquadre2"
+      }
+    },
+    {
+      "campo": "imagem3",
+      "rotulo": "Arte do grupo",
+      "largura": 640,
+      "altura": 600,
+      "nomes": {
+        "zoomDe": "zoomDe3",
+        "zoomAte": "zoomAte3",
+        "focoX": "focoX3",
+        "focoY": "focoY3",
+        "focoXAte": "focoXAte3",
+        "focoYAte": "focoYAte3",
+        "temposEnquadre": "temposEnquadre3",
+        "pontosEnquadre": "pontosEnquadre3"
+      }
+    }
+  ],
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.923Z"
+  },
+  "usos": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "devora-o-sol-e-avanca-c02",
+  "nome": "Devora o sol e avança",
+  "descricao": "Mundo desenhado à mão na página branca, em ação contínua: a mulher apagada voa até o sol, devora-o a mordidas e pega fogo; reparte a luz com uma fileira de cavaleiros e avança com eles contra os deuses.",
+  "motor": "remotion",
+  "tecnica": "original",
+  "exclusiva": true,
+  "ajuda": {
+    "titulo": "Nome do capítulo, fixo no topo da página enquanto o mundo desenhado corre por baixo.",
+    "esfera": "Arquivo do círculo do capítulo, fixo no canto superior esquerdo.",
+    "esferaEntra": "Ligado, a esfera e o título surgem em fusão no começo; use quando a cena anterior é em tela cheia.",
+    "tempoSalto": "Ela se abaixa um pouco antes deste instante e voa até o sol, chegando antes da primeira mordida.",
+    "tempoMordida1": "Arranca o lado esquerdo do sol e solta migalhas de luz.",
+    "tempoMordida2": "Leva o meio do sol; deixe pelo menos 0,25 s depois da primeira.",
+    "tempoMordida3": "Deixa só uma casca do sol na mão dela.",
+    "tempoEngole": "A casca que sobrou vai inteira para a boca e a luz desce pela garganta.",
+    "tempoAcende": "As asas de carvão e o cabelo viram fogo e o aro de sol se abre atrás da cabeça.",
+    "tempoEntrega": "Ela ergue a mão e lança a primeira luz; a câmera começa a mostrar a fileira.",
+    "tempoCavaleiros": "Instante em que a luz chega ao último da fileira; os outros se acendem em intervalos iguais antes dele.",
+    "tempoParte": "Os cavaleiros se viram e correm, ela voa por cima e a câmera vai junto.",
+    "tempoDeuses": "A ave e a fera abrem a boca e arregalam os olhos.",
+    "tempoGolpe": "A espada dela acerta a máscara da ave, que racha e solta penas.",
+    "corSol": "Pinta o sol, a luz repartida, o aro e o brilho das armaduras.",
+    "corFogo": "Pinta as asas, o cabelo e a brasa das espadas depois que ela acende.",
+    "corCapa": "Cor que as capas dos cavaleiros ganham quando recebem a luz; antes ficam cinza.",
+    "corDeus": "Pinta as penas da ave gigante; o corpo usa um tom mais escuro da mesma cor."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T16:06:35.237Z"
+  },
+  "usos": []
+}

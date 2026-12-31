@@ -1,0 +1,19 @@
+{
+  "id": "placar-soletra-c01",
+  "nome": "Número que salta do print",
+  "descricao": "Print em tela cheia: a câmera entra num ponto, um círculo à mão o marca e cada número dele salta para fora, grande, com o nome embaixo. Para explicar o que um dado miúdo do print quer dizer.",
+  "motor": "remotion",
+  "tecnica": "Texto do quadro reescrito no lugar",
+  "ajuda": {
+    "alvoX": "Lugar do print onde fica o círculo e de onde os números saem. 0 é a borda esquerda, 1 a direita.",
+    "alvoY": "Lugar do print onde fica o círculo e de onde os números saem. 0 é o topo, 1 a base.",
+    "valor1": "Escreva o mesmo número que aparece no print."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:08:12.642Z"
+  },
+  "usos": []
+}

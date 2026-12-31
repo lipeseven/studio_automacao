@@ -1,0 +1,21 @@
+{
+  "id": "missao-reescrita-c06",
+  "nome": "Missão reescrita",
+  "descricao": "Sobre arte em tela cheia, uma ordem tem o final apagado letra por letra e digitado de novo; a segunda linha conclui com as palavras em vermelho. Para máquinas, leis e ordens que mudam de sentido.",
+  "motor": "remotion",
+  "tecnica": "Texto do quadro reescrito no lugar",
+  "ajuda": {
+    "inicioLinha": "Parte da ordem que não muda; termine com um espaço.",
+    "antes": "Final original, que é apagado letra por letra.",
+    "depois": "Final novo, digitado no mesmo lugar.",
+    "linha2": "Começo da conclusão, digitado embaixo; termine com um espaço.",
+    "conclusao": "Palavras que ficam em vermelho no instante da fala."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:18:48.939Z"
+  },
+  "usos": []
+}

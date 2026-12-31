@@ -1,0 +1,24 @@
+{
+  "id": "pergunta-chama-c03",
+  "nome": "Pergunta que queima",
+  "descricao": "Citação em até três linhas sobre arte em tela cheia: brilho, depois brasas e bordas em fogo, e por fim tudo se apaga e sobra a pergunta. Para perguntas amargas.",
+  "motor": "remotion",
+  "tecnica": "Palavra-chave em vermelho na citação",
+  "ajuda": {
+    "linhas": "Separe as linhas com |. Palavra entre asteriscos (*assim*) fica vermelha na fala.",
+    "temposDestaque": "Um instante para cada palavra entre asteriscos, na ordem.",
+    "tempoPalavra": "Palavra grande antes da citação; some devagar quando a tarja sobe.",
+    "tempoBrilha": "Uma luz acende sobre a personagem.",
+    "tempoQueima": "Brasas sobem e as bordas da tela pegam fogo.",
+    "tempoApaga": "O fogo morre e a arte fica escura e sem cor.",
+    "luzX": "Centro do brilho: 0 é a esquerda da tela, 1 a direita.",
+    "luzY": "Centro do brilho: 0 é o topo da tela, 1 a base."
+  },
+  "estado": "candidata",
+  "formato": "horizontal",
+  "origem": {
+    "video": "todas-as-linhas-de-skins-explicadas-zork-f47bdc6e",
+    "em": "2026-12-30T07:10:19.537Z"
+  },
+  "usos": []
+}
